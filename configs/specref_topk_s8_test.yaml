@@ -1,0 +1,5 @@
+stage: refine
+run_name: specref_topk_s8_test
+data: {split: test}
+mask: {name: topk, k: 0.6, specref_expand: true}
+refine: {steps: 8}

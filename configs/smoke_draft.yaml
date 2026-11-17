@@ -1,0 +1,4 @@
+# 8 dev problems: check that drafting works end to end before spending GPU time.
+stage: draft
+run_name: smoke_draft
+data: {split: dev, limit: 8}

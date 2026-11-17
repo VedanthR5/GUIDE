@@ -1,0 +1,4 @@
+stage: refine
+run_name: smoke_specref_s8
+data: {split: dev, limit: 8}
+refine: {steps: 8}

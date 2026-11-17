@@ -1,0 +1,4 @@
+# RQ1 baseline: Phi-2 drafts on GSM8K test (gives A0). Cached for every later stage.
+stage: draft
+run_name: draft_gsm8k_test
+data: {split: test}

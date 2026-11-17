@@ -1,0 +1,25 @@
+# Defaults merged under every experiment config (see src/guide/config.py).
+stage: refine            # draft | refine
+run_name: unnamed
+tune_on: dev             # never "test" (enforced)
+data:
+  dataset: gsm8k
+  split: dev             # train | dev | test
+  limit: null            # null = full split; an int = fixed random subset
+  subset_seed: 0
+draft:
+  quant_4bit: true
+  max_new_tokens: 256
+mask:
+  name: topk             # topk | thresh | graded | soft | random | none
+  k: 0.6
+  specref_expand: true   # +/-2 tokens around math chars, all tokens after 150
+  window: 2
+  position_cutoff: 150
+refine:
+  steps: 64              # S
+  seeds: [0]
+  temperature: 0.0       # >0 needed for K>1 with deterministic rules (TopK)
+paths:
+  cache: cache
+  results: results

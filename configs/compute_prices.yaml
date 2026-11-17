@@ -1,0 +1,15 @@
+# Approximate on-demand USD per GPU-hour. Check https://modal.com/pricing and the
+# course price sheet before quoting numbers in a report.
+modal:
+  T4: 0.59
+  L4: 0.80
+  A10G: 1.10
+  A100-40GB: 2.10
+  A100-80GB: 2.50
+  H100: 3.95
+colab:
+  T4: 0.0        # free tier; report the equivalent cloud price in the paper
+  L4: 0.0
+  A100-40GB: 0.0
+local:
+  unknown: 0.0
