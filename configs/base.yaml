@@ -2,6 +2,10 @@
 stage: refine            # draft | refine
 run_name: unnamed
 tune_on: dev             # never "test" (enforced)
+rq: null                 # research question, e.g. RQ1 (goes into results/index.csv and W&B)
+score: entropy           # score source the mask uses: entropy | checker | router | judge (label for now: only entropy is wired in)
+target_share: null       # matched masked share rho: 0.15 | 0.30 | 0.45 | specref | null
+final: false             # true = this run may appear in a report table (scripts/make_tables.py)
 data:
   dataset: gsm8k
   split: dev             # train | dev | test
@@ -23,3 +27,7 @@ refine:
 paths:
   cache: cache
   results: results
+wandb:
+  enabled: false         # optional live logging, see README "Weights & Biases"
+  project: guide
+  entity: null           # W&B team name (or set WANDB_ENTITY)

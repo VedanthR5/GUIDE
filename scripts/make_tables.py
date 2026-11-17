@@ -1,0 +1,63 @@
+"""Write the report tables in reports/midway/tables/ from results/ and docs/compute_log.csv.
+
+    python scripts/make_tables.py            # write the .tex files
+    python scripts/make_tables.py --check    # exit 1 if any table is out of date (CI)
+
+Only runs with `final: true` in their config are used. Commit the tables and push to main:
+the Overleaf sync then copies them into the Overleaf project, where main.tex includes them
+with \\input{tables/<name>}. Never edit these files by hand, in the repo or in Overleaf.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from guide import tables  # noqa: E402
+from guide.results_index import load_runs  # noqa: E402
+
+
+def build() -> dict[str, str]:
+    log = ROOT / "docs" / "compute_log.csv"
+    rows = load_runs(ROOT / "results", log)
+    ref = yaml.safe_load((ROOT / "docs" / "reference_results.yaml").read_text())
+    return {
+        "replication.tex": tables.replication(rows, ref),
+        "masking_test.tex": tables.masking(rows, "test"),
+        "masking_dev.tex": tables.masking(rows, "dev"),
+        "compute.tex": tables.compute(log),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="fail if a table on disk is out of date")
+    ap.add_argument("--out", default="reports/midway/tables")
+    args = ap.parse_args()
+    out = ROOT / args.out
+    try:
+        files = build()
+    except tables.TableError as exc:
+        print(f"::error::{exc}")
+        return 1
+    stale = [n for n, t in files.items() if not (out / n).exists() or (out / n).read_text() != t]
+    if args.check:
+        if stale:
+            print(f"::error::Out-of-date tables in {args.out}: {', '.join(stale)}. Run `make tables` and commit them.")
+            return 1
+        print(f"All {len(files)} tables in {args.out} are up to date.")
+        return 0
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (out / name).write_text(text)
+    print(f"Wrote {len(files)} tables to {args.out} ({len(stale)} changed).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

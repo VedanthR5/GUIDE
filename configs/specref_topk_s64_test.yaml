@@ -4,3 +4,5 @@ run_name: specref_topk_s64_test
 data: {split: test}
 mask: {name: topk, k: 0.6, specref_expand: true}
 refine: {steps: 64}
+rq: RQ1
+final: true

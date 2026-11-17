@@ -12,6 +12,7 @@
 - [ ] No tuning on test; comparisons at matched masked share
 - [ ] Numbers come from files in results/, not typed by hand
 - [ ] compute_log.csv updated for GPU jobs
+- [ ] `make report-data` run and `results/index.csv` + `reports/midway/tables/` committed (CI checks)
 - [ ] A second person reran or spot-checked any number going into a report
 
 ## AI use

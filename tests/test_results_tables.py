@@ -1,0 +1,144 @@
+"""Guards for results/index.csv and the report tables (protocol rules 1, 2, and 6)."""
+import csv
+import io
+import json
+
+import pytest
+
+from guide import tables
+from guide.pipeline import masked_view
+from guide.results_index import COLUMNS, index_csv, load_runs
+from guide.tracking import Tracker
+
+REF = {"specref": {"gsm8k": {"phi2_draft_a": 47.38, "specref_s64_a": 54.28}}}
+
+
+def make_run(root, name, split="test", final=True, rq="RQ1", rule="topk", steps=64, target=None, a=0.55,
+             drafts="abc123", seeds=1):
+    d = root / "results" / name
+    d.mkdir(parents=True)
+    cfg = {"run_name": name, "rq": rq, "final": final, "score": "entropy", "target_share": target,
+           "data": {"split": split}, "mask": {"name": rule, "k": 0.6, "specref_expand": True},
+           "refine": {"steps": steps, "seeds": list(range(seeds)), "temperature": 0.0}}
+    metrics = {"n": 100, "a0": 0.47, "a": a, "fix_rate": 0.3, "break_rate": 0.1, "n_wrong": 53, "n_right": 47,
+               "a0_ci95": [0.40, 0.54], "a_ci95": [a - 0.05, a + 0.05], "f_ci95": [0.2, 0.4], "b_ci95": [0.05, 0.15],
+               "masked_share": 0.62, "seconds": 120.0, "seconds_per_problem": 1.2}
+    (d / "metrics.json").write_text(json.dumps(metrics))
+    (d / "manifest.json").write_text(json.dumps({"config": cfg, "git_sha": "deadbee", "date": f"2026-11-1{steps % 9}",
+                                                 "n": 100, "seeds": seeds, "drafts_sha256": drafts}))
+    return d
+
+
+def test_index_has_one_row_per_run_with_costs(tmp_path):
+    make_run(tmp_path, "s64", steps=64)
+    make_run(tmp_path, "pilot", split="dev", final=False, rq="RQ2", rule="graded", target=0.3)
+    (tmp_path / "results" / "half_done").mkdir()  # no metrics.json: skipped
+    log = tmp_path / "compute_log.csv"
+    log.write_text("date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes\n"
+                   "2026-11-17,a,modal,A10G,refine,c.yaml,s64,3600,1.0,1.1,\n"
+                   "2026-11-18,a,modal,A10G,refine,c.yaml,s64,1800,0.5,0.55,\n")
+    rows = load_runs(tmp_path / "results", log)
+    assert {r["run_name"] for r in rows} == {"s64", "pilot"}
+    s64 = next(r for r in rows if r["run_name"] == "s64")
+    assert s64["gpu_hours"] == pytest.approx(1.5) and s64["usd"] == pytest.approx(1.65)
+    parsed = list(csv.DictReader(io.StringIO(index_csv(rows))))
+    assert list(parsed[0].keys()) == COLUMNS
+    assert next(p for p in parsed if p["run_name"] == "pilot")["split"] == "dev"
+
+
+def test_replication_uses_only_final_test_runs(tmp_path):
+    make_run(tmp_path, "s64", steps=64, a=0.5428)
+    make_run(tmp_path, "s64_dev", split="dev", steps=64, a=0.99)        # dev never enters a test table
+    make_run(tmp_path, "s64_draft", final=False, steps=64, a=0.11)      # not final
+    tex = tables.replication(load_runs(tmp_path / "results"), REF)
+    assert "% Runs: s64\n" in tex
+    assert "54.3 {\\scriptsize [49.3, 59.3]}" in tex and "99.0" not in tex and "11.0" not in tex
+    assert "SpecRef, $S = 8$ & -- & -- & -- & -- & -- & -- \\\\" in tex
+    assert "Do not edit" in tex
+
+
+def test_two_final_runs_for_one_cell_is_an_error(tmp_path):
+    make_run(tmp_path, "a", steps=64)
+    make_run(tmp_path, "b", steps=64)
+    with pytest.raises(tables.TableError, match="More than one"):
+        tables.replication(load_runs(tmp_path / "results"), REF)
+
+
+def test_replication_rejects_mixed_drafts(tmp_path):
+    make_run(tmp_path, "s64", steps=64, drafts="aaa")
+    make_run(tmp_path, "s8", steps=8, drafts="bbb")
+    with pytest.raises(tables.TableError, match="different cached drafts"):
+        tables.replication(load_runs(tmp_path / "results"), REF)
+
+
+def test_masking_table_matches_rule_and_share(tmp_path):
+    make_run(tmp_path, "graded30", rq="RQ2", rule="graded", target=0.3)
+    make_run(tmp_path, "topk_specref", rq="RQ2", rule="topk", target="specref")
+    rows = load_runs(tmp_path / "results")
+    tex = tables.masking(rows, "test")
+    assert "Graded & -- & 30.0 / 10.0 & -- & -- \\\\" in tex
+    assert "TopK & -- & -- & -- & 30.0 / 10.0 \\\\" in tex
+    assert "30.0" not in tables.masking(rows, "dev")
+
+
+def test_masked_view_brackets_hidden_runs():
+    text = "Tom has 3 apples and 4 pears."
+    spans = [(0, 3), (4, 7), (8, 9), (10, 16), (17, 20), (21, 22), (23, 28)]
+    assert masked_view(text, spans, [0, 0, 1, 1, 0, 1, 1]) == "Tom has [[3 apples]] and [[4 pears]]."
+    assert masked_view(text, spans, [0] * 7) == text
+
+
+def test_tracker_is_a_noop_when_disabled():
+    with Tracker({"run_name": "x", "data": {"split": "dev"}}, "refine") as t:
+        assert not t.enabled
+        t.log({"a": 1})
+        t.summary({"a": 1})
+        t.table("t", [{"a": 1}])
+
+
+def test_refine_writes_what_the_index_needs(tmp_path, monkeypatch):
+    """Run the refine stage with a fake LLaDA and check its outputs feed the index and tables."""
+    import numpy as np
+
+    from guide import pipeline, refine
+
+    drafts = [  # 2 wrong drafts (one gets fixed), 2 right drafts (one gets broken)
+        {"id": "p1", "question": "q1", "draft": "so 2 + 2 = 5", "gold": "4", "draft_correct": 0},
+        {"id": "p2", "question": "q2", "draft": "so 3 + 3 = 7", "gold": "6", "draft_correct": 0},
+        {"id": "p3", "question": "q3", "draft": "so 1 + 1 = 2", "gold": "2", "draft_correct": 1},
+        {"id": "p4", "question": "q4", "draft": "so 5 + 5 = 10", "gold": "10", "draft_correct": 1},
+    ]
+    for d in drafts:
+        words = d["draft"].split()
+        pos, spans = 0, []
+        for w in words:
+            a = d["draft"].index(w, pos)
+            spans.append((a, a + len(w)))
+            pos = a + len(w)
+        d["token_spans"] = spans
+        d["entropy_norm"] = [0.0] * (len(words) - 1) + [1.0]  # the answer token is the most uncertain
+    cache = tmp_path / "cache" / "gsm8k_test"
+    cache.mkdir(parents=True)
+    (cache / "drafts.jsonl").write_text("\n".join(json.dumps(d) for d in drafts))
+
+    fixes = {"q1": "so 2 + 2 = 4", "q2": "so 3 + 3 = 9", "q3": "so 1 + 1 = 2", "q4": "so 5 + 5 = 11"}
+    monkeypatch.setattr(refine, "load_llada", lambda: (None, None))
+    monkeypatch.setattr(refine, "tokenize_draft",
+                        lambda tok, q, d: (None, None, next(x["token_spans"] for x in drafts if x["draft"] == d)))
+    monkeypatch.setattr(refine, "infill", lambda model, tok, q, d, hide, *a, **k: fixes[q])
+    cfg = {"run_name": "fake", "rq": "RQ1", "final": True, "score": "entropy", "target_share": None,
+           "data": {"dataset": "gsm8k", "split": "test"},
+           "mask": {"name": "topk", "k": 0.25, "specref_expand": False},
+           "refine": {"steps": 64, "seeds": [0], "temperature": 0.0},
+           "paths": {"cache": str(tmp_path / "cache"), "results": str(tmp_path / "results")}}
+    out = pipeline.run_refine(cfg)
+    m = json.loads((out / "metrics.json").read_text())
+    assert (m["a0"], m["a"], m["fix_rate"], m["break_rate"]) == (0.5, 0.5, 0.5, 0.5)
+    for key in ("a0_ci95", "a_ci95", "f_ci95", "b_ci95"):
+        assert len(m[key]) == 2
+    man = json.loads((out / "manifest.json").read_text())
+    assert man["date"] and man["git_sha"] and len(man["drafts_sha256"]) == 12
+    first = json.loads((out / "per_problem.jsonl").read_text().splitlines()[0])
+    assert first["masked_view"].endswith("2 + 2 = [[5]]")  # the uncertain answer token is hidden
+    row = load_runs(tmp_path / "results")[0]
+    assert row["rule_params"] == "k=0.25" and row["split"] == "test" and np.isclose(row["a"], 0.5)

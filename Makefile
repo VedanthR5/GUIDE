@@ -3,13 +3,20 @@
 OVERLEAF_PROJECT ?= 6afc8add2959938fe3b107be
 export OVERLEAF_PROJECT
 
-.PHONY: test lint check-configs overleaf-pull overleaf-push
+.PHONY: test lint check-configs index tables report-data overleaf-pull overleaf-push
 test:
 	python -m pytest -q
 lint:
 	ruff check src tests scripts modal_app.py
 check-configs:
 	python scripts/check_configs.py
+# Rebuild results/index.csv from results/<run>/ (one row per run).
+index:
+	python scripts/make_index.py
+# Rebuild reports/midway/tables/*.tex from final runs. Commit and push: the sync copies them to Overleaf.
+tables:
+	python scripts/make_tables.py
+report-data: index tables
 # Bring Overleaf edits into reports/midway and commit (Overleaf is not changed).
 overleaf-pull:
 	bash scripts/overleaf_sync.sh pull

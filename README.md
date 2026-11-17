@@ -13,6 +13,7 @@ A small model (Phi-2) writes an answer, and a diffusion model (LLaDA-8B) rewrite
 
 ```bash
 pip install -e ".[dev]" && make test                 # CPU tests
+make report-data                                      # rebuild results/index.csv and report tables
 
 # Colab (GPU runtime)
 pip install -e ".[gpu]"
@@ -25,6 +26,8 @@ modal secret create huggingface HF_TOKEN=<your token>
 modal run modal_app.py --config configs/smoke_draft.yaml
 ```
 
+Add `--wandb` to either command to log the run to Weights & Biases (below).
+
 ## Layout
 
 ```
@@ -32,12 +35,27 @@ configs/             one YAML per experiment, merged over base.yaml
 data/splits/         fixed GSM8K train/dev split (committed)
 docs/                protocol, glossary, decisions, RQ map, task cards, AI-use and compute logs, course notes
 reports/midway/      midway report, synced two ways with Overleaf (see reports/README.md)
+results/             one folder per run + index.csv (see results/README.md)
 rubrics/             course rubric workbook + one Markdown file per deliverable
-scripts/             run.py (GPU stages), overleaf_sync.sh, check_configs.py
+scripts/             run.py (GPU stages), make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
 modal_app.py         run a stage on Modal
 src/guide/           data, drafting, alignment, masking, LLaDA refine, checker, metrics, pipeline
 tests/               CPU tests (checker, masks, metrics, alignment, protocol guards)
 ```
+
+## Results, tables, and Weights & Biases
+
+Each run writes `results/<run_name>/`. `make report-data` rebuilds `results/index.csv` (one row per run, for sorting and comparing) and the LaTeX tables in `reports/midway/tables/` (from runs marked `final: true`). Pushing the tables to `main` sends them to Overleaf. Details: [`results/README.md`](results/README.md).
+
+**Weights & Biases (optional).** W&B gives live progress charts, a shared dashboard, and a per-problem table showing each draft with its hidden tokens in `[[ ]]`, the edit, and whether it was fixed or broken. Paper numbers still come from `results/`, never from W&B. Setup, once per person:
+
+1. Make a free account at https://wandb.ai (academic use is free) and join the team's W&B team (one person creates it and invites the others).
+2. Get your API key at https://wandb.ai/authorize.
+3. Locally or on Colab: `pip install wandb` (already in the `gpu` extra), then `wandb login`. On Colab you can instead put the key in Colab Secrets as `WANDB_API_KEY`. Set `WANDB_ENTITY=<team name>` so runs land in the team project.
+4. On Modal: `modal secret create wandb WANDB_API_KEY=<key> WANDB_ENTITY=<team name>`.
+5. Run with `--wandb`, or set `wandb: {enabled: true}` in a config. Runs go to the project `guide`, grouped by RQ and tagged with split, rule, and score source.
+
+Keys stay in your login, environment, or Modal secrets, never in the repo. Set `WANDB_MODE=offline` to log without a network connection and `wandb sync` later.
 
 ## Overleaf
 

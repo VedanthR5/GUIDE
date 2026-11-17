@@ -1,0 +1,11 @@
+# Published numbers we compare against (not our results). scripts/make_tables.py reads this file
+# for the "paper" column, so nobody types them into the report. Cite the source next to each number.
+# Accuracies are percentages.
+specref:
+  source: "Gupta et al., 2026 (SpecRef), 64 steps, as quoted in docs/proposal/submitted.md"
+  gsm8k:
+    phi2_draft_a: 47.38          # Phi-2 drafts alone
+    specref_s64_a: 54.28         # TopK 60% + SpecRef expansion, S = 64
+  humaneval:
+    phi2_draft_a: 44.51
+    specref_s64_a: 25.61
