@@ -6,6 +6,7 @@ Steps:
   2. Dev pilot: TopK, Thresh, Graded, Soft, Random at each ρ, S = 64 (or 32 for the pilot), seeds [0,1,2] for random rules.
   3. Fixed-count runs (no expansion, exactly SpecRef's n_i per draft): `mask: {name: fixed_count, count_from: specref, pick: entropy}` and `pick: random`.
   3b. RQ3 decomposition (midway, if budget allows): the six configs/decomp_*_dev.yaml runs. They fill reports/midway/tables/specref_decomposition_dev.tex.
+      Then apply the non-math gate in decisions.md (2026-11-17 evening): exact McNemar between decomp_specref_dev and decomp_fixed_only_dev. Record p and the decision in decisions.md.
       Estimate: about 8 run-equivalents on 500 dev problems (the random run has three seeds). At SpecRef's 6.8 s/problem on an RTX 4090 that's about 1 GPU-h each, so 8 to 11 GPU-h, roughly $9 to $12 on an A10G. Check the real speed in T0 first.
   4. Soft at fixed strengths 0.25, 0.5, 1.0 on Thresh's tokens.
   5. Final: same grid on test with frozen params.
