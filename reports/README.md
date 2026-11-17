@@ -31,8 +31,10 @@ Both only use committed content and refuse to run if `reports/midway/` has uncom
 | File | Contents |
 |---|---|
 | `replication.tex` | RQ1: Phi-2 draft and SpecRef (S = 64, S = 8) on GSM8K test, ours vs the paper (A with 95% interval, F, B, ρ, seconds per problem) |
-| `masking_test.tex`, `masking_dev.tex` | RQ2, RQ3, RQ7: F / B per masking rule at ρ = 0.15, 0.30, 0.45, and ρ_SpecRef (entropy scores) |
+| `masking_test.tex`, `masking_dev.tex` | RQ2, RQ3, RQ7: F / B per masking rule at ρ = 0.15, 0.30, 0.45, and ρ_SpecRef (entropy scores, SpecRef's fixed rules off) |
 | `compute.tex` | GPU jobs, GPU hours, and estimated USD by platform and GPU, from `docs/compute_log.csv` |
+| `specref_decomposition_dev.tex`, `_test.tex` | RQ3: SpecRef's mask split into its parts (entropy, fixed rules, same count at random), with ρ, A, F, B |
+| `mask_shares.tex` | Share of GSM8K dev and test drafts hidden by each part of SpecRef's mask (`scripts/mask_shares.py`) |
 
 Each file holds only the `tabular`, so the caption and label stay in `main.tex`:
 

@@ -10,13 +10,14 @@
 | S | Number of LLaDA refinement steps. Each step commits the |M|/S most confident guesses. |
 | K | Number of edits per draft (1 or 4). |
 | ρ | Masked share: mean fraction of draft tokens hidden (for Soft, mean p_i). |
-| SpecRef expansion | SpecRef's fixed extra masking: ±2 tokens around math characters and every token after position 150. |
+| SpecRef expansion (fixed rules) | SpecRef's masking that ignores entropy: ±2 tokens around math characters (digits and + − × ÷ = by default) and every token past position 150. Switch: `specref_expand`. Off for the budget curves. |
 | TopK | Hide the top k fraction by score (SpecRef: k = 0.6). |
 | Thresh | Hide tokens with score > τ. |
 | Graded | Hide each token with probability p_i = clip((s_i − τ_lo)/w, 0, 1) (Eq. 2). |
 | Soft | Partial hiding: LLaDA gets (1 − p_i)·e(d_i) + p_i·e([M]). |
 | Random | Hide uniformly random tokens (control). |
-| Fixed-count run | Hide exactly SpecRef's count n_i per draft, without expansion. |
+| Fixed-count run | Hide exactly n_i tokens per draft, where n_i is what the fixed rules (or the full SpecRef mask) would hide on that draft, picked by entropy or at random (`fixed_count`). No expansion. |
+| Decomposition | RQ3 runs that split SpecRef's mask into its parts to see which part brings the fixes and which brings the breaks. |
 | A₀ | Share of drafts correct before editing. |
 | F (fix rate) | Share of wrong drafts made right. |
 | B (break rate) | Share of right drafts made wrong. |

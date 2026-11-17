@@ -2,6 +2,15 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-17 (evening)
+- **SpecRef's fixed rules are a study factor, not part of every mask.** SpecRef hides the union of three sets: the top 60% of tokens by entropy (ranked over all tokens, Algorithm 1 of Gupta et al., 2026), every token within ±2 positions of a math character, and every token past position 150. A rough check on the 1,319 GSM8K test reference solutions found the math window alone hides about 68% of tokens and the full mask about 87%. That check used a stand-in tokenizer and no Phi-2 drafts yet. With the fixed rules on, ρ = 0.15, 0.30, and 0.45 can't be reached, and a rule would only choose among the last 10 to 30% of tokens.
+  - Fixed rules **on**: the RQ1 replication, and the RQ3 decomposition below.
+  - Fixed rules **off** (`specref_expand: false`): the budget curves at ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef} for every masking rule and every score source. Here a score source has to find the wrong number itself. ρ_SpecRef is the mean share of the full SpecRef mask on that split, measured by `scripts/mask_shares.py`.
+  - This changes protocol rule 2.
+- **RQ3 decomposition on dev, S = 64:** full SpecRef, fixed rules only, TopK 60% only, the fixed rules' token count per draft chosen by entropy, the same count chosen at random (three seeds), and full SpecRef with `. $ %` counted as math characters. Configs are `configs/decomp_*_dev.yaml`, and the table is `specref_decomposition_dev.tex`. Why: SpecRef blames its damage ("refinement tension") on the entropy mask but never tests the fixed rules alone, and a SpecRef author's blog recommends these ablations. Dev keeps test untouched and the cost inside the Modal budget.
+- **Math characters:** digits and `+ - * / = × ÷` (`math_chars: strict`). The paper says only "numeric or math-operator characters", and its code link (github.com/misterpawan/specref-eval) is not public, so their exact set is unknown. Our earlier set also counted `.`, `$`, and `%`. That adds about 8 points of masking, mostly from sentence ends. It stays available as `math_chars: with_punct` for the sensitivity run.
+- **Measure first:** `scripts/mask_shares.py` reports how much of each split's Phi-2 drafts each part of the mask hides. It needs only the drafts, so it runs in T1 before any refine runs.
+
 ## 2026-11-17 (afternoon)
 - **Overleaf sync:** replaced `git subtree` with `scripts/overleaf_sync.sh`, which 3-way merges against the last synced Overleaf commit (`reports/.overleaf/midway.base`). It works with squash merges, and the Overleaf branch is `main`. Supersedes the subtree note below.
 - **Results index:** `results/index.csv` is rebuilt from `results/<run>/` by `make index`, never appended, so three people can't conflict on it and reruns can't leave stale rows. CI checks it is current.

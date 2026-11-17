@@ -12,6 +12,7 @@ Acceptance checks:
   - edited text differs from the draft only at hidden positions (spot-check 2 by eye)
   - metrics.json satisfies Eq. 1 (asserted in code)
   - compute_log.csv got two rows
+  - `python scripts/mask_shares.py --split dev` runs on the 8 smoke drafts (plumbing check only; T1 measures the real shares)
 Compute estimate: < 0.5 GPU-h (T4 or L4)
 Feeds: nothing (plumbing)
 Notes: draft.py and refine.py have never run on a GPU. Expect small API fixes; record them in decisions.md.

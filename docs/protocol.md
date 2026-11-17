@@ -17,7 +17,7 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 ## Hard rules
 
 1. **Never tune on test.** Cutoffs, budgets, router penalties, filter thresholds, and go/no-go decisions use dev only. Configs are rejected if `tune_on: test`.
-2. **Matched budgets.** Every comparison between masking rules or score sources is at the same mean masked share ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}, counting any extra masking (SpecRef expansion, dependents). Report the natural amount for the checker, then fill the rest of the budget by entropy ("checker plus entropy").
+2. **Matched budgets.** Every comparison between masking rules or score sources is at the same mean masked share ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}, counting any extra masking (such as dependents). These comparisons run with SpecRef's fixed rules **off** (`specref_expand: false`). The fixed rules are the ±2-token window around math characters and every token past position 150, and on GSM8K they hide most of a draft by themselves. ρ_SpecRef is the mean share of the full SpecRef mask on that split (`scripts/mask_shares.py`). The fixed rules are studied separately, in the RQ1 replication and the RQ3 decomposition (`decisions.md`, 2026-11-17 evening). Report the natural amount for the checker, then fill the rest of the budget by entropy ("checker plus entropy").
 3. **Same drafts.** All refine runs read the cached Phi-2 drafts for that split. Never redraft for a comparison.
 4. **Seeds.** Random rules (Graded, Random, sampling) use seeds [0, 1, 2] for final runs. Outcomes are averaged per problem before computing F and B.
 5. **K > 1 with deterministic rules.** TopK and greedy LLaDA give identical edits. Use LLaDA sampling (temperature > 0) for every K = 4 run, or don't compare TopK at K = 4.
@@ -37,6 +37,7 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 ## Metrics
 
 - A₀, A, F, B (Eq. 1: A = A₀ + (1 − A₀)F − A₀B), with 95% bootstrap intervals.
+- Share of each split's drafts hidden by each part of SpecRef's mask (`results/mask_shares_<split>.json`).
 - Paired exact McNemar tests between methods on the same problems.
 - Masked share ρ, LLaDA passes (K × S), seconds per problem, GPU type.
 - Step-level: checker errors removed and introduced by editing.

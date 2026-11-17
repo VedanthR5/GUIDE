@@ -10,7 +10,7 @@ Every refine run writes one folder, `results/<run_name>/`. These folders are the
 
 ## `index.csv`: one row per run
 
-`make index` rebuilds `results/index.csv` from the folders above, so it's never edited or appended to by hand. Columns: run name, date, git commit, RQ, split, final, score source, rule and its settings, SpecRef expansion, steps S, seeds, temperature, target and achieved masked share, n, A₀, A, F, B with their intervals, seconds per problem, GPU hours and estimated USD (joined from `docs/compute_log.csv` by run name), and the drafts hash. Two runs with the same drafts hash used the same cached drafts. CI fails if the committed file is out of date.
+`make index` rebuilds `results/index.csv` from the folders above, so it's never edited or appended to by hand. Columns: run name, date, git commit, RQ, split, final, score source, rule and its settings, SpecRef expansion (fixed rules) on or off, math character set, steps S, seeds, temperature, target and achieved masked share, n, A₀, A, F, B with their intervals, seconds per problem, GPU hours and estimated USD (joined from `docs/compute_log.csv` by run name), and the drafts hash. Two runs with the same drafts hash used the same cached drafts. CI fails if the committed file is out of date.
 
 Sort or filter it in any spreadsheet, or with `pandas.read_csv("results/index.csv")`.
 
@@ -24,6 +24,10 @@ Config keys (defaults in `configs/base.yaml`) that label a run:
 - `final`: `true` means the run may appear in a report table. Leave it `false` for smoke tests, pilots you don't want reported, and anything superseded.
 
 `make tables` (`scripts/make_tables.py`) builds `reports/midway/tables/*.tex` only from runs with `final: true`. It picks the split each table is for, so a dev run can never land in a test table. If two final runs fill the same cell, it stops and names them. Set `final: false` on the one you don't want. `make report-data` runs both `make index` and `make tables`.
+
+## Mask shares
+
+`scripts/mask_shares.py --split <split>` writes `results/mask_shares_<split>.json`. It reports how much of each draft each part of SpecRef's mask hides (TopK 60% alone, math window, tail, the fixed rules together, and the full mask). It needs only the cached drafts and LLaDA's tokenizer, no GPU. `make tables` turns it into `mask_shares.tex`.
 
 ## Weights & Biases
 
