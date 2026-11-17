@@ -13,4 +13,8 @@ jobs:
       - run: ruff check src tests scripts modal_app.py
       - name: Validate agent, MCP, and workflow configs
         run: python scripts/check_configs.py
+      - name: Check results/index.csv and report tables are up to date
+        run: |
+          python scripts/make_index.py --check
+          python scripts/make_tables.py --check
       - run: python -m pytest -q
