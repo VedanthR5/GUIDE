@@ -1,14 +1,18 @@
-# Overleaf sync for reports/midway (needs OVERLEAF_MIDWAY_PROJECT and your Overleaf Git token when prompted;
-# username is "git"). The GitHub Action does the same automatically.
-OVERLEAF_MIDWAY_PROJECT ?= 6afc8add2959938fe3b107be
-OVERLEAF_URL = https://git.overleaf.com/$(OVERLEAF_MIDWAY_PROJECT)
+# Overleaf sync for reports/midway. Needs your Overleaf Git token in OVERLEAF_TOKEN (or you are
+# prompted for it). The GitHub Action runs the same script every hour. See reports/README.md.
+OVERLEAF_PROJECT ?= 6afc8add2959938fe3b107be
+export OVERLEAF_PROJECT
 
-.PHONY: test lint overleaf-pull overleaf-push
+.PHONY: test lint check-configs overleaf-pull overleaf-push
 test:
 	python -m pytest -q
 lint:
-	ruff check src tests scripts
+	ruff check src tests scripts modal_app.py
+check-configs:
+	python scripts/check_configs.py
+# Bring Overleaf edits into reports/midway and commit (Overleaf is not changed).
 overleaf-pull:
-	git subtree pull --prefix=reports/midway $(OVERLEAF_URL) master -m "Sync midway report from Overleaf"
+	bash scripts/overleaf_sync.sh pull
+# Merge both sides, push repo edits to Overleaf, and commit the result. Then `git push`.
 overleaf-push:
-	git subtree push --prefix=reports/midway $(OVERLEAF_URL) master
+	bash scripts/overleaf_sync.sh sync
