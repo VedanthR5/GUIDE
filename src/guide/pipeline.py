@@ -83,6 +83,14 @@ def run_draft(cfg: dict) -> Path:
     return out
 
 
+def _fixed_rules(rule: dict, texts, n: int, base: np.ndarray | None = None) -> np.ndarray:
+    """SpecRef's fixed rules with this config's options, added to `base` (default: nothing hidden)."""
+    return M.specref_expand(np.zeros(n, dtype=bool) if base is None else base, texts,
+                            window=rule.get("window", 2), position_cutoff=rule.get("position_cutoff", 150),
+                            math=rule.get("math_expand", True),
+                            math_chars=M.MATH_CHAR_SETS[rule.get("math_chars", "strict")])
+
+
 def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng) -> tuple[np.ndarray, np.ndarray | None]:
     s = transfer_scores(phi_spans, phi_scores, llada_spans)
     name = rule["name"]
@@ -100,11 +108,24 @@ def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng)
         m = M.random_mask(len(s), rule["frac"], rng)
     elif name == "none":
         m = np.zeros(len(s), dtype=bool)
+    elif name == "fixed_count":
+        # Hide exactly n_i tokens per draft, where n_i is what another mask would hide on this draft:
+        # count_from "fixed_rules" (math window + tail) or "specref" (TopK k + fixed rules).
+        # pick says which tokens: "entropy" (highest scores) or "random".
+        count_from = rule.get("count_from", "fixed_rules")
+        source = _fixed_rules(rule, llada_texts, len(s))
+        if count_from == "specref":
+            source |= M.topk(s, rule.get("count_k", 0.6))
+        elif count_from != "fixed_rules":
+            raise ValueError(f"unknown count_from {count_from}")
+        pick = rule.get("pick", "entropy")
+        if pick not in {"entropy", "random"}:
+            raise ValueError(f"unknown pick {pick}")
+        m = M.fixed_count(s, int(source.sum()), "random" if pick == "random" else "topk", rng)
     else:
         raise ValueError(f"unknown rule {name}")
     if rule.get("specref_expand", False):
-        expanded = M.specref_expand(m, llada_texts, window=rule.get("window", 2),
-                                    position_cutoff=rule.get("position_cutoff", 150))
+        expanded = _fixed_rules(rule, llada_texts, len(s), base=m)
         if strength is not None:
             strength = np.where(expanded & ~m, 1.0, strength)
         m = expanded

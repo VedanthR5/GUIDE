@@ -8,6 +8,7 @@ written: people add \\begin{table}, the caption, and the label in main.tex.
 from __future__ import annotations
 
 import csv
+import json
 from collections import defaultdict
 from collections.abc import Callable
 from pathlib import Path
@@ -107,8 +108,10 @@ MASK_SHARES = [(0.15, "0.15"), (0.30, "0.30"), (0.45, "0.45"), ("specref", "$\\r
 
 
 def masking(rows: list[dict], split: str) -> str:
-    """RQ2, RQ3, RQ7: F / B (%) per masking rule at matched masked share, entropy scores."""
-    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"]
+    """RQ2, RQ3, RQ7: F / B (%) per masking rule at matched masked share, entropy scores,
+    SpecRef's fixed rules off (decisions.md, 2026-11-17: with them on, these budgets are out of reach)."""
+    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"
+             and not r["specref_expand"]]
     used, body = [], []
     for label, rule in MASK_RULES:
         cells = []
@@ -120,7 +123,7 @@ def masking(rows: list[dict], split: str) -> str:
             cells.append(f"{pct(r['fix_rate'])} / {pct(r['break_rate'])}" if r else MISSING)
         body.append(f"{label} & " + " & ".join(cells) + " \\\\")
     return header(f"results/ (final entropy-score runs on {split})", [r["run_name"] for r in used],
-                  "Cells are F / B in percent at the target masked share rho.") + "\n".join([
+                  "Cells are F / B in percent at the target masked share rho. SpecRef's fixed rules are off.") + "\n".join([
         "\\begin{tabular}{l" + "c" * len(MASK_SHARES) + "}",
         "\\hline",
         f" & \\multicolumn{{{len(MASK_SHARES)}}}{{c}}{{$F$ / $B$ (\\%) at masked share $\\rho$}} \\\\",
@@ -152,6 +155,79 @@ def compute(compute_log: Path) -> str:
         *(body or [f"{MISSING} & {MISSING} & 0 & 0.00 & 0.00 \\\\"]),
         "\\hline",
         f"Total & & {int(tj)} & {th:.2f} & {tu:.2f} \\\\",
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+DECOMP_ROWS = [
+    ("SpecRef (TopK 60\\% + fixed rules)",
+     lambda r: r["rule"] == "topk" and r["specref_expand"] and r["math_chars"] == "strict"),
+    ("Fixed rules only",
+     lambda r: r["rule"] == "none" and r["specref_expand"]),
+    ("TopK 60\\% only",
+     lambda r: r["rule"] == "topk" and not r["specref_expand"]),
+    ("Entropy, fixed rules' count",
+     lambda r: r["rule"] == "fixed_count" and "count_from=fixed_rules" in r["rule_params"]
+     and "pick=entropy" in r["rule_params"] and not r["specref_expand"]),
+    ("Random, fixed rules' count",
+     lambda r: r["rule"] == "fixed_count" and "count_from=fixed_rules" in r["rule_params"]
+     and "pick=random" in r["rule_params"] and not r["specref_expand"]),
+    ("SpecRef, math chars incl.\\ . \\$ \\%",
+     lambda r: r["rule"] == "topk" and r["specref_expand"] and r["math_chars"] == "with_punct"),
+]
+
+
+def decomposition(rows: list[dict], split: str) -> str:
+    """RQ3: which part of SpecRef's mask brings the fixes and which brings the breaks."""
+    final = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split]
+    used, body = [], []
+    for label, pred in DECOMP_ROWS:
+        r = pick(final, f"'{label}' (RQ3, {split})", pred)
+        if r:
+            used.append(r)
+            body.append(f"{label} & {num(r['masked_share'], '.2f')} & {pct_ci(r['a'], r['a_lo'], r['a_hi'])} & "
+                        f"{pct(r['fix_rate'])} & {pct(r['break_rate'])} \\\\")
+        else:
+            body.append(f"{label} & {MISSING} & {MISSING} & {MISSING} & {MISSING} \\\\")
+    if len({r["drafts_sha256"] for r in used}) > 1:
+        raise TableError(f"The RQ3 decomposition runs on {split} used different cached drafts.")
+    return header(f"results/ (final RQ3 decomposition runs on {split})", [r["run_name"] for r in used],
+                  "Fixed rules = math window (+/-2 tokens) and every token past position 150.") + "\n".join([
+        "\\begin{tabular}{lcccc}",
+        "\\hline",
+        "Mask & $\\rho$ & $A$ & $F$ & $B$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+SHARE_ROWS = [("TopK 60\\% by entropy", "topk_alone"), ("Math window ($\\pm 2$)", "math_window"),
+              ("Tail (past position 150)", "tail"), ("Fixed rules (math window + tail)", "fixed_rules"),
+              ("Full SpecRef mask", "specref"), ("Full SpecRef, math chars incl.\\ . \\$ \\%", "specref_with_punct")]
+
+
+def mask_shares(results_dir: Path) -> str:
+    """Mean share of draft tokens each part of SpecRef's mask hides (scripts/mask_shares.py)."""
+    data = {}
+    for split in ("dev", "test"):
+        f = results_dir / f"mask_shares_{split}.json"
+        if f.exists():
+            data[split] = json.loads(f.read_text())
+    body = []
+    for label, key in SHARE_ROWS:
+        cells = [pct(data[s]["shares"][key]["mean"]) if s in data else MISSING for s in ("dev", "test")]
+        body.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    ns = ", ".join(f"{s}: n = {d['n']}, drafts {d['drafts_sha256']}" for s, d in data.items())
+    return header("results/mask_shares_<split>.json (scripts/mask_shares.py)", None,
+                  f"Mean percent of LLaDA draft tokens hidden. {ns or 'No measurements yet.'}") + "\n".join([
+        "\\begin{tabular}{lcc}",
+        "\\hline",
+        "Part of the mask & GSM8K dev & GSM8K test \\\\",
+        "\\hline",
+        *body,
         "\\hline",
         "\\end{tabular}",
     ]) + "\n"

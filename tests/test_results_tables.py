@@ -3,6 +3,7 @@ import csv
 import io
 import json
 
+import numpy as np
 import pytest
 
 from guide import tables
@@ -14,11 +15,11 @@ REF = {"specref": {"gsm8k": {"phi2_draft_a": 47.38, "specref_s64_a": 54.28}}}
 
 
 def make_run(root, name, split="test", final=True, rq="RQ1", rule="topk", steps=64, target=None, a=0.55,
-             drafts="abc123", seeds=1):
+             drafts="abc123", seeds=1, expand=True):
     d = root / "results" / name
     d.mkdir(parents=True)
     cfg = {"run_name": name, "rq": rq, "final": final, "score": "entropy", "target_share": target,
-           "data": {"split": split}, "mask": {"name": rule, "k": 0.6, "specref_expand": True},
+           "data": {"split": split}, "mask": {"name": rule, "k": 0.6, "specref_expand": expand},
            "refine": {"steps": steps, "seeds": list(range(seeds)), "temperature": 0.0}}
     metrics = {"n": 100, "a0": 0.47, "a": a, "fix_rate": 0.3, "break_rate": 0.1, "n_wrong": 53, "n_right": 47,
                "a0_ci95": [0.40, 0.54], "a_ci95": [a - 0.05, a + 0.05], "f_ci95": [0.2, 0.4], "b_ci95": [0.05, 0.15],
@@ -72,8 +73,8 @@ def test_replication_rejects_mixed_drafts(tmp_path):
 
 
 def test_masking_table_matches_rule_and_share(tmp_path):
-    make_run(tmp_path, "graded30", rq="RQ2", rule="graded", target=0.3)
-    make_run(tmp_path, "topk_specref", rq="RQ2", rule="topk", target="specref")
+    make_run(tmp_path, "graded30", rq="RQ2", rule="graded", target=0.3, expand=False)
+    make_run(tmp_path, "topk_specref", rq="RQ2", rule="topk", target="specref", expand=False)
     rows = load_runs(tmp_path / "results")
     tex = tables.masking(rows, "test")
     assert "Graded & -- & 30.0 / 10.0 & -- & -- \\\\" in tex
@@ -98,7 +99,7 @@ def test_tracker_is_a_noop_when_disabled():
 
 def test_refine_writes_what_the_index_needs(tmp_path, monkeypatch):
     """Run the refine stage with a fake LLaDA and check its outputs feed the index and tables."""
-    import numpy as np
+
 
     from guide import pipeline, refine
 
@@ -142,3 +143,55 @@ def test_refine_writes_what_the_index_needs(tmp_path, monkeypatch):
     assert first["masked_view"].endswith("2 + 2 = [[5]]")  # the uncertain answer token is hidden
     row = load_runs(tmp_path / "results")[0]
     assert row["rule_params"] == "k=0.25" and row["split"] == "test" and np.isclose(row["a"], 0.5)
+
+
+def _mask_for(rule, texts, scores, seed=0):
+    from guide.pipeline import _make_mask
+    spans = [(i, i + 1) for i in range(len(texts))]  # one char per token, same split for Phi-2 and LLaDA
+    return _make_mask(rule, spans, list(scores), spans, texts, np.random.default_rng(seed))[0]
+
+
+def test_fixed_count_matches_fixed_rules_count_with_different_tokens():
+
+    texts = list("abcdefghij5klmnopqrs")  # one digit at position 10
+    scores = np.linspace(1, 0, len(texts))  # earliest tokens are the most uncertain
+    base = {"window": 2, "position_cutoff": 150, "math_expand": True, "math_chars": "strict"}
+    fixed = _mask_for({**base, "name": "none", "specref_expand": True}, texts, scores)
+    by_entropy = _mask_for({**base, "name": "fixed_count", "count_from": "fixed_rules", "pick": "entropy",
+                            "specref_expand": False}, texts, scores)
+    by_random = _mask_for({**base, "name": "fixed_count", "count_from": "fixed_rules", "pick": "random",
+                           "specref_expand": False}, texts, scores, seed=3)
+    assert fixed.sum() == by_entropy.sum() == by_random.sum() == 5  # "3" plus two tokens each side
+    assert fixed[8:13].all() and by_entropy[:5].all() and not by_entropy[8:13].any()
+    with pytest.raises(ValueError):
+        _mask_for({**base, "name": "fixed_count", "count_from": "nope", "specref_expand": False}, texts, scores)
+
+
+def test_masking_table_ignores_runs_with_fixed_rules_on(tmp_path):
+    make_run(tmp_path, "graded30_on", rq="RQ2", rule="graded", target=0.3)  # make_run sets specref_expand: true
+    assert "30.0" not in tables.masking(load_runs(tmp_path / "results"), "test")
+
+
+def test_decomposition_table_rows(tmp_path):
+    make_run(tmp_path, "full", split="dev", rq="RQ3", rule="topk", a=0.6)
+    d = make_run(tmp_path, "rand", split="dev", rq="RQ3", rule="fixed_count", a=0.4)
+    man = json.loads((d / "manifest.json").read_text())
+    man["config"]["mask"] = {"name": "fixed_count", "count_from": "fixed_rules", "pick": "random",
+                             "specref_expand": False, "math_chars": "strict"}
+    (d / "manifest.json").write_text(json.dumps(man))
+    tex = tables.decomposition(load_runs(tmp_path / "results"), "dev")
+    assert "SpecRef (TopK 60\\% + fixed rules) & 0.62 & 60.0" in tex
+    assert "Random, fixed rules' count & 0.62 & 40.0" in tex
+    assert "Fixed rules only & -- & -- & -- & -- \\\\" in tex
+    assert "% Runs: full, rand" in tex
+    assert "60.0" not in tables.decomposition(load_runs(tmp_path / "results"), "test")
+
+
+def test_mask_shares_table_reads_measurements(tmp_path):
+    (tmp_path / "mask_shares_dev.json").write_text(json.dumps({
+        "n": 500, "drafts_sha256": "abc",
+        "shares": {k: {"mean": v} for k, v in {"topk_alone": 0.6, "math_window": 0.7, "tail": 0.1,
+                                                 "fixed_rules": 0.72, "specref": 0.9,
+                                                 "specref_with_punct": 0.93}.items()}}))
+    tex = tables.mask_shares(tmp_path)
+    assert "Fixed rules (math window + tail) & 72.0 & -- \\\\" in tex and "n = 500" in tex

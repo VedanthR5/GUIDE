@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 COLUMNS = [
     "run_name", "date", "git_sha", "rq", "split", "final", "score", "rule", "rule_params", "specref_expand",
-    "steps", "seeds", "temperature", "target_share", "masked_share", "n",
+    "math_chars",    "steps", "seeds", "temperature", "target_share", "masked_share", "n",
     "a0", "a0_lo", "a0_hi", "a", "a_lo", "a_hi", "fix_rate", "f_lo", "f_hi", "break_rate", "b_lo", "b_hi",
     "seconds_per_problem", "gpu_hours", "usd", "drafts_sha256",
 ]
 # Mask settings that define each rule (anything else in the mask block is shared).
 RULE_PARAMS = {"topk": ["k"], "thresh": ["tau"], "graded": ["tau_lo", "w"], "soft": ["tau_lo", "w"],
-               "random": ["frac"], "none": []}
+               "random": ["frac"], "none": [], "fixed_count": ["count_from", "pick"]}
 
 
 def run_costs(compute_log: Path) -> dict[str, tuple[float, float]]:
@@ -63,7 +63,8 @@ def load_runs(results_dir: Path, compute_log: Path | None = None) -> list[dict]:
             "rq": cfg.get("rq") or "", "split": cfg.get("data", {}).get("split", ""),
             "final": bool(cfg.get("final", False)), "score": cfg.get("score", "entropy"), "rule": rule,
             "rule_params": " ".join(f"{p}={mask[p]}" for p in RULE_PARAMS.get(rule, []) if p in mask),
-            "specref_expand": bool(mask.get("specref_expand", False)), "steps": ref.get("steps"),
+            "specref_expand": bool(mask.get("specref_expand", False)),
+            "math_chars": mask.get("math_chars", "strict"), "steps": ref.get("steps"),
             "seeds": man.get("seeds", len(ref.get("seeds", [0]))), "temperature": ref.get("temperature"),
             "target_share": cfg.get("target_share"), "masked_share": m.get("masked_share"), "n": m.get("n"),
             "a0": m.get("a0"), "a": m.get("a"), "fix_rate": m.get("fix_rate"), "break_rate": m.get("break_rate"),

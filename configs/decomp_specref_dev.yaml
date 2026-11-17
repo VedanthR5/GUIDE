@@ -1,0 +1,8 @@
+# RQ3 decomposition (decisions.md 2026-11-17): full SpecRef mask on dev, the reference row.
+stage: refine
+run_name: decomp_specref_dev
+rq: RQ3
+final: true
+data: {split: dev}
+mask: {name: topk, k: 0.6, specref_expand: true, math_chars: strict}
+refine: {steps: 64}
