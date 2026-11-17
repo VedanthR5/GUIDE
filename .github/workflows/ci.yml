@@ -11,4 +11,6 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -e ".[dev]"
       - run: ruff check src tests scripts modal_app.py
+      - name: Validate agent, MCP, and workflow configs
+        run: python scripts/check_configs.py
       - run: python -m pytest -q

@@ -33,7 +33,7 @@ data/splits/         fixed GSM8K train/dev split (committed)
 docs/                protocol, glossary, decisions, RQ map, task cards, AI-use and compute logs, course notes
 reports/midway/      midway report, synced two ways with Overleaf (see reports/README.md)
 rubrics/             course rubric workbook + one Markdown file per deliverable
-scripts/run.py       run a stage on Colab or any GPU box
+scripts/             run.py (GPU stages), overleaf_sync.sh, check_configs.py
 modal_app.py         run a stage on Modal
 src/guide/           data, drafting, alignment, masking, LLaDA refine, checker, metrics, pipeline
 tests/               CPU tests (checker, masks, metrics, alignment, protocol guards)
