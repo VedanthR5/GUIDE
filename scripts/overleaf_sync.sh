@@ -13,7 +13,7 @@
 #
 # How it works: reports/.overleaf/<name>.base stores the Overleaf commit the folder was last
 # synced with. The script clones Overleaf, commits the folder's committed contents (git HEAD)
-# on top of that base, and merges Overleaf's master into it. Git's 3-way merge then keeps edits
+# on top of that base, and merges Overleaf's branch into it. Git's 3-way merge then keeps edits
 # from both sides and stops on real conflicts. It never relies on repo history, so squash
 # merges and shallow checkouts are fine. The first run, with no folder yet, just imports.
 # The script commits in the repo but does not push to GitHub.
@@ -76,18 +76,29 @@ mirror() {
 }
 
 echo "Cloning Overleaf project..."
-if ! git -c credential.helper= clone -q --branch master "$OVERLEAF_URL" "$OL" 2> "$TMP/clone.err"; then
+if ! git -c credential.helper= clone -q "$OVERLEAF_URL" "$OL" 2> "$TMP/clone.err"; then
   sed 's/^/  /' "$TMP/clone.err" >&2
   if grep -qiE 'authentication failed|invalid username or password|401' "$TMP/clone.err"; then
     fail "Overleaf rejected the token (authentication failed). Generate a new token in Overleaf > Account Settings > Git integration, from an account that can open the project, and save it as the OVERLEAF_TOKEN secret with no spaces or newlines."
-  elif grep -qiE '403|forbidden|not found|404|does not exist|no access' "$TMP/clone.err"; then
+  elif grep -qiE '403|forbidden|repository not found|404|does not exist|no access' "$TMP/clone.err"; then
     fail "The token works but cannot open project $PROJECT. Check the project id, and that the token's Overleaf account is the owner or a collaborator with edit access."
-  elif grep -qiE 'remote branch master not found' "$TMP/clone.err"; then
-    fail "The Overleaf project has no master branch."
   else
     fail "Could not clone the Overleaf project (see the git output above)."
   fi
 fi
+# Overleaf's branch is normally master. Use whatever branch the remote's HEAD points to.
+if ! git -C "$OL" rev-parse -q --verify HEAD >/dev/null; then
+  # HEAD points at a missing branch. If the remote has exactly one branch, use it.
+  ONLY="$(git -C "$OL" for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin | grep -vx HEAD || true)"
+  if [ -n "$ONLY" ] && [ "$(printf '%s\n' "$ONLY" | wc -l)" -eq 1 ]; then
+    git -C "$OL" checkout -q -B "$ONLY" "origin/$ONLY"
+  fi
+fi
+if ! BRANCH="$(git -C "$OL" symbolic-ref --short -q HEAD)" || ! git -C "$OL" rev-parse -q --verify HEAD >/dev/null; then
+  REFS="$(git -C "$OL" -c credential.helper= ls-remote origin 2>/dev/null | awk '{print $2}' | paste -sd ' ' -)"
+  fail "The Overleaf project has no commits on its default branch (remote refs: ${REFS:-none}). Open the project in Overleaf, make sure it has files, then rerun."
+fi
+echo "Overleaf branch: $BRANCH"
 olgit config user.name "${GIT_AUTHOR_NAME:-overleaf-sync[bot]}"
 olgit config user.email "${GIT_AUTHOR_EMAIL:-overleaf-sync@users.noreply.github.com}"
 O="$(olgit rev-parse HEAD)"
@@ -110,8 +121,8 @@ B="$(tr -d '[:space:]' < "$BASE_FILE")"
 olgit cat-file -e "$B^{commit}" 2>/dev/null \
   || fail "Base commit $B (from $BASE_FILE) is not in the Overleaf history. Was the Overleaf project reset? Delete $PREFIX and $BASE_FILE in a commit and rerun to re-import."
 
-# Put the repo's committed folder on top of the base, then merge Overleaf's master into it.
-olgit checkout -q -b from-github "$B"
+# Put the repo's committed folder on top of the base, then merge Overleaf's branch into it.
+olgit checkout -q -b sync-from-github "$B"
 mkdir -p "$TMP/repo"
 git archive HEAD:"$PREFIX" | tar -xf - -C "$TMP/repo"
 mirror "$TMP/repo" "$OL"
@@ -121,11 +132,11 @@ if ! olgit diff --cached --quiet; then
   olgit commit -q -m "Edits from GitHub (${REPO_SHA})"
   REPO_CHANGED=1
 fi
-if ! olgit merge -q --no-edit -m "Merge Overleaf edits" master > "$TMP/merge.out" 2>&1; then
+if ! olgit merge -q --no-edit -m "Merge Overleaf edits" "$BRANCH" > "$TMP/merge.out" 2>&1; then
   CONFLICTS="$(olgit diff --name-only --diff-filter=U | paste -sd ' ' -)"
   cat "$TMP/merge.out" >&2
   if [ "$MODE" = pull ]; then
-    # Leave the conflict markers in the folder and move the base to Overleaf's master, so that
+    # Leave the conflict markers in the folder and move the base to Overleaf's branch head, so that
     # once the markers are fixed and committed, 'make overleaf-push' sends the fix without conflict.
     mirror "$OL" "$PREFIX"
     echo "$O" > "$BASE_FILE"
@@ -140,7 +151,7 @@ M="$(olgit rev-parse HEAD)"
 NEW_BASE="$O"
 if [ "$MODE" = sync ] && [ "$M" != "$O" ]; then
   echo "Pushing repo edits to Overleaf..."
-  if ! olgit push -q origin HEAD:master 2> "$TMP/push.err"; then
+  if ! olgit push -q origin "HEAD:$BRANCH" 2> "$TMP/push.err"; then
     sed 's/^/  /' "$TMP/push.err" >&2
     fail "Overleaf refused the push (someone may have edited Overleaf during the sync). Nothing changed in the repo. Rerun the sync."
   fi
