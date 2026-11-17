@@ -31,7 +31,7 @@ def main() -> None:
     t0 = time.time()
     out = {"draft": run_draft, "refine": run_refine}[stage](cfg)
     secs = time.time() - t0
-    row = compute_log.append(args.platform, args.gpu, stage, args.config, secs)
+    row = compute_log.append(args.platform, args.gpu, stage, args.config, secs, run_name=cfg["run_name"])
     print(f"done: {out}  ({row['gpu_hours']} GPU-h, ~${row['usd_estimate']})")
 
 

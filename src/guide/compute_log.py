@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 LOG = ROOT / "docs" / "compute_log.csv"
-FIELDS = ["date", "user", "platform", "gpu", "job", "config", "seconds", "gpu_hours", "usd_estimate", "notes"]
+FIELDS = ["date", "user", "platform", "gpu", "job", "config", "run_name", "seconds", "gpu_hours", "usd_estimate", "notes"]
 
 
 def price_per_hour(platform: str, gpu: str) -> float:
@@ -22,16 +22,21 @@ def price_per_hour(platform: str, gpu: str) -> float:
     return float(prices.get(platform, {}).get(gpu, 0.0))
 
 
-def append(platform: str, gpu: str, job: str, config: str, seconds: float, notes: str = "") -> dict:
+def append(platform: str, gpu: str, job: str, config: str, seconds: float, notes: str = "", run_name: str = "") -> dict:
     hours = seconds / 3600
     row = {
         "date": dt.date.today().isoformat(),
         "user": os.environ.get("GUIDE_USER", os.environ.get("USER", "unknown")),
-        "platform": platform, "gpu": gpu, "job": job, "config": config,
+        "platform": platform, "gpu": gpu, "job": job, "config": config, "run_name": run_name,
         "seconds": round(seconds, 1), "gpu_hours": round(hours, 4),
         "usd_estimate": round(hours * price_per_hour(platform, gpu), 4), "notes": notes,
     }
-    new = not LOG.exists()
+    new = not LOG.exists() or not LOG.read_text().strip()
+    if not new:
+        with LOG.open() as f:
+            header = next(csv.reader(f), [])
+        if header != FIELDS:
+            raise RuntimeError(f"{LOG} has columns {header}, expected {FIELDS}. Fix the header before logging.")
     with LOG.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new:
