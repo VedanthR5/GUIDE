@@ -1,7 +1,7 @@
 """Run one experiment stage locally (Colab or a GPU box).
 
     python scripts/run.py --config configs/baseline_phi2_draft.yaml
-    python scripts/run.py --config configs/specref_topk.yaml
+    python scripts/run.py --config configs/specref_topk.yaml --wandb   # also log to W&B
 
 On Modal use:  modal run modal_app.py --config <yaml>
 """
@@ -24,9 +24,12 @@ def main() -> None:
     ap.add_argument("--config", required=True)
     ap.add_argument("--platform", default="colab", help="colab | modal | local (for the compute log)")
     ap.add_argument("--gpu", default="unknown", help="e.g. T4, L4, A10G, A100-40GB")
+    ap.add_argument("--wandb", action="store_true", help="log this run to Weights & Biases (README)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
+    if args.wandb:
+        cfg["wandb"]["enabled"] = True
     stage = cfg["stage"]
     t0 = time.time()
     out = {"draft": run_draft, "refine": run_refine}[stage](cfg)

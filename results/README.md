@@ -1,1 +1,30 @@
-Run outputs land here (`results/<run_name>/metrics.json`, `per_problem.jsonl`, `manifest.json`). Large files are gitignored. Commit `metrics.json` and `manifest.json` for any run cited in a report.
+# Results
+
+Every refine run writes one folder, `results/<run_name>/`. These folders are the source of truth for every number in the reports.
+
+| File | What | Committed? |
+|---|---|---|
+| `metrics.json` | n, A₀, A, F, B, 95% bootstrap intervals for each (`a0_ci95`, `a_ci95`, `f_ci95`, `b_ci95`), masked share, seconds per problem | yes, for any run cited in a report |
+| `manifest.json` | full merged config, git commit (`-dirty` if code had uncommitted changes), UTC start date, seed count, hash of the cached drafts | yes |
+| `per_problem.jsonl` | per problem: before, after, masked share, edited text, and `masked_view` (the draft with hidden tokens in `[[ ]]`) | no (gitignored) |
+
+## `index.csv`: one row per run
+
+`make index` rebuilds `results/index.csv` from the folders above, so it's never edited or appended to by hand. Columns: run name, date, git commit, RQ, split, final, score source, rule and its settings, SpecRef expansion, steps S, seeds, temperature, target and achieved masked share, n, A₀, A, F, B with their intervals, seconds per problem, GPU hours and estimated USD (joined from `docs/compute_log.csv` by run name), and the drafts hash. Two runs with the same drafts hash used the same cached drafts. CI fails if the committed file is out of date.
+
+Sort or filter it in any spreadsheet, or with `pandas.read_csv("results/index.csv")`.
+
+## Which runs reach the paper
+
+Config keys (defaults in `configs/base.yaml`) that label a run:
+
+- `rq`: the research question, e.g. `RQ1`.
+- `score`: the score source the mask uses (`entropy` today, later `checker`, `router`, `judge`).
+- `target_share`: the matched masked share ρ (`0.15`, `0.30`, `0.45`, or `specref`).
+- `final`: `true` means the run may appear in a report table. Leave it `false` for smoke tests, pilots you don't want reported, and anything superseded.
+
+`make tables` (`scripts/make_tables.py`) builds `reports/midway/tables/*.tex` only from runs with `final: true`. It picks the split each table is for, so a dev run can never land in a test table. If two final runs fill the same cell, it stops and names them. Set `final: false` on the one you don't want. `make report-data` runs both `make index` and `make tables`.
+
+## Weights & Biases
+
+Optional live view of runs (see the README). It is for watching and browsing. Paper numbers and figures always come from these folders through scripts, never from W&B.

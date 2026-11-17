@@ -28,3 +28,6 @@
 | LLM judge | A model from a different family that marks the first wrong line (and optionally picks between edits). Human-reviewed. |
 | Finding vs fixing | F ≈ P(E ⊆ M)·q_fix and B ≈ b·n_fp (Eq. 3): coverage of the mistake vs LLaDA's repair and damage rates. |
 | Latent editor | Small bidirectional transformer on frozen Phi-2 hidden states that keeps or replaces allowed tokens (extension). |
+| Final run | A run with `final: true` in its config. Only final runs fill report tables. |
+| Masked view | The draft with each stretch of hidden tokens wrapped in `[[ ]]` (`per_problem.jsonl`, W&B table). |
+| Run index | `results/index.csv`: one row per `results/<run>/`, rebuilt by `make index`. |

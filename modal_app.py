@@ -1,10 +1,10 @@
 """Run experiment stages on Modal GPUs.
 
-    modal run modal_app.py --config configs/specref_topk.yaml
+    modal run modal_app.py --config configs/specref_topk.yaml [--wandb]
 
 Setup (once per person): `pip install modal && modal setup`, then create a
 Hugging Face secret:  modal secret create huggingface HF_TOKEN=<token>
-For configs with `wandb: {enabled: true}`, also create (once):
+For runs with `--wandb` or `wandb: {enabled: true}`, also create (once):
   modal secret create wandb WANDB_API_KEY=<key> WANDB_ENTITY=<team>
 The cache (drafts, features) and results live on the Modal volume "guide-data";
 download results with:  modal volume get guide-data results/<run_name> results/
@@ -46,7 +46,7 @@ def run_stage(cfg: dict) -> str:
 
 
 @app.local_entrypoint()
-def main(config: str):
+def main(config: str, wandb: bool = False):
     import sys
     sys.path.insert(0, str(ROOT / "src"))
     from guide import compute_log
@@ -55,6 +55,8 @@ def main(config: str):
 
     compute_log.check_budget("modal")
     cfg = load_config(config)
+    if wandb:
+        cfg["wandb"]["enabled"] = True
     cfg["_git_sha"] = git_sha()  # the container has no .git, so record the commit here
     fn = run_stage
     if (cfg.get("wandb") or {}).get("enabled"):

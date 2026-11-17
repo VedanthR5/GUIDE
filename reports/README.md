@@ -24,6 +24,29 @@ Set your own Overleaf Git token first (`export OVERLEAF_TOKEN=...`), or the scri
 
 Both only use committed content and refuse to run if `reports/midway/` has uncommitted changes. The folder is rewritten to the synced state, so stray LaTeX build files in it are removed.
 
+## Generated tables
+
+`make tables` writes these into `reports/midway/tables/` from runs marked `final: true` in `results/`. Cells show `--` until a run exists, so they double as skeleton tables. Commit them and push to `main`, and the sync copies them into Overleaf.
+
+| File | Contents |
+|---|---|
+| `replication.tex` | RQ1: Phi-2 draft and SpecRef (S = 64, S = 8) on GSM8K test, ours vs the paper (A with 95% interval, F, B, ρ, seconds per problem) |
+| `masking_test.tex`, `masking_dev.tex` | RQ2, RQ3, RQ7: F / B per masking rule at ρ = 0.15, 0.30, 0.45, and ρ_SpecRef (entropy scores) |
+| `compute.tex` | GPU jobs, GPU hours, and estimated USD by platform and GPU, from `docs/compute_log.csv` |
+
+Each file holds only the `tabular`, so the caption and label stay in `main.tex`:
+
+```latex
+\begin{table}[t]
+  \centering\small
+  \input{tables/replication}
+  \caption{...}
+  \label{tab:replication}
+\end{table}
+```
+
+Never edit these files, in the repo or in Overleaf. The next `make tables` overwrites them, and CI fails if they don't match `results/`.
+
 ## Rules to avoid conflicts
 
 - Don't edit the same lines in Overleaf and in the repo between two syncs.
