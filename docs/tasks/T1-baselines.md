@@ -1,0 +1,17 @@
+# T1-baselines  Baseline results for the midway (RQ1)
+RQ: RQ1              Status: todo
+Depends on: T0-smoke
+Commands:
+  1. Phi-2 drafts, GSM8K test (A0):        configs/draft_gsm8k_test.yaml
+  2. SpecRef TopK, S = 64, GSM8K test:     configs/specref_topk_s64_test.yaml
+  3. SpecRef TopK, S = 8, GSM8K test:      configs/specref_topk_s8_test.yaml   (cheaper, shows the S trend)
+  4. Phi-2 drafts, GSM8K dev:              configs/draft_gsm8k_dev.yaml        (needed for T2)
+  If time runs short, add `data: {limit: 500}` to the test configs and say so in the report.
+Outputs: cache/gsm8k_test/, results/specref_topk_s64_test/, results/specref_topk_s8_test/
+Acceptance checks:
+  - Phi-2 A0 reported with 95% CI (paper: 47.38%)
+  - SpecRef A, F, B, masked share, seconds/problem reported (paper: 54.28% at S = 64)
+  - A second person reran or spot-checked 10 problems
+  - compute_log.csv rows present (needed for the midway compute section)
+Compute estimate: drafting ~1 GPU-h; SpecRef S = 64 on 1,319 problems ~2.5 GPU-h at the paper's reported speed (verify in T0)
+Feeds: midway Table (replication: paper vs ours), midway Section 7 (compute)
