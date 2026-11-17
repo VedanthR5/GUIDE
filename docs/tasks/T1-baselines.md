@@ -15,7 +15,7 @@ Acceptance checks:
   - SpecRef A, F, B, masked share, seconds/problem reported (paper: 54.28% at S = 64)
   - A second person reran or spot-checked 10 problems
   - compute_log.csv rows present (needed for the midway compute section), with run_name filled in
-  - results/mask_shares_dev.json and _test.json committed, and mask_shares.tex filled. Record the fixed rules' share on dev. Above 45% is expected (decisions.md, 2026-11-17 evening)
+  - results/mask_shares_dev.json and _test.json committed, and mask_shares.tex filled. Record the fixed rules' share, the visible share, ρ_SpecRef, and ρ_free,SpecRef on dev. T2 needs them for both arenas' budgets
   - `make report-data` run and its outputs committed. replication.tex shows both runs and the same A0 for each
 Compute estimate: drafting ~1 GPU-h; SpecRef S = 64 on 1,319 problems ~2.5 GPU-h at the paper's reported speed (verify in T0)
 Feeds: midway Table (replication: paper vs ours), midway Section 7 (compute)

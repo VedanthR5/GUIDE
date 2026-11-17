@@ -5,8 +5,9 @@ Hard rules return a boolean array. Soft returns blend strengths p_i in [0, 1].
 
 SpecRef's fixed rules ("expansion": +/-2 tokens around math characters, and every
 token past position 150) are applied by `specref_expand` and count toward the
-budget. Since they hide most of a GSM8K draft on their own, the budget curves run
-with them off and they are studied as a factor (docs/decisions.md, 2026-11-17).
+budget. Rules are compared in two arenas (docs/protocol.md rule 2): selective math
+(fixed rules off, every token a candidate) and all math hidden (fixed rules on, the
+rule chooses only among the remaining tokens, `choose_from: non_math`).
 """
 from __future__ import annotations
 
@@ -110,10 +111,15 @@ def share_breakdown(scores: np.ndarray, token_texts: Sequence[str], k: float = 0
     math_s = specref_expand(zero, token_texts, window, None, math_chars=strict)
     math_p = specref_expand(zero, token_texts, window, None, math_chars=punct)
     tail = specref_expand(zero, token_texts, window, position_cutoff, math=False)
+    free = ~(math_s | tail)
     parts = {"topk_alone": top, "math_window": math_s, "math_window_with_punct": math_p, "tail": tail,
              "fixed_rules": math_s | tail, "fixed_rules_with_punct": math_p | tail,
              "specref": top | math_s | tail, "specref_with_punct": top | math_p | tail}
-    return {name: float(m.mean()) if n else 0.0 for name, m in parts.items()}
+    out = {name: float(m.mean()) if n else 0.0 for name, m in parts.items()}
+    # Share of the tokens the fixed rules leave visible that SpecRef's TopK hides (rho_free for SpecRef).
+    out["specref_share_of_free"] = float(top[free].mean()) if free.any() else 0.0
+    out["free_tokens"] = float(free.mean()) if n else 0.0
+    return out
 
 
 def masked_share(masks: Sequence[np.ndarray]) -> float:

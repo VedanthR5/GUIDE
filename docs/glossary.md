@@ -10,7 +10,9 @@
 | S | Number of LLaDA refinement steps. Each step commits the |M|/S most confident guesses. |
 | K | Number of edits per draft (1 or 4). |
 | ρ | Masked share: mean fraction of draft tokens hidden (for Soft, mean p_i). |
-| SpecRef expansion (fixed rules) | SpecRef's masking that ignores entropy: ±2 tokens around math characters (digits and + − × ÷ = by default) and every token past position 150. Switch: `specref_expand`. Off for the budget curves. |
+| SpecRef expansion (fixed rules) | SpecRef's masking that ignores entropy: ±2 tokens around math characters (digits and + − × ÷ = by default) and every token past position 150. Switch: `specref_expand`. |
+| Arena | Where a masking comparison happens. Selective math: fixed rules off, every token a candidate. All math hidden: fixed rules on, rules choose only among the remaining tokens (`choose_from: non_math`). Runs are compared only within one arena. |
+| ρ_free | In the all-math-hidden arena, the share of the tokens left visible by the fixed rules that a rule hides. ρ_free,SpecRef is the share SpecRef's TopK 60% hides. |
 | TopK | Hide the top k fraction by score (SpecRef: k = 0.6). |
 | Thresh | Hide tokens with score > τ. |
 | Graded | Hide each token with probability p_i = clip((s_i − τ_lo)/w, 0, 1) (Eq. 2). |

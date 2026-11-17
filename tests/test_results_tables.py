@@ -6,6 +6,7 @@ import json
 import numpy as np
 import pytest
 
+from guide import mask as M
 from guide import tables
 from guide.pipeline import masked_view
 from guide.results_index import COLUMNS, index_csv, load_runs
@@ -195,3 +196,39 @@ def test_mask_shares_table_reads_measurements(tmp_path):
                                                  "specref_with_punct": 0.93}.items()}}))
     tex = tables.mask_shares(tmp_path)
     assert "Fixed rules (math window + tail) & 72.0 & -- \\\\" in tex and "n = 500" in tex
+
+
+def test_non_math_arena_chooses_only_among_visible_tokens():
+    texts = list("abcdefghij5klmnopqrs")  # digit at 10: the fixed rules hide 8..12
+    scores = np.zeros(len(texts))
+    scores[8:13] = 1.0  # the most uncertain tokens are the math ones, already hidden
+    scores[[0, 1, 2]] = [0.9, 0.8, 0.7]
+    base = {"window": 2, "position_cutoff": 150, "math_expand": True, "math_chars": "strict", "specref_expand": True}
+    m = _mask_for({**base, "name": "topk", "k": 0.2, "choose_from": "non_math"}, texts, scores)
+    # k = 20% of the 15 visible tokens = 3, all taken from outside the math window
+    assert m[8:13].all() and m[[0, 1, 2]].all() and m.sum() == 8
+    with pytest.raises(ValueError, match="needs specref_expand"):
+        _mask_for({**base, "specref_expand": False, "name": "topk", "k": 0.2, "choose_from": "non_math"}, texts, scores)
+    with pytest.raises(ValueError, match="fixed_count"):
+        _mask_for({**base, "name": "fixed_count", "choose_from": "non_math"}, texts, scores)
+
+
+def test_share_breakdown_reports_specref_share_of_visible_tokens():
+    toks = ["a"] * 10 + ["5"] + ["b"] * 9
+    scores = np.zeros(20)
+    scores[:4] = 1.0
+    b = M.share_breakdown(scores, toks, k=0.2, position_cutoff=150)
+    assert b["free_tokens"] == 0.75 and b["specref_share_of_free"] == pytest.approx(4 / 15)
+
+
+def test_arenas_never_share_a_table(tmp_path):
+    d = make_run(tmp_path, "graded_free50", rq="RQ2", rule="graded", target=0.5)  # fixed rules on
+    man = json.loads((d / "manifest.json").read_text())
+    man["config"]["mask"]["choose_from"] = "non_math"
+    (d / "manifest.json").write_text(json.dumps(man))
+    make_run(tmp_path, "graded30_sel", rq="RQ2", rule="graded", target=0.3, expand=False)
+    rows = load_runs(tmp_path / "results")
+    nonmath, selective = tables.masking_nonmath(rows, "test"), tables.masking(rows, "test")
+    assert "Graded & -- & 30.0 / 10.0 & -- & -- \\\\" in nonmath and "graded30_sel" not in nonmath
+    assert "Graded & -- & 30.0 / 10.0 & -- & -- \\\\" in selective and "graded_free50" not in selective
+    assert "graded_free50" not in tables.replication(rows, REF)

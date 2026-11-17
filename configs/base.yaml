@@ -4,7 +4,7 @@ run_name: unnamed
 tune_on: dev             # never "test" (enforced)
 rq: null                 # research question, e.g. RQ1 (goes into results/index.csv and W&B)
 score: entropy           # score source the mask uses: entropy | checker | router | judge (label for now: only entropy is wired in)
-target_share: null       # matched masked share rho: 0.15 | 0.30 | 0.45 | specref | null
+target_share: null       # budget: rho (selective math) or rho_free (all math hidden, choose_from: non_math), or specref
 final: false             # true = this run may appear in a report table (scripts/make_tables.py)
 data:
   dataset: gsm8k
@@ -18,6 +18,7 @@ mask:
   name: topk             # topk | thresh | graded | soft | random | none | fixed_count
   k: 0.6
   specref_expand: true   # SpecRef's fixed rules: +/-2 tokens around math chars, all tokens after 150
+  choose_from: all       # all = selective-math arena; non_math = all-math-hidden arena (needs specref_expand: true)
   math_expand: true      # the math-window part of the fixed rules
   math_chars: strict     # strict = digits and + - * / = × ÷ ; with_punct also counts . $ %
   window: 2

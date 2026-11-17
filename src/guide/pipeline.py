@@ -91,8 +91,21 @@ def _fixed_rules(rule: dict, texts, n: int, base: np.ndarray | None = None) -> n
                             math_chars=M.MATH_CHAR_SETS[rule.get("math_chars", "strict")])
 
 
-def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng) -> tuple[np.ndarray, np.ndarray | None]:
-    s = transfer_scores(phi_spans, phi_scores, llada_spans)
+def _free_tokens(rule: dict, texts, n: int) -> np.ndarray | None:
+    """In the all-math-hidden arena (choose_from: non_math), the tokens the fixed rules leave visible.
+    None in the selective-math arena, where every token is a candidate."""
+    choose_from = rule.get("choose_from", "all")
+    if choose_from == "all":
+        return None
+    if choose_from != "non_math":
+        raise ValueError(f"unknown choose_from {choose_from}")
+    if not rule.get("specref_expand", False):
+        raise ValueError("choose_from: non_math needs specref_expand: true (the fixed rules hide the math tokens)")
+    return ~_fixed_rules(rule, texts, n)
+
+
+def _rule_mask(rule: dict, s: np.ndarray, rng) -> tuple[np.ndarray, np.ndarray | None]:
+    """Apply one masking rule to the scores of its candidate tokens."""
     name = rule["name"]
     strength = None
     if name == "topk":
@@ -108,12 +121,23 @@ def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng)
         m = M.random_mask(len(s), rule["frac"], rng)
     elif name == "none":
         m = np.zeros(len(s), dtype=bool)
-    elif name == "fixed_count":
+    else:
+        raise ValueError(f"unknown rule {name}")
+    return m, strength
+
+
+def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng) -> tuple[np.ndarray, np.ndarray | None]:
+    s = transfer_scores(phi_spans, phi_scores, llada_spans)
+    n = len(s)
+    free = _free_tokens(rule, llada_texts, n)
+    if rule["name"] == "fixed_count":
+        if free is not None:
+            raise ValueError("fixed_count is a decomposition control and only runs with choose_from: all")
         # Hide exactly n_i tokens per draft, where n_i is what another mask would hide on this draft:
         # count_from "fixed_rules" (math window + tail) or "specref" (TopK k + fixed rules).
         # pick says which tokens: "entropy" (highest scores) or "random".
         count_from = rule.get("count_from", "fixed_rules")
-        source = _fixed_rules(rule, llada_texts, len(s))
+        source = _fixed_rules(rule, llada_texts, n)
         if count_from == "specref":
             source |= M.topk(s, rule.get("count_k", 0.6))
         elif count_from != "fixed_rules":
@@ -121,11 +145,22 @@ def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng)
         pick = rule.get("pick", "entropy")
         if pick not in {"entropy", "random"}:
             raise ValueError(f"unknown pick {pick}")
-        m = M.fixed_count(s, int(source.sum()), "random" if pick == "random" else "topk", rng)
+        m, strength = M.fixed_count(s, int(source.sum()), "random" if pick == "random" else "topk", rng), None
+    elif free is None:
+        m, strength = _rule_mask(rule, s, rng)
     else:
-        raise ValueError(f"unknown rule {name}")
+        # The rule only sees the visible (non-math) tokens, so k, frac, and budgets are shares of those.
+        idx = np.flatnonzero(free)
+        sub_m, sub_strength = _rule_mask(rule, s[idx], rng)
+        m = np.zeros(n, dtype=bool)
+        m[idx] = sub_m
+        if sub_strength is not None:
+            strength = np.zeros(n)
+            strength[idx] = sub_strength
+        else:
+            strength = None
     if rule.get("specref_expand", False):
-        expanded = _fixed_rules(rule, llada_texts, len(s), base=m)
+        expanded = _fixed_rules(rule, llada_texts, n, base=m)
         if strength is not None:
             strength = np.where(expanded & ~m, 1.0, strength)
         m = expanded
@@ -151,11 +186,15 @@ def run_refine(cfg: dict) -> Path:
             _, d_ids, d_spans = tokenize_draft(tok, r["question"], r["draft"])
             texts = [r["draft"][a:b] for a, b in d_spans]
             gold = normalize_number(r["gold"]) if r["gold"] != "None" else None
-            outcomes, shares = [], []
+            outcomes, shares, free_shares = [], [], []
             for seed in seeds:
                 rng = np.random.default_rng(seed)
                 hide, strength = _make_mask(rule, r["token_spans"], r["entropy_norm"], d_spans, texts, rng)
-                shares.append(float(strength.mean()) if strength is not None else float(hide.mean()))
+                hidden = strength if strength is not None else hide.astype(float)
+                shares.append(float(hidden.mean()))
+                free = _free_tokens(rule, texts, len(hide))
+                if free is not None:
+                    free_shares.append(float(hidden[free].mean()) if free.any() else 0.0)
                 edited = infill(model, tok, r["question"], r["draft"], hide, ref["steps"], strength,
                                 temperature=ref.get("temperature", 0.0), seed=seed) if hide.any() else r["draft"]
                 outcomes.append(int(is_correct(edited, gold)))
@@ -164,6 +203,8 @@ def run_refine(cfg: dict) -> Path:
             per_problem.append({"id": r["id"], "before": r["draft_correct"], "after": float(np.mean(outcomes)),
                                 "masked_share": float(np.mean(shares)), "edited": first_edit,
                                 "masked_view": first_view})
+            if free_shares:
+                per_problem[-1]["free_masked_share"] = float(np.mean(free_shares))
             if tracker.enabled and (i % 25 == 0 or i == len(rows)):
                 done_before = np.array([p["before"] for p in per_problem], dtype=float)
                 done_after = np.array([p["after"] for p in per_problem], dtype=float)
@@ -179,6 +220,8 @@ def run_refine(cfg: dict) -> Path:
         metrics = {**fb.as_dict(), "a0_ci95": _ci(before), "a_ci95": _ci(after),
                    "f_ci95": _ci(after[before == 0]), "b_ci95": _ci(1 - after[before == 1]),
                    "masked_share": float(np.mean([p["masked_share"] for p in per_problem])),
+                   "free_masked_share": (float(np.mean([p["free_masked_share"] for p in per_problem]))
+                                         if per_problem and "free_masked_share" in per_problem[0] else None),
                    "seconds": secs, "seconds_per_problem": secs / max(1, len(per_problem))}
         manifest = {"config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
                     "drafts": str(drafts_file), "drafts_sha256": _sha256(drafts_file)}

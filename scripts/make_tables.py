@@ -30,6 +30,8 @@ def build() -> dict[str, str]:
         "replication.tex": tables.replication(rows, ref),
         "masking_test.tex": tables.masking(rows, "test"),
         "masking_dev.tex": tables.masking(rows, "dev"),
+        "masking_nonmath_test.tex": tables.masking_nonmath(rows, "test"),
+        "masking_nonmath_dev.tex": tables.masking_nonmath(rows, "dev"),
         "specref_decomposition_test.tex": tables.decomposition(rows, "test"),
         "specref_decomposition_dev.tex": tables.decomposition(rows, "dev"),
         "mask_shares.tex": tables.mask_shares(ROOT / "results"),

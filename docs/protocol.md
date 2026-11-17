@@ -17,7 +17,11 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 ## Hard rules
 
 1. **Never tune on test.** Cutoffs, budgets, router penalties, filter thresholds, and go/no-go decisions use dev only. Configs are rejected if `tune_on: test`.
-2. **Matched budgets.** Every comparison between masking rules or score sources is at the same mean masked share ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}, counting any extra masking (such as dependents). These comparisons run with SpecRef's fixed rules **off** (`specref_expand: false`). The fixed rules are the ±2-token window around math characters and every token past position 150, and on GSM8K they hide most of a draft by themselves. ρ_SpecRef is the mean share of the full SpecRef mask on that split (`scripts/mask_shares.py`). The fixed rules are studied separately, in the RQ1 replication and the RQ3 decomposition (`decisions.md`, 2026-11-17 evening). Report the natural amount for the checker, then fill the rest of the budget by entropy ("checker plus entropy").
+2. **Matched budgets, within an arena.** Masking rules and error finders are compared at the same mean masked share, counting any extra masking (such as dependents), in one of two arenas (`decisions.md`, 2026-11-17 evening):
+   - **Selective math** (`specref_expand: false`): every token is a candidate, numbers included. ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}, where ρ_SpecRef is the full SpecRef mask's mean share on that split (`scripts/mask_shares.py`).
+   - **All math hidden** (`specref_expand: true`, `choose_from: non_math`): SpecRef's fixed rules (±2 tokens around math characters, every token past position 150) always apply, and the rule chooses only among the tokens they leave visible. The budget ρ_free ∈ {0.25, 0.50, 0.75, ρ_free,SpecRef} is the share of those visible tokens hidden, where ρ_free,SpecRef is the share SpecRef's TopK 60% hides. Report the overall ρ too.
+
+   Never compare runs from different arenas as if their budgets matched. Report the natural amount for the checker, then fill the rest of the budget by entropy ("checker plus entropy").
 3. **Same drafts.** All refine runs read the cached Phi-2 drafts for that split. Never redraft for a comparison.
 4. **Seeds.** Random rules (Graded, Random, sampling) use seeds [0, 1, 2] for final runs. Outcomes are averaged per problem before computing F and B.
 5. **K > 1 with deterministic rules.** TopK and greedy LLaDA give identical edits. Use LLaDA sampling (temperature > 0) for every K = 4 run, or don't compare TopK at K = 4.

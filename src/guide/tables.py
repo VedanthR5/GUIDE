@@ -65,7 +65,7 @@ def _same_share(target, want) -> bool:
 def replication(rows: list[dict], ref: dict) -> str:
     """RQ1: SpecRef replication on GSM8K test, ours vs the paper."""
     final = [r for r in rows if r["final"] and r["rq"] == "RQ1" and r["split"] == "test"
-             and r["rule"] == "topk" and r["specref_expand"]]
+             and r["rule"] == "topk" and r["specref_expand"] and r["choose_from"] == "all"]
     s64 = pick(final, "RQ1 SpecRef S = 64 on test", lambda r: r["steps"] == 64)
     s8 = pick(final, "RQ1 SpecRef S = 8 on test", lambda r: r["steps"] == 8)
     used = [r for r in (s64, s8) if r]
@@ -108,10 +108,10 @@ MASK_SHARES = [(0.15, "0.15"), (0.30, "0.30"), (0.45, "0.45"), ("specref", "$\\r
 
 
 def masking(rows: list[dict], split: str) -> str:
-    """RQ2, RQ3, RQ7: F / B (%) per masking rule at matched masked share, entropy scores,
-    SpecRef's fixed rules off (decisions.md, 2026-11-17: with them on, these budgets are out of reach)."""
+    """RQ2, RQ3, RQ7, selective-math arena: F / B (%) per masking rule at matched masked share rho
+    over all tokens, entropy scores, SpecRef's fixed rules off (docs/protocol.md rule 2)."""
     final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"
-             and not r["specref_expand"]]
+             and not r["specref_expand"] and r["choose_from"] == "all" and r["rq"] != "RQ3"]
     used, body = [], []
     for label, rule in MASK_RULES:
         cells = []
@@ -123,7 +123,7 @@ def masking(rows: list[dict], split: str) -> str:
             cells.append(f"{pct(r['fix_rate'])} / {pct(r['break_rate'])}" if r else MISSING)
         body.append(f"{label} & " + " & ".join(cells) + " \\\\")
     return header(f"results/ (final entropy-score runs on {split})", [r["run_name"] for r in used],
-                  "Cells are F / B in percent at the target masked share rho. SpecRef's fixed rules are off.") + "\n".join([
+                  "Selective-math arena: SpecRef's fixed rules off, rho is the share of all draft tokens. Cells are F / B in percent.") + "\n".join([
         "\\begin{tabular}{l" + "c" * len(MASK_SHARES) + "}",
         "\\hline",
         f" & \\multicolumn{{{len(MASK_SHARES)}}}{{c}}{{$F$ / $B$ (\\%) at masked share $\\rho$}} \\\\",
@@ -180,7 +180,7 @@ DECOMP_ROWS = [
 
 def decomposition(rows: list[dict], split: str) -> str:
     """RQ3: which part of SpecRef's mask brings the fixes and which brings the breaks."""
-    final = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split]
+    final = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split and r["choose_from"] == "all"]
     used, body = [], []
     for label, pred in DECOMP_ROWS:
         r = pick(final, f"'{label}' (RQ3, {split})", pred)
@@ -204,9 +204,43 @@ def decomposition(rows: list[dict], split: str) -> str:
     ]) + "\n"
 
 
+NONMATH_SHARES = [(0.25, "0.25"), (0.50, "0.50"), (0.75, "0.75"), ("specref", "SpecRef's")]
+
+
+def masking_nonmath(rows: list[dict], split: str) -> str:
+    """RQ2, RQ3, RQ7, all-math-hidden arena: SpecRef's fixed rules always on, each rule chooses only among
+    the remaining (non-math) tokens. Budget rho_free = share of those tokens hidden (docs/protocol.md rule 2)."""
+    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"
+             and r["specref_expand"] and r["choose_from"] == "non_math"]
+    used, body = [], []
+    for label, rule in MASK_RULES:
+        cells = []
+        for share, share_label in NONMATH_SHARES:
+            r = pick(final, f"{label} at rho_free = {share_label} on {split} (all math hidden)",
+                     lambda r, rule=rule, share=share: r["rule"] == rule and _same_share(r["target_share"], share))
+            if r:
+                used.append(r)
+            cells.append(f"{pct(r['fix_rate'])} / {pct(r['break_rate'])}" if r else MISSING)
+        body.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    return header(f"results/ (final entropy-score runs on {split}, all math hidden)", [r["run_name"] for r in used],
+                  "All-math-hidden arena: SpecRef's fixed rules always on. rho_free is the share of the remaining "
+                  "tokens hidden. Cells are F / B in percent.") + "\n".join([
+        "\\begin{tabular}{l" + "c" * len(NONMATH_SHARES) + "}",
+        "\\hline",
+        f" & \\multicolumn{{{len(NONMATH_SHARES)}}}{{c}}{{$F$ / $B$ (\\%) at share of non-math tokens hidden}} \\\\",
+        "Rule & " + " & ".join(lbl for _, lbl in NONMATH_SHARES) + " \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
 SHARE_ROWS = [("TopK 60\\% by entropy", "topk_alone"), ("Math window ($\\pm 2$)", "math_window"),
               ("Tail (past position 150)", "tail"), ("Fixed rules (math window + tail)", "fixed_rules"),
-              ("Full SpecRef mask", "specref"), ("Full SpecRef, math chars incl.\\ . \\$ \\%", "specref_with_punct")]
+              ("Full SpecRef mask", "specref"), ("Full SpecRef, math chars incl.\\ . \\$ \\%", "specref_with_punct"),
+              ("Left visible by the fixed rules", "free_tokens"),
+              ("Share of those that SpecRef's TopK hides", "specref_share_of_free")]
 
 
 def mask_shares(results_dir: Path) -> str:
@@ -218,7 +252,8 @@ def mask_shares(results_dir: Path) -> str:
             data[split] = json.loads(f.read_text())
     body = []
     for label, key in SHARE_ROWS:
-        cells = [pct(data[s]["shares"][key]["mean"]) if s in data else MISSING for s in ("dev", "test")]
+        cells = [pct(data[s]["shares"][key]["mean"]) if s in data and key in data[s]["shares"] else MISSING
+                 for s in ("dev", "test")]
         body.append(f"{label} & " + " & ".join(cells) + " \\\\")
     ns = ", ".join(f"{s}: n = {d['n']}, drafts {d['drafts_sha256']}" for s, d in data.items())
     return header("results/mask_shares_<split>.json (scripts/mask_shares.py)", None,
