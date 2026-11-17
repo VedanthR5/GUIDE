@@ -1,0 +1,30 @@
+# Glossary
+
+| Term | Meaning |
+|---|---|
+| Draft (d) | Phi-2's greedy answer to a problem. Cached once per split. |
+| Teacher-forced pass | Phi-2 rereads question + draft once to get per-token entropy, log-prob, top-2 gap, and hidden states. |
+| s_i | Normalized entropy of draft token i: H_i / log|V|, in [0, 1]. |
+| Line (ℓ) | One step of the solution: the draft split at newlines, then at sentence ends. |
+| [M] | LLaDA's mask token. Hidden positions start as [M]. |
+| S | Number of LLaDA refinement steps. Each step commits the |M|/S most confident guesses. |
+| K | Number of edits per draft (1 or 4). |
+| ρ | Masked share: mean fraction of draft tokens hidden (for Soft, mean p_i). |
+| SpecRef expansion | SpecRef's fixed extra masking: ±2 tokens around math characters and every token after position 150. |
+| TopK | Hide the top k fraction by score (SpecRef: k = 0.6). |
+| Thresh | Hide tokens with score > τ. |
+| Graded | Hide each token with probability p_i = clip((s_i − τ_lo)/w, 0, 1) (Eq. 2). |
+| Soft | Partial hiding: LLaDA gets (1 − p_i)·e(d_i) + p_i·e([M]). |
+| Random | Hide uniformly random tokens (control). |
+| Fixed-count run | Hide exactly SpecRef's count n_i per draft, without expansion. |
+| A₀ | Share of drafts correct before editing. |
+| F (fix rate) | Share of wrong drafts made right. |
+| B (break rate) | Share of right drafts made wrong. |
+| Checker | Recomputes each equation in Python and flags wrong results. Only catches arithmetic slips. |
+| Dependent | A later number that reuses a wrong value or is computed from one. |
+| Python repair | Fix wrong results and their dependents in Python, with no LLaDA. |
+| Router | Logistic regression on Phi-2 line features giving r_ℓ = P(line contains a mistake). |
+| Checker plus entropy | Checker-flagged tokens first, then the most uncertain tokens until the budget is met. |
+| LLM judge | A model from a different family that marks the first wrong line (and optionally picks between edits). Human-reviewed. |
+| Finding vs fixing | F ≈ P(E ⊆ M)·q_fix and B ≈ b·n_fp (Eq. 3): coverage of the mistake vs LLaDA's repair and damage rates. |
+| Latent editor | Small bidirectional transformer on frozen Phi-2 hidden states that keeps or replaces allowed tokens (extension). |
