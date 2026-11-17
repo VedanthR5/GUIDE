@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+cache/
+results/**/per_problem.jsonl
+results/**/*.npz
+*.npz
+.env
+.DS_Store
+# LaTeX build files (Overleaf builds the PDF)
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
