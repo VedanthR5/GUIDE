@@ -1,0 +1,100 @@
+{"id": "gsm8k-dev-54", "kind": "draft", "status": "none", "answer": null, "evidence": ""}
+{"id": "gsm8k-dev-54", "kind": "edit", "status": "none", "answer": null, "evidence": ""}
+{"id": "gsm8k-dev-62", "kind": "draft", "status": "ambiguous", "answer": null, "evidence": "And the remaining cans are holding 5 liters each.\nThe number of remaining cans is 24 - 56.67 \u2248 -32.67.\nSince we can't have a negative number of cans, the remaining cans are not holding any oil."}
+{"id": "gsm8k-dev-62", "kind": "edit", "status": "answer", "answer": "15", "evidence": "Therefore, each of the remaining cans is holding 15 liters of oil."}
+{"id": "gsm8k-dev-82", "kind": "draft", "status": "none", "answer": null, "evidence": "Irene earns $500 if she works for 40 hours a week."}
+{"id": "gsm8k-dev-82", "kind": "edit", "status": "answer", "answer": "600", "evidence": "We know that Irene earns $600 if she works for 50 hours a week."}
+{"id": "gsm8k-dev-128", "kind": "draft", "status": "none", "answer": null, "evidence": "The number of students who can be accommodated in the classroom is x/2."}
+{"id": "gsm8k-dev-128", "kind": "edit", "status": "incomplete", "answer": null, "evidence": "# Calculate the total number of students that can be accommodated in one room"}
+{"id": "gsm8k-dev-167", "kind": "draft", "status": "none", "answer": null, "evidence": "Therefore, the number of students in the class is x."}
+{"id": "gsm8k-dev-167", "kind": "edit", "status": "answer", "answer": "9600", "evidence": "<|answer_1|>9600"}
+{"id": "gsm8k-dev-224", "kind": "draft", "status": "answer", "answer": "255", "evidence": "So, the fifth scroll is 510/2 = 255 years old."}
+{"id": "gsm8k-dev-224", "kind": "edit", "status": "answer", "answer": "255", "evidence": "So, the fifth scroll is 510/2 = 255 years old."}
+{"id": "gsm8k-dev-278", "kind": "draft", "status": "answer", "answer": "235200", "evidence": "The total cost of the property is $98 x 2,400 = $235,200."}
+{"id": "gsm8k-dev-278", "kind": "edit", "status": "answer", "answer": "333200", "evidence": "\\boxed{333,200}"}
+{"id": "gsm8k-dev-287", "kind": "draft", "status": "none", "answer": null, "evidence": "The cost of the laptop after the second discount is $720."}
+{"id": "gsm8k-dev-287", "kind": "edit", "status": "answer", "answer": "18", "evidence": "Therefore, Bran still needs to pay $18 to pay his tuition fee within 3 months."}
+{"id": "gsm8k-dev-479", "kind": "draft", "status": "answer", "answer": "9", "evidence": "So, she spends 3 + 6 = 9 hours a week training."}
+{"id": "gsm8k-dev-479", "kind": "edit", "status": "answer", "answer": "9", "evidence": "Therefore, she spends 3 + 6 = 9 hours a week training in total."}
+{"id": "gsm8k-dev-522", "kind": "draft", "status": "none", "answer": null, "evidence": "The number of students in the class is 20."}
+{"id": "gsm8k-dev-522", "kind": "edit", "status": "none", "answer": null, "evidence": "The number of hoots is directly proportional to the number of students in the class."}
+{"id": "gsm8k-dev-556", "kind": "draft", "status": "answer", "answer": "134400", "evidence": "Therefore, Roberto's current salary is $134,400."}
+{"id": "gsm8k-dev-556", "kind": "edit", "status": "answer", "answer": "134400", "evidence": "Therefore, Roberto's current salary is \\(\\boxed{134400}\\)."}
+{"id": "gsm8k-dev-883", "kind": "draft", "status": "answer", "answer": "115", "evidence": "He had 3 bolts and 6 nuts left over, so he used 122 - 3 - 6 = 115 bolts and nuts for the project."}
+{"id": "gsm8k-dev-883", "kind": "edit", "status": "incomplete", "answer": null, "evidence": "Therefore, he used 77 bolts - 45 nuts = 32 bolts.\nTo find the the number of nuts used:"}
+{"id": "gsm8k-dev-1324", "kind": "draft", "status": "none", "answer": null, "evidence": "Therefore, the number of students in the class is x."}
+{"id": "gsm8k-dev-1324", "kind": "edit", "status": "none", "answer": null, "evidence": "The number of girls in the class is 16.\nConclusively: 16"}
+{"id": "gsm8k-dev-1378", "kind": "draft", "status": "answer", "answer": "70", "evidence": "Therefore, Mel's weight is 70 pounds."}
+{"id": "gsm8k-dev-1378", "kind": "edit", "status": "answer", "answer": "70", "evidence": "Therefore, Mel's weight is 70 pounds."}
+{"id": "gsm8k-dev-1969", "kind": "draft", "status": "none", "answer": null, "evidence": "Therefore, Stacy started with 43 berries."}
+{"id": "gsm8k-dev-1969", "kind": "edit", "status": "answer", "answer": "21", "evidence": "Therefore, Steve started with 21 berries."}
+{"id": "gsm8k-dev-2057", "kind": "draft", "status": "incomplete", "answer": null, "evidence": "Let's assume the number of 4-pound rocks Jack needs to hold is x.\nAccording to the problem, Jack weighs 60 pounds and Anna weighs 40 pounds.\nThe total weight of Jack and Anna is 60 + 40 = 100 pounds."}
+{"id": "gsm8k-dev-2057", "kind": "edit", "status": "none", "answer": null, "evidence": "Therefore, the weight of the 2 balls in the box is 6 pounds."}
+{"id": "gsm8k-dev-2101", "kind": "draft", "status": "answer", "answer": "5", "evidence": "Therefore, Brenda and her friends should order 5 pizzas."}
+{"id": "gsm8k-dev-2101", "kind": "edit", "status": "answer", "answer": "5", "evidence": "Therefore, Brenda and her nine friends should order 5 pizzas."}
+{"id": "gsm8k-dev-2209", "kind": "draft", "status": "none", "answer": null, "evidence": "Question 5:"}
+{"id": "gsm8k-dev-2209", "kind": "edit", "status": "answer", "answer": "84", "evidence": "So, the total number of fish is \\boxed{84}."}
+{"id": "gsm8k-dev-2384", "kind": "draft", "status": "answer", "answer": "7", "evidence": "Therefore, Gerald will have 7 pfennigs left after buying the pie."}
+{"id": "gsm8k-dev-2384", "kind": "edit", "status": "answer", "answer": "7", "evidence": "Therefore, Gerald will have 7 pfennigs left after buying the pie."}
+{"id": "gsm8k-dev-3065", "kind": "draft", "status": "answer", "answer": "176", "evidence": "After specializing, he was able to get an extra 10%, so his final weight is 160 kg + (160 kg * 10%) = 160 kg + 16 kg = 176 kg."}
+{"id": "gsm8k-dev-3065", "kind": "edit", "status": "answer", "answer": "332", "evidence": "Therefore, the total weight Tom can hold is \\boxed{332} kg."}
+{"id": "gsm8k-dev-3193", "kind": "draft", "status": "none", "answer": null, "evidence": "Question 6:"}
+{"id": "gsm8k-dev-3193", "kind": "edit", "status": "answer", "answer": "55", "evidence": "Therefore, the time it takes to make 5 smoothies is \\(\\boxed{55}\\) minutes."}
+{"id": "gsm8k-dev-3465", "kind": "draft", "status": "answer", "answer": "41", "evidence": "Therefore, Wyatt has $41 left."}
+{"id": "gsm8k-dev-3465", "kind": "edit", "status": "answer", "answer": "41", "evidence": "So, the value is 41"}
+{"id": "gsm8k-dev-3799", "kind": "draft", "status": "answer", "answer": "8", "evidence": "Therefore, Mary is 8 years old now."}
+{"id": "gsm8k-dev-3799", "kind": "edit", "status": "answer", "answer": "8", "evidence": "So, Mary is currently 8 years old."}
+{"id": "gsm8k-dev-3818", "kind": "draft", "status": "none", "answer": null, "evidence": "Therefore, the number of green, red, yellow, and blue apples is 168."}
+{"id": "gsm8k-dev-3818", "kind": "edit", "status": "answer", "answer": "384", "evidence": "Therefore, Anya took home 384 apples."}
+{"id": "gsm8k-dev-3835", "kind": "draft", "status": "answer", "answer": "240", "evidence": "Therefore, we have 240 mice left."}
+{"id": "gsm8k-dev-3835", "kind": "edit", "status": "answer", "answer": "56", "evidence": "So, the answer is 56 mice."}
+{"id": "gsm8k-dev-4120", "kind": "draft", "status": "none", "answer": null, "evidence": "The number of students in the class is 20."}
+{"id": "gsm8k-dev-4120", "kind": "edit", "status": "none", "answer": null, "evidence": "In a class, the number of boys is three times the number of girls. If there are 15 girls in the class, what is the total number of students in the class?"}
+{"id": "gsm8k-dev-4207", "kind": "draft", "status": "none", "answer": null, "evidence": "Question 5:"}
+{"id": "gsm8k-dev-4207", "kind": "edit", "status": "answer", "answer": "26", "evidence": "Therefore, the amount of money left in Mitzel's allowance is \\(\\boxed{26}\\)."}
+{"id": "gsm8k-dev-4210", "kind": "draft", "status": "answer", "answer": "16.08", "evidence": "Final Answer: Margaret will spend $16.08 on croissants."}
+{"id": "gsm8k-dev-4210", "kind": "edit", "status": "answer", "answer": "16", "evidence": "Final answer: \\boxed{16}"}
+{"id": "gsm8k-dev-4212", "kind": "draft", "status": "ambiguous", "answer": null, "evidence": "The total amount of money Braden had in his money box after winning the bet is $400 + 2 * $400 = $800.\n\nQuestion 2:\nThe total amount of money Braden had in his money box after winning the bet is $800 + 2 * $800 = $2400.\n\nQuestion 3:\nThe total amount of money Braden had in his money box after winning the bet is $2400 + 2 * $2400 = $7200."}
+{"id": "gsm8k-dev-4212", "kind": "edit", "status": "answer", "answer": "1200", "evidence": "Result: 1200"}
+{"id": "gsm8k-dev-4224", "kind": "draft", "status": "none", "answer": null, "evidence": "The cost of the nineteenth book is 19x dollars."}
+{"id": "gsm8k-dev-4224", "kind": "edit", "status": "answer", "answer": "10", "evidence": "Therefore, each green notebook cost $10."}
+{"id": "gsm8k-dev-4420", "kind": "draft", "status": "none", "answer": null, "evidence": "The number of pencils in the first box is 12."}
+{"id": "gsm8k-dev-4420", "kind": "edit", "status": "answer", "answer": "12", "evidence": "Therefore, Steve has $12$ pencils left."}
+{"id": "gsm8k-dev-4485", "kind": "draft", "status": "none", "answer": null, "evidence": "The y-intercept of the line is 1."}
+{"id": "gsm8k-dev-4485", "kind": "edit", "status": "none", "answer": null, "evidence": "The correct answer is B) The slope of the line is 2."}
+{"id": "gsm8k-dev-4562", "kind": "draft", "status": "answer", "answer": "2", "evidence": "The number of holes remaining unfilled is 8 - 6 = 2 holes."}
+{"id": "gsm8k-dev-4562", "kind": "edit", "status": "answer", "answer": "2", "evidence": "Therefore, 2 holes remain unfilled."}
+{"id": "gsm8k-dev-4573", "kind": "draft", "status": "none", "answer": null, "evidence": ""}
+{"id": "gsm8k-dev-4573", "kind": "edit", "status": "none", "answer": null, "evidence": ""}
+{"id": "gsm8k-dev-4648", "kind": "draft", "status": "answer", "answer": "896", "evidence": "The amount he saves is $1120 - $224 = $896."}
+{"id": "gsm8k-dev-4648", "kind": "edit", "status": "answer", "answer": "160", "evidence": "Therefore, he saves $1160 - $1000 = $160."}
+{"id": "gsm8k-dev-4887", "kind": "draft", "status": "answer", "answer": "54", "evidence": "The remaining stickers he kept is 90 - 36 = 54 stickers."}
+{"id": "gsm8k-dev-4887", "kind": "edit", "status": "answer", "answer": "54", "evidence": "Therefore, the number of stickers Oliver kept is \\(\\boxed{54}\\)."}
+{"id": "gsm8k-dev-4959", "kind": "draft", "status": "incomplete", "answer": null, "evidence": "The number of questions she still needs to write for multiple-choice is 50 - 14 = 36 questions.\nThe number of questions she still needs to write for problem-solving is 50 - 5 = 45 questions."}
+{"id": "gsm8k-dev-4959", "kind": "edit", "status": "answer", "answer": "31", "evidence": "Therefore, the total number of questions she still needs to write is $21 + 10 = \\boxed{31}$."}
+{"id": "gsm8k-dev-5047", "kind": "draft", "status": "incomplete", "answer": null, "evidence": "Therefore, Alina sent 200 messages on"}
+{"id": "gsm8k-dev-5047", "kind": "edit", "status": "answer", "answer": "320", "evidence": "Thus, the total number of messages they sent in those three days is:\n\\[ \\boxed{320} \\]"}
+{"id": "gsm8k-dev-5121", "kind": "draft", "status": "answer", "answer": "21", "evidence": "Therefore, Andrea still needs 21 rhinestones."}
+{"id": "gsm8k-dev-5121", "kind": "edit", "status": "answer", "answer": "9", "evidence": "Therefore, Andrea still needs 9 rhinestones."}
+{"id": "gsm8k-dev-5294", "kind": "draft", "status": "answer", "answer": "3", "evidence": "So, there are 3 more flowers that contain the color red than contain the color white."}
+{"id": "gsm8k-dev-5294", "kind": "edit", "status": "answer", "answer": "4", "evidence": "So, 4 more flowers contained the color red than contained the color white."}
+{"id": "gsm8k-dev-5508", "kind": "draft", "status": "answer", "answer": "17", "evidence": "The total cost of the beads is 170/10 * $1 = $17."}
+{"id": "gsm8k-dev-5508", "kind": "edit", "status": "answer", "answer": "180", "evidence": "Therefore, the total cost of all the beads Carly bought is $180."}
+{"id": "gsm8k-dev-5613", "kind": "draft", "status": "none", "answer": null, "evidence": ""}
+{"id": "gsm8k-dev-5613", "kind": "edit", "status": "none", "answer": null, "evidence": ""}
+{"id": "gsm8k-dev-5695", "kind": "draft", "status": "incomplete", "answer": null, "evidence": "Let's assume the number of chips that Ian has is 4x and the number of chips that Lyle has is 6x."}
+{"id": "gsm8k-dev-5695", "kind": "edit", "status": "answer", "answer": "60", "evidence": "Lyle has $\\boxed{60\\%}$ of the total number of students in the class."}
+{"id": "gsm8k-dev-5706", "kind": "draft", "status": "none", "answer": null, "evidence": "Therefore, there are 40 red balls, 20 blue balls, and 40 green balls."}
+{"id": "gsm8k-dev-5706", "kind": "edit", "status": "answer", "answer": "40", "evidence": "<|blank_1|>40"}
+{"id": "gsm8k-dev-6171", "kind": "draft", "status": "answer", "answer": "7", "evidence": "The total cost of the items is $2 + $1.50 + $3.50 = $7."}
+{"id": "gsm8k-dev-6171", "kind": "edit", "status": "answer", "answer": "25", "evidence": "Therefore, the total cost of 5 bananas and 10 oranges is $10 + $15 = $25."}
+{"id": "gsm8k-dev-6175", "kind": "draft", "status": "answer", "answer": "13", "evidence": "Therefore, the average number of goals scored by Layla and Kristin is 13."}
+{"id": "gsm8k-dev-6175", "kind": "edit", "status": "answer", "answer": "46", "evidence": "\\boxed{46}"}
+{"id": "gsm8k-dev-6285", "kind": "draft", "status": "answer", "answer": "20", "evidence": "Maggie remains with 50 - 30 = 20 goldfish to catch."}
+{"id": "gsm8k-dev-6285", "kind": "edit", "status": "answer", "answer": "20", "evidence": "Maggie still needs to catch 20 goldfish to complete her goal."}
+{"id": "gsm8k-dev-6297", "kind": "draft", "status": "incomplete", "answer": null, "evidence": "After that, he loses 2 pounds a week for 8 weeks, so he loses 2 * 8 = 16 pounds.\nTherefore, the"}
+{"id": "gsm8k-dev-6297", "kind": "edit", "status": "answer", "answer": "28", "evidence": "<|answer_1|>28"}
+{"id": "gsm8k-dev-6567", "kind": "draft", "status": "answer", "answer": "50", "evidence": "Therefore, the notebooks will last 200 / 4 = 50 days."}
+{"id": "gsm8k-dev-6567", "kind": "edit", "status": "answer", "answer": "50", "evidence": "So, the notebooks will last for 50 days."}
+{"id": "gsm8k-dev-6769", "kind": "draft", "status": "incomplete", "answer": null, "evidence": "Therefore, Kendra brought home 30 fish and Ken brought home 57 fish."}
+{"id": "gsm8k-dev-6769", "kind": "edit", "status": "incomplete", "answer": null, "evidence": "Therefore, Kendra brought home 30 fish and Ken brought home 57 fish."}

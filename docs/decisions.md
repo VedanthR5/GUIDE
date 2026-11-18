@@ -8,6 +8,8 @@ Before generating T1 drafts, stop Phi-2 on the newline-prefixed follow-up headin
 
 This changes the measurement of a correct response. Use the same gold-blind extractor for drafts and all refinement seeds. Before the earliest stop marker, prefer the last valid numeric box, then the last hash answer, then an answer phrase. Otherwise take the last number. Abstain on an unfinished equals sign or malformed box when there is no explicit answer. Count abstentions as wrong. The pilot compares prompt variants on dev with separate caches. The team must approve the extraction policy, draft prompt, and length limit before T1.
 
+The paired dev pilot favors the current prompt. The boxed instruction increased cap hits and reduced draft accuracy. Keep the current default. Before approving the cap, consider a separate 384-token dev comparison with that prompt. The blind review found fix/break sensitivity under both prompts. Team adjudication of the last-number fallback, incomplete outputs, and malformed boxes is pending. [Current prompt pilot](../results/t0b_current_refine_s64/pilot_summary.json) · [Current prompt review](../results/t0b_current_refine_s64/review_summary.json) · [Boxed prompt pilot](../results/t0b_boxed_refine_s64/pilot_summary.json) · [Boxed prompt review](../results/t0b_boxed_refine_s64/review_summary.json)
+
 ## 2026-11-17 (T0 smoke)
 - T0 uses a process interrupt and a fresh worker on the same smoke cache to verify resume. Its independent S = 64 timing probe uses one cached dev example and has its own compute-log row.
 - A rate with an empty conditioning group is written as JSON null. The underlying metric definition is unchanged.
