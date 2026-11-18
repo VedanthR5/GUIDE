@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .answers import STOP_STRINGS, extract_with_method, gold_answer, trim_at_stop
+from .answers import SCORER_VERSION, STOP_STRINGS, extract_with_method, gold_answer, trim_at_stop
 from .checker import split_lines
 
 PROMPT = "Question: {question}\nAnswer: Let's think step by step.\n"
@@ -203,7 +203,7 @@ def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_to
             gold = gold_answer(p["answer"])
             value, method = extract_with_method(feats["draft"])
             row = {**p, **feats, "gold": str(gold), "draft_correct": int(value is not None and value == gold),
-                   "extract_method": method, "extracted_answer": str(value) if value is not None else None}
+                   "scorer_version": SCORER_VERSION, "extract_method": method, "extracted_answer": str(value) if value is not None else None}
             f.write(json.dumps(row) + "\n")
             f.flush()
             if k % 50 == 0:

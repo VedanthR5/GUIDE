@@ -5,20 +5,56 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 
-# The first two line prefixes occur in T0. The third is the historical Phi-2
-# duplicate-prompt boundary. A numbered reasoning heading such as 'Question 1:'
-# is part of the solution and must survive.
-STOP_STRINGS = ("\nFollow-up Question", "\nComplete detailed textbook-level solutions", "\nQuestion:")
+# Literal, line-prefixed boundaries verified on both pilot arms and dev references.
+# Never use "Question " here: numbered reasoning subquestions must survive.
+SCORER_VERSION = "gsm8k-v2"
+STOP_STRINGS = (
+    "\nFollow-up", "\nExercise", "\nPh.D.-level Essay:", "\nTopic:",
+    "\nComplete detailed textbook-level solutions", "\nQuestion:",
+)
 
 _DECIMAL = r"(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
 _LATEX_FRAC = r"\\(?:d?frac)\s*\{\s*([+-]?\d+)\s*\}\s*\{\s*([+-]?\d+)\s*\}"
 _NUMBER = r"(?:[+-]?(?:\\?\$)?|(?:\\?\$)[+-]?)" + rf"(?:{_LATEX_FRAC}|{_DECIMAL}(?:[ \t]*/[ \t]*[+-]?{_DECIMAL})?)"
 _NUM_RE = re.compile(_NUMBER)
-_BOX = re.compile(r"\\boxed\s*\{\s*(?P<num>" + _NUMBER + r")\s*\}")
+_BOX = re.compile(r"\\boxed\s*\{\s*(?P<num>" + _NUMBER + r")(?:\\?%)?\s*\}")
 # Explicit claims may wrap the value in inline/display LaTeX delimiters.
 _VALUE = r"[ \t]*(?:\\[\(\[]\s*)?(?P<num>" + _NUMBER + ")"
 _HASH = re.compile(r"####" + _VALUE)
 _PHRASE = re.compile(r"\b(?:the\s+)?(?:final\s+)?answer(?:\s+is\b[ \t]*:?|[ \t]*:|[ \t]+)" + _VALUE, re.I)
+
+_TOKEN_ANSWER = re.compile(r"<\|answer(?:_\d+)?\|>" + _VALUE, re.I)
+
+
+def _step_intro(match: re.Match, text: str) -> bool:
+    """Answer: 1. First ... introduces numbered reasoning, not a numeric claim."""
+    if re.search(r"\bfinal\b", match[0], re.I):
+        return False
+    return (re.fullmatch(r"\d+", match["num"]) is not None
+            and re.match(r"\.[ \t]*(?:First\b|Next\b|Step\b)", text[match.end():], re.I) is not None
+            or re.fullmatch(r"\d+", match["num"]) is not None
+            and re.match(r"\.[ \t]*\n", text[match.end():]) is not None
+            and re.search(r"(?m)^\s*2\.\s", text[match.end():]) is not None)
+
+
+def _conclusion(text: str) -> Fraction | None:
+    """First quantity in the final prose sentence, excluding setup and equations.
+
+    Strip list ordinals and a leading purpose clause ("To reach 40 pounds,")
+    before reading the main claim. Equations retain the last-number fallback.
+    This is a lexical heuristic, not semantic verification of the requested task.
+    """
+    text = re.sub(r"<\|[^>]*\|>", "", text)
+    text = re.sub(r"(?m)^\s*(?:Step[ \t]+)?\d+[.:][ \t]+", "", text)
+    sentences = re.split(r"(?<=[.!?])\s+|\n+", text.strip())
+    sentence = next((s.strip() for s in reversed(sentences) if s.strip()), "")
+    sentence = re.sub(r"^To\b[^,]+,[ \t]*", "", sentence, flags=re.I)
+    if (re.search(r"[=+*/×÷]|\\(?:frac|dfrac)", sentence)
+            or not re.search(r"\b(?:is|are|was|were|has|have|had|needs?|takes?|will|can|saves?|should)\b",
+                             sentence, re.I)):
+        return None
+    match = _NUM_RE.search(sentence)
+    return normalize_number(match[0]) if match else None
 
 
 def trim_at_stop(text: str) -> tuple[str, str | None]:
@@ -56,20 +92,34 @@ def gold_answer(gsm8k_answer_field: str) -> Fraction | None:
 
 
 def extract_with_method(text: str) -> tuple[Fraction | None, str]:
-    """Take the last valid box, hash, or answer phrase, in that order.
+    """Gold-blind v2 scorer, shared by drafts and edits.
 
-    Otherwise use the last literal number of the kept response, unless a
-    malformed box or an unfinished equation makes fallback unsafe. Never
-    calculate a missing result or use the expected answer to break a tie.
+    Conflicting explicit numeric claims abstain as ambiguous. Agreeing claims
+    prefer box, hash, phrase, then an answer token. A boxed percent N% means N
+    percentage points (60%, including 60\\%, is 60 rather than 0.6).
+    Without explicit claims, try the final prose sentence before last-number.
+    Malformed boxes and unfinished equations still block these fallbacks.
     """
     kept, _ = trim_at_stop(text)
-    for method, pattern in (("boxed", _BOX), ("hash", _HASH), ("phrase", _PHRASE)):
-        for match in reversed(list(pattern.finditer(kept))):
+    claims = []
+    for method, pattern in (("boxed", _BOX), ("hash", _HASH), ("phrase", _PHRASE),
+                            ("answer_token", _TOKEN_ANSWER)):
+        for match in pattern.finditer(kept):
+            if method == "phrase" and _step_intro(match, kept):
+                continue
             value = normalize_number(match["num"])
             if value is not None:
-                return value, method
+                claims.append((value, method))
+    if len({value for value, _ in claims}) > 1:
+        return None, "ambiguous"
+    if claims:
+        return claims[0]
+
     if r"\boxed" in kept or kept.rstrip().endswith("="):
         return None, "none"
+    conclusion = _conclusion(kept)
+    if conclusion is not None:
+        return conclusion, "conclusion"
     matches = list(_NUM_RE.finditer(kept))
     if matches:
         value = normalize_number(matches[-1][0])

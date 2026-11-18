@@ -31,3 +31,9 @@ python scripts/review_pilot.py compare --run "$run" --drafts "$drafts" --model "
 ```
 
 The blind reader received this instruction: “For each row, report what the text itself gives as its final answer to the question. Don't solve the problem, and don't fix the model's arithmetic. Return one JSON line per row with: id, kind, status (answer, incomplete, ambiguous, or none), answer, and evidence (an exact quote from the text that states the answer).” Non-answer statuses use JSON null and quote the passage supporting the judgment.
+
+### PR #9 review follow-up, 2026-11-18
+
+Authorized scope: widen stops after scanning both saved draft sets and dev references, add real-text parser regressions, rescore on CPU without changing original outputs, re-review only changed or still-disputed current-prompt readings, and redraft only the nine current-prompt cap hits at 384 in a separate cache. No T1 or final run. The cap, scorer, and markers need team approval.
+
+Candidate marker list is now `\nFollow-up`, `\nExercise`, `\nPh.D.-level Essay:`, `\nTopic:`, `\nComplete detailed textbook-level solutions`, and `\nQuestion:`. In the 100 saved drafts, the first catches current 3818 (`Follow-up Puzzle:`) and 5613 (`Follow-up questions:`). Exercise catches current 2384 and 4648 (`Exercise 2:`), and boxed 2101 (`Exercise:`). The essay and topic markers occur in current 4207, after the allowance solution. Every occurrence follows the original solution, and none appears in any of the 500 dev reference solutions. The last two markers retain the smoke evidence above. Numbered `Question 1:` headings survive. The separate cap-check config selects exactly the nine recorded max-token rows.

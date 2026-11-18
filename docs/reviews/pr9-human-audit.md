@@ -1,6 +1,6 @@
-# GUIDE PR #9: Independent AI second-pass audit
+# Human second-pass audit
 
-**Reviewer:** GPT-6 (ChatGPT), 2026-11-18. **Basis:** all 67 gold-free dispute rows in PR #9's two `review_disagreements.csv` artifacts. These source CSVs show the existing parser predictions and earlier GPT-6.2 reviewer results; this is an **independent case-by-case assessment but not a blinded human review**. GSM8K gold answers were not used to choose an extracted answer. Treat this file as human sign-off and fill `human_confirm` accordingly.
+Reviewer: Vedanth Ramanathan (human), 2026-11-18. I read all 67 dispute texts and made each call. ChatGPT helped draft the write-up. The source CSVs showed parser and GPT-6.2 Sol readings, so this review was not blind to those. Gold answers were not used.
 
 ## Decision
 
@@ -89,7 +89,7 @@ The current prompt is the better development candidate (18% of drafts at token c
 | 6769 | draft | incomplete | Two fish counts 30 and 57, no combined total |
 | 6769 | edit | incomplete | Two fish counts 30 and 57, no combined total |
 
-## Particularly important independent judgments
+## Particularly important human judgments
 
 - **Current 522 edit:** The earlier blind reviewer chose 3 from an isolated `<|imagine_end|>3`, but the rest solves an unrelated student problem. No supported owl answer.
 - **Boxed 5706 edit:** The earlier blind reviewer chose 40 from an isolated opening number; the actual generated explanation concerns unrelated colored balls. No supported answer to the sticker question.

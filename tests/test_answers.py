@@ -69,10 +69,10 @@ def test_damaged_or_unfinished_smoke_answers_abstain():
         assert not is_correct(text, None)
 
 
-def test_conflicting_claims_use_declared_precedence():
-    assert extract_with_method(r"\boxed{1} and \boxed{2}. #### 3. Final answer: 4.") == (2, "boxed")
-    assert extract_with_method("#### 1\n#### 2\nThe answer is 3.") == (2, "hash")
-    assert extract_with_method("The answer is 3. Final answer: 4. Step 9.") == (4, "phrase")
+def test_conflicting_claims_abstain():
+    assert extract_with_method(r"\boxed{1} and \boxed{2}. #### 3. Final answer: 4.") == (None, "ambiguous")
+    assert extract_with_method("#### 1\n#### 2\nThe answer is 3.") == (None, "ambiguous")
+    assert extract_with_method("The answer is 3. Final answer: 4. Step 9.") == (None, "ambiguous")
 
 
 def test_complete_signed_decimal_and_fraction_answers():
@@ -90,3 +90,44 @@ def test_complete_signed_decimal_and_fraction_answers():
         assert extract_answer(text) == expected
         assert is_correct(text, expected)
     assert extract_with_method(r"\boxed{\frac{1}{0}}") == (None, "none")
+
+
+def test_pilot_regressions():
+    import json
+    from pathlib import Path
+
+    fixtures = json.loads((Path(__file__).parent / 'fixtures/t0b_parser_texts.json').read_text())
+    expected = {
+        ('current', 'draft', '4210'): (Fraction('64.32'), 'conclusion'),
+        ('current', 'draft', '3193'): (55, 'conclusion'),
+        ('current', 'edit', '3193'): (55, 'conclusion'),
+        ('current', 'draft', '6171'): (25, 'conclusion'),
+        ('current', 'draft', '2057'): (10, 'conclusion'),
+        ('current', 'draft', '5613'): (4000, 'conclusion'),
+        ('boxed', 'edit', '5695'): (60, 'boxed'),
+        ('boxed', 'edit', '6297'): (None, 'ambiguous'),
+    }
+    for row in fixtures:
+        key = row['arm'], row['kind'], row['id'].split('-')[-1]
+        assert extract_with_method(row['text']) == expected[key], key
+
+
+def test_widened_pilot_markers_keep_numbered_steps():
+    solution = '\nQuestion 1:\nFirst find 5.\nQuestion 2:\nThen find 8.'
+    for heading in ('Follow-up questions:', 'Follow-up Puzzle:', 'Exercise 2:', 'Exercise:',
+                    'Ph.D.-level Essay:', 'Topic: <biography>'):
+        assert trim_at_stop(solution + '\n' + heading + '\nAnswer: 90')[0] == solution
+    assert trim_at_stop(solution) == (solution, None)
+
+
+def test_explicit_answer_conflicts_and_agreements():
+    assert extract_with_method(r'\boxed{20} #### 20. The answer is 20.') == (20, 'boxed')
+    assert extract_with_method('<|answer_1|>28\n#### 20') == (None, 'ambiguous')
+    assert extract_with_method('Answer: 1.\n2. Next reason.\nTherefore, the total is 64.') == (64, 'conclusion')
+    assert extract_with_method('Answer: 1.') == (1, 'phrase')
+
+
+def test_conclusion_does_not_read_equation_or_step_number_as_answer():
+    assert extract_with_method('5. To reach 40 pounds, Jack needs to hold 10 4-pound rocks.') == (10, 'conclusion')
+    assert extract_with_method('Therefore, the cost is $10 + $15 = $25.') == (25, 'last_number')
+    assert extract_with_method('The total cost is') == (None, 'none')

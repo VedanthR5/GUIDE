@@ -106,8 +106,8 @@ def test_every_seed_scored_from_its_own_text_with_legacy_draft(tmp_path, monkeyp
     assert result["before"] == 1 and result["after"] == 0.5
     assert result["draft_extract_method"] == "phrase" and result["draft_extracted_answer"] == "3"
     assert result["seed_edits"] == [
-        {"seed": 4, "edited": r"The answer is \boxed{3}.", "extract_method": "boxed", "extracted_answer": "3", "correct": 1},
-        {"seed": 8, "edited": "Nothing concluded.", "extract_method": "none", "extracted_answer": None, "correct": 0},
+        {"scorer_version": "gsm8k-v2", "seed": 4, "edited": r"The answer is \boxed{3}.", "extract_method": "boxed", "extracted_answer": "3", "correct": 1},
+        {"scorer_version": "gsm8k-v2", "seed": 8, "edited": "Nothing concluded.", "extract_method": "none", "extracted_answer": None, "correct": 0},
     ]
     assert result["extract_method"] == "boxed" and result["extracted_answer"] == "3"
     assert result["edited"] == result["seed_edits"][0]["edited"] and path.read_bytes() == original
@@ -130,3 +130,18 @@ def test_versioned_cache_with_all_ids_recovers_truncated_tail(tmp_path, monkeypa
     draft.save_hidden(cache / "line_hidden.npz", {"p1": np.ones((1, 1))})
     assert pipeline.run_draft(cfg) == cache
     assert [json.loads(line) for line in path.read_text().splitlines()] == [{"id": "p1"}]
+
+
+def test_explicit_draft_ids_are_restricted_to_selected_split():
+    from guide.data import problem_ids
+    from guide.pipeline import run_ids
+
+    dev = problem_ids('dev', 50)
+    cfg = {'data': {'dataset': 'gsm8k', 'split': 'dev', 'limit': 50, 'ids': dev[:2]}}
+    assert run_ids(cfg) == dev[:2]
+    cfg['data']['ids'] = ['gsm8k-test-0']
+    with pytest.raises(ValueError, match='selected split'):
+        run_ids(cfg)
+    cfg['data']['ids'] = [dev[0], dev[0]]
+    with pytest.raises(ValueError, match='unique'):
+        run_ids(cfg)

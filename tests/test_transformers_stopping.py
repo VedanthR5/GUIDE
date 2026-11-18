@@ -12,11 +12,11 @@ def test_multitoken_followup_stops_generation_before_eos(monkeypatch):
     from tokenizers import Tokenizer, decoders, models
     from transformers import PhiConfig, PhiForCausalLM, PreTrainedTokenizerFast
 
-    # A character tokenizer with one merge. Its 'ns' token completes the
-    # singular stop string and includes the 's' of the plural heading.
-    pieces = ["<end>", "<unk>", "\n", *(chr(i) for i in range(32, 127)), "ns"]
+    # A character tokenizer with one merge. Its 'p ' token completes the
+    # widened stop string and includes the following space.
+    pieces = ["<end>", "<unk>", "\n", *(chr(i) for i in range(32, 127)), "p "]
     vocab = {piece: index for index, piece in enumerate(pieces)}
-    backend = Tokenizer(models.BPE(vocab, [("n", "s")], unk_token="<unk>"))
+    backend = Tokenizer(models.BPE(vocab, [("p", " ")], unk_token="<unk>"))
     backend.decoder = decoders.Fuse()
     tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, eos_token="<end>", pad_token="<end>")
     model = PhiForCausalLM(
@@ -52,7 +52,7 @@ def test_multitoken_followup_stops_generation_before_eos(monkeypatch):
 
     assert generate() == planned
     stopped = generate(stop_strings=list(STOP_STRINGS), tokenizer=tokenizer)
-    assert tokenizer.decode(stopped) == "3\nFollow-up Questions"
+    assert tokenizer.decode(stopped) == "3\nFollow-up "
     assert tokenizer.eos_token_id not in stopped and len(stopped) < len(planned)
     assert kept_generation(tokenizer, stopped, len(planned)) == ([vocab["3"]], "3", [(0, 1)], "stop_string")
 

@@ -19,7 +19,7 @@ import numpy as np
 from . import budgets
 from . import mask as M
 from .align import transfer_scores
-from .answers import extract_with_method, normalize_number
+from .answers import SCORER_VERSION, extract_with_method, normalize_number
 from .evaluate import bootstrap_ci, check_eq1, fix_break
 from .tracking import Tracker
 
@@ -78,7 +78,15 @@ def run_ids(cfg: dict) -> list[str]:
     from .data import problem_ids
 
     d = cfg["data"]
-    return problem_ids(d["split"], d.get("limit"), d.get("subset_seed", 0), d.get("dataset", "gsm8k"))
+    available = problem_ids(d["split"], d.get("limit"), d.get("subset_seed", 0), d.get("dataset", "gsm8k"))
+    explicit = d.get("ids")
+    if explicit is None:
+        return available
+    if not explicit or len(set(explicit)) != len(explicit):
+        raise ValueError("data.ids must be nonempty and unique")
+    if not set(explicit) <= set(available):
+        raise ValueError("data.ids must belong to the selected split and subset")
+    return explicit
 
 
 def ids_sha256(ids: list[str]) -> str:
@@ -159,7 +167,7 @@ def run_draft(cfg: dict) -> Path:
         with settings_path.open("x") as f:
             json.dump(settings, f, indent=2)
     problems = [p for p in load_gsm8k(d["split"], limit=d.get("limit"), subset_seed=d.get("subset_seed", 0))
-                if p["id"] not in have]
+                if p["id"] in wanted and p["id"] not in have]
     with Tracker(cfg, "draft") as tracker:
         out = run(problems, cache_dir(cfg), quant_4bit=cfg["draft"]["quant_4bit"],
                   max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have), prompt_name=settings["prompt"])
@@ -298,7 +306,7 @@ def run_refine(cfg: dict) -> Path:
     # preempted container loses at most the problem in progress. A rerun with the same settings skips
     # what's done. progress.json holds a fingerprint of the settings, so a rerun with different ones stops.
     fingerprint = hashlib.sha256(json.dumps(
-        {"scoring_version": 2, "mask": rule, "refine": ref, "data": cfg["data"],
+        {"scoring_version": SCORER_VERSION, "mask": rule, "refine": ref, "data": cfg["data"],
          "ids": ids_sha256(ids), "drafts": _sha256(drafts_file)},
         sort_keys=True, default=str).encode()).hexdigest()[:16]
     per_problem = _load_partial(out, fingerprint, cfg["run_name"])
@@ -338,7 +346,7 @@ def run_refine(cfg: dict) -> Path:
                     counts["visible_ids_verified"] = stats["visible_verified"]
                 counts_all.append(counts)
                 value, method = extract_with_method(edited)
-                seed_edits.append({"seed": seed, "edited": edited, "extract_method": method,
+                seed_edits.append({"seed": seed, "edited": edited, "scorer_version": SCORER_VERSION, "extract_method": method,
                                    "extracted_answer": str(value) if value is not None else None,
                                    "correct": int(value is not None and value == gold)})
                 if seed == seeds[0]:
@@ -382,7 +390,7 @@ def run_refine(cfg: dict) -> Path:
                                                   if rule.get("choose_from", "all") == "non_math" else None),
                    "forward_passes_mean": float(np.mean([p["forward_passes"] for p in per_problem])),
                    "seconds": secs, "seconds_per_problem": secs / max(1, len(per_problem))}
-        manifest = {"config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
+        manifest = {"scorer_version": SCORER_VERSION, "config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
                     "ids_sha256": ids_sha256(ids), "drafts": str(drafts_file), "drafts_sha256": _sha256(drafts_file)}
         (out / "per_problem.jsonl").write_text("".join(json.dumps(p) + "\n" for p in per_problem))
         # Small, committed per-problem outcomes so report tables can compute paired comparisons.

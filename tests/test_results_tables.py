@@ -432,6 +432,7 @@ def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
     cfg = {"run_name": "d", "stage": "draft", "data": {"dataset": "gsm8k", "split": "dev", "limit": 5},
            "draft": {"quant_4bit": True, "max_new_tokens": 8}, "paths": {"cache": str(tmp_path)}, "wandb": {}}
     ids = pipeline.run_ids(cfg)
+    cfg["data"]["ids"] = ids[1:4]
     probs = [{"id": i, "index": 0, "question": "q", "answer": "#### 1"} for i in ids]
     monkeypatch.setattr(data, "load_gsm8k", lambda *a, **k: probs)
     seen = {}
@@ -447,7 +448,7 @@ def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
     (d / "drafts.jsonl").write_text(json.dumps({"id": ids[0]}) + "\n" + json.dumps({"id": ids[1]}) + "\n" + '{"id": "cut')
     draft.save_hidden(d / "line_hidden.npz", {i: np.zeros((1, 4), np.float16) for i in ids[:2]})
     pipeline.run_draft(cfg)
-    assert seen == {"ids": ids[2:], "append": True}
+    assert seen == {"ids": ids[2:4], "append": True}
     assert len((d / "drafts.jsonl").read_text().splitlines()) == 2  # the cut-off line was dropped
 
 
