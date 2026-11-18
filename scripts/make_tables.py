@@ -37,7 +37,7 @@ def build() -> dict[str, str]:
         "mask_shares.tex": tables.mask_shares(ROOT / "results"),
         "rq2_paired_dev.tex": tables.rq2_paired(rows, "dev"),
         "rq2_paired_test.tex": tables.rq2_paired(rows, "test"),
-        "compute.tex": tables.compute(log),
+        "compute.tex": tables.compute(log, yaml.safe_load((ROOT / "configs" / "compute_prices.yaml").read_text())),
     }
 
 

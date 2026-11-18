@@ -98,15 +98,26 @@ def run_draft(cfg: dict) -> Path:
     d = cfg["data"]
     drafts_file = cache_dir(cfg) / "drafts.jsonl"
     wanted = set(run_ids(cfg))
+    have = set()
     if drafts_file.exists():
-        have = {json.loads(l)["id"] for l in drafts_file.read_text().splitlines() if l.strip()}
+        good = []
+        for line in drafts_file.read_text().splitlines():
+            try:
+                good.append(json.loads(line))
+            except json.JSONDecodeError:
+                break  # cut off by an interruption
+        drafts_file.write_text("".join(json.dumps(r) + "\n" for r in good))
+        have = {r["id"] for r in good}
         if wanted <= have:
             print(f"{drafts_file} already has all {len(wanted)} drafts. Not redrafting (protocol rule 3).")
             return cache_dir(cfg)
-    problems = load_gsm8k(d["split"], limit=d.get("limit"), subset_seed=d.get("subset_seed", 0))
+        if have:
+            print(f"Resuming drafts: {len(wanted & have)} of {len(wanted)} already cached. Existing drafts are kept.")
+    problems = [p for p in load_gsm8k(d["split"], limit=d.get("limit"), subset_seed=d.get("subset_seed", 0))
+                if p["id"] not in have]
     with Tracker(cfg, "draft") as tracker:
         out = run(problems, cache_dir(cfg), quant_4bit=cfg["draft"]["quant_4bit"],
-                  max_new_tokens=cfg["draft"]["max_new_tokens"])
+                  max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have))
         if tracker.enabled:
             correct = np.array([json.loads(l)["draft_correct"]
                                 for l in (cache_dir(cfg) / "drafts.jsonl").read_text().splitlines()], dtype=float)
@@ -237,11 +248,23 @@ def run_refine(cfg: dict) -> Path:
     cfg = {**cfg, "mask": rule}
     ref = cfg["refine"]
     seeds = ref.get("seeds", [0])
-    model, tok = load_llada()
+    # Resume: finished problems are appended to per_problem.jsonl one by one, so a disconnect or a
+    # preempted container loses at most the problem in progress. A rerun with the same settings skips
+    # what's done. progress.json holds a fingerprint of the settings, so a rerun with different ones stops.
+    fingerprint = hashlib.sha256(json.dumps(
+        {"mask": rule, "refine": ref, "data": cfg["data"], "ids": ids_sha256(ids), "drafts": _sha256(drafts_file)},
+        sort_keys=True, default=str).encode()).hexdigest()[:16]
+    per_problem = _load_partial(out, fingerprint, cfg["run_name"])
+    (out / "progress.json").write_text(json.dumps({"fingerprint": fingerprint, "ids_sha256": ids_sha256(ids)}))
+    done_ids = {p["id"] for p in per_problem}
+    todo = [r for r in rows if r["id"] not in done_ids]
+    if per_problem:
+        print(f"Resuming {cfg['run_name']}: {len(per_problem)} of {len(rows)} problems already done.")
+    model, tok = load_llada() if todo else (None, None)
     t0 = time.time()
-    per_problem = []
+    pp_file = (out / "per_problem.jsonl").open("a")
     with Tracker({**cfg, "_git_sha": sha}, "refine") as tracker:
-        for i, r in enumerate(rows, 1):
+        for r in todo:
             _, d_ids, d_spans = tokenize_draft(tok, r["question"], r["draft"])
             texts = [r["draft"][a:b] for a, b in d_spans]
             gold = normalize_number(r["gold"]) if r["gold"] != "None" else None
@@ -272,14 +295,20 @@ def run_refine(cfg: dict) -> Path:
                                 "forward_passes": float(np.mean(passes)), "seconds": time.time() - t_problem,
                                 "counts": counts_all[0] if len(seeds) == 1 else counts_all,
                                 "edited": first_edit, "masked_view": first_view})
+            pp_file.write(json.dumps(per_problem[-1]) + "\n")
+            pp_file.flush()
+            i = len(per_problem)
             if tracker.enabled and (i % 25 == 0 or i == len(rows)):
                 done_before = np.array([p["before"] for p in per_problem], dtype=float)
                 done_after = np.array([p["after"] for p in per_problem], dtype=float)
                 tracker.log({"progress/problems": i, "progress/a": float(done_after.mean()),
                              "progress/a0": float(done_before.mean()),
                              "progress/masked_share": float(np.mean([p["masked_share"] for p in per_problem])),
-                             "progress/seconds_per_problem": (time.time() - t0) / i})
-        secs = time.time() - t0
+                             "progress/seconds_per_problem": (time.time() - t0) / max(1, i - len(done_ids))})
+        pp_file.close()
+        order = {pid: k for k, pid in enumerate(ids)}
+        per_problem.sort(key=lambda p: order[p["id"]])
+        secs = float(sum(p["seconds"] for p in per_problem))  # summed over sessions if the run was resumed
         before = np.array([p["before"] for p in per_problem], dtype=float)
         after = np.array([p["after"] for p in per_problem], dtype=float)
         fb = fix_break(before, after)
@@ -296,7 +325,7 @@ def run_refine(cfg: dict) -> Path:
                    "seconds": secs, "seconds_per_problem": secs / max(1, len(per_problem))}
         manifest = {"config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
                     "ids_sha256": ids_sha256(ids), "drafts": str(drafts_file), "drafts_sha256": _sha256(drafts_file)}
-        (out / "per_problem.jsonl").write_text("\n".join(json.dumps(p) for p in per_problem))
+        (out / "per_problem.jsonl").write_text("".join(json.dumps(p) + "\n" for p in per_problem))
         # Small, committed per-problem outcomes so report tables can compute paired comparisons.
         (out / "outcomes.csv").write_text("id,before,after,masked_share\n" + "".join(
             f"{p['id']},{p['before']},{p['after']:.6g},{p['masked_share']:.6g}\n" for p in per_problem))
@@ -310,6 +339,26 @@ def run_refine(cfg: dict) -> Path:
                                         "outcome": _outcome(p["before"], p["after"]),
                                         "masked_share": p["masked_share"]} for p in per_problem])
     return out
+
+
+def _load_partial(out: Path, fingerprint: str, run_name: str) -> list[dict]:
+    """Rows already finished by an earlier, interrupted session of this same run."""
+    pp = out / "per_problem.jsonl"
+    if not pp.exists() or not pp.read_text().strip():
+        return []
+    prog = out / "progress.json"
+    old = json.loads(prog.read_text()).get("fingerprint") if prog.exists() else None
+    if old != fingerprint:
+        raise RuntimeError(f"{out} already has results from different settings for run '{run_name}'. "
+                           "Give the new run its own run_name, or move the old folder away.")
+    rows = []
+    for line in pp.read_text().splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            break  # a line cut off by the interruption: redo that problem
+    pp.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return rows
 
 
 def _outcome(before: int, after: float) -> str:

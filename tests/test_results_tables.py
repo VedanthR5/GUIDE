@@ -359,3 +359,101 @@ def test_rq2_paired_table(tmp_path):
     _with_outcomes(d, graded, ids_sha="other", mask={"name": "graded", "tau_lo": 0.4, "w": 0.2, **sel}, target=0.3)
     with pytest.raises(tables.TableError, match="different problems"):
         tables.rq2_paired(load_runs(tmp_path / "results"), "dev")
+
+
+def _fake_refine_setup(tmp_path, monkeypatch, fail_after=None):
+    from guide import pipeline, refine
+
+    cfg = {"run_name": "resume", "rq": "RQ1", "final": False, "score": "entropy", "target_share": None,
+           "data": {"dataset": "gsm8k", "split": "test", "limit": 6},
+           "mask": {"name": "topk", "k": 0.5, "specref_expand": False},
+           "refine": {"steps": 8, "seeds": [0], "temperature": 0.0},
+           "paths": {"cache": str(tmp_path / "cache"), "results": str(tmp_path / "results")}}
+    ids = pipeline.run_ids(cfg)
+    rows = []
+    for k, pid in enumerate(ids):
+        draft = f"so the answer is {k}"
+        words = draft.split()
+        spans, pos = [], 0
+        for w in words:
+            a = draft.index(w, pos)
+            spans.append((a, a + len(w)))
+            pos = a + len(w)
+        rows.append({"id": pid, "question": f"q{k}", "draft": draft, "gold": str(k if k % 2 else k + 1),
+                     "draft_correct": int(k % 2 == 1), "token_spans": spans, "entropy_norm": [0.1] * (len(words) - 1) + [0.9]})
+    (tmp_path / "cache" / "gsm8k_test").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "cache" / "gsm8k_test" / "drafts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    calls = {"n": 0}
+
+    def fake_infill(model, tok, q, d, hide, steps, strength=None, temperature=0.0, seed=0, stats=None):
+        calls["n"] += 1
+        if fail_after is not None and calls["n"] > fail_after:
+            raise KeyboardInterrupt("disconnected")
+        stats["passes"] = 1
+        k = int(q[1:])
+        return f"so the answer is {k if k % 3 else k + 1}"
+
+    monkeypatch.setattr(refine, "load_llada", lambda: (None, None))
+    monkeypatch.setattr(refine, "tokenize_draft",
+                        lambda tok, q, d: (None, None, next(r["token_spans"] for r in rows if r["draft"] == d)))
+    monkeypatch.setattr(refine, "infill", fake_infill)
+    return cfg, calls
+
+
+def test_refine_resumes_after_an_interruption(tmp_path, monkeypatch):
+    from guide import pipeline
+
+    full_cfg, _ = _fake_refine_setup(tmp_path / "a", monkeypatch)
+    expected = json.loads((pipeline.run_refine(full_cfg) / "metrics.json").read_text())
+
+    cfg, _ = _fake_refine_setup(tmp_path / "b", monkeypatch, fail_after=3)
+    with pytest.raises(KeyboardInterrupt):
+        pipeline.run_refine(cfg)
+    out = tmp_path / "b" / "results" / "resume"
+    assert len((out / "per_problem.jsonl").read_text().splitlines()) == 3 and not (out / "metrics.json").exists()
+    with (out / "per_problem.jsonl").open("a") as f:
+        f.write('{"id": "half a line')  # a write cut off by the disconnect
+    cfg, calls = _fake_refine_setup(tmp_path / "b", monkeypatch)
+    pipeline.run_refine(cfg)
+    assert calls["n"] == 3  # only the 3 unfinished problems ran again
+    got = json.loads((out / "metrics.json").read_text())
+    for key in ("n", "a0", "a", "fix_rate", "break_rate"):
+        assert got[key] == expected[key]
+    assert len((out / "per_problem.jsonl").read_text().splitlines()) == 6
+
+    changed = {**cfg, "mask": {**cfg["mask"], "k": 0.3}}
+    with pytest.raises(RuntimeError, match="different settings"):
+        pipeline.run_refine(changed)
+
+
+def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
+    from guide import data, draft, pipeline
+
+    cfg = {"run_name": "d", "stage": "draft", "data": {"dataset": "gsm8k", "split": "dev", "limit": 5},
+           "draft": {"quant_4bit": True, "max_new_tokens": 8}, "paths": {"cache": str(tmp_path)}, "wandb": {}}
+    ids = pipeline.run_ids(cfg)
+    probs = [{"id": i, "index": 0, "question": "q", "answer": "#### 1"} for i in ids]
+    monkeypatch.setattr(data, "load_gsm8k", lambda *a, **k: probs)
+    seen = {}
+
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False):
+        seen["ids"], seen["append"] = [p["id"] for p in problems], append
+        return out_dir
+
+    monkeypatch.setattr(draft, "run", fake_run)
+    d = pipeline.cache_dir(cfg)
+    d.mkdir(parents=True)
+    (d / "drafts.jsonl").write_text(json.dumps({"id": ids[0]}) + "\n" + json.dumps({"id": ids[1]}) + "\n" + '{"id": "cut')
+    pipeline.run_draft(cfg)
+    assert seen == {"ids": ids[2:], "append": True}
+    assert len((d / "drafts.jsonl").read_text().splitlines()) == 2  # the cut-off line was dropped
+
+
+def test_compute_table_prices_colab_at_modal_rates(tmp_path):
+    log = tmp_path / "log.csv"
+    log.write_text("date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes\n"
+                   "d,u,colab,A100-40GB,refine,c,r,7200,2.0,0.0,\n"
+                   "d,u,modal,A10G,refine,c,r2,3600,1.0,1.1,\n")
+    tex = tables.compute(log, {"modal": {"A100-40GB": 2.10, "A10G": 1.10}})
+    assert "colab & A100-40GB & 1 & 2.00 & 0.00 & 4.20 \\\\" in tex
+    assert "Total & & 2 & 3.00 & 1.10 & 5.30 \\\\" in tex

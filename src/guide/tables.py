@@ -140,8 +140,11 @@ def masking(rows: list[dict], split: str) -> str:
     ]) + "\n"
 
 
-def compute(compute_log: Path) -> str:
-    """GPU time and estimated cost by platform and GPU, from docs/compute_log.csv."""
+def compute(compute_log: Path, prices: dict | None = None) -> str:
+    """GPU time and cost by platform and GPU, from docs/compute_log.csv. "At Modal rates" prices every
+    job at Modal's on-demand rate for the same GPU (configs/compute_prices.yaml), which gives Colab hours a
+    dollar equivalent for the report."""
+    modal_rates = (prices or {}).get("modal", {})
     groups: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0, 0.0, 0.0])
     if compute_log.exists():
         with compute_log.open() as f:
@@ -150,16 +153,25 @@ def compute(compute_log: Path) -> str:
                 g[0] += 1
                 g[1] += float(r["gpu_hours"] or 0)
                 g[2] += float(r["usd_estimate"] or 0)
-    body = [f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} \\\\" for (p, gpu), (j, h, usd) in sorted(groups.items())]
+    body, eq_total, eq_known = [], 0.0, True
+    for (p, gpu), (j, h, usd) in sorted(groups.items()):
+        rate = modal_rates.get(gpu)
+        eq_known &= rate is not None
+        eq_total += h * rate if rate is not None else 0.0
+        eq = f"{h * rate:.2f}" if rate is not None else MISSING
+        body.append(f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} & {eq} \\\\")
     tj, th, tu = (sum(g[i] for g in groups.values()) for i in range(3))
-    return header("docs/compute_log.csv", None, "GPU hours and USD estimates use configs/compute_prices.yaml.") + "\n".join([
-        "\\begin{tabular}{llrrr}",
+    eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
+    return header("docs/compute_log.csv", None,
+                  "Paid = estimate at the platform's own rate (Colab counts as 0). At Modal rates = GPU hours times "
+                  "Modal's on-demand price for that GPU (configs/compute_prices.yaml). -- = GPU name not on Modal's list.") + "\n".join([
+        "\\begin{tabular}{llrrrr}",
         "\\hline",
-        "Platform & GPU & Jobs & GPU hours & USD (est.) \\\\",
+        "Platform & GPU & Jobs & GPU hours & USD paid (est.) & USD at Modal rates \\\\",
         "\\hline",
-        *(body or [f"{MISSING} & {MISSING} & 0 & 0.00 & 0.00 \\\\"]),
+        *(body or [f"{MISSING} & {MISSING} & 0 & 0.00 & 0.00 & 0.00 \\\\"]),
         "\\hline",
-        f"Total & & {int(tj)} & {th:.2f} & {tu:.2f} \\\\",
+        f"Total & & {int(tj)} & {th:.2f} & {tu:.2f} & {eq_cell} \\\\",
         "\\hline",
         "\\end{tabular}",
     ]) + "\n"

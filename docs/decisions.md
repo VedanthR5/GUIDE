@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-17 (late night)
+- **Platforms:** any GPU that fits LLaDA-8B, on Colab, Modal, or anywhere else. No platform is required for any card. README "Colab or Modal?" has guidance, not rules.
+- **Resume:** drafts and refine results are written one problem at a time, and a rerun with the same settings continues where it stopped. A rerun with different settings under the same `run_name` stops with an error.
+- **Compute table:** adds a column pricing every run at Modal's on-demand rate for the same GPU, so Colab hours get a dollar equivalent for the report.
+
 ## 2026-11-17 (night)
 After an independent review of the roadmap (another model, given `claude/roadmap-review-brief.md`, the proposal, and the TA feedback), the team adopted this midway plan. It refines the evening entry below.
 - **Selective math is the primary arena for RQ2.** It keeps the proposal's question: can a rule find the suspect numbers while leaving correct reasoning alone, at the same budget? The all-math-hidden arena is a full second study in the midway, not a gate or a single run.
