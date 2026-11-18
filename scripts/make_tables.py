@@ -4,7 +4,7 @@
     python scripts/make_tables.py --check    # exit 1 if any table is out of date (CI)
 
 Only runs with `final: true` in their config are used. Commit the tables and push to main:
-the Overleaf sync then copies them into the Overleaf project, where main.tex includes them
+the Overleaf sync then copies them into the Overleaf project, where the section files include them
 with \\input{tables/<name>}. Never edit these files by hand, in the repo or in Overleaf.
 """
 from __future__ import annotations

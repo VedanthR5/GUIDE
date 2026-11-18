@@ -24,6 +24,20 @@ Set your own Overleaf Git token first (`export OVERLEAF_TOKEN=...`), or the scri
 
 Both only use committed content and refuse to run if `reports/midway/` has uncommitted changes. The folder is rewritten to the synced state, so stray LaTeX build files in it are removed.
 
+## Layout
+
+`main.tex` holds the template preamble, the title box, and one `\input{sections/<name>}` per section. The text lives in `sections/`, one file per section, so a person or an agent can work on one section without touching the others. Each section file starts with a comment block saying what the section needs and where its facts come from. `\draftnote{...}` marks text still to be written and prints in red. How agents draft sections is in `docs/report_drafting.md` (`/draft-section` in Claude Code).
+
+## Generated figures
+
+`make figures` writes these into `reports/midway/figures/` from runs marked `final: true` in `results/`. A figure with no runs yet still draws its axes, planned budgets, and legend, so it works as a skeleton plot. Include them with `\includegraphics{figures/<name>}`. Never edit the PDFs.
+
+| File | Contents |
+|---|---|
+| `fix_break_test.pdf` | RQ1: wrong drafts fixed and correct drafts broken by SpecRef on GSM8K test, at S = 64 and S = 8, with the net change |
+| `fb_vs_budget_dev.pdf` | RQ2: fix rate and break rate against the realized masked share, one line per rule, one column per arena, with 95% intervals and full SpecRef as a star. Gray lines mark the planned budgets |
+| `pipeline.tex` | The overview diagram (TikZ, no numbers). The only hand-edited file in `figures/` |
+
 ## Generated tables
 
 `make tables` writes these into `reports/midway/tables/` from runs marked `final: true` in `results/`. Cells show `--` until a run exists, so they double as skeleton tables. Commit them and push to `main`, and the sync copies them into Overleaf.
@@ -38,7 +52,7 @@ Both only use committed content and refuse to run if `reports/midway/` has uncom
 | `rq2_paired_dev.tex`, `_test.tex` | RQ2 and RQ3: each rule minus TopK at the same budget and arena, and the exact-count runs minus full SpecRef, as paired differences in A, F, and B with 95% intervals |
 | `mask_shares.tex` | Share of GSM8K dev and test drafts hidden by each part of SpecRef's mask, how much the fixed rules leave visible, and ρ_free,SpecRef (`scripts/mask_shares.py`) |
 
-Each file holds only the `tabular`, so the caption and label stay in `main.tex`:
+Each file holds only the `tabular`, so the caption and label stay in the section file:
 
 ```latex
 \begin{table}[t]
@@ -54,7 +68,7 @@ Never edit these files, in the repo or in Overleaf. The next `make tables` overw
 ## Rules to avoid conflicts
 
 - Don't edit the same lines in Overleaf and in the repo between two syncs.
-- People write prose in `main.tex` (usually in Overleaf). Scripts and agents write only `tables/*.tex` and `figures/*`, which `main.tex` includes with `\input{tables/...}`.
+- Text goes in `sections/*.tex`, written in Overleaf or drafted by an agent when asked. Scripts write only `tables/*.tex` and `figures/*.pdf`, which the section files include.
 - Keep the course template and its margins unchanged.
 
 ## If the sync job fails

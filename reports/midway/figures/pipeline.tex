@@ -1,0 +1,18 @@
+% Overview figure: how one problem moves through the pipeline. Hand-drawn TikZ, adapted from the
+% proposal's Figure 1. It holds no numbers. Include it with \input{figures/pipeline} inside a figure.
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.15cm, text width=2.55cm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (x) {\textbf{1. Problem}\\GSM8K test (1,319)\\or dev (500)};
+\node[box, right=0.45cm of x] (d) {\textbf{2. Draft}\\Phi-2 writes an answer\\and scores each token\\{\color{black!55}\ttfamily\scriptsize draft.py}};
+\node[box, right=0.45cm of d] (m) {\textbf{3. Mask}\\\textsc{TopK}, \textsc{Thresh},\\\textsc{Graded}, \textsc{Soft},\\or \textsc{Random}\\{\color{black!55}\ttfamily\scriptsize mask.py}};
+\node[box, below=0.45cm of m] (r) {\textbf{4. Refill}\\LLaDA fills the masks\\in $S$ steps\\{\color{black!55}\ttfamily\scriptsize refine.py}};
+\node[box, left=0.45cm of r] (e) {\textbf{5. Score}\\accuracy, fixes,\\breaks, and cost\\{\color{black!55}\ttfamily\scriptsize evaluate.py}};
+\node[box, left=0.45cm of e, draw=black!40, text=black!60] (s) {\textbf{Later: Select}\\keep one edit\\or the original draft};
+\draw[arr] (x) -- (d);
+\draw[arr] (d) -- (m);
+\draw[arr] (m) -- (r);
+\draw[arr] (r) -- (e);
+\draw[arr, black!40, dashed] (e) -- (s);
+\end{tikzpicture}}
