@@ -457,3 +457,13 @@ def test_compute_table_prices_colab_at_modal_rates(tmp_path):
     tex = tables.compute(log, {"modal": {"A100-40GB": 2.10, "A10G": 1.10}})
     assert "colab & A100-40GB & 1 & 2.00 & 0.00 & 4.20 \\\\" in tex
     assert "Total & & 2 & 3.00 & 1.10 & 5.30 \\\\" in tex
+
+
+def test_compute_log_path_can_live_elsewhere(tmp_path, monkeypatch):
+    from guide import compute_log
+
+    target = tmp_path / "drive" / "compute_log.csv"
+    monkeypatch.setenv("GUIDE_COMPUTE_LOG", str(target))
+    compute_log.append("colab", "A100-40GB", "refine", "c.yaml", 3600, run_name="r")
+    lines = target.read_text().splitlines()
+    assert lines[0].startswith("date,user,platform") and ",colab,A100-40GB,refine,c.yaml,r," in lines[1]

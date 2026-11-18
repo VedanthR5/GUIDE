@@ -15,12 +15,7 @@ A small model (Phi-2) writes an answer, and a diffusion model (LLaDA-8B) rewrite
 pip install -e ".[dev]" && make test                 # CPU tests
 make report-data                                      # rebuild results/index.csv and report tables
 
-# Colab (GPU runtime; mount Google Drive first so outputs survive a disconnect)
-pip install -e ".[gpu]"
-python scripts/run.py --config configs/smoke_draft.yaml  --platform colab --gpu <GPU> \
-    --cache /content/drive/MyDrive/guide/cache --results /content/drive/MyDrive/guide/results
-python scripts/run.py --config configs/smoke_refine.yaml --platform colab --gpu <GPU> \
-    --cache /content/drive/MyDrive/guide/cache --results /content/drive/MyDrive/guide/results
+# Colab: open notebooks/colab.ipynb (see "Running on Colab" below)
 
 # Modal
 pip install modal && modal setup
@@ -30,6 +25,10 @@ modal run modal_app.py --config configs/smoke_draft.yaml
 
 Add `--wandb` to either command to log the run to Weights & Biases (below). Use any GPU that fits LLaDA-8B (its bf16 weights are about 16 GB). Write `--gpu` with the name Modal uses (`L4`, `A10G`, `A100-40GB`, ...) so the compute table can price it.
 
+**Running on Colab.** Open [`notebooks/colab.ipynb`](notebooks/colab.ipynb) in Colab: [open from GitHub](https://colab.research.google.com/github/VedanthR5/GUIDE/blob/main/notebooks/colab.ipynb). The repo is private, so the first time, Colab asks to connect your GitHub account. You can also use File → Open notebook → GitHub with "Include private repos" ticked. Before PR #4 is merged, upload the file instead and set `BRANCH = "protocol/expansion-factor"` in its first cell.
+
+The notebook mounts Drive, reads your secrets, clones the repo, installs it, and detects the GPU. It then runs any config with its cache, results, and compute log on Drive, does the CPU steps (mask shares, calibration), and can push finished results to a GitHub branch. It needs three Colab secrets: `HF_TOKEN`, `GITHUB_TOKEN` (fine-grained, this repo), and optionally `WANDB_API_KEY`.
+
 **Colab or Modal?** Whatever works for the run. A rough guide:
 - Colab is handy for runs you want to watch, like the smoke test and debugging.
 - Modal is handy for many runs launched at once and left alone. It counts against the $30 cap.
@@ -37,7 +36,7 @@ Add `--wandb` to either command to log the run to Weights & Biases (below). Use 
 A few habits keep results comparable:
 - Make each split's drafts once and copy that exact file to the other platform (`modal volume put guide-data <local> <remote>` / `modal volume get guide-data cache/gsm8k_<split> cache/`). The tables check the drafts hash.
 - Keep the runs of one table on one GPU type, since timing differs across GPUs.
-- Copy finished Colab results into the repo's `results/` before `make report-data`.
+- Colab results reach the repo through the notebook's last cell, or by downloading `MyDrive/guide` and copying into `results/` before `make report-data`.
 
 **Interrupted runs resume.** Drafts and refine results are written one problem at a time. Rerun the same command with the same paths and it picks up where it stopped. A rerun with different settings under the same `run_name` stops with an error instead of mixing results.
 
@@ -48,6 +47,7 @@ configs/             one YAML per experiment, merged over base.yaml
 data/splits/         fixed GSM8K train/dev split (committed)
 docs/                protocol, glossary, decisions, RQ map, task cards, AI-use and compute logs, course notes
 reports/midway/      midway report, synced two ways with Overleaf (see reports/README.md)
+notebooks/           colab.ipynb: run any config on Colab (outputs on Drive, resumes after disconnects)
 results/             one folder per run + index.csv (see results/README.md)
 rubrics/             course rubric workbook + one Markdown file per deliverable
 scripts/             run.py (GPU stages), calibrate_budgets.py, mask_shares.py, make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
