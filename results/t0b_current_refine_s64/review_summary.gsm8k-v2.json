@@ -102,46 +102,9 @@
       "review_answer": null
     }
   ],
-  "pending_human_confirmation": [
-    {
-      "id": "gsm8k-dev-2057",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-2384",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-3193",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-3193",
-      "kind": "edit"
-    },
-    {
-      "id": "gsm8k-dev-4210",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-4648",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-4959",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-5613",
-      "kind": "draft"
-    },
-    {
-      "id": "gsm8k-dev-6171",
-      "kind": "draft"
-    }
-  ],
+  "pending_human_confirmation": [],
   "human_calls_carried": 12,
-  "human_confirmations_present": 12,
+  "human_confirmations_present": 21,
   "input_sha256": "1ab7f056adeb30c2c46130e9a42aeb41dd25fc46f735bfdf446a30f7558b2df9",
   "note": "Only selected current-arm outputs re-reviewed. Original blind records remain untouched. Human calls copied from pr9-human-audit.md only for unchanged original parser readings. No boxed adjudication."
 }

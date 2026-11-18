@@ -1,6 +1,6 @@
 # T0b Draft stopping and answer extraction
 
-Status: in progress. Depends on T0 smoke. RQ1 prerequisite. Needs team approval before T1.
+Status: done. Depends on T0 smoke. RQ1 prerequisite. Approved by the team on 2026-11-18. The settings below are frozen for T1.
 
 Acceptance checks
 
@@ -35,9 +35,9 @@ The blind reader received this instruction: “For each row, report what the tex
 
 ### PR #9 review follow-up, 2026-11-18
 
-Authorized scope: widen stops after scanning both saved draft sets and dev references, add real-text parser regressions, rescore on CPU without changing original outputs, re-review only changed or still-disputed current-prompt readings, and redraft only the nine current-prompt cap hits at 384 in a separate cache. No T1 or final run. The cap, scorer, and markers need team approval.
+Authorized scope: widen stops after scanning both saved draft sets and dev references, add real-text parser regressions, rescore on CPU without changing original outputs, re-review only changed or still-disputed current-prompt readings, and redraft only the nine current-prompt cap hits at 384 in a separate cache. No T1 or final run. The cap, scorer, and markers were submitted for team approval. The final approval is recorded below.
 
-Candidate marker list is now `\nFollow-up`, `\nExercise`, `\nPh.D.-level Essay:`, `\nTopic:`, `\nComplete detailed textbook-level solutions`, and `\nQuestion:`. In the 100 saved drafts, the first catches current 3818 (`Follow-up Puzzle:`) and 5613 (`Follow-up questions:`). Exercise catches current 2384 and 4648 (`Exercise 2:`), and boxed 2101 (`Exercise:`). The essay and topic markers occur in current 4207, after the allowance solution. Every occurrence follows the original solution, and none appears in any of the 500 dev reference solutions. The last two markers retain the smoke evidence above. Numbered `Question 1:` headings survive. The separate cap-check config selects exactly the nine recorded max-token rows.
+Approved marker list is `\nFollow-up`, `\nExercise`, `\nPh.D.-level Essay:`, `\nTopic:`, `\nComplete detailed textbook-level solutions`, and `\nQuestion:`. In the 100 saved drafts, the first catches current 3818 (`Follow-up Puzzle:`) and 5613 (`Follow-up questions:`). Exercise catches current 2384 and 4648 (`Exercise 2:`), and boxed 2101 (`Exercise:`). The essay and topic markers occur in current 4207, after the allowance solution. Every occurrence follows the original solution, and none appears in any of the 500 dev reference solutions. The last two markers retain the smoke evidence above. Numbered `Question 1:` headings survive. The separate cap-check config selects exactly the nine recorded max-token rows.
 
 
 The primary scorer is `gsm8k-v2`. All numeric explicit forms, including answer tokens such as `<|answer_1|>`, must agree or the result is `ambiguous`, scored wrong and counted separately from `none`. A bare `Answer: 1. First ...` starts numbered reasoning. When there is no explicit claim, malformed boxes and trailing equals signs still block fallback. Otherwise read the first quantity in the final prose sentence before the last-number fallback. Equations stay with the last-number fallback. Remove step ordinals and a leading purpose clause before reading the main clause. A boxed `N\%` means the numeric percentage N, so `\boxed{60\%}` is 60 rather than 0.6. These are lexical rules and cannot validate whether the text answers the requested task.
@@ -48,7 +48,7 @@ The final-sentence hypothesis alone changes 5 of the 50 current-prompt draft val
 |---|---:|---:|---|
 | 2057 | 4 | 10 | Main clause says Jack needs 10 rocks, after the purpose clause and before the 4-pound modifier |
 | 3193 | 5 | 55 | Explicitly concludes 55 minutes for 5 smoothies |
-| 4959 | 10 | 21 | States 21 multiple-choice and 10 problem-solving questions separately. No requested combined total. Still disputed |
+| 4959 | 10 | 21 | States 21 multiple-choice and 10 problem-solving questions separately. Separate counts, with heuristic reading 21. Vedanth now accepts the breakdown, with the scorer limitation documented |
 | 5613 | 6 | 4000 | Concludes 4000 pictures of 6 megabytes before the follow-up |
 | 6171 | 10 | 25 | Concludes $25 for 5 bananas and 10 oranges |
 
@@ -76,7 +76,7 @@ The released LLaDA OpenCompass rule is one sensitivity column only. It runs on t
 
 The fresh GPT-6.2 Sol reviewer at medium reasoning saw 21 selected current-prompt outputs, with only id, kind, question, and text. All evidence quotes validated. There are 13 remaining parser/reviewer disagreements: 522 draft and edit, 883 draft and edit, 1324 draft, 1969 draft and edit, 3835 draft, 4562 edit, 4573 draft, 4959 draft, 5121 draft, and 6175 draft. These include incomplete calculations, unrelated tasks, and corrupted isolated numbers. The lexical scorer does not resolve these semantic cases. Agreement is not proof of accuracy.
 
-[Human second-pass audit](../reviews/pr9-human-audit.md): Vedanth Ramanathan read all 67 original disputes and made each call, with ChatGPT helping draft the write-up. That review saw the parser and earlier blind readings, but did not use gold. Twelve unchanged current-prompt rows carry those human calls into `human_confirm`. Nine changed rows remain empty for a new check: drafts 2057, 2384, 3193, 4210, 4648, 4959, 5613, and 6171, plus edit 3193. In particular, the carried human call for 522 edit is `none`, while the blind reviewer reads 3 and the parser reads 15. No boxed adjudication was added. The original current disagreement CSV is preserved as `review_disagreements.original.csv`.
+[Human second-pass audit](../reviews/pr9-human-audit.md): Vedanth Ramanathan read all 67 original disputes and made each call, with ChatGPT helping draft the write-up. That review saw the parser and earlier blind readings, but did not use gold. Twelve unchanged current-prompt rows carry those human calls into `human_confirm`. Vedanth has also confirmed all nine changed rows in commit `a051ad0`: drafts 2057, 2384, 3193, 4210, 4648, 4959, 5613, and 6171, plus edit 3193. All 21 current-prompt human cells are filled. For 4959, he accepts the separate counts as an answer to the question, while approving the documented limitation of the scorer that extracts 21. In particular, the carried human call for 522 edit is `none`, while the blind reviewer reads 3 and the parser reads 15. No boxed adjudication was added. The original current disagreement CSV is preserved as `review_disagreements.original.csv`.
 
 Reproduce the CPU artifacts with the commands below. The blind output is already saved and replay does not contact a reviewer. The original caches and per-seed outputs must be present for rescoring. The reference path is the GSM8K train JSONL used for the existing dev indices. The final command uses the downloaded nine-row cap cache and cached LLaDA tokenizer, with no model inference.
 
@@ -106,6 +106,10 @@ Per-row times include generation and the feature pass, but exclude queue and mod
 
 LLaDA tokenizes the entire question and kept draft at every pass. Holding the widened markers fixed, replacing only these nine drafts changes the 50-problem pilot from 11,562 to 11,971 summed question-plus-draft positions. That adds 409 positions. Applying the existing masks on CPU gives 3.60% more token-pass work. Scaling the saved original S64 timing gives an estimated 4.12 extra seconds for these 50 problems, about $0.0022 at the repository's L40S rate. A quadratic attention-work proxy rises 11.43%, equivalent to 12.85 extra seconds if all runtime scaled that way. These are model-free cost proxies, not measured runtimes or bounds. The full 384-token refinement cost remains unmeasured. Tokenizer differences, prompt length, masks, and whitespace are included. [Projection inputs and calculations](../../results/t0b_current_cap384_draft/cap_summary.gsm8k-v2.json).
 
-The team must choose 256 or 384. The cap experiment does not select one. The scorer and stop markers also remain marked needs team approval. Before scoring any T1 test output, check the frozen scorer blind on fresh T1 dev drafts in the separately requested task. No T1 work was started here.
+### Team approval and freeze, 2026-11-18
+
+[The team approved](https://github.com/VedanthR5/GUIDE/pull/9#issuecomment-6971698800) 384 new draft tokens, the current prompt, `gsm8k-v2` including the percentage convention, ambiguity policy, and limitation on 4959, and all six markers. `configs/base.yaml` now sets 384. The boxed arm is dropped. The released LLaDA rule remains one sensitivity column. The human review is complete, and the settings are frozen for T1. Any subsequent change requires a new dated decisions entry.
+
+The next task is dev first: draft all 500 dev problems, then check the frozen scorer blind on 50 fresh dev drafts before test drafting and refinement. No T1 work was started here.
 
 Validation: `make test` passed 119 tests. `make lint`, `make check-configs`, and `make report-data` passed. Original pilot hashes, the untouched boxed disagreement sheet, the fixed split, `docs/protocol.md`, and `evaluate.py` were checked. Report regeneration updated the generated compute table from the new log row. Accuracy tables remain unchanged because these runs are non-final.
