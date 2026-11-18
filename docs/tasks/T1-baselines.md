@@ -83,3 +83,9 @@ The [baseline verification](../../results/decomp_specref_dev/verification.json)
 checks every draft hash and v3 reading, the metric identity, intervals, counts,
 and actual forward passes. The [edit check](../../results/decomp_specref_dev/edit_review/summary.json)
 passed with zero correctness-label flips in 50, so the decomposition table now includes the run.
+
+**Test drafting complete.** The canonical cache on `guide-data` contains the 1,319
+expected, unscored test IDs, each with aligned token features and line hidden states.
+A fresh download matched the three local file hashes. The [generation manifest](../../results/t1_test_draft/manifest.json)
+records the model revision, per-shard Modal jobs, and round-trip checksums.
+The next task can evaluate these drafts with v3 and run the paired S = 64 and S = 8 refinements.

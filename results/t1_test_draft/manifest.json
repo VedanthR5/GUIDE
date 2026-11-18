@@ -1,0 +1,404 @@
+{
+  "split": "test",
+  "stage": "draft",
+  "final": false,
+  "score_drafts": false,
+  "generation_git_sha": "2277082c0b4324f23cfb7b07ac2c8296aa2c51a9",
+  "model_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "settings": {
+    "version": 1,
+    "model": "microsoft/phi-2",
+    "prompt": "current",
+    "template": "Question: {question}\nAnswer: Let's think step by step.\n",
+    "stops": [
+      "\nFollow-up",
+      "\nExercise",
+      "\nPh.D.-level Essay:",
+      "\nTopic:",
+      "\nComplete detailed textbook-level solutions",
+      "\nQuestion:"
+    ],
+    "max_new_tokens": 384,
+    "quant_4bit": true
+  },
+  "sources": [
+    {
+      "run_name": "t1_test_draft_shard0",
+      "modal_app_id": "ap-PqcyxmNelkakGjaVneA50D",
+      "config": "configs/t1_test_shard0.yaml",
+      "runtime": {
+        "app_id": "ap-PqcyxmNelkakGjaVneA50D",
+        "container_id": "ta-01M7R3HAXS4SXS4FV5R8QVCTFR",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard0.yaml": "d97c9507c42b1aa885d9e63da85ae91518d1b393a4f40ce825727bf9f93fb29d",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "d97c9507c42b1aa885d9e63da85ae91518d1b393a4f40ce825727bf9f93fb29d",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard0",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "0d9569ac4b3ba947e9ee6d34ee98e217c35fbd917646ba2a012777f2744a1e03",
+        "line_hidden.npz": "5981ab568af6d76ef10b178a865bc23f01ab60344e6e08a7cc2de6c4079fa0cc"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard0.yaml",
+        "run_name": "t1_test_draft_shard0",
+        "seconds": "678.2",
+        "gpu_hours": "0.1884",
+        "usd_estimate": "0.3674",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard1",
+      "modal_app_id": "ap-Iuu4ozCGTZaSswDmMSiDqg",
+      "config": "configs/t1_test_shard1.yaml",
+      "runtime": {
+        "app_id": "ap-Iuu4ozCGTZaSswDmMSiDqg",
+        "container_id": "ta-01M7R3H7HFCBVE5247R90VNF6R",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard1.yaml": "432bb31a58450fa72ba4119aeb0092d857bd3f7adc517094b111c6192b75ca8b",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "432bb31a58450fa72ba4119aeb0092d857bd3f7adc517094b111c6192b75ca8b",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard1",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "74de8c62495d6da1f62f67bf56c746ecc288a1e755b4bace24f415b938ef427e",
+        "line_hidden.npz": "47ff42220d26a6436d75921b0a7eb759207262a4af2f4221bea552931a2ae61b"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard1.yaml",
+        "run_name": "t1_test_draft_shard1",
+        "seconds": "1145.4",
+        "gpu_hours": "0.3182",
+        "usd_estimate": "0.6204",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard2",
+      "modal_app_id": "ap-vFuWQGHksf6nx4NCRlpjNd",
+      "config": "configs/t1_test_shard2.yaml",
+      "runtime": {
+        "app_id": "ap-vFuWQGHksf6nx4NCRlpjNd",
+        "container_id": "ta-01M7R3NH1S5XEHNPS23VKK379R",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard2.yaml": "e70d5da6b52d82875e83ee6965bd66ba4dea806bad77433d61af62d1b949e3ec",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "e70d5da6b52d82875e83ee6965bd66ba4dea806bad77433d61af62d1b949e3ec",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard2",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "cf7e94ae26c157a7392b4d0f0e6711537a947dadca69312d1468c4cb25ba01a3",
+        "line_hidden.npz": "29382063d0485ff0beaa3193bbb5e3e8548b982354c09f6e05cc6484e3a73220"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard2.yaml",
+        "run_name": "t1_test_draft_shard2",
+        "seconds": "1246.1",
+        "gpu_hours": "0.3461",
+        "usd_estimate": "0.675",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard3",
+      "modal_app_id": "ap-zcnKmR96DMfWhRVTFqm0YJ",
+      "config": "configs/t1_test_shard3.yaml",
+      "runtime": {
+        "app_id": "ap-zcnKmR96DMfWhRVTFqm0YJ",
+        "container_id": "ta-01M7R3N6WHYQAYT2HG1PPS7ZTR",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard3.yaml": "0252fd57b29a38ffa6c6c8526694c5271e608cba9ef0108533cf1cbc1f1e4eb0",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "0252fd57b29a38ffa6c6c8526694c5271e608cba9ef0108533cf1cbc1f1e4eb0",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard3",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "76f8485066b7f81c020e9d85350df2ecad19c92340770f8695399c2818d270d8",
+        "line_hidden.npz": "9815a43bfaa432a60abec8bd85caffa5bb9e1d48946bca21a1a5d4b2c3b08136"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard3.yaml",
+        "run_name": "t1_test_draft_shard3",
+        "seconds": "1229.2",
+        "gpu_hours": "0.3415",
+        "usd_estimate": "0.6658",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard4",
+      "modal_app_id": "ap-t5okTUY5GZNcXK0zDgW5Kg",
+      "config": "configs/t1_test_shard4.yaml",
+      "runtime": {
+        "app_id": "ap-t5okTUY5GZNcXK0zDgW5Kg",
+        "container_id": "ta-01M7R3HB8WR3Q8B5C9QTKK3EWR",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard4.yaml": "d25eea42eeed059a20ff8255a0ac00c1e3508e4fbff4b770aec93edd8d4fa34c",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "d25eea42eeed059a20ff8255a0ac00c1e3508e4fbff4b770aec93edd8d4fa34c",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard4",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "aaa3034c432b0c5fafe24750bc87e78bfba6e0f96ac1ec3a8e1118146979fbab",
+        "line_hidden.npz": "d1eb1831ee94dfb08762c7cfcb8f8f31cef4a91ebb25080af5048dd663121b42"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard4.yaml",
+        "run_name": "t1_test_draft_shard4",
+        "seconds": "687.8",
+        "gpu_hours": "0.191",
+        "usd_estimate": "0.3725",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard5",
+      "modal_app_id": "ap-g58f491Q6rMj3ymqREZUuk",
+      "config": "configs/t1_test_shard5.yaml",
+      "runtime": {
+        "app_id": "ap-g58f491Q6rMj3ymqREZUuk",
+        "container_id": "ta-01M7R3JSERS456F8NFKGGCKTAR",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard5.yaml": "132fcca8ebc6af6238d62f4b901f2b9d5f529937de20c0e794572d7dee05a674",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "132fcca8ebc6af6238d62f4b901f2b9d5f529937de20c0e794572d7dee05a674",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard5",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "819d954a6451faabc93b96a3fe74bbb528e0df16045bad3b19dbec52050338e0",
+        "line_hidden.npz": "c3b6db74d0c1bb306e2f8b8b0bf48008ab2dea14f0b01123cb79508aa72214c6"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard5.yaml",
+        "run_name": "t1_test_draft_shard5",
+        "seconds": "1151.9",
+        "gpu_hours": "0.32",
+        "usd_estimate": "0.6239",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard6",
+      "modal_app_id": "ap-KQSlOXJIjCdz7ihh9P23mD",
+      "config": "configs/t1_test_shard6.yaml",
+      "runtime": {
+        "app_id": "ap-KQSlOXJIjCdz7ihh9P23mD",
+        "container_id": "ta-01M7R3SADGNB6DPGGAGHT79Y8R",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard6.yaml": "e34013478b9d2aca529989a8d2143f9a5988ca9428607712cdad9e2f09f8c709",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "e34013478b9d2aca529989a8d2143f9a5988ca9428607712cdad9e2f09f8c709",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard6",
+      "rows": 165,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "eb43038fe715ec2ff9d424cca1471a70e2c3ee64e4647e06e6753902006ac6ee",
+        "line_hidden.npz": "e5ffc49a9682e1347bb1007a4f7ff70ef9a0cf364300a575ec8d3b04e7849f3c"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard6.yaml",
+        "run_name": "t1_test_draft_shard6",
+        "seconds": "970.4",
+        "gpu_hours": "0.2696",
+        "usd_estimate": "0.5256",
+        "notes": ""
+      }
+    },
+    {
+      "run_name": "t1_test_draft_shard7",
+      "modal_app_id": "ap-v3D6zpBCWdsl7xju85FPZi",
+      "config": "configs/t1_test_shard7.yaml",
+      "runtime": {
+        "app_id": "ap-v3D6zpBCWdsl7xju85FPZi",
+        "container_id": "ta-01M7R3HHCPR1KTD3XGG1JGPXWR",
+        "hf_home": "/vol/t1_assets",
+        "hf_hub_offline": "1",
+        "hf_datasets_offline": "1",
+        "cached_main_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+        "prepared_model": "microsoft/phi-2",
+        "hidden_size": 2560,
+        "model_config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+        "mounted_source_sha256": {
+          "/root/configs/t1_test_shard7.yaml": "c3c4fa29526a647b517b4116090d7880b2dcb9b8b7a80fc186988843b61d4312",
+          "/root/configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+          "/root/guide_src/guide/draft.py": "3d030ce4dbb7971bb60979d0500e1fe513cd212409ff2e4fcb40fc2cb87fd052",
+          "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8"
+        }
+      },
+      "config_sha256": "c3c4fa29526a647b517b4116090d7880b2dcb9b8b7a80fc186988843b61d4312",
+      "volume_source": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384_shard7",
+      "rows": 164,
+      "file_sha256": {
+        "draft_settings.json": "b862d4e23b816a86c12545ab829ab49c8471a921afc93310fac187d5bf23e3f8",
+        "drafts.jsonl": "0d759fbbee3eba3a56b05f9e609cecace5a2bf7c1b07b74c1fcd7db91bcb01a2",
+        "line_hidden.npz": "27cb8cc93b337cf1c3224192e531b5fab6628042c03ac01aa9c22e626c359b75"
+      },
+      "compute": {
+        "date": "2026-11-18",
+        "user": "VedanthR5",
+        "platform": "modal",
+        "gpu": "L40S",
+        "job": "draft",
+        "config": "configs/t1_test_shard7.yaml",
+        "run_name": "t1_test_draft_shard7",
+        "seconds": "1112.6",
+        "gpu_hours": "0.3091",
+        "usd_estimate": "0.6026",
+        "notes": ""
+      }
+    }
+  ],
+  "n": 1319,
+  "verification": {
+    "expected_unique_ids": 1319,
+    "token_features": [
+      "entropy_norm",
+      "logprob",
+      "top2_gap"
+    ],
+    "token_alignment": true,
+    "finite": true,
+    "line_hidden_size": 2560,
+    "line_hidden_dtype": "float16",
+    "score_fields_present": false
+  },
+  "canonical_cache": "cache/gsm8k_test_t1_frozen_v2_cap384",
+  "modal_destination": "guide-data:/cache/gsm8k_test_t1_frozen_v2_cap384",
+  "file_sha256": {
+    "draft_settings.json": "4e95a53ea225235e7ed961db61950d346258bbf5f5759e3828f00b2bb774899a",
+    "drafts.jsonl": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+    "line_hidden.npz": "983db8750e3f9cf3cb7c9acc57156c5235ecb068b79dcef24da98210a2d2c807"
+  },
+  "volume_roundtrip_sha256": {
+    "draft_settings.json": "4e95a53ea225235e7ed961db61950d346258bbf5f5759e3828f00b2bb774899a",
+    "drafts.jsonl": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+    "line_hidden.npz": "983db8750e3f9cf3cb7c9acc57156c5235ecb068b79dcef24da98210a2d2c807"
+  }
+}
