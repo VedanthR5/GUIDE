@@ -1,0 +1,31 @@
+{
+  "n": 100,
+  "drafts_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "ids_sha256": "4730146c89b7",
+  "per_problem_sha256": "05b350e58739b049890b0b7dd22ac32aa7a3aa4dfce854fc1a0196a033d188d2",
+  "v3_before_after_verified": 100,
+  "fixes": 19,
+  "breaks": 6,
+  "eq1_verified": true,
+  "bootstrap_intervals_verified": true,
+  "mask_counts_and_passes_verified": 100,
+  "agreed_with_standalone_mask_share": true,
+  "scoring_marker_hits_on_edits": {
+    "\nNow, let's move on to": [],
+    "<|begin_logical_puzzles|>": []
+  },
+  "bootstrap_ci95": {
+    "seconds": [
+      2.420151509463787,
+      2.6650347135663033
+    ],
+    "forward_passes": [
+      60.529250000000005,
+      63.94
+    ],
+    "masked_share": [
+      0.8440268186080563,
+      0.8968835972061187
+    ]
+  }
+}

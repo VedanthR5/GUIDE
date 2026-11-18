@@ -1,0 +1,16 @@
+{
+    "app": "ap-EjKFhBBtyXQpOY4G2cg3EX",
+    "container": "ta-01M7R3P3AT46ZGVRHD6QHW0HYR",
+    "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.46.3",
+    "gpu": "NVIDIA L40S",
+    "source_sha256": {
+        "/root/guide_src/guide/answers.py": "722cf7f85a9374478e72a45ca808ffaf77081a5de2e13aa7ed53f697237a24f8",
+        "/root/guide_src/guide/pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8",
+        "/root/guide_src/guide/refine.py": "630afd7b5d54bf94c53d1c23b4f426d202ef08c9a05c0c9bbd9c77039ec95df3",
+        "/root/guide_src/guide/mask.py": "b0b96b92fa7bf1fd0bed4876e2612c2edd94c4ddfc9bd2cfc158e244a7c5e6eb",
+        "/root/configs/decomp_specref_dev.yaml": "586e18fb820fa0122a4387d39ee89ca5a4d25132d34094f8cfb4e77bacea861e",
+        "/root/configs/budgets_dev.yaml": "5a6529afce4b92ad42712829642d47ed1da622c1ff6f0b0626a67803b43d5666"
+    }
+}

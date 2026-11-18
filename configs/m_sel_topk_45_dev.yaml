@@ -5,6 +5,6 @@ run_name: m_sel_topk_45_dev
 rq: RQ2
 final: true
 target_share: 0.45
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: topk, k: auto, specref_expand: false, choose_from: all}
 refine: {steps: 64}

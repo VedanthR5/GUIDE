@@ -201,7 +201,8 @@ def test_decomposition_table_rows(tmp_path):
 
 
 def test_mask_shares_table_reads_measurements(tmp_path):
-    (tmp_path / "mask_shares_dev.json").write_text(json.dumps({
+    (tmp_path / "mask_shares_dev_n100.json").write_text("{}")
+    (tmp_path / "mask_shares_dev_t1_frozen_v2_cap384.json").write_text(json.dumps({
         "n": 500, "drafts_sha256": "abc",
         "shares": {k: {"mean": v} for k, v in {"topk_alone": 0.6, "math_window": 0.7, "tail": 0.1,
                                                  "fixed_rules": 0.72, "specref": 0.9,
@@ -324,6 +325,8 @@ def test_budget_calibration_and_resolution(tmp_path):
     f.write_text(yaml.safe_dump({"selective/graded/0.30": {"tau_lo": 0.42}}))
     cfg = {"run_name": "x", "target_share": 0.3, "mask": {"name": "graded", "tau_lo": "auto", "w": 0.2}}
     assert budgets.resolve(cfg, f)["tau_lo"] == 0.42
+    with pytest.raises(ValueError, match="different dev cache tag"):
+        budgets.resolve({**cfg, "data": {"split": "dev", "cache_tag": "tagged"}}, f)
     with pytest.raises(KeyError):
         budgets.resolve({**cfg, "target_share": 0.45}, f)
 
@@ -437,7 +440,7 @@ def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
     monkeypatch.setattr(data, "load_gsm8k", lambda *a, **k: probs)
     seen = {}
 
-    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current"):
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current", score_drafts=True):
         seen["ids"], seen["append"] = [p["id"] for p in problems], append
         return out_dir
 
@@ -484,7 +487,7 @@ def test_draft_resume_redrafts_drafts_without_hidden_states(tmp_path, monkeypatc
                                                                "answer": "#### 1"} for i in ids])
     seen = {}
 
-    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current"):
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current", score_drafts=True):
         seen["ids"] = [p["id"] for p in problems]
         return out_dir
 

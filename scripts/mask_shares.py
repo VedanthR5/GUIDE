@@ -33,9 +33,12 @@ from guide.mask import share_breakdown  # noqa: E402
 def summarize(per_draft: list[dict[str, float]], lengths: list[int]) -> dict:
     out = {}
     for key in per_draft[0]:
-        v = np.array([d[key] for d in per_draft])
-        out[key] = {"mean": float(v.mean()), "median": float(np.median(v)),
-                    "p10": float(np.quantile(v, 0.1)), "p90": float(np.quantile(v, 0.9))}
+        observations = [d[key] for d in per_draft
+                        if key != "specref_share_of_free" or d["free_tokens"] > 0]
+        v = np.array(observations)
+        out[key] = ({"mean": float(v.mean()), "median": float(np.median(v)),
+                     "p10": float(np.quantile(v, 0.1)), "p90": float(np.quantile(v, 0.9))}
+                    if len(v) else {"mean": None, "median": None, "p10": None, "p90": None})
     lens = np.array(lengths)
     out["drafts_without_free_tokens"] = int(sum(d["free_tokens"] == 0 for d in per_draft))
     out["llada_tokens"] = {"mean": float(lens.mean()), "median": float(np.median(lens)),
@@ -80,6 +83,7 @@ def main() -> int:
     from guide.pipeline import ids_sha256
 
     result = {"dataset": args.dataset, "split": args.split, "n": len(per_draft), "limit": args.limit,
+              "cache_tag": args.cache_tag, "subset_seed": args.subset_seed,
               "ids_sha256": ids_sha256(ids),
               "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "drafts_sha256": hashlib.sha256(drafts.read_bytes()).hexdigest()[:12],
@@ -91,6 +95,9 @@ def main() -> int:
     for key, v in result["shares"].items():
         if not isinstance(v, dict):
             print(f"{key:24s} {v}")
+            continue
+        if v["mean"] is None:
+            print(f"{key:24s} undefined")
             continue
         print(f"{key:24s} mean {v['mean']:.3f}  median {v['median']:.3f}  p10 {v['p10']:.3f}  p90 {v['p90']:.3f}")
     print(f"Wrote {out.relative_to(ROOT)}")

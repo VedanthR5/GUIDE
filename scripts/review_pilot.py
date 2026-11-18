@@ -128,7 +128,7 @@ def write_disagreements(path, disagreements):
         with path.open(newline="") as stream:
             previous = {tuple(r[f] for f in FIELDS[:-1]): r["human_confirm"] for r in csv.DictReader(stream)}
     with path.open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         for r in disagreements:
             r["human_confirm"] = previous.get(tuple(str(r[f]) for f in FIELDS[:-1])) or r.get("human_confirm", "")

@@ -1,0 +1,31 @@
+{
+  "ids": [
+    "gsm8k-dev-405",
+    "gsm8k-dev-551",
+    "gsm8k-dev-669",
+    "gsm8k-dev-681",
+    "gsm8k-dev-1073",
+    "gsm8k-dev-2078",
+    "gsm8k-dev-2547",
+    "gsm8k-dev-2586",
+    "gsm8k-dev-2998",
+    "gsm8k-dev-3979",
+    "gsm8k-dev-4128",
+    "gsm8k-dev-4263",
+    "gsm8k-dev-4497",
+    "gsm8k-dev-5117",
+    "gsm8k-dev-5121",
+    "gsm8k-dev-5339",
+    "gsm8k-dev-5345",
+    "gsm8k-dev-5715",
+    "gsm8k-dev-5736",
+    "gsm8k-dev-5798",
+    "gsm8k-dev-6397",
+    "gsm8k-dev-6519",
+    "gsm8k-dev-6883",
+    "gsm8k-dev-6956",
+    "gsm8k-dev-6968",
+    "gsm8k-dev-7389"
+  ],
+  "criterion": "different numeric answer or ambiguous abstention status"
+}

@@ -6,6 +6,6 @@ run_name: m_nm_graded_75_dev
 rq: RQ2
 final: true
 target_share: 0.75
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: graded, tau_lo: auto, w: 0.2, specref_expand: true, choose_from: non_math}
 refine: {steps: 64, seeds: [0, 1, 2]}

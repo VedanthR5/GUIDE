@@ -2,6 +2,22 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-18 (T1 scorer and replication sequence, team-approved)
+
+Freeze `gsm8k-v3` for drafts and edits. Scoring trims the six frozen generation markers plus
+`\nNow, let's move on to` and `<|begin_logical_puzzles|>`. Generation still uses the six
+markers approved at T0b, the current Phi-2 prompt, the frozen revision, and the 384-token cap.
+Preserve the T1 cache and historical v2 scores. The scorer suppresses numbered reasoning
+headings and reads quantities in a concluding sentence without a fixed verb list.
+
+The team approved at most three correctness-label flips in a random blind check of 50
+fresh dev drafts and the same criterion for 50 shared-subset SpecRef edits. Compare readings
+before joining gold. The draft check passed with one flip. Its exact binomial interval and
+disagreement evidence are in the [blind review](../results/t1_dev_draft_v3/fresh_unseen_review/summary.json).
+Test generation can run independently with scoring deferred. Test scoring and the paired
+S = 64 and S = 8 refinements are subsequent work. The baseline keeps its existing final flag.
+Generate baseline report tables only after the edit check passes.
+
 ## 2026-11-18 (T0b draft stopping and scoring, approved by the team)
 
 Approved stop markers are `\nFollow-up`, `\nExercise`, `\nPh.D.-level Essay:`, `\nTopic:`, `\nComplete detailed textbook-level solutions`, and `\nQuestion:`. The T0b card records each marker's evidence from all 100 pilot drafts and a check against all 500 dev reference solutions. Preserve numbered `Question 1:` reasoning headings. Trim the delimiter before the teacher-forced feature pass. Stop settings are part of cache identity.

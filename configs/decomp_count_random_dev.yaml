@@ -4,6 +4,6 @@ stage: refine
 run_name: decomp_count_random_dev
 rq: RQ3
 final: true
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: fixed_count, count_from: fixed_rules, pick: random, specref_expand: false, math_chars: strict}
 refine: {steps: 64, seeds: [0, 1, 2]}

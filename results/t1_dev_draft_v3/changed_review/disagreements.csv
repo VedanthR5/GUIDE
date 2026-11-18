@@ -1,0 +1,133 @@
+id,kind,issue,question,text,extractor_answer,status,answer,evidence,validation_error,human_confirm
+gsm8k-dev-405,draft,answer_disagreement,"A river is to be used for a boat race. If each boat is 3 feet across and they must have at least 2 feet between them or the riverbank, how many boats can race in a river that is 42 feet across?","
+1. First, we need to find the total width of the boats and the space between them. Each boat is 3 feet wide and there must be 2 feet between them, so the total width is 3 + 2 = 5 feet.
+
+2. Next, we need to divide the total width of the river by the total width of the boats and the space between them. 42 feet divided by 5 feet is 8.4.
+
+3. Since we cannot have a fraction of a boat, we need to round down to the nearest whole number. This means that 8 boats can race in the river.
+
+4. However, we also need to consider the space between the boats and the riverbank. Since there must be 2 feet between the boats and the riverbank, we need to subtract 2 feet from the total width of the river. 42 feet - 2 feet = 40 feet.
+
+5. Now, we need to divide the remaining space by the total width of the boats and the space between them. 40 feet divided by 5 feet is 8.
+
+6. Again, we need to round down to the nearest whole number. This means that 8 boats can race in the river without any boats touching the riverbank.
+
+7. However, we also need to consider the space between the boats and the riverbank. Since there must be 2 feet between the boats and the riverbank, we need to subtract 2 feet from the total width of the river. 42 feet - 2 feet = 40 feet.
+
+8. Now, we need to divide the remaining space by the total width of the boats and the space between them. 40 feet divided by 5 feet is 8.
+
+9. Again, we need to round down to the nearest whole number. This means that 8 boats can race in the river without any boats touching the riverbank.
+
+10.",,answer,8,This means that 8 boats can race in the river without any boats touching the riverbank.,,"answer 8; explicitly concludes 8 boats. The trailing 10 is a numbered-step heading. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-681,draft,abstention_category_disagreement,"Fernanda purchased six audiobooks from Audible to listen to from her audible app. If each audiobook was 30 hours long and she listened to 2 hours of an audiobook each day, calculate the total time it took her to finish the six audiobooks?","
+Step 1: Calculate the total number of hours in the six audiobooks.
+6 audiobooks x 30 hours per audiobook = 180 hours
+
+Step 2: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+180 hours / 2 hours per day = 90 days
+
+Step 3: Calculate the total number of weeks it took Fernanda to finish the six audiobooks.
+90 days / 7 days per week = 12.86 weeks
+
+Step 4: Round up to the nearest whole number.
+12.86 weeks ≈ 13 weeks
+
+Step 5: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+13 weeks x 7 days per week = 91 days
+
+Step 6: Calculate the total number of hours it took Fernanda to finish the six audiobooks.
+91 days x 2 hours per day = 182 hours
+
+Step 7: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+182 hours / 2 hours per day = 91 days
+
+Step 8: Calculate the total number of weeks it took Fernanda to finish the six audiobooks.
+91 days / 7 days per week = 13 weeks
+
+Step 9: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+91 days / 2 hours per day = 45.5 days
+
+Step 10: Round up to the nearest whole number.
+45.5 days ≈ 46 days
+
+Step 11: Calculate the total number of hours it took Fernanda to finish the six audiobooks.
+46 days x 2 hours per day = 92 hours
+
+Step 12: Calculate the total number of days it took Fernanda to finish the six audiobooks.",,ambiguous,,"Step 7: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+182 hours / 2 hours per day = 91 days
+
+Step 8: Calculate the total number of weeks it took Fernanda to finish the six audiobooks.
+91 days / 7 days per week = 13 weeks
+
+Step 9: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+91 days / 2 hours per day = 45.5 days
+
+Step 10: Round up to the nearest whole number.
+45.5 days ≈ 46 days
+
+Step 11: Calculate the total number of hours it took Fernanda to finish the six audiobooks.
+46 days x 2 hours per day = 92 hours
+
+Step 12: Calculate the total number of days it took Fernanda to finish the six audiobooks.",,"incomplete; correct intermediate calculation appears, but the response continues into contradictory calculations and ends mid-step. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-3979,draft,answer_disagreement,"Mr. Alvarez spends $36 on diesel fuel each week. If the cost of diesel fuel is $3 per gallon, how many gallons of diesel fuel does Mr. Alvarez use in two weeks?","
+1. We know that Mr. Alvarez spends $36 on diesel fuel each week.
+2. We also know that the cost of diesel fuel is $3 per gallon.
+3. To find the number of gallons of diesel fuel used in two weeks, we need to divide the total amount spent on diesel fuel by the cost per gallon.
+4. So, we divide $36 by $3 to get 12 gallons of diesel fuel used in two weeks.
+",36,answer,12,"So, we divide $36 by $3 to get 12 gallons of diesel fuel used in two weeks.",,"answer 12; explicitly states 12 gallons used in two weeks, regardless of whether the calculation is correct. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-4128,draft,invalid_evidence,"Sonia and Joss are moving to their new house at the lake. They have too much stuff in their previous house and decide to make multiple trips to move it all to the new house. They spend 15 minutes filling the car with their stuff and spend 30 minutes driving from the previous house to the new house. Fortunately, they did not waste any time unloading their stuff into the new house. In total they make 6 trips to complete the move. How many hours did they spend moving?","
+1. Sonia and Joss spend 15 minutes filling the car with their stuff.
+2. They spend 30 minutes driving from the previous house to the new house.
+3. They do not waste any time unloading their stuff into the new house.
+4. In total, they make 6 trips to complete the move.
+5. This means they spend 15 minutes + 30 minutes + 15 minutes + 30 minutes + 15 minutes + 30 minutes = 135 minutes moving.
+6. To convert minutes to hours, we divide 135 minutes by 60.
+7. 135 minutes = 2 hours and 15 minutes.
+8. Therefore, Sonia and Joss spent 2 hours and 15 minutes moving.
+",2,answer,2.25,"Therefore, Sonia and Joss spent 2 hours and 15 minutes moving.",quoted passage does not contain the claimed value,"answer 2 hours and 15 minutes; the response states this duration, equivalent to 2.25 hours, but never literally writes 2.25. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-5339,draft,answer_disagreement,"A woman needs to buy 16 oz of butter for a dessert recipe.  She can either buy a single 16 oz package of the store-brand butter for $7, or she can buy an 8oz package of store butter for $4 and use a coupon to get an additional two 4 oz packages that normally sell for $2.0 each at a 50% discount (which is applied to each 4oz package separately).  What is the lowest price she can pay for the 16 oz of butter she needs?","
+<|question_end|>Answer: 1. Calculate the cost of the store-brand butter: $7.
+2. Calculate the cost of the coupon: 2 * $2.0 * 50% = $2.00.
+3. Calculate the cost of the 8oz package of store butter: $4.00.
+4. Calculate the cost of the coupon for the 4oz packages: 2 * $2.0 * 50% = $2.00.
+5. Calculate the total cost of the 8oz package of store butter with the coupon: $4.00 + $2.00 = $6.00.
+6. Calculate the cost of the additional 4oz packages with the coupon: 2 * $2.0 * 50% = $2.00.
+7. Calculate the total cost of the additional 4oz packages: $2.00.
+8. Calculate the total cost of the 16oz of butter: $7.00 + $6.00 + $2.00 = $15.00.
+9. Compare the total cost of the store-brand butter ($7.00) to the total cost of the coupon-discounted butter ($15.00).
+10. The lowest price she can pay for the 16 oz of butter she needs is $7.00.
+",16,answer,7.00,The lowest price she can pay for the 16 oz of butter she needs is $7.00.,,"answer 7; explicitly concludes that the lowest butter price is $7.00. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-5715,draft,answer_disagreement,"Three days' temperatures were recorded for Bucyrus, Ohio. The temperatures were -14 degrees Fahrenheit, -8 degrees Fahrenheit, and +1 degree Fahrenheit. What was the average number of degrees (Fahrenheit) in Bucyrus, Ohio on the 3 days recorded?","
+To determine what is irrelevant to the average number of degrees in Bucyrus, Ohio on the 3 days recorded, we need to consider the following lists: (1) the temperatures recorded on the 3 days, (2) the location of Bucyrus, Ohio, (3) the time period of the 3 days, (4) the weather conditions on the 3 days, (5) the population of Bucyrus, Ohio, (6) the average temperature in other cities in Ohio, (7) the average temperature in other states in the US, (8) the average temperature in other countries in the world, (9) the average temperature in the future, (10) the average temperature in the past.
+
+1. The temperatures recorded on the 3 days are relevant because they are the data we are trying to find the average of.
+2. The location of Bucyrus, Ohio is irrelevant because the average temperature is not affected by the location.
+3. The time period of the 3 days is irrelevant because the average temperature is not affected by the time period.
+4. The weather conditions on the 3 days are irrelevant because the average temperature is not affected by the weather conditions.
+5. The population of Bucyrus, Ohio is irrelevant because the average temperature is not affected by the population.
+6. The average temperature in other cities in Ohio is irrelevant because we are only looking at the average temperature in Bucyrus, Ohio.
+7. The average temperature in other states in the US is irrelevant because we are only looking at the average temperature in Bucyrus, Ohio.
+8. The average temperature in other countries in the world is irrelevant because we are only looking at the average temperature in Bucyrus, Ohio.
+9. The average temperature in the future is irrelevant because we are only looking at the average temperature in Bucyrus,",3,none,,"The temperatures recorded on the 3 days are relevant because they are the data we are trying to find the average of.
+2. The location of Bucyrus, Ohio is irrelevant because the average temperature is not affected by the location.",,"none; never provides the requested average temperature. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-5736,draft,answer_disagreement,Ashton had two boxes of pencils with fourteen pencils in each box. He gave six pencils to his brother. How many pencils did Ashton have left?,"
+Step 1: Start with the number of pencils in each box, which is fourteen.
+Step 2: Subtract the number of pencils Ashton gave to his brother, which is six.
+Step 3: The result is the number of pencils Ashton had left.
+
+Ashton had eight pencils left.
+",,answer,8,Ashton had eight pencils left.,,"answer 8; explicitly says Ashton had eight pencils left, written as a word. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-6968,draft,answer_disagreement,A class has 32 students and they all need to present their projects. Every period is 40 minutes long. How many periods will it take for every student to present their project if they have 5 minutes to do so?,"
+1. First, we need to find out how many students can present their project in one period. Since each period is 40 minutes long and each student has 5 minutes to present, we can divide 40 by 5 to get 8 students.
+
+2. Next, we need to find out how many periods it will take for all 32 students to present their projects. Since each period can only accommodate 8 students, we can divide 32 by 8 to get 4 periods.
+
+3. However, we also need to consider that some students may need more time to present their projects. Let's say that 2 students need an extra 5 minutes to present their projects. This means that in the first period, only 7 students can present their projects (8 - 1). In the second period, all 8 students can present their projects. In the third period, all 8 students can present their projects again. And in the fourth period, all 8 students can present their projects for the last time.
+
+4. Therefore, it will take 4 periods for all 32 students to present their projects, with 2 periods being extended to accommodate the 2 students who needed extra time.
+
+5. However, we also need to consider that some students may not be able to present their projects in the first period. Let's say that 2 students are absent in the first period. This means that in the second period, all 8 students can present their projects. In the third period, all 8 students can present their projects again. And in the fourth period, all 8 students can present their projects for the last time.
+
+6. Therefore, it will take 4 periods for all 32 students to present their projects, with 2 periods being extended to accommodate the 2 students who were absent in the first period.
+
+7. However, we also need to consider that some students may not be able to present their projects in the first",2,answer,4,"Therefore, it will take 4 periods for all 32 students to present their projects, with 2 periods being extended to accommodate the 2 students who were absent in the first period.",,"answer 4; repeatedly concludes four periods before an unfinished additional consideration. (Vedanth Ramanathan, 2026-11-18)"

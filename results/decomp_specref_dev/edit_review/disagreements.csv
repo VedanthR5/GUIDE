@@ -1,0 +1,58 @@
+id,kind,issue,question,text,extractor_answer,status,answer,evidence,validation_error,human_confirm
+gsm8k-dev-1969,edit,answer_disagreement,"Stacy has 32 berries. Steve takes 4 of Stacy's berries, and still has 7 less berries than Stacy started with. How many berries did Steve start with?","Let's denote the number of berries that Steve started with as x. After Steve takes 4 of Stacy's berries, Steve now has x + 4 berries. According to the problem, Steve still has 7 less berries than Stacy started with, which means Steve has 32 - 7 berries.
+
+So, we can set up an equation based on the given information:
+x + 4 = x - 7
+
+To solve this equation, we can subtract x from both sides:
+4 = -7
+
+This equation is clearly not possible, as 4 is not equal to -7.
+
+Therefore, there is no solution to this problem.",-7,none,,"Therefore, there is no solution to this problem.",,"none; explicitly concludes that there is no solution and gives no numeric final answer. The parser extracts -7 from an equation. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-2680,edit,answer_disagreement,James decides to try and collect rare artifacts in the field.  He spends 6 months researching before going on a 2-year-long expedition for his first find.  The second artifact takes 3 times as long for the research and discovery.  How long did it take him to find both?,"<|blank_1|>
+
+
+
+Solution 1:
+1) The first term of the sequence is 6.
+2) The common difference is 2.
+3) The nth term of the sequence is given by the formula: an = a1 + (n-1)d.
+4) For the third artifact (n=3), the third term is: a3 = 6 + (3-1)*2 = 6 + 4 = 10.
+
+Step 2:
+1) The first term of the sequence is 6.
+2) The common difference is 2.
+3) The nth term of the sequence is given by the formula",2,incomplete,,"Solution 1:
+1) The first term of the sequence is 6.
+2) The common difference is 2.
+3) The nth term of the sequence is given by the formula: an = a1 + (n-1)d.
+4) For the third artifact (n=3), the third term is: a3 = 6 + (3-1)*2 = 6 + 4 = 10.
+
+Step 2:
+1) The first term of the sequence is 6.
+2) The common difference is 2.
+3) The nth term of the sequence is given by the formula",,"incomplete; switches to an unrelated sequence problem and ends before providing the requested duration. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-4573,edit,answer_disagreement,"The ratio of boys to girls in a classroom is 3:5. If there are 4 more girls than boys, how many students are in the classroom?","Step 1: Let's assume that the number of boys in the classroom is 3x.
+Step 2: Since the ratio of boys to girls is 3:5, the number of girls would be 5x.
+Step 3: We know that there are 4 more girls than boys, so 5x = 3x + 4.
+Step 4: Subtracting 3x from both sides, we get 2x = 4.
+Step 5: Dividing both sides by 2, we get x = 2.
+Step 6: Now, we can find the number of boys: 3x = 3(2) = 6.",6,incomplete,,"Step 6: Now, we can find the number of boys: 3x = 3(2) = 6.",,"incomplete; calculates six boys but never combines the boys and girls into the requested total student count. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-5507,edit,answer_disagreement,John's weight bench can support 1000 pounds.  He wants to make sure to stay 20% under that weight for safety.  If he weighs 250 pounds how much weight can he put on the bar?,"<|image_1|>
+1000(1000) (click on the line below to form a straight line)
+(250) (click on the line below to form a horizontal line)
+x (Click on the line below to form a horizontal line)
+(800) (Click on the line below to form a horizontal line)
+(200) (Click on the line below to form a horizontal line)
+x (Click on the line below to form a horizontal line)
+(50) (Click on the line below to form a horizontal line)
+(150) (Click on the line below to form a horizontal line)",150,none,,"<|image_1|>
+1000(1000) (click on the line below to form a straight line)
+(250) (click on the line below to form a horizontal line)
+x (Click on the line below to form a horizontal line)
+(800) (Click on the line below to form a horizontal line)
+(200) (Click on the line below to form a horizontal line)
+x (Click on the line below to form a horizontal line)
+(50) (Click on the line below to form a horizontal line)
+(150) (Click on the line below to form a horizontal line)",,"none; contains malformed image-style instructions and numbers without a supported answer to the weight-bench question. (Vedanth Ramanathan, 2026-11-18)"

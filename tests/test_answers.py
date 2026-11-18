@@ -55,7 +55,7 @@ def test_numbered_and_plural_followups_from_smoke_drafts():
         "normally drinks, how many ounces of coffee will she drink in a week?"
     )
     assert extract_with_method(ants) == (3, "last_number")
-    assert extract_with_method(coffee) == (5, "last_number")
+    assert extract_with_method(coffee) == (5, "conclusion")
 
 
 def test_damaged_or_unfinished_smoke_answers_abstain():
@@ -131,3 +131,25 @@ def test_conclusion_does_not_read_equation_or_step_number_as_answer():
     assert extract_with_method('5. To reach 40 pounds, Jack needs to hold 10 4-pound rocks.') == (10, 'conclusion')
     assert extract_with_method('Therefore, the cost is $10 + $15 = $25.') == (25, 'last_number')
     assert extract_with_method('The total cost is') == (None, 'none')
+
+
+def test_t1_v3_frozen_draft_regressions():
+    import json
+    from pathlib import Path
+
+    fixtures = json.loads((Path(__file__).parent / "fixtures/t1_v3_parser_texts.json").read_text())
+    for row in fixtures:
+        assert extract_answer(row["text"]) == row["answer"], row["id"]
+
+
+def test_t1_v3_scoring_only_markers_leave_generation_trimming_intact():
+    for marker in ("\nNow, let's move on to", "<|begin_logical_puzzles|>"):
+        text = "Answer: 5." + marker + "\nAnswer: 9."
+        assert trim_at_stop(text) == (text, None)
+        assert extract_answer(text) == 5
+
+
+def test_t1_v3_numbered_headings_do_not_count_as_answers():
+    assert extract_answer("Answer: 1. Compute the price.\n2. Report the result.") is None
+    assert extract_answer("Step 1: Calculate the amount from 20 tickets.") is None
+    assert extract_answer("Step 1: The price is 5 dollars.") == 5

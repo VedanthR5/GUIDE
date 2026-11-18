@@ -4,6 +4,6 @@ stage: refine
 run_name: decomp_specref_punct_dev
 rq: RQ3
 final: true
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: topk, k: 0.6, specref_expand: true, math_chars: with_punct}
 refine: {steps: 64}

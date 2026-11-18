@@ -1,0 +1,96 @@
+{
+  "config": {
+    "stage": "draft",
+    "run_name": "t1_dev_draft_v3",
+    "tune_on": "dev",
+    "rq": "RQ1",
+    "score": "entropy",
+    "target_share": null,
+    "final": false,
+    "data": {
+      "dataset": "gsm8k",
+      "split": "dev",
+      "limit": null,
+      "subset_seed": 0,
+      "cache_tag": "t1_frozen_v2_cap384"
+    },
+    "draft": {
+      "prompt": "current",
+      "quant_4bit": true,
+      "max_new_tokens": 384
+    },
+    "mask": {
+      "name": "topk",
+      "k": 0.6,
+      "specref_expand": true,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150
+    },
+    "refine": {
+      "steps": 64,
+      "seeds": [
+        0
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "cache",
+      "results": "results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    },
+    "_config_path": "/Users/vedanthramanthan/Documents/deVR/GUIDE-t0b/configs/t1_dev_draft.yaml"
+  },
+  "stage": "draft",
+  "date": "2026-11-18T19:57:07+00:00",
+  "generation_date": "2026-11-18T07:31:32+00:00",
+  "git_sha": "8033ecb",
+  "generation_git_sha": "5579a172a91ee4dc458d39e028b6ffc784eac692",
+  "n": 500,
+  "seeds": 0,
+  "scorer_version": "gsm8k-v3",
+  "scorer_source_sha256": "722cf7f85a9374478e72a45ca808ffaf77081a5de2e13aa7ed53f697237a24f8",
+  "ids_sha256": "d7178a2b29f2",
+  "drafts": "cache/gsm8k_dev_t1_frozen_v2_cap384/drafts.jsonl",
+  "drafts_sha256": "db8d1aff2e65",
+  "source_cache_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "source_metrics_sha256": "eda89585f20394eeefbb8bc1a5d0c99cd6aff48dc05d2c33ac82d284b0f2e48a",
+  "source_manifest_sha256": "fff4e4c6efe06fcaea8e9c1d79f8f83502992d43405adccebaefb493ee2d6eaa",
+  "reference_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "edit_source_sha256": {
+    "smoke_specref_s8": "88f2db4166d3535412eb4477685026d9b613603993757c6bd4c7d382acf93708",
+    "smoke_specref_s64": "d8793b89c4c45a05525cc176e6819c9b9393c73e7898313ed777f8fe0ceb6df2",
+    "t0b_current_refine_s64": "dd95d4020209f7fd160680d0ee5fc0ff0d7347820ff5def8ae2c8f68f1962d24",
+    "t0b_boxed_refine_s64": "f577ce92d62612111c2bf48219ba4b4c3e6962141261a63ea2c10df1eec6c47f"
+  },
+  "edit_count_by_source": {
+    "smoke_specref_s8": 8,
+    "smoke_specref_s64": 1,
+    "t0b_current_refine_s64": 50,
+    "t0b_boxed_refine_s64": 50
+  },
+  "generation_markers": [
+    "\nFollow-up",
+    "\nExercise",
+    "\nPh.D.-level Essay:",
+    "\nTopic:",
+    "\nComplete detailed textbook-level solutions",
+    "\nQuestion:"
+  ],
+  "scoring_markers": [
+    "\nFollow-up",
+    "\nExercise",
+    "\nPh.D.-level Essay:",
+    "\nTopic:",
+    "\nComplete detailed textbook-level solutions",
+    "\nQuestion:",
+    "\nNow, let's move on to",
+    "<|begin_logical_puzzles|>"
+  ]
+}

@@ -5,6 +5,6 @@ run_name: m_nm_thresh_50_dev
 rq: RQ3
 final: true
 target_share: 0.50
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: thresh, tau: auto, specref_expand: true, choose_from: non_math}
 refine: {steps: 64}

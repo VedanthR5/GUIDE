@@ -1,5 +1,9 @@
-# RQ1 baseline: Phi-2 drafts on GSM8K test (gives A0). Cached for every later stage.
+# Frozen T1 generation. Scoring is a separate step after dev validation.
 stage: draft
-run_name: draft_gsm8k_test
-data: {split: test}
+run_name: t1_test_draft
 rq: RQ1
+final: false
+score_drafts: false
+data: {split: test, cache_tag: t1_frozen_v2_cap384}
+draft: {prompt: current, max_new_tokens: 384}
+assets: {model: microsoft/phi-2, revision: 810d367871c1d460086d9f82db8696f2e0a0fcd0}
