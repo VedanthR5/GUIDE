@@ -6,7 +6,7 @@ from guide.draft import _token_spans, kept_generation, validate_alignment
 
 class Tokenizer:
     eos_token_id = 0
-    pieces = {1: "3 hours.", 2: "\nFollow-up Question", 3: "after the marker", 4: " hours.\nQuestion:", 5: "3", 6: " hours."}
+    pieces = {1: "3 hours.", 2: "\nFollow-up Question", 3: "after the marker", 4: " hours.\nQuestion:", 5: "3", 6: " hours.", 7: "Question:"}
 
     def decode(self, ids, **kwargs):
         return "".join(self.pieces[i] for i in ids)
@@ -20,6 +20,7 @@ def test_only_kept_tokens_are_teacher_forced():
     assert kept_generation(tok, [1, 2, 3], 9) == ([1], "3 hours.", [(0, 8)], "stop_string")
     assert kept_generation(tok, [5, 4], 2) == ([5, 6], "3 hours.", [(0, 1), (1, 8)], "stop_string")
     assert kept_generation(tok, [2], 1) == ([], "", [], "stop_string")
+    assert kept_generation(tok, [7], 256, "prompt\n") == ([], "", [], "stop_string")
     assert kept_generation(tok, [0], 1) == ([], "", [], "eos")
     assert kept_generation(tok, [1], 1)[-1] == "max_tokens"
 

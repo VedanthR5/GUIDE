@@ -64,11 +64,15 @@ def _decode(tok, ids):
     return tok.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
 
 
-def kept_generation(tok, ids, max_new_tokens):
+def kept_generation(tok, ids, max_new_tokens, prompt=""):
     eos = tok.eos_token_id in ids
     generated = ids[:ids.index(tok.eos_token_id)] if eos else ids
     text, spans = _token_spans(tok, generated)
     kept, marker = trim_at_stop(text)
+    # Transformers sees the prompt as well. A heading at generated character
+    # zero can complete a stop whose newline was the last prompt character.
+    if prompt.endswith("\n") and any(("\n" + text).startswith(s) for s in STOP_STRINGS):
+        return [], "", [], "stop_string"
     if marker is not None:
         size = sum(end <= len(kept) for _, end in spans)
         generated = generated[:size]
@@ -110,7 +114,7 @@ def draft_and_features(model, tok, question: str, max_new_tokens: int = 256, pro
     with torch.no_grad():
         gen = model.generate(p_ids, max_new_tokens=max_new_tokens, do_sample=False,
                              pad_token_id=tok.eos_token_id, stop_strings=list(STOP_STRINGS), tokenizer=tok)
-    d_ids, text, spans, stop_reason = kept_generation(tok, gen[0, p_ids.shape[1]:].tolist(), max_new_tokens)
+    d_ids, text, spans, stop_reason = kept_generation(tok, gen[0, p_ids.shape[1]:].tolist(), max_new_tokens, prompt)
 
     full = torch.tensor([p_ids[0].tolist() + d_ids], device=model.device)
     with torch.no_grad():
