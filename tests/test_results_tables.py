@@ -436,13 +436,14 @@ def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
     monkeypatch.setattr(data, "load_gsm8k", lambda *a, **k: probs)
     seen = {}
 
-    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False):
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current"):
         seen["ids"], seen["append"] = [p["id"] for p in problems], append
         return out_dir
 
     monkeypatch.setattr(draft, "run", fake_run)
     d = pipeline.cache_dir(cfg)
     d.mkdir(parents=True)
+    (d / "draft_settings.json").write_text(json.dumps(pipeline._draft_settings(cfg)))
     (d / "drafts.jsonl").write_text(json.dumps({"id": ids[0]}) + "\n" + json.dumps({"id": ids[1]}) + "\n" + '{"id": "cut')
     draft.save_hidden(d / "line_hidden.npz", {i: np.zeros((1, 4), np.float16) for i in ids[:2]})
     pipeline.run_draft(cfg)
@@ -482,13 +483,14 @@ def test_draft_resume_redrafts_drafts_without_hidden_states(tmp_path, monkeypatc
                                                                "answer": "#### 1"} for i in ids])
     seen = {}
 
-    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False):
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current"):
         seen["ids"] = [p["id"] for p in problems]
         return out_dir
 
     monkeypatch.setattr(draft, "run", fake_run)
     d = pipeline.cache_dir(cfg)
     d.mkdir(parents=True)
+    (d / "draft_settings.json").write_text(json.dumps(pipeline._draft_settings(cfg)))
     (d / "drafts.jsonl").write_text("".join(json.dumps({"id": i}) + "\n" for i in ids[:23]))
     draft.save_hidden(d / "line_hidden.npz", {i: np.zeros((1, 4), np.float16) for i in ids[:20]})
     pipeline.run_draft(cfg)
@@ -517,7 +519,7 @@ def test_smoke_metrics_with_empty_group_are_valid_json(tmp_path, monkeypatch, co
     drafts = pipeline.cache_dir(cfg) / "drafts.jsonl"
     rows = [json.loads(line) for line in drafts.read_text().splitlines()]
     for row in rows:
-        row["draft_correct"] = correct
+        row["gold"] = row["draft"].split()[-1] if correct else "-10"
     drafts.write_text("".join(json.dumps(row) + "\n" for row in rows))
     raw = (pipeline.run_refine(cfg) / "metrics.json").read_text()
     assert "NaN" not in raw
