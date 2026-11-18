@@ -14,7 +14,7 @@ data:
 draft:
   prompt: current
   quant_4bit: true
-  max_new_tokens: 256
+  max_new_tokens: 384
 mask:
   name: topk             # topk | thresh | graded | soft | random | none | fixed_count
   k: 0.6
