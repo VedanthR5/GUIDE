@@ -9,16 +9,18 @@ For runs with `--wandb` or `wandb: {enabled: true}`, also create (once):
 The cache (drafts, features) and results live on the Modal volume "guide-data";
 download results with:  modal volume get guide-data results/<run_name> results/
 A monthly budget check runs before every launch (GUIDE_MONTHLY_BUDGET_USD).
+GPU: L40S by default. Pick another for one launch with  GUIDE_MODAL_GPU=H100 modal run modal_app.py ...
 """
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 
 import modal
 
 ROOT = Path(__file__).parent
-GPU = "A10G"  # change per config if needed; prices in configs/compute_prices.yaml
+GPU = (os.environ.get("GUIDE_MODAL_GPU") or "L40S").upper()
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -53,6 +55,8 @@ def main(config: str, wandb: bool = False):
     from guide.config import load_config
     from guide.pipeline import git_sha
 
+    if compute_log.price_per_hour("modal", GPU) <= 0:
+        raise ValueError(f"No Modal rate for {GPU!r} in configs/compute_prices.yaml. Add a verified rate before launch.")
     compute_log.check_budget("modal")
     cfg = load_config(config)
     if wandb:

@@ -23,7 +23,7 @@ modal secret create huggingface HF_TOKEN=<your token>
 modal run modal_app.py --config configs/smoke_draft.yaml
 ```
 
-Add `--wandb` to either command to log the run to Weights & Biases (below). Use any GPU that fits LLaDA-8B (its bf16 weights are about 16 GB). Write `--gpu` with the name Modal uses (`L4`, `A10G`, `A100-40GB`, ...) so the compute table can price it.
+Add `--wandb` to either command to log the run to Weights & Biases (below). Use any GPU that fits LLaDA-8B (its bf16 weights are about 16 GB). Write `--gpu` with the name Modal uses (`L4`, `L40S`, `A100-40GB`, ...) so the compute table can price it. Modal runs use an L40S by default. For a single launch, pick another GPU with `GUIDE_MODAL_GPU=H100 modal run modal_app.py --config ...`.
 
 **Running on Colab.** Open [`notebooks/colab_guide.ipynb`](notebooks/colab_guide.ipynb) in Colab: [open from GitHub](https://colab.research.google.com/github/VedanthR5/GUIDE/blob/main/notebooks/colab_guide.ipynb). The repo is private, so the first time, Colab asks to connect your GitHub account. You can also use File → Open notebook → GitHub with "Include private repos" ticked.
 
