@@ -117,6 +117,10 @@ def label(draft, edit, gold):
     return "fix" if edit == gold else "retained_wrong"
 
 
+def changes_fix_or_break(first, second):
+    return first != second and bool({first, second} & {"fix", "break"})
+
+
 def write_disagreements(path, disagreements):
     # Match the full case so stale sign-offs cannot transfer to a changed judgment.
     previous = {}
@@ -157,7 +161,7 @@ def compare(drafts, blind, run, model):
 
     # Join references only after every blind reading has been compared.
     disagreements = []
-    comparable = flips = 0
+    comparable = flips = individual_flips = 0
     for (pid,), draft in drafts.items():
         gold = normalize_number(draft["gold"])
         if gold is None:
@@ -167,10 +171,12 @@ def compare(drafts, blind, run, model):
         if not any(errors[k] for k in keys):
             comparable += 1
             reviewer_pair = label(*(answers[k] for k in keys), gold)
-            changed = parser_pair != reviewer_pair and bool({parser_pair, reviewer_pair} & {"fix", "break"})
-            flips += changed
+            flips += changes_fix_or_break(parser_pair, reviewer_pair)
         for k in keys:
             if k in issues:
+                if not errors[k]:
+                    alternate = label(*(answers[j] if j == k else predictions[j] for j in keys), gold)
+                    individual_flips += changes_fix_or_break(parser_pair, alternate)
                 r = reviews[k]
                 disagreements.append(dict(id=pid, kind=k[1], issue=issues[k], question=draft["question"],
                                           text=inputs[k]["text"], extractor_answer=predictions[k] if predictions[k] is not None else "",
@@ -185,10 +191,12 @@ def compare(drafts, blind, run, model):
                    answer_agreements=valid - disputed, answer_disagreements=disputed,
                    agreement_rate=(valid - disputed) / valid if valid else None,
                    total_pairs=len(drafts), comparable_pairs=comparable, excluded_pairs=len(drafts) - comparable,
+                   individual_disagreements_changing_fix_or_break=individual_flips,
                    fix_or_break_flips=flips, fix_or_break_flip_rate=flips / comparable if comparable else None,
                    interpretation="Agreement uses valid outputs. Non-answer statuses abstain and score incorrect. "
                                   "A flip changes whether a valid pair is a fix or a break under the reviewer's "
-                                  "unadjudicated reading. Invalid evidence excludes the pair from this rate.")
+                                  "unadjudicated reading. Invalid evidence excludes the pair from this rate. "
+                                  "The individual count substitutes one valid disputed text at a time.")
     (run / "review_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 

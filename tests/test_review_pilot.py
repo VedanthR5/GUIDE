@@ -44,6 +44,7 @@ def test_blind_comparison_with_invalid_evidence_and_confirmation(tmp_path):
     assert summary["reviewer_model"] == "test-model"
     assert (summary["valid_outputs"], summary["invalid_outputs"], summary["total_outputs"]) == (3, 1, 4)
     assert summary["comparable_pairs"] == summary["fix_or_break_flips"] == 1
+    assert summary["individual_disagreements_changing_fix_or_break"] == 1
     path = tmp_path / "review_disagreements.csv"
     with path.open() as stream:
         rows = list(csv.DictReader(stream))
