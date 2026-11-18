@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gsm8k-dev-167",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": true,
+    "stated_answer": "26400",
+    "evidence": "Therefore, the total amount of money required to film Janet's entire newest film is $26400.",
+    "reason": "Final sentence states the film total."
+  },
+  {
+    "id": "gsm8k-dev-883",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": false,
+    "stated_answer": null,
+    "evidence": "<|endofgeneration|>",
+    "reason": "Concludes there is no solution after contradicting its arithmetic."
+  },
+  {
+    "id": "gsm8k-dev-1324",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": true,
+    "stated_answer": "120",
+    "evidence": "14. Therefore, the cost of lunch for all three friends is $45 + $45 + $30 = $120.",
+    "reason": "Final equation gives the requested lunch total."
+  },
+  {
+    "id": "gsm8k-dev-3835",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": false,
+    "stated_answer": null,
+    "evidence": "Step 11: Each adult mouse will eat 2 of their",
+    "reason": "Repeated mouse generations stop in the middle of a step."
+  },
+  {
+    "id": "gsm8k-dev-4207",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": true,
+    "stated_answer": "26",
+    "evidence": "6. Therefore, there is $26 left in Mitzel's allowance.",
+    "reason": "Allowance remainder is complete before the essay marker."
+  },
+  {
+    "id": "gsm8k-dev-4573",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": false,
+    "stated_answer": null,
+    "evidence": "Step 6: Now, we can find the number of boys by substituting x = 2 into 3x.",
+    "reason": "Still setting up the number of boys, followed by whitespace to the cap."
+  },
+  {
+    "id": "gsm8k-dev-5121",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": false,
+    "stated_answer": null,
+    "evidence": "Step 4: To find out how many rhinestones she still needs, we subtract the number of rhinestones she bought and found from the total number of rhinestones she needs.",
+    "reason": "Stops before the remaining-rhinestones subtraction, followed by whitespace to the cap."
+  },
+  {
+    "id": "gsm8k-dev-5613",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": true,
+    "stated_answer": "4000",
+    "evidence": "3. Therefore, the memory card can hold 4,000 pictures of 6 megabytes each.",
+    "reason": "Picture count is complete before the follow-up marker."
+  },
+  {
+    "id": "gsm8k-dev-6175",
+    "reviewer": "Codex author reading, no gold used",
+    "ends_with_numeric_answer": true,
+    "stated_answer": "14",
+    "evidence": "Therefore, the average number of goals scored by Layla and Kristin is 14 goals.",
+    "reason": "Final sentence states the average."
+  }
+]

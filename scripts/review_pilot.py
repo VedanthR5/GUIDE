@@ -131,7 +131,7 @@ def write_disagreements(path, disagreements):
         writer = csv.DictWriter(stream, fieldnames=FIELDS)
         writer.writeheader()
         for r in disagreements:
-            r["human_confirm"] = previous.get(tuple(str(r[f]) for f in FIELDS[:-1]), "")
+            r["human_confirm"] = previous.get(tuple(str(r[f]) for f in FIELDS[:-1])) or r.get("human_confirm", "")
             writer.writerow(r)
 
 

@@ -104,4 +104,4 @@ The current prompt is the better development candidate (18% of drafts at token c
 2. Correct the parser or explicitly document a strict no-answer policy. Independently evaluate the original reference-compatible parser; keep both metrics labeled distinctly.
 3. Rescore preserved drafts and all per-seed edits with a versioned scorer; don't overwrite the original raw outputs. Recompute A0/A/F/B, including differences from the saved pilot metrics.
 4. Run a fresh development audit with two independently configured reviewers, blind to both gold and parser predictions; a *person* may inspect a small stratified subset if claiming human verification in the rubric.
-5. Do not use the test split to tune these rules. Leave pilot configs `final: false`. The present case review is AI use and belongs in `docs/ai_use_log.md` if reused.
+5. Do not use the test split to tune these rules. Leave pilot configs `final: false`. ChatGPT helped draft this human review, and that assistance belongs in `docs/ai_use_log.md`.

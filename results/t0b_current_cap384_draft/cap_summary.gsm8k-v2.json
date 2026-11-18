@@ -1,0 +1,39 @@
+{
+  "scorer_version": "gsm8k-v2",
+  "split": "dev",
+  "final": false,
+  "source_cache_sha256": "5e98b6117b5ce43cf6607c13f6f43e2e7b8374b2b94a16341f4762b88c1f2102",
+  "source_settings": {
+    "version": 1,
+    "model": "microsoft/phi-2",
+    "prompt": "current",
+    "template": "Question: {question}\nAnswer: Let's think step by step.\n",
+    "stops": [
+      "\nFollow-up",
+      "\nExercise",
+      "\nPh.D.-level Essay:",
+      "\nTopic:",
+      "\nComplete detailed textbook-level solutions",
+      "\nQuestion:"
+    ],
+    "max_new_tokens": 384,
+    "quant_4bit": true
+  },
+  "original_pilot_sequence_positions": 11778,
+  "widened_256_sequence_positions": 11562,
+  "replacement_384_sequence_positions": 11971,
+  "added_sequence_positions": 409,
+  "whole_pilot_sequence_ratio": 1.0353745026811971,
+  "widened_256_token_passes": 727912,
+  "replacement_384_token_passes": 754088,
+  "original_pilot_token_passes": 741736,
+  "token_pass_ratio": 1.0359603908164723,
+  "attention_work_ratio": 1.1143165762071574,
+  "attention_only_extra_seconds_proxy": 12.851458444451739,
+  "whole_pilot_linear_extra_seconds_estimate": 4.119362662540722,
+  "l40s_rate_from_repo_usd_per_hour": 1.95,
+  "whole_pilot_linear_extra_usd_estimate": 0.0022313214422095573,
+  "original_refine_seconds": 116.72828483581543,
+  "draft_seconds": 113.92384897700009,
+  "estimate_caveat": "Token-position-times-pass proxy, not a measured LLaDA runtime. Uses question plus entire draft at every pass. Compares 384 replacements with scoring-time-widened 256 texts, so stop savings are separate. The separate quadratic attention proxy is also not a bound or measured runtime. Attention can grow faster than linearly. Changing 256 to 384 gives up to 50% more generated Phi-2 tokens per cap hit, not a measured 50% refine-time increase. No refine was run for the cap check."
+}
