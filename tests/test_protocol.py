@@ -111,3 +111,22 @@ def test_every_seed_scored_from_its_own_text_with_legacy_draft(tmp_path, monkeyp
     ]
     assert result["extract_method"] == "boxed" and result["extracted_answer"] == "3"
     assert result["edited"] == result["seed_edits"][0]["edited"] and path.read_bytes() == original
+
+
+def test_versioned_cache_with_all_ids_recovers_truncated_tail(tmp_path, monkeypatch):
+    import json
+
+    import numpy as np
+
+    from guide import draft, pipeline
+
+    cfg = {"data": {"dataset": "gsm8k", "split": "dev"}, "paths": {"cache": tmp_path}}
+    cache = pipeline.cache_dir(cfg)
+    cache.mkdir()
+    monkeypatch.setattr(pipeline, "run_ids", lambda _: ["p1"])
+    (cache / "draft_settings.json").write_text(json.dumps(pipeline._draft_settings(cfg)))
+    path = cache / "drafts.jsonl"
+    path.write_text('{"id":"p1"}\n{"id":')
+    draft.save_hidden(cache / "line_hidden.npz", {"p1": np.ones((1, 1))})
+    assert pipeline.run_draft(cfg) == cache
+    assert [json.loads(line) for line in path.read_text().splitlines()] == [{"id": "p1"}]
