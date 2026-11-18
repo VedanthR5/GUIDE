@@ -1,5 +1,5 @@
 # T1-baselines  Baseline results for the midway (RQ1)
-RQ: RQ1              Status: dev scorer frozen. See the 2026-11-18 v3 handoff below.
+RQ: RQ1              Status: in progress. Test replication done and verified. The human spot-check of 10 test problems is pending. See the test replication section at the end.
 Depends on: T0-smoke and T0b-stop-and-score (done, settings approved in PR10)
 ## Original dev drafting stage, 2026-11-18
 
@@ -89,3 +89,54 @@ expected, unscored test IDs, each with aligned token features and line hidden st
 A fresh download matched the three local file hashes. The [generation manifest](../../results/t1_test_draft/manifest.json)
 records the model revision, per-shard Modal jobs, and round-trip checksums.
 The next task can evaluate these drafts with v3 and run the paired S = 64 and S = 8 refinements.
+
+
+## Test replication and the first RQ2 dev point, 2026-11-18
+
+Five refine runs read the frozen caches (`t1_frozen_v2_cap384`) and score every draft and edit with
+`gsm8k-v3` at run time. Nothing was tuned on test. The selective-math runs use the frozen parameters in
+`configs/budgets_dev.yaml`. Every run recorded commit `e446d37` without uncommitted code.
+
+| Run | Modal app | Notes |
+|---|---|---|
+| `specref_topk_s64_test` | `ap-3JOxuiHhbOjDNbJXhynZRm`, then `ap-UVV922Ibfl5Qz8YxeflDl7` | Cancelled after 779 of 1,319 problems, then resumed with the same config |
+| `specref_topk_s8_test` | `ap-HicZrEd6sxVn00jfLrYsO0` | |
+| `m_sel_topk_30_dev` | `ap-z0SfBR94innIxm4mI4hVi1` | |
+| `m_sel_graded_30_dev` | `ap-vaYDat4r3pCSQMVarooHKK` | Seeds 0, 1, 2 |
+| `m_sel_random_30_dev` | `ap-2RebO53FasdsdatQm8UNRO` | Seeds 0, 1, 2 |
+
+**Why S = 64 was resumed.** `modal_app.py` calls the GPU function with a synchronous `.remote`. Modal
+cancels a synchronous call about two minutes after the local client loses its connection, even with
+`--detach` (Modal guide, function invocation methods, "Durability"). The container log shows the
+cancellation signal. The run resumed from its 779 saved rows. Those rows are identical in the final
+file. The cancelled session has its own compute-log row, timed from Modal's app metadata. Keep the
+launching machine awake and online for long runs.
+
+**Checks.** `python scripts/t1_replication_checks.py` writes `results/<run>/verification.json` for each run
+and [`results/t1_replication_checks.json`](../../results/t1_replication_checks.json). It confirms these points:
+
+- Every requested ID appears exactly once.
+- Each draft and each edit, re-read with v3 from the cached text, matches the saved outcome.
+- The metrics, Eq. 1, and the bootstrap intervals recompute exactly.
+- Each draft's hidden count gives its masked share. Forward passes equal the smaller of S and the hidden count.
+- Both test runs have the same `ids_sha256`, the same drafts hash as the [test handoff manifest](../../results/t1_test_draft/manifest.json), the same A0, and the same draft outcome on every problem.
+- The three dev runs share the IDs and drafts of `configs/budgets_dev.yaml` and `decomp_specref_dev`, and each realized share is within ±0.01 of 0.30.
+
+The report tables `replication.tex`, `rq2_paired_dev.tex`, `masking_dev.tex`, and `compute.tex` regenerate
+from these folders.
+
+**Masked share definition.** Two of the shared 100 dev drafts are empty (dev 117 and 5013). Calibration
+skips drafts without tokens, while the refine runs count them as share 0. Over the 98 nonempty drafts,
+TopK at ρ = 0.30 hides the calibrated share exactly, and over all 100 its realized share is lower.
+The difference is within the tolerance. Nothing was changed.
+
+**Spot-check (acceptance check, pending).** [`results/specref_topk_s64_test/spot_check.csv`](../../results/specref_topk_s64_test/spot_check.csv)
+holds 10 test problems drawn with seed 10423 from the S = 64 run, with question, draft, edit, gold,
+both extracted answers, and an empty `human_check` column for a second team member.
+
+**PR #12 blind checks after the human calls.** The same file records the correctness-label flips
+with each `human_confirm` call in place of the blind reviewer's reading, next to the reviewer-only
+counts. Scores are unchanged.
+
+Remaining acceptance items for this card are the human spot-check and the test column of
+`mask_shares.tex`. That column needs `scripts/mask_shares.py --split test`, which this task did not run.

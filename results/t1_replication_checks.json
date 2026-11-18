@@ -1,0 +1,615 @@
+{
+  "scorer_version": "gsm8k-v3",
+  "test_replication": {
+    "pairing": {
+      "same_ids_sha256": true,
+      "same_drafts_sha256": true,
+      "drafts_match_handoff_manifest": true,
+      "same_a0": true,
+      "same_draft_outcome_every_problem": true
+    },
+    "a0": 0.4723275208491281,
+    "ids_sha256": "5b042a7b0b23",
+    "drafts_sha256": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+    "a0_vs_paper": {
+      "paper_pct": 47.38,
+      "ours_pct": 47.23275208491281,
+      "ci95_pct": [
+        44.4275966641395,
+        49.81046247156937
+      ],
+      "diff_points": -0.14724791508719193,
+      "within_3_points": true,
+      "paper_inside_our_ci": true
+    },
+    "s64_a_vs_paper": {
+      "paper_pct": 54.28,
+      "ours_pct": 54.965883244882484,
+      "ci95_pct": [
+        52.16072782410917,
+        57.543593631539046
+      ],
+      "diff_points": 0.6858832448824828,
+      "within_3_points": true,
+      "paper_inside_our_ci": true
+    },
+    "s8_a_vs_paper": {
+      "paper_pct": null
+    },
+    "rq1_criterion": "S = 64 A within 3 points of the paper's 54.28%",
+    "paper_source": "Gupta et al., 2026 (SpecRef), 64 steps, as quoted in docs/proposal/submitted.md"
+  },
+  "rq2_pilot_dev": {
+    "shares": {
+      "m_sel_topk_30_dev": {
+        "masked_share": 0.2947533518951379,
+        "target": 0.3,
+        "within_0.01": true
+      },
+      "m_sel_graded_30_dev": {
+        "masked_share": 0.2969969203946189,
+        "target": 0.3,
+        "within_0.01": true
+      },
+      "m_sel_random_30_dev": {
+        "masked_share": 0.2947533518951379,
+        "target": 0.3,
+        "within_0.01": true
+      }
+    },
+    "metrics": {
+      "m_sel_topk_30_dev": {
+        "a0": 0.52,
+        "a": 0.55,
+        "fix_rate": 0.0625,
+        "break_rate": 0.0,
+        "n_wrong": 48,
+        "n_right": 52
+      },
+      "m_sel_graded_30_dev": {
+        "a0": 0.52,
+        "a": 0.5166666666666666,
+        "fix_rate": 0.0,
+        "break_rate": 0.006410256410256411,
+        "n_wrong": 48,
+        "n_right": 52
+      },
+      "m_sel_random_30_dev": {
+        "a0": 0.52,
+        "a": 0.5266666666666666,
+        "fix_rate": 0.013888888888888888,
+        "break_rate": 0.0,
+        "n_wrong": 48,
+        "n_right": 52
+      }
+    },
+    "graded_minus_topk": {
+      "delta_a": {
+        "points": -3.3333333333333335,
+        "ci95_points": [
+          -7.333333333333333,
+          -0.33333333333333337
+        ]
+      },
+      "delta_f": {
+        "points": -6.25,
+        "ci95_points": [
+          -14.583333333333334,
+          0.0
+        ]
+      },
+      "delta_b": {
+        "points": 0.6410256410256411,
+        "ci95_points": [
+          0.0,
+          1.9230769230769231
+        ]
+      },
+      "n": 100,
+      "table_cells": [
+        "100",
+        "-3.3 {\\scriptsize [-7.3, -0.3]}",
+        "-6.2 {\\scriptsize [-14.6, +0.0]}",
+        "+0.6 {\\scriptsize [+0.0, +1.9]}"
+      ]
+    },
+    "random_minus_topk": {
+      "delta_a": {
+        "points": -2.3333333333333335,
+        "ci95_points": [
+          -5.666666666666667,
+          0.0
+        ]
+      },
+      "delta_f": {
+        "points": -4.861111111111112,
+        "ci95_points": [
+          -11.805555555555557,
+          0.0
+        ]
+      },
+      "delta_b": {
+        "points": 0.0,
+        "ci95_points": [
+          0.0,
+          0.0
+        ]
+      },
+      "n": 100,
+      "table_cells": [
+        "100",
+        "-2.3 {\\scriptsize [-5.7, +0.0]}",
+        "-4.9 {\\scriptsize [-11.8, +0.0]}",
+        "+0.0 {\\scriptsize [+0.0, +0.0]}"
+      ]
+    },
+    "rq2_criterion": "Graded lowers B vs TopK with F within 3 points and A no lower (docs/research_questions.md)",
+    "rq2_criterion_on_point_estimates": {
+      "lowers_b": false,
+      "f_within_3_points": false,
+      "a_no_lower": false,
+      "met_on_point_estimates": false
+    },
+    "mcnemar_seed0": {
+      "label": "seed 0",
+      "comparison": "TopK (one deterministic run) vs Graded seed 0, same 100 IDs",
+      "n01_topk_wrong_graded_right": 0,
+      "n10_topk_right_graded_wrong": 4,
+      "discordant": 4,
+      "discordant_share": 0.04,
+      "p_exact": 0.125
+    },
+    "discordant_by_graded_seed": {
+      "0": {
+        "discordant": 4,
+        "n01_topk_wrong_graded_right": 0,
+        "n10_topk_right_graded_wrong": 4
+      },
+      "1": {
+        "discordant": 3,
+        "n01_topk_wrong_graded_right": 0,
+        "n10_topk_right_graded_wrong": 3
+      },
+      "2": {
+        "discordant": 3,
+        "n01_topk_wrong_graded_right": 0,
+        "n10_topk_right_graded_wrong": 3
+      }
+    },
+    "power_note": "100-problem dev pilot. Proposal: if 10 to 20% of problems change outcome, 1,319 problems detect 2.4 to 3.4 points at 80% power. Scaled to 100 problems, about 9 to 12 points (decisions.md, 2026-11-17 night). A non-significant result here is not evidence of no effect."
+  },
+  "pr12_blind_check_flips": {
+    "results/t1_dev_draft_v3/fresh_unseen_review": {
+      "n": 50,
+      "reviewer_valid_n": 50,
+      "reviewer_only_flips": 1,
+      "reviewer_only_flip_ids": [
+        "gsm8k-dev-1887"
+      ],
+      "after_human_n": 50,
+      "after_human_flips": 1,
+      "after_human_flip_ids": [
+        "gsm8k-dev-1887"
+      ],
+      "human_calls_applied": 4,
+      "random_sample": true,
+      "readings": [
+        {
+          "id": "gsm8k-dev-1887",
+          "parser": "400",
+          "reviewer_status": "answer",
+          "reviewer_answer": "3200",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "3200",
+          "gold": "3200",
+          "parser_correct": false,
+          "human_correct": true
+        },
+        {
+          "id": "gsm8k-dev-5412",
+          "parser": "250",
+          "reviewer_status": "answer",
+          "reviewer_answer": "5650",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "5650",
+          "gold": "1750",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-5715",
+          "parser": "3",
+          "reviewer_status": "none",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "none",
+          "human_value": null,
+          "gold": "-7",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-5931",
+          "parser": "309",
+          "reviewer_status": "answer",
+          "reviewer_answer": "5.18",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "309",
+          "gold": "2",
+          "parser_correct": false,
+          "human_correct": false
+        }
+      ]
+    },
+    "results/t1_dev_draft_v3/changed_review": {
+      "n": 26,
+      "reviewer_valid_n": 25,
+      "reviewer_only_flips": 2,
+      "reviewer_only_flip_ids": [
+        "gsm8k-dev-405",
+        "gsm8k-dev-6968"
+      ],
+      "after_human_n": 26,
+      "after_human_flips": 2,
+      "after_human_flip_ids": [
+        "gsm8k-dev-405",
+        "gsm8k-dev-6968"
+      ],
+      "human_calls_applied": 8,
+      "random_sample": false,
+      "readings": [
+        {
+          "id": "gsm8k-dev-405",
+          "parser": null,
+          "reviewer_status": "answer",
+          "reviewer_answer": "8",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "8",
+          "gold": "8",
+          "parser_correct": false,
+          "human_correct": true
+        },
+        {
+          "id": "gsm8k-dev-681",
+          "parser": null,
+          "reviewer_status": "ambiguous",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "incomplete",
+          "human_value": null,
+          "gold": "90",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-3979",
+          "parser": "36",
+          "reviewer_status": "answer",
+          "reviewer_answer": "12",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "12",
+          "gold": "24",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-4128",
+          "parser": "2",
+          "reviewer_status": "answer",
+          "reviewer_answer": "2.25",
+          "reviewer_valid": false,
+          "human_status": "answer",
+          "human_value": "9/4",
+          "gold": "7",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-5339",
+          "parser": "16",
+          "reviewer_status": "answer",
+          "reviewer_answer": "7.00",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "7",
+          "gold": "6",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-5715",
+          "parser": "3",
+          "reviewer_status": "none",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "none",
+          "human_value": null,
+          "gold": "-7",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-5736",
+          "parser": null,
+          "reviewer_status": "answer",
+          "reviewer_answer": "8",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "8",
+          "gold": "22",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-6968",
+          "parser": "2",
+          "reviewer_status": "answer",
+          "reviewer_answer": "4",
+          "reviewer_valid": true,
+          "human_status": "answer",
+          "human_value": "4",
+          "gold": "4",
+          "parser_correct": false,
+          "human_correct": true
+        }
+      ]
+    },
+    "results/decomp_specref_dev/edit_review": {
+      "n": 50,
+      "reviewer_valid_n": 50,
+      "reviewer_only_flips": 0,
+      "reviewer_only_flip_ids": [],
+      "after_human_n": 50,
+      "after_human_flips": 0,
+      "after_human_flip_ids": [],
+      "human_calls_applied": 4,
+      "random_sample": true,
+      "readings": [
+        {
+          "id": "gsm8k-dev-1969",
+          "parser": "-7",
+          "reviewer_status": "none",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "none",
+          "human_value": null,
+          "gold": "21",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-2680",
+          "parser": "2",
+          "reviewer_status": "incomplete",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "incomplete",
+          "human_value": null,
+          "gold": "10",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-4573",
+          "parser": "6",
+          "reviewer_status": "incomplete",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "incomplete",
+          "human_value": null,
+          "gold": "16",
+          "parser_correct": false,
+          "human_correct": false
+        },
+        {
+          "id": "gsm8k-dev-5507",
+          "parser": "150",
+          "reviewer_status": "none",
+          "reviewer_answer": null,
+          "reviewer_valid": true,
+          "human_status": "none",
+          "human_value": null,
+          "gold": "550",
+          "parser_correct": false,
+          "human_correct": false
+        }
+      ]
+    },
+    "method": "Each human_confirm call replaces the blind reviewer's reading on its disputed row. Rows where the reviewer agreed with the parser keep that shared reading. Gold is joined after the readings. A flip is a row where the human (or reviewer) reading and the frozen v3 parser disagree on correctness. Scores are unchanged."
+  },
+  "spot_check": {
+    "file": "results/specref_topk_s64_test/spot_check.csv",
+    "seed": 10423,
+    "n": 10,
+    "ids": [
+      "gsm8k-test-172",
+      "gsm8k-test-227",
+      "gsm8k-test-376",
+      "gsm8k-test-761",
+      "gsm8k-test-794",
+      "gsm8k-test-966",
+      "gsm8k-test-1163",
+      "gsm8k-test-1184",
+      "gsm8k-test-1189",
+      "gsm8k-test-1248"
+    ]
+  },
+  "runs": {
+    "specref_topk_s64_test": {
+      "masked_share": 0.8616067829062531,
+      "seconds_per_problem": 2.567028375535955,
+      "forward_passes_mean": 61.69219105382866,
+      "bootstrap_ci95": {
+        "seconds": [
+          2.528410246224906,
+          2.6080245438988596
+        ],
+        "forward_passes": [
+          61.0606520090978,
+          62.28819181197877
+        ],
+        "masked_share": [
+          0.8525251083137627,
+          0.8705547309400987
+        ]
+      },
+      "a0": 0.4723275208491281,
+      "a": 0.5496588324488249,
+      "fix_rate": 0.3074712643678161,
+      "break_rate": 0.1797752808988764,
+      "fixes": 214,
+      "breaks": 112,
+      "per_seed_fixes_breaks": {
+        "0": [
+          214,
+          112
+        ]
+      }
+    },
+    "specref_topk_s8_test": {
+      "masked_share": 0.8616067829062531,
+      "seconds_per_problem": 0.2900588814284966,
+      "forward_passes_mean": 7.721000758150113,
+      "bootstrap_ci95": {
+        "seconds": [
+          0.2851120061590601,
+          0.29539937588913684
+        ],
+        "forward_passes": [
+          7.642153146322972,
+          7.793783169067475
+        ],
+        "masked_share": [
+          0.8525251083137627,
+          0.8705547309400987
+        ]
+      },
+      "a0": 0.4723275208491281,
+      "a": 0.467778620166793,
+      "fix_rate": 0.21408045977011494,
+      "break_rate": 0.24879614767255218,
+      "fixes": 149,
+      "breaks": 155,
+      "per_seed_fixes_breaks": {
+        "0": [
+          149,
+          155
+        ]
+      }
+    },
+    "m_sel_topk_30_dev": {
+      "masked_share": 0.2947533518951379,
+      "seconds_per_problem": 1.9956027102470397,
+      "forward_passes_mean": 49.57,
+      "bootstrap_ci95": {
+        "seconds": [
+          1.8185955973863601,
+          2.1907857342362407
+        ],
+        "forward_passes": [
+          46.76,
+          52.53025
+        ],
+        "masked_share": [
+          0.2856233190073549,
+          0.30094313965622177
+        ]
+      },
+      "a0": 0.52,
+      "a": 0.55,
+      "fix_rate": 0.0625,
+      "break_rate": 0.0,
+      "fixes": 3,
+      "breaks": 0,
+      "per_seed_fixes_breaks": {
+        "0": [
+          3,
+          0
+        ]
+      }
+    },
+    "m_sel_graded_30_dev": {
+      "masked_share": 0.2969969203946189,
+      "seconds_per_problem": 6.21277081489563,
+      "forward_passes_mean": 48.68666666666666,
+      "bootstrap_ci95": {
+        "seconds": [
+          5.668947199344635,
+          6.766696774125099
+        ],
+        "forward_passes": [
+          45.80333333333334,
+          51.5935
+        ],
+        "masked_share": [
+          0.2824143146963856,
+          0.3101088541091574
+        ]
+      },
+      "a0": 0.52,
+      "a": 0.5166666666666666,
+      "fix_rate": 0.0,
+      "break_rate": 0.006410256410256411,
+      "fixes": null,
+      "breaks": null,
+      "per_seed_fixes_breaks": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          0,
+          0
+        ]
+      }
+    },
+    "m_sel_random_30_dev": {
+      "masked_share": 0.2947533518951379,
+      "seconds_per_problem": 6.26167277097702,
+      "forward_passes_mean": 49.57,
+      "bootstrap_ci95": {
+        "seconds": [
+          5.742474801540374,
+          6.829494135022163
+        ],
+        "forward_passes": [
+          46.76,
+          52.53025
+        ],
+        "masked_share": [
+          0.2856233190073549,
+          0.30094313965622177
+        ]
+      },
+      "a0": 0.52,
+      "a": 0.5266666666666666,
+      "fix_rate": 0.013888888888888888,
+      "break_rate": 0.0,
+      "fixes": null,
+      "breaks": null,
+      "per_seed_fixes_breaks": {
+        "0": [
+          1,
+          0
+        ],
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          1,
+          0
+        ]
+      }
+    }
+  }
+}
