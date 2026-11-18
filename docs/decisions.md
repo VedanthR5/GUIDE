@@ -13,7 +13,7 @@ headings and reads quantities in a concluding sentence without a fixed verb list
 The team approved at most three correctness-label flips in a random blind check of 50
 fresh dev drafts and the same criterion for 50 shared-subset SpecRef edits. Compare readings
 before joining gold. The draft check passed with one flip. Its exact binomial interval and
-disagreement evidence are in the [blind review](../results/t1_dev_draft_v3/fresh_review/summary.json).
+disagreement evidence are in the [blind review](../results/t1_dev_draft_v3/fresh_unseen_review/summary.json).
 Test generation can run independently with scoring deferred. Test scoring and the paired
 S = 64 and S = 8 refinements are subsequent work. The baseline keeps its existing final flag.
 Generate baseline report tables only after the edit check passes.
