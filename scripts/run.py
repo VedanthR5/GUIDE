@@ -1,7 +1,7 @@
 """Run one experiment stage locally (Colab or a GPU box).
 
-    python scripts/run.py --config configs/baseline_phi2_draft.yaml
-    python scripts/run.py --config configs/specref_topk.yaml --wandb   # also log to W&B
+    python scripts/run.py --config configs/smoke_draft.yaml
+    python scripts/run.py --config configs/smoke_refine.yaml --wandb   # also log to W&B
     # Colab: keep cache and results on Google Drive so a disconnect loses nothing, then rerun to resume
     python scripts/run.py --config <yaml> --platform colab --gpu A100-40GB \
         --cache /content/drive/MyDrive/guide/cache --results /content/drive/MyDrive/guide/results
