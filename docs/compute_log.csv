@@ -13,3 +13,4 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard3.yaml,t1_dev_shard3,724.6,0.2013,0.3925,
 2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard2.yaml,t1_dev_shard2,762.5,0.2118,0.413,
 2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard1.yaml,t1_dev_shard1,769.9,0.2138,0.417,
+2026-11-18,VedanthR5,modal,L40S,refine,configs/decomp_specref_dev.yaml,decomp_specref_dev,347.9,0.0966,0.1884,
