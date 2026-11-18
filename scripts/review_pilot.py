@@ -19,7 +19,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from guide.answers import extract_answer, normalize_number  # noqa: E402
+from guide.answers import normalize_number  # noqa: E402
 
 FIELDS = ["id", "kind", "issue", "question", "text", "extractor_answer", "status", "answer", "evidence",
           "validation_error", "human_confirm"]
@@ -138,13 +138,18 @@ def compare(drafts, blind, run, model):
     reviews = index(rows(run / "review_output.jsonl"), "id", "kind")
     if inputs.keys() != reviews.keys():
         raise ValueError("review output IDs/kinds do not match the blind input")
-    answers, predictions, issues, errors = {}, {}, {}, {}
+    # Compare the exact predictions recorded by the run, even if a later
+    # checkout has changed the extraction rules.
+    predictions = {}
+    for row in rows(run / "per_problem.jsonl"):
+        predictions[row["id"], "draft"] = normalize_number(row["draft_extracted_answer"])
+        predictions[row["id"], "edit"] = normalize_number(row["seed_edits"][0]["extracted_answer"])
+    answers, issues, errors = {}, {}, {}
     for key, row in inputs.items():
         review = reviews[key]
         if set(review) != {"id", "kind", "status", "answer", "evidence"}:
             raise ValueError(f"unexpected review schema for {key}")
         answers[key], errors[key] = validate(review, row["text"])
-        predictions[key] = extract_answer(row["text"])
         if errors[key]:
             issues[key] = "invalid_evidence"
         elif answers[key] != predictions[key]:

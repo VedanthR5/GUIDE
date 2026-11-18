@@ -15,4 +15,19 @@ Acceptance checks
 
 In 4766, follow-up problems overwrite the original conclusion. In 4098, the old scorer reads a denominator in a follow-up. Their observed headings are `Follow-up Question 1:` and `Follow-up Questions:`. The shared delimiter is the literal prefix `\nFollow-up Question`. The other observed delimiter is `\nComplete detailed textbook-level solutions`, which follows a completed response in 139, 519, 2124, and 2527. The old draft code already trimmed `\nQuestion:` after generation. This retained compatibility boundary did not appear in the saved smoke texts. An exact search of each dev reference solution found none of the three delimiters. Numbered subquestions in 307 occur inside its calculation and must survive. [GSM8K train source used with the committed dev indices](https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/train.jsonl)
 
-Drafts 307 and 6291 end in an equals sign. The S8 edit of 307 ends in competing corrupted numeric lines. In the S8 edit of 519, a complete cost calculation precedes a damaged box. The conservative fallback abstains there, which can still count as a break. A teammate should decide how to treat such endings. See [the original smoke review](../../results/smoke_specref_s8/answer_review.csv).
+Drafts 307 and 6291 end in an equals sign. Draft 307 starts with the literal `<|question_end|>Solution:`. Its edit starts with `<|blank_1|>`. These prefixes occur before substantive reasoning. Several edits repeat words or contradict intermediate arithmetic while still stating a final number. The S8 and S64 edits of 139 both repeat their stated answer at the beginning and end. The S8 edit of 307 ends in competing corrupted numeric lines. In the S8 edit of 519, a complete cost calculation precedes a damaged box. The conservative fallback abstains there, which can still count as a break. A teammate should decide how to treat such endings. See [the original smoke review](../../results/smoke_specref_s8/answer_review.csv).
+
+### Reproduce the audit
+
+The four configs start with `configs/t0b_`. Each refinement uses its matching draft cache. Run `python scripts/summarize_t0b.py` with both caches and result folders present. It checks paired IDs, draft hashes, and saved feature dimensions before writing per-arm summaries. Each result folder contains its reviewed texts and draft audit.
+
+Export and compare one arm with the commands below. The other arm uses `boxed` in both paths. Only `review_input.jsonl` goes to the reviewer. After comparison, a teammate reads each dispute in `review_disagreements.csv` and enters the text's stated answer or status with a brief reason in `human_confirm`. Judge what the text says without solving the question. Those judgments are pending team review.
+
+```bash
+run=results/t0b_current_refine_s64
+drafts=cache/gsm8k_dev_t0b_current/drafts.jsonl
+python scripts/review_pilot.py export --run "$run" --drafts "$drafts"
+python scripts/review_pilot.py compare --run "$run" --drafts "$drafts" --model "GPT-6.2 Sol (medium)"
+```
+
+The blind reader received this instruction: “For each row, report what the text itself gives as its final answer to the question. Don't solve the problem, and don't fix the model's arithmetic. Return one JSON line per row with: id, kind, status (answer, incomplete, ambiguous, or none), answer, and evidence (an exact quote from the text that states the answer).” Non-answer statuses use JSON null and quote the passage supporting the judgment.

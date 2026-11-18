@@ -21,8 +21,8 @@ def run_cli(command, folder, *args, check=True):
 def setup_pilot(folder):
     drafts = [{"id": "a", "question": "How many?", "draft": "The answer is 8.", "gold": "8"},
               {"id": "b", "question": "How many?", "draft": "The answer is 18.", "gold": "18"}]
-    edits = [{"id": "a", "seed_edits": [{"seed": 1, "edited": "The answer is forty-two."}]},
-             {"id": "b", "seed_edits": [{"seed": 1, "edited": "The answer is 218."}]}]
+    edits = [{"id": "a", "draft_extracted_answer": "8", "seed_edits": [{"seed": 1, "edited": "The answer is forty-two.", "extracted_answer": None}]},
+             {"id": "b", "draft_extracted_answer": "18", "seed_edits": [{"seed": 1, "edited": "The answer is 218.", "extracted_answer": "218"}]}]
     save(folder / "drafts.jsonl", drafts)
     save(folder / "per_problem.jsonl", edits)
     run_cli("export", folder)
@@ -84,7 +84,7 @@ def test_numeric_and_verbatim_evidence(tmp_path):
              ("It costs forty-two dollars.", "two", "2", False)]
     save(tmp_path / "drafts.jsonl", [dict(id=str(i), question="How much?", draft=text, gold="1")
                                      for i, (text, *_) in enumerate(cases)])
-    save(tmp_path / "per_problem.jsonl", [dict(id=str(i), seed_edits=[{"edited": ""}]) for i in range(len(cases))])
+    save(tmp_path / "per_problem.jsonl", [dict(id=str(i), draft_extracted_answer=None, seed_edits=[{"edited": "", "extracted_answer": None}]) for i in range(len(cases))])
     run_cli("export", tmp_path)
     review = []
     for i, (_, evidence, answer, _) in enumerate(cases):
