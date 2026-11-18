@@ -292,11 +292,13 @@ def run_refine(cfg: dict) -> Path:
                 free = _free_tokens(rule, texts, len(hide))
                 if free is not None and free.any():
                     free_shares.append(float(hidden[free].mean()))
-                stats: dict = {}
+                stats: dict = {"check_visible": cfg["data"].get("cache_tag") == "smoke"}
                 edited = (infill(model, tok, r["question"], r["draft"], hide, ref["steps"], strength,
                                  temperature=ref.get("temperature", 0.0), seed=pseed, stats=stats)
                           if hide.any() else r["draft"])
                 passes.append(stats.get("passes", 0))
+                if "visible_verified" in stats:
+                    counts["visible_ids_verified"] = stats["visible_verified"]
                 counts_all.append(counts)
                 outcomes.append(int(is_correct(edited, gold)))
                 if seed == seeds[0]:

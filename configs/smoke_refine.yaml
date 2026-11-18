@@ -2,3 +2,4 @@ stage: refine
 run_name: smoke_specref_s8
 data: {split: dev, limit: 8, cache_tag: smoke}
 refine: {steps: 8}
+smoke_interrupt_after: 2  # Modal T0 checks that a fresh worker keeps completed rows.

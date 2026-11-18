@@ -42,7 +42,11 @@ def run_stage(cfg: dict) -> str:
     from guide.pipeline import run_draft, run_refine
 
     cfg["paths"] = {"cache": "/vol/cache", "results": "/vol/results"}
-    out = {"draft": run_draft, "refine": run_refine}[cfg["stage"]](cfg)
+    if cfg.get("smoke_interrupt_after"):
+        from guide.smoke import verify_resume
+        out = verify_resume(cfg)
+    else:
+        out = {"draft": run_draft, "refine": run_refine}[cfg["stage"]](cfg)
     volume.commit()
     return str(out)
 

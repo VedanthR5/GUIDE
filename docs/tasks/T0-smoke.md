@@ -1,5 +1,5 @@
 # T0-smoke  End-to-end smoke test on 8 dev problems
-RQ: all              Status: todo
+RQ: all              Status: in progress
 Depends on: none
 Command (any platform and any GPU that fits LLaDA-8B; see README "Colab or Modal?"; on Colab, notebooks/colab_guide.ipynb runs these):
   python scripts/run.py --config configs/smoke_draft.yaml --platform <colab|local> --gpu <GPU> [--cache ... --results ...]
