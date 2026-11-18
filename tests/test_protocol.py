@@ -106,8 +106,8 @@ def test_every_seed_scored_from_its_own_text_with_legacy_draft(tmp_path, monkeyp
     assert result["before"] == 1 and result["after"] == 0.5
     assert result["draft_extract_method"] == "phrase" and result["draft_extracted_answer"] == "3"
     assert result["seed_edits"] == [
-        {"scorer_version": "gsm8k-v2", "seed": 4, "edited": r"The answer is \boxed{3}.", "extract_method": "boxed", "extracted_answer": "3", "correct": 1},
-        {"scorer_version": "gsm8k-v2", "seed": 8, "edited": "Nothing concluded.", "extract_method": "none", "extracted_answer": None, "correct": 0},
+        {"scorer_version": pipeline.SCORER_VERSION, "seed": 4, "edited": r"The answer is \boxed{3}.", "extract_method": "boxed", "extracted_answer": "3", "correct": 1},
+        {"scorer_version": pipeline.SCORER_VERSION, "seed": 8, "edited": "Nothing concluded.", "extract_method": "none", "extracted_answer": None, "correct": 0},
     ]
     assert result["extract_method"] == "boxed" and result["extracted_answer"] == "3"
     assert result["edited"] == result["seed_edits"][0]["edited"] and path.read_bytes() == original
@@ -145,3 +145,23 @@ def test_explicit_draft_ids_are_restricted_to_selected_split():
     cfg['data']['ids'] = [dev[0], dev[0]]
     with pytest.raises(ValueError, match='unique'):
         run_ids(cfg)
+
+
+def test_generation_only_writes_features_without_scoring(tmp_path, monkeypatch):
+    import json
+
+    import numpy as np
+
+    from guide import draft
+
+    monkeypatch.setattr(draft, "load_phi2", lambda quant: (None, None))
+    monkeypatch.setattr(draft, "draft_and_features", lambda *args: {
+        "draft": "A saved draft", "token_ids": [1], "_line_hidden": np.ones((1, 2)),
+    })
+    monkeypatch.setattr(draft, "extract_with_method", lambda text: pytest.fail("Test drafting invoked the scorer"))
+    draft.run([dict(id="example", question="Example?", answer="#### 1")], tmp_path, score_drafts=False)
+    row = json.loads((tmp_path / "drafts.jsonl").read_text())
+    assert row["draft"] == "A saved draft" and row["token_ids"] == [1]
+    assert {"draft_correct", "scorer_version", "extract_method", "extracted_answer"}.isdisjoint(row)
+    with np.load(tmp_path / "line_hidden.npz") as hidden:
+        np.testing.assert_array_equal(hidden["example"], np.ones((1, 2)))
