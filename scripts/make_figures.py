@@ -5,7 +5,7 @@
 
 Only runs with `final: true` are drawn, the same rule as the tables. A figure whose runs don't
 exist yet is still drawn as a skeleton (axes, planned budgets, legend). Commit the PDFs and push
-to main: the Overleaf sync copies them into the Overleaf project, where a section file includes
+to main: the Overleaf sync copies them into the Overleaf project, where the report can include
 them with \\includegraphics{figures/<name>}. Never edit these files by hand.
 """
 from __future__ import annotations

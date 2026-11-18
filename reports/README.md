@@ -24,9 +24,9 @@ Set your own Overleaf Git token first (`export OVERLEAF_TOKEN=...`), or the scri
 
 Both only use committed content and refuse to run if `reports/midway/` has uncommitted changes. The folder is rewritten to the synced state, so stray LaTeX build files in it are removed.
 
-## Layout
+## Writing
 
-`main.tex` holds the template preamble, the title box, and one `\input{sections/<name>}` per section. The text lives in `sections/`, one file per section, so a person or an agent can work on one section without touching the others. Each section file starts with a comment block saying what the section needs and where its facts come from. `\draftnote{...}` marks text still to be written and prints in red. How agents draft sections is in `docs/report_drafting.md` (`/draft-section` in Claude Code).
+`main.tex` is the course template until the team starts a report. When it does, the team decides the structure, and can split the text into `sections/<name>.tex` (one file per section, stitched together by `main.tex`) so a person or an agent can work on one section at a time. How agents draft text is in `docs/report_drafting.md` (`/draft-section` in Claude Code).
 
 ## Generated figures
 
@@ -52,7 +52,7 @@ Both only use committed content and refuse to run if `reports/midway/` has uncom
 | `rq2_paired_dev.tex`, `_test.tex` | RQ2 and RQ3: each rule minus TopK at the same budget and arena, and the exact-count runs minus full SpecRef, as paired differences in A, F, and B with 95% intervals |
 | `mask_shares.tex` | Share of GSM8K dev and test drafts hidden by each part of SpecRef's mask, how much the fixed rules leave visible, and ρ_free,SpecRef (`scripts/mask_shares.py`) |
 
-Each file holds only the `tabular`, so the caption and label stay in the section file:
+Each file holds only the `tabular`, so the caption and label stay with the text that includes it:
 
 ```latex
 \begin{table}[t]
@@ -68,7 +68,7 @@ Never edit these files, in the repo or in Overleaf. The next `make tables` overw
 ## Rules to avoid conflicts
 
 - Don't edit the same lines in Overleaf and in the repo between two syncs.
-- Text goes in `sections/*.tex`, written in Overleaf or drafted by an agent when asked. Scripts write only `tables/*.tex` and `figures/*.pdf`, which the section files include.
+- Text goes in `main.tex` or `sections/*.tex`, written in Overleaf or drafted by an agent when asked. Scripts write only `tables/*.tex` and `figures/*.pdf`, which the text includes.
 - Keep the course template and its margins unchanged.
 
 ## If the sync job fails

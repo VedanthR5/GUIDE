@@ -1,7 +1,7 @@
 # T9-midway-report  Midway executive summary (due Fri Nov 20, 11:59 pm)
 Status: todo
 Depends on: T1 (baseline results are required)
-Where: reports/midway/ (synced with Overleaf), one file per section in sections/. Drafting procedure: docs/report_drafting.md (`/draft-section midway <section>`). Rubric: rubrics/midway-report.md. Requirements: docs/course/project-handout.md §2.3. Feedback to address: docs/proposal/feedback.md.
+Where: reports/midway/ (synced with Overleaf). First step: the team decides the structure and which tables and figures to use (optionally one file per section in sections/). Drafting procedure: docs/report_drafting.md (`/draft-section midway <section>`). Rubric: rubrics/midway-report.md. Requirements: docs/course/project-handout.md §2.3. Feedback to address: docs/proposal/feedback.md.
 Checklist:
   - Template margins unchanged (lost points in the proposal); 3-4 pages + refs; no appendices
   - Baseline results table + timing + why the numbers are right (rubric item 5)
