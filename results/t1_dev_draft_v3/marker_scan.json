@@ -1,0 +1,48 @@
+{
+  "\nNow, let's move on to": {
+    "drafts": {
+      "n_scanned": 500,
+      "hits": [
+        {
+          "id": "gsm8k-dev-1073",
+          "line": 10
+        },
+        {
+          "id": "gsm8k-dev-5345",
+          "line": 14
+        },
+        {
+          "id": "gsm8k-dev-6397",
+          "line": 13
+        }
+      ]
+    },
+    "references": {
+      "n_scanned": 500,
+      "hits": []
+    },
+    "edits": {
+      "n_scanned": 109,
+      "hits": []
+    }
+  },
+  "<|begin_logical_puzzles|>": {
+    "drafts": {
+      "n_scanned": 500,
+      "hits": [
+        {
+          "id": "gsm8k-dev-7389",
+          "line": 11
+        }
+      ]
+    },
+    "references": {
+      "n_scanned": 500,
+      "hits": []
+    },
+    "edits": {
+      "n_scanned": 109,
+      "hits": []
+    }
+  }
+}
