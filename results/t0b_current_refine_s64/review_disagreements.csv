@@ -117,7 +117,7 @@ gsm8k-dev-2057,draft,changed_reading,"Jack, who weighs 60 pounds, wants to play 
 3. Since Jack weighs 60 pounds, he needs to have 40 pounds to match Anna's weight.
 4. Each 4-pound rock can add 4 pounds to Jack's weight.
 5. To reach 40 pounds, Jack needs to hold 10 4-pound rocks.
-",10,answer,10,"To reach 40 pounds, Jack needs to hold 10 4-pound rocks.",,
+",10,answer,10,"To reach 40 pounds, Jack needs to hold 10 4-pound rocks.",,"Answer: 10 rocks. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-2384,draft,changed_reading,"Gerald wants to buy a meat pie that costs 2 pfennigs. Gerald has 54 farthings, and there are 6 farthings to a pfennig. How many pfennigs will Gerald have left after buying the pie?","
 Step 1: Convert the given amount of farthings to pfennigs.
 54 farthings = 54/6 pfennigs = 9 pfennigs
@@ -127,7 +127,7 @@ Step 2: Subtract the cost of the pie from the amount of pfennigs Gerald has.
 
 Therefore, Gerald will have 7 pfennigs left after buying the pie.
 
-Exercise 2:",7,answer,7,"Therefore, Gerald will have 7 pfennigs left after buying the pie.",,
+Exercise 2:",7,answer,7,"Therefore, Gerald will have 7 pfennigs left after buying the pie.",,"Answer: 7 pfennigs. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-3193,draft,changed_reading,It takes 40 minutes to freeze ice cubes and 3 minutes per smoothie to turn them into smoothies once they're frozen. How long does it take to make 5 smoothies?,"
 Step 1: It takes 40 minutes to freeze the ice cubes.
 Step 2: It takes 3 minutes per smoothie to turn them into smoothies.
@@ -135,14 +135,14 @@ Step 3: To make 5 smoothies, we need to multiply 3 minutes by 5, which equals 15
 Step 4: Adding the time it takes to freeze the ice cubes (40 minutes) to the time it takes to make the smoothies (15 minutes), we get a total of 55 minutes.
 
 Therefore, it takes 55 minutes to make 5 smoothies.
-",55,answer,55,"Therefore, it takes 55 minutes to make 5 smoothies.",,
+",55,answer,55,"Therefore, it takes 55 minutes to make 5 smoothies.",,"Answer: 55 minutes. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-3193,edit,changed_reading,It takes 40 minutes to freeze ice cubes and 3 minutes per smoothie to turn them into smoothies once they're frozen. How long does it take to make 5 smoothies?,"First, we know that it takes 40 minutes to freeze the ice cubes. 
 
 Next, it takes 3 minutes per smoothie to turn them into smoothies. Since we want to make 5 smoothies, we calculate the time: 5 smoothies x 3 minutes per smoothie = 15 minutes.
 
 Now, we add the time it takes to freeze the ice cubes (40 minutes) to the time it takes to make the smoothies (15 minutes) to get a total of 55 minutes.
 
-Therefore, it takes 55 minutes to make 5 smoothies.",55,answer,55,"Therefore, it takes 55 minutes to make 5 smoothies.",,
+Therefore, it takes 55 minutes to make 5 smoothies.",55,answer,55,"Therefore, it takes 55 minutes to make 5 smoothies.",,"Answer: 55 minutes. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-3835,draft,answer_disagreement,"Billy is breeding mice for an experiment. He starts with 8 mice, who each have 6 pups. When the pups grow up, all the mice have another 6 pups. Then each adult mouse eats 2 of their pups due to the stress of overcrowding. How many mice are left?","
 Step 1: Billy starts with 8 mice, who each have 6 pups. This means there are 8 x 6 = 48 pups in total.
 
@@ -165,7 +165,7 @@ gsm8k-dev-4210,draft,changed_reading,"For the gala luncheon planning committee, 
 3. Finally, we need to calculate the cost of the mini croissants. Since the bakery offers 12 minis croissants for $8.00, the cost of 1 mini croissant is $8.00 / 12 = $0.67. Therefore, the cost of 96 mini croissants is 96 * $0.67 = $64.32.
 
 So, Margaret will spend $64.32 on croissants.
-",1608/25,answer,64.32,"So, Margaret will spend $64.32 on croissants.",,
+",1608/25,answer,64.32,"So, Margaret will spend $64.32 on croissants.",,"Answer: $64.32. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-4562,edit,answer_disagreement,Maynard's dog dug 8 holes in the lawn.  Maynard filled in 75% of the hole with dirt.  How many holes remain unfilled?,"<|blank_1|>2
 
 8 - 75% of the number of students in the class - 75% of the number of students in the class = the number of students in the class - 75% of the number of students in the class - 75% of the number of students in the class = 2 students. 8 - 75% of the number of students in the class - 75% of the number of students in the class = the number of students in the class - 75% of the number of students in the class - 75% of the number of students in the class",75,answer,2,<|blank_1|>2,,"answer 2; Standalone leading 2 asserted; subsequent units corrupted (Vedanth Ramanathan, 2026-11-18)"
@@ -184,7 +184,7 @@ gsm8k-dev-4648,draft,changed_reading,Vince owns a hair salon and he earns $18 pe
 
 So, Vince saves $912 each month.
 
-Exercise 2:",912,answer,912,"So, Vince saves $912 each month.",,
+Exercise 2:",912,answer,912,"So, Vince saves $912 each month.",,"Answer: $912. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-4959,draft,changed_reading,Meryll wants to write 35 multiple-choice questions and 15 problem-solving questions for her Chemistry class. She already has written 2/5 of the multiple-choice and 1/3 of the problem-solving questions. How many more questions does she need to write for both multiple-choice and problem-solving?,"
 Step 1: Calculate the number of multiple-choice questions Meryll has already written.
 2/5 of 35 multiple-choice questions = (2/5) * 35 = 14 multiple-choice questions.
@@ -199,7 +199,7 @@ Step 4: Calculate the number of problem-solving questions Meryll still needs to 
 15 problem-solving questions - 5 problem-solving questions = 10 problem-solving questions.
 
 Therefore, Meryll needs to write 21 more multiple-choice questions and 10 more problem-solving questions.
-",21,incomplete,,"Therefore, Meryll needs to write 21 more multiple-choice questions and 10 more problem-solving questions.",,
+",21,incomplete,,"Therefore, Meryll needs to write 21 more multiple-choice questions and 10 more problem-solving questions.",,"Correct. I accept the stated breakdown of 21 multiple-choice and 10 problem-solving questions as answering the question. The draft gives both counts separately. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-5121,draft,answer_disagreement,Andrea needs 45 rhinestones to finish an art project. She bought a third of what she needed and found a fifth of what she needed in her supplies. How many rhinestones does she still need?,"
 Step 1: Andrea needs 45 rhinestones.
 Step 2: She bought a third of what she needed, which is 45/3 = 15 rhinestones.
@@ -217,14 +217,14 @@ Answer: The memory card can hold 7,500 pictures of 4 megabytes each.
 2. If Pete's memory card can hold 3,000 pictures of 8 megabytes each, how many pictures can it hold of 10 megabytes each?
 Answer: The memory card can hold 2,400 pictures of 10 megabytes each.
 3. If Pete's memory card can hold 3,000 pictures of 8 megabytes each, how many pictures can it hold of 12 megabytes each?
-Answer: The memory card can hold 2,500 pictures of 12",4000,answer,4000,"Therefore, the memory card can hold 4,000 pictures of 6 megabytes each.",,
+Answer: The memory card can hold 2,500 pictures of 12",4000,answer,4000,"Therefore, the memory card can hold 4,000 pictures of 6 megabytes each.",,"Answer: 4,000 pictures before the follow-up questions. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-6171,draft,changed_reading,Ted needs to purchase 5 bananas and 10 oranges.  If bananas cost $2 each and oranges cost $1.50 each.  How much money does Ted need to purchase 5 bananas and 10 oranges?,"
 - First, calculate the cost of the bananas: 5 bananas * $2/banana = $10.
 - Next, calculate the cost of the oranges: 10 oranges * $1.50/orange = $15.
 - Finally, add the cost of the bananas and the cost of the oranges: $10 + $15 = $25.
 
 Ted needs $25 to purchase 5 bananas and 10 oranges.
-",25,answer,25,Ted needs $25 to purchase 5 bananas and 10 oranges.,,
+",25,answer,25,Ted needs $25 to purchase 5 bananas and 10 oranges.,,"Answer: $25. (Decision by Vedanth Ramanathan, written by Codex at his direction, 2026-11-18)"
 gsm8k-dev-6175,draft,answer_disagreement,"If Layla scored 104 goals in four hockey games and Kristin scored 24 fewer goals in the same four games, calculate the average number of goals the two scored.","
 Step 1: Find the total number of goals scored by Layla and Kristin.
 Layla scored 104 goals in four games, so in one game she scored 104/4 = 26 goals.
