@@ -1,6 +1,6 @@
 """Run experiment stages on Modal GPUs.
 
-    modal run modal_app.py --config configs/specref_topk.yaml [--wandb]
+    modal run modal_app.py --config configs/smoke_draft.yaml [--wandb]
 
 Setup (once per person): `pip install modal && modal setup`, then create a
 Hugging Face secret:  modal secret create huggingface HF_TOKEN=<token>

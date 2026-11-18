@@ -16,7 +16,7 @@ Acceptance checks:
   - Record seconds_per_problem and forward_passes_mean at S = 8, and time one problem at S = 64. This sets the dev subset size and whether the test replication runs on all 1,319 problems or a 500 subset (decisions.md, 2026-11-17 night)
   - compute_log.csv got two rows, with the GPU named as on Modal's price list
   - Resume works: stop the refine run partway (Ctrl-C), rerun the same command, and check it finishes without redoing finished problems
-  - `python scripts/mask_shares.py --split dev --cache-tag smoke` runs on the 8 smoke drafts (plumbing check only)
+  - `python scripts/mask_shares.py --split dev --cache-tag smoke --limit 8` runs on the 8 smoke drafts (plumbing check only)
 Compute estimate: < 0.5 GPU-h
 Feeds: nothing (plumbing), plus the speed numbers that size the midway runs
 Notes: draft.py and refine.py have never run on a GPU. Expect small API fixes; record them in decisions.md.
