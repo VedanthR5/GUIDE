@@ -9,16 +9,21 @@ For runs with `--wandb` or `wandb: {enabled: true}`, also create (once):
 The cache (drafts, features) and results live on the Modal volume "guide-data";
 download results with:  modal volume get guide-data results/<run_name> results/
 A monthly budget check runs before every launch (GUIDE_MONTHLY_BUDGET_USD).
+GPU: L40S by default. Pick another for one launch with  GUIDE_MODAL_GPU=H100 modal run modal_app.py ...
 """
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 
 import modal
 
 ROOT = Path(__file__).parent
-GPU = "A10G"  # change per config if needed; prices in configs/compute_prices.yaml
+# L40S: 48 GB (LLaDA-8B's bf16 weights are about 16 GB), $1.95/h, and Modal's recommended GPU for inference.
+# An H100 runs LLaDA about 1.5x faster than an A100 but costs about 1.9x as much per hour, so it only pays off
+# when time matters more than money. Prices: configs/compute_prices.yaml (decisions.md, 2026-11-17).
+GPU = os.environ.get("GUIDE_MODAL_GPU", "L40S")
 
 image = (
     modal.Image.debian_slim(python_version="3.11")

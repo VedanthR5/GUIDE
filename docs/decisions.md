@@ -2,6 +2,9 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-17 (late night, Modal GPU)
+- **Modal's default GPU is now the L40S** (was the A10G), and `GUIDE_MODAL_GPU` overrides it per launch. Why: it has 48 GB, costs $1.95/h, and Modal recommends it for inference. On GSM8K, LLaDA-8B measured 27.89 tokens/s on an H100 vs 19.15 on an A100 (Hao AI Lab, Dec 2025), about 1.5×. At $3.95/h vs $2.10/h, the H100 costs more per unit of work, so it's for when time matters more than money. The A10G is slower and no cheaper per unit of work. `configs/compute_prices.yaml` now lists L40S, A10, and H200 at Modal's Nov 2026 prices.
+
 ## 2026-11-17 (late night)
 - **Platforms:** any GPU that fits LLaDA-8B, on Colab, Modal, or anywhere else. No platform is required for any card. README "Colab or Modal?" has guidance, not rules.
 - **Resume:** drafts and refine results are written one problem at a time, and a rerun with the same settings continues where it stopped. A rerun with different settings under the same `run_name` stops with an error.

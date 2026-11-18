@@ -1,12 +1,15 @@
-# Approximate on-demand USD per GPU-hour. Check https://modal.com/pricing and the
-# course price sheet before quoting numbers in a report.
+# Approximate on-demand USD per GPU-hour (per-second price x 3,600). Modal prices checked 2026-11-17 at
+# https://modal.com/pricing. Check again, and the course price sheet, before quoting numbers in a report.
 modal:
   T4: 0.59
   L4: 0.80
-  A10G: 1.10
+  A10: 1.10
+  A10G: 1.10      # older name for the A10 on Modal
+  L40S: 1.95      # default GPU in modal_app.py
   A100-40GB: 2.10
   A100-80GB: 2.50
-  H100: 3.95
+  H100: 3.95      # Modal may run it on an H200 at the same price
+  H200: 4.54
 colab:
   T4: 0.0        # free tier; report the equivalent cloud price in the paper
   L4: 0.0

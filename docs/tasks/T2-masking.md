@@ -32,5 +32,5 @@ Acceptance checks:
   - Runs that are compared have the same ids_sha256 and drafts_sha256 (the tables refuse to pair runs that don't)
   - Eq. 1 holds; every run is in exactly one arena; compute_log rows have run_name
   - A second person spot-checks 5 edits per arena with masked_view
-Compute estimate: the whole set is 46 passes × 100 problems ≈ 8.7 GPU-h at the paper's 6.8 s/problem (RTX 4090). An A10G is likely slower. Measure in T0, then size the subset and how far down the order to go so T1 plus T2 stay under the Modal cap. Colab GPUs are a free fallback.
+Compute estimate: the whole set is 46 passes × 100 problems ≈ 8.7 GPU-h at the paper's 6.8 s/problem (RTX 4090). Modal's default L40S should be roughly A100 speed. An H100 is about 1.5x faster but costs about 1.9x as much per hour. Measure in T0, then size the subset and how far down the order to go so T1 plus T2 stay under the Modal cap. Colab GPUs are a free fallback.
 Feeds: Figure (F/B vs budget, one panel per arena), RQ2/RQ3/RQ7 rows, midway tables above
