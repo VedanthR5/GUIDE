@@ -77,3 +77,9 @@ The test draft job uses `configs/draft_gsm8k_test.yaml`. Eight detached workers 
 generated a disjoint set of IDs. Generation-only mode stores the raw text, per-token
 features, and line hidden states with scoring deferred. The S = 64 and S = 8 test
 configs both select the entire tagged test cache for the next task.
+
+**Development baseline complete.** The shared 100 produced 19 fixes and six breaks.
+The [baseline verification](../../results/decomp_specref_dev/verification.json)
+checks every draft hash and v3 reading, the metric identity, intervals, counts,
+and actual forward passes. The [edit check](../../results/decomp_specref_dev/edit_review/summary.json)
+passed with zero correctness-label flips in 50, so the decomposition table now includes the run.
