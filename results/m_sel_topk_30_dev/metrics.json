@@ -1,0 +1,32 @@
+{
+  "n": 100,
+  "a0": 0.52,
+  "a": 0.55,
+  "fix_rate": 0.0625,
+  "break_rate": 0.0,
+  "n_wrong": 48,
+  "n_right": 52,
+  "a0_ci95": [
+    0.42,
+    0.62
+  ],
+  "a_ci95": [
+    0.45,
+    0.65
+  ],
+  "f_ci95": [
+    0.0,
+    0.14583333333333334
+  ],
+  "b_ci95": [
+    0.0,
+    0.0
+  ],
+  "masked_share": 0.2947533518951379,
+  "touched_share": 0.2947533518951379,
+  "free_masked_share": null,
+  "drafts_without_free_tokens": null,
+  "forward_passes_mean": 49.57,
+  "seconds": 199.56027102470398,
+  "seconds_per_problem": 1.9956027102470397
+}

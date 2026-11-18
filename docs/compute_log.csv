@@ -22,3 +22,9 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-18,VedanthR5,modal,L40S,draft,configs/t1_test_shard5.yaml,t1_test_draft_shard5,1151.9,0.32,0.6239,
 2026-11-18,VedanthR5,modal,L40S,draft,configs/t1_test_shard3.yaml,t1_test_draft_shard3,1229.2,0.3415,0.6658,
 2026-11-18,VedanthR5,modal,L40S,draft,configs/t1_test_shard2.yaml,t1_test_draft_shard2,1246.1,0.3461,0.675,
+2026-11-18,VedanthR5,modal,L40S,refine,configs/m_sel_topk_30_dev.yaml,m_sel_topk_30_dev,272.7,0.0758,0.1477,
+2026-11-18,VedanthR5,modal,L40S,refine,configs/specref_topk_s8_test.yaml,specref_topk_s8_test,490.5,0.1362,0.2657,
+2026-11-18,VedanthR5,modal,L40S,refine,configs/m_sel_graded_30_dev.yaml,m_sel_graded_30_dev,705.0,0.1958,0.3819,
+2026-11-18,VedanthR5,modal,L40S,refine,configs/m_sel_random_30_dev.yaml,m_sel_random_30_dev,728.9,0.2025,0.3948,
+2026-11-18,VedanthR5,modal,L40S,refine,configs/specref_topk_s64_test.yaml,specref_topk_s64_test,2142.0,0.595,1.1603,Cancelled after 779 of 1319 problems: Modal cancelled the synchronous .remote call after the local client lost its connection. App ap-3JOxuiHhbOjDNbJXhynZRm. Full app elapsed time from Modal metadata incl. startup/teardown. Resumed with the same config.
+2026-11-18,VedanthR5,modal,L40S,refine,configs/specref_topk_s64_test.yaml,specref_topk_s64_test,1521.1,0.4225,0.8239,

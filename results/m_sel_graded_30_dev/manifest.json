@@ -1,0 +1,63 @@
+{
+  "scorer_version": "gsm8k-v3",
+  "config": {
+    "stage": "refine",
+    "run_name": "m_sel_graded_30_dev",
+    "tune_on": "dev",
+    "rq": "RQ2",
+    "score": "entropy",
+    "target_share": 0.3,
+    "final": true,
+    "data": {
+      "dataset": "gsm8k",
+      "split": "dev",
+      "limit": 100,
+      "subset_seed": 0,
+      "cache_tag": "t1_frozen_v2_cap384"
+    },
+    "draft": {
+      "prompt": "current",
+      "quant_4bit": true,
+      "max_new_tokens": 384
+    },
+    "mask": {
+      "name": "graded",
+      "k": 0.6,
+      "specref_expand": false,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150,
+      "tau_lo": -0.02832,
+      "w": 0.2
+    },
+    "refine": {
+      "steps": 64,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "/vol/cache",
+      "results": "/vol/results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    },
+    "_config_path": "configs/m_sel_graded_30_dev.yaml",
+    "_git_sha": "e446d37"
+  },
+  "git_sha": "e446d37",
+  "date": "2026-11-18T21:24:55+00:00",
+  "n": 100,
+  "seeds": 3,
+  "ids_sha256": "4730146c89b7",
+  "drafts": "/vol/cache/gsm8k_dev_t1_frozen_v2_cap384/drafts.jsonl",
+  "drafts_sha256": "db8d1aff2e65"
+}
