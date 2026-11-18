@@ -4,7 +4,7 @@
     python scripts/run.py --config configs/specref_topk.yaml --wandb   # also log to W&B
     # Colab: keep cache and results on Google Drive so a disconnect loses nothing, then rerun to resume
     python scripts/run.py --config <yaml> --platform colab --gpu A100-40GB \
-        --cache /content/drive/MyDrive/guide/cache --results /content/drive/MyDrive/guide/results
+        --cache /content/drive/MyDrive/GUIDE/cache --results /content/drive/MyDrive/GUIDE/results
 
 On Modal use:  modal run modal_app.py --config <yaml>
 """

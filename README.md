@@ -36,7 +36,7 @@ The notebook mounts Drive, reads your secrets, clones the repo, installs it, and
 A few habits keep results comparable:
 - Make each split's drafts once and copy that exact file to the other platform (`modal volume put guide-data <local> <remote>` / `modal volume get guide-data cache/gsm8k_<split> cache/`). The tables check the drafts hash.
 - Keep the runs of one table on one GPU type, since timing differs across GPUs.
-- Colab results reach the repo through the notebook's last cell, or by downloading `MyDrive/guide` and copying into `results/` before `make report-data`.
+- Colab results reach the repo through the notebook's last cell, or by downloading `MyDrive/GUIDE` and copying into `results/` before `make report-data`.
 
 **Interrupted runs resume.** Drafts and refine results are written one problem at a time. Rerun the same command with the same paths and it picks up where it stopped. A rerun with different settings under the same `run_name` stops with an error instead of mixing results.
 
