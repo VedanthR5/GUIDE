@@ -56,6 +56,10 @@ def resolve(cfg: dict, path: Path | str | None = None) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"{path} is missing. Run `python scripts/calibrate_budgets.py` on the dev drafts first.")
     table = yaml.safe_load(path.read_text()) or {}
+    data = cfg.get("data", {})
+    if data.get("split") == "dev" and data.get("cache_tag") != table.get("meta", {}).get("cache_tag"):
+        raise ValueError(f"{path} was calibrated with a different dev cache tag. "
+                         "Rerun `python scripts/calibrate_budgets.py`.")
     key = budget_key(rule, target)
     if key not in table:
         raise KeyError(f"{key} is not in {path}. Rerun `python scripts/calibrate_budgets.py`.")

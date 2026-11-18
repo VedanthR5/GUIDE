@@ -4,6 +4,6 @@ stage: refine
 run_name: exact_sel_topk_specref_total_dev
 rq: RQ3
 final: true
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: fixed_count, count_from: specref, pick: entropy, specref_expand: false, choose_from: all}
 refine: {steps: 64}

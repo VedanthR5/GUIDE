@@ -201,7 +201,8 @@ def test_decomposition_table_rows(tmp_path):
 
 
 def test_mask_shares_table_reads_measurements(tmp_path):
-    (tmp_path / "mask_shares_dev.json").write_text(json.dumps({
+    (tmp_path / "mask_shares_dev_n100.json").write_text("{}")
+    (tmp_path / "mask_shares_dev_t1_frozen_v2_cap384.json").write_text(json.dumps({
         "n": 500, "drafts_sha256": "abc",
         "shares": {k: {"mean": v} for k, v in {"topk_alone": 0.6, "math_window": 0.7, "tail": 0.1,
                                                  "fixed_rules": 0.72, "specref": 0.9,
@@ -324,6 +325,8 @@ def test_budget_calibration_and_resolution(tmp_path):
     f.write_text(yaml.safe_dump({"selective/graded/0.30": {"tau_lo": 0.42}}))
     cfg = {"run_name": "x", "target_share": 0.3, "mask": {"name": "graded", "tau_lo": "auto", "w": 0.2}}
     assert budgets.resolve(cfg, f)["tau_lo"] == 0.42
+    with pytest.raises(ValueError, match="different dev cache tag"):
+        budgets.resolve({**cfg, "data": {"split": "dev", "cache_tag": "tagged"}}, f)
     with pytest.raises(KeyError):
         budgets.resolve({**cfg, "target_share": 0.45}, f)
 

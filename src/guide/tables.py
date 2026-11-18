@@ -272,15 +272,17 @@ SHARE_ROWS = [("TopK 60\\% by entropy", "topk_alone"), ("Math window ($\\pm 2$)"
               ("Tail (past position 150)", "tail"), ("Fixed rules (math window + tail)", "fixed_rules"),
               ("Full SpecRef mask", "specref"), ("Full SpecRef, math chars incl.\\ . \\$ \\%", "specref_with_punct"),
               ("Left visible by the fixed rules", "free_tokens"),
-              ("Share of those that SpecRef's TopK hides", "specref_share_of_free")]
+              ("Share of visible tokens that SpecRef's TopK hides", "specref_share_of_free")]
 SHARE_COLS = [("dev_n100", "Dev (midway subset)"), ("dev", "Dev"), ("test", "Test")]
+DEV_MASK_CACHE_TAG = "t1_frozen_v2_cap384"
 
 
 def mask_shares(results_dir: Path) -> str:
     """Mean share of draft tokens each part of SpecRef's mask hides (scripts/mask_shares.py)."""
     data = {}
     for key, _ in SHARE_COLS:
-        f = results_dir / f"mask_shares_{key}.json"
+        suffix = f"_{DEV_MASK_CACHE_TAG}" if key.startswith("dev") else ""
+        f = results_dir / f"mask_shares_{key}{suffix}.json"
         if f.exists():
             data[key] = json.loads(f.read_text())
     body = []
@@ -292,8 +294,9 @@ def mask_shares(results_dir: Path) -> str:
             and "drafts_without_free_tokens" in data[c]["shares"] else MISSING for c, _ in SHARE_COLS]
     body.append("Drafts with nothing left visible (count) & " + " & ".join(zero) + " \\\\")
     ns = ", ".join(f"{c}: n = {d['n']}, drafts {d['drafts_sha256']}" for c, d in data.items())
-    return header("results/mask_shares_<split>.json (scripts/mask_shares.py)", None,
-                  f"Mean percent of LLaDA draft tokens hidden, GSM8K. {ns or 'No measurements yet.'}") + "\n".join([
+    return header("results/mask_shares_*.json (scripts/mask_shares.py)", None,
+                  f"Mean percent of LLaDA draft tokens hidden, GSM8K. {ns or 'No measurements yet.'} "
+                  "The TopK share of visible tokens averages drafts with visible tokens.") + "\n".join([
         "\\begin{tabular}{l" + "c" * len(SHARE_COLS) + "}",
         "\\hline",
         "Part of the mask & " + " & ".join(lbl for _, lbl in SHARE_COLS) + " \\\\",

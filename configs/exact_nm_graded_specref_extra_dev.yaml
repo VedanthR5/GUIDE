@@ -6,6 +6,6 @@ stage: refine
 run_name: exact_nm_graded_specref_extra_dev
 rq: RQ3
 final: true
-data: {split: dev, limit: 100}
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
 mask: {name: fixed_count, count_from: specref_extra, pick: graded, tau_lo: 0.0, w: 1.0, specref_expand: true, choose_from: non_math}
 refine: {steps: 64, seeds: [0, 1, 2]}
