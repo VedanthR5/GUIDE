@@ -170,8 +170,9 @@ def run_draft(cfg: dict) -> Path:
                 if p["id"] in wanted and p["id"] not in have]
     with Tracker(cfg, "draft") as tracker:
         out = run(problems, cache_dir(cfg), quant_4bit=cfg["draft"]["quant_4bit"],
-                  max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have), prompt_name=settings["prompt"])
-        if tracker.enabled:
+                  max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have), prompt_name=settings["prompt"],
+                  score_drafts=cfg.get("score_drafts", True))
+        if tracker.enabled and cfg.get("score_drafts", True):
             correct = np.array([json.loads(l)["draft_correct"]
                                 for l in (cache_dir(cfg) / "drafts.jsonl").read_text().splitlines()], dtype=float)
             tracker.summary({"n": len(correct), "a0": float(correct.mean()), "a0_ci95": _ci(correct)})

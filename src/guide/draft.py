@@ -183,7 +183,7 @@ def save_hidden(npz: Path, hidden: dict[str, np.ndarray]) -> None:
 
 
 def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_tokens: int = 256,
-        append: bool = False, prompt_name: str = "current") -> Path:
+        append: bool = False, prompt_name: str = "current", score_drafts: bool = True) -> Path:
     """Write drafts.jsonl (one row per problem, flushed as it goes) and line_hidden.npz to out_dir.
     append=True adds to an existing cache (resuming an interrupted run) instead of replacing it.
     Line hidden states are saved every 50 problems. On resume, pipeline.run_draft keeps only drafts
@@ -201,9 +201,12 @@ def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_to
             feats["draft_seconds"] = time.perf_counter() - started
             hidden[p["id"]] = feats.pop("_line_hidden")
             gold = gold_answer(p["answer"])
-            value, method = extract_with_method(feats["draft"])
-            row = {**p, **feats, "gold": str(gold), "draft_correct": int(value is not None and value == gold),
-                   "scorer_version": SCORER_VERSION, "extract_method": method, "extracted_answer": str(value) if value is not None else None}
+            row = {**p, **feats, "gold": str(gold)}
+            if score_drafts:
+                value, method = extract_with_method(feats["draft"])
+                row.update(draft_correct=int(value is not None and value == gold),
+                           scorer_version=SCORER_VERSION, extract_method=method,
+                           extracted_answer=str(value) if value is not None else None)
             f.write(json.dumps(row) + "\n")
             f.flush()
             if k % 50 == 0:

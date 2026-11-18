@@ -437,7 +437,7 @@ def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
     monkeypatch.setattr(data, "load_gsm8k", lambda *a, **k: probs)
     seen = {}
 
-    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current"):
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current", score_drafts=True):
         seen["ids"], seen["append"] = [p["id"] for p in problems], append
         return out_dir
 
@@ -484,7 +484,7 @@ def test_draft_resume_redrafts_drafts_without_hidden_states(tmp_path, monkeypatc
                                                                "answer": "#### 1"} for i in ids])
     seen = {}
 
-    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current"):
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False, prompt_name="current", score_drafts=True):
         seen["ids"] = [p["id"] for p in problems]
         return out_dir
 
