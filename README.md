@@ -37,7 +37,7 @@ docs/                protocol, glossary, decisions, RQ map, task cards, AI-use a
 reports/midway/      midway report, synced two ways with Overleaf (see reports/README.md)
 results/             one folder per run + index.csv (see results/README.md)
 rubrics/             course rubric workbook + one Markdown file per deliverable
-scripts/             run.py (GPU stages), make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
+scripts/             run.py (GPU stages), calibrate_budgets.py, mask_shares.py, make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
 modal_app.py         run a stage on Modal
 src/guide/           data, drafting, alignment, masking, LLaDA refine, checker, metrics, pipeline
 tests/               CPU tests (checker, masks, metrics, alignment, protocol guards)

@@ -35,6 +35,7 @@ Both only use committed content and refuse to run if `reports/midway/` has uncom
 | `masking_nonmath_test.tex`, `masking_nonmath_dev.tex` | RQ2, RQ3, RQ7, all-math-hidden arena: F / B per masking rule at ρ_free = 0.25, 0.50, 0.75, and SpecRef's share of the non-math tokens |
 | `compute.tex` | GPU jobs, GPU hours, and estimated USD by platform and GPU, from `docs/compute_log.csv` |
 | `specref_decomposition_dev.tex`, `_test.tex` | RQ3: SpecRef's mask split into its parts (entropy, fixed rules, same count at random), with ρ, A, F, B |
+| `rq2_paired_dev.tex`, `_test.tex` | RQ2 and RQ3: each rule minus TopK at the same budget and arena, and the exact-count runs minus full SpecRef, as paired differences in A, F, and B with 95% intervals |
 | `mask_shares.tex` | Share of GSM8K dev and test drafts hidden by each part of SpecRef's mask, how much the fixed rules leave visible, and ρ_free,SpecRef (`scripts/mask_shares.py`) |
 
 Each file holds only the `tabular`, so the caption and label stay in `main.tex`:

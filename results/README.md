@@ -5,12 +5,13 @@ Every refine run writes one folder, `results/<run_name>/`. These folders are the
 | File | What | Committed? |
 |---|---|---|
 | `metrics.json` | n, A₀, A, F, B, 95% bootstrap intervals for each (`a0_ci95`, `a_ci95`, `f_ci95`, `b_ci95`), masked share, seconds per problem | yes, for any run cited in a report |
-| `manifest.json` | full merged config, git commit (`-dirty` if code had uncommitted changes), UTC start date, seed count, hash of the cached drafts | yes |
-| `per_problem.jsonl` | per problem: before, after, masked share, edited text, and `masked_view` (the draft with hidden tokens in `[[ ]]`) | no (gitignored) |
+| `manifest.json` | full merged config (with `auto` parameters resolved), git commit (`-dirty` if code had uncommitted changes), UTC start date, seed count, hash of the problem IDs used, hash of the cached drafts | yes |
+| `outcomes.csv` | per problem: id, before, after, masked share. Small, so paired tables can be built from committed files | yes |
+| `per_problem.jsonl` | per problem: before, after, masked share, Soft's touched share, share of visible tokens hidden, per-draft counts (tokens, fixed rules, candidates, picked, hidden, count target), forward passes, seconds, edited text, and `masked_view` (the draft with hidden tokens in `[[ ]]`) | no (gitignored) |
 
 ## `index.csv`: one row per run
 
-`make index` rebuilds `results/index.csv` from the folders above, so it's never edited or appended to by hand. Columns: run name, date, git commit, RQ, split, final, score source, rule and its settings, SpecRef expansion (fixed rules) on or off, math character set, arena (`choose_from`), steps S, seeds, temperature, target and achieved masked share (and, in the all-math-hidden arena, the share of non-math tokens hidden), n, A₀, A, F, B with their intervals, seconds per problem, GPU hours and estimated USD (joined from `docs/compute_log.csv` by run name), and the drafts hash. Two runs with the same drafts hash used the same cached drafts. CI fails if the committed file is out of date.
+`make index` rebuilds `results/index.csv` from the folders above, so it's never edited or appended to by hand. Columns: run name, date, git commit, RQ, split, final, score source, rule and its settings, SpecRef expansion (fixed rules) on or off, math character set, arena (`choose_from`), steps S, seeds, temperature, target and achieved masked share (and, in the all-math-hidden arena, the share of non-math tokens hidden), n, A₀, A, F, B with their intervals, seconds per problem, GPU hours and estimated USD (joined from `docs/compute_log.csv` by run name), and the drafts hash. Two runs with the same drafts hash used the same cached drafts, and two runs with the same IDs hash used the same problems. Paired tables require both. CI fails if the committed file is out of date.
 
 Sort or filter it in any spreadsheet, or with `pandas.read_csv("results/index.csv")`.
 

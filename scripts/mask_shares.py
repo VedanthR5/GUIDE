@@ -51,8 +51,10 @@ def main() -> int:
     ap.add_argument("--cache", default="cache")
     ap.add_argument("--limit", type=int, default=None, help="fixed random subset, as in data.limit")
     ap.add_argument("--subset-seed", type=int, default=0)
+    ap.add_argument("--cache-tag", default=None, help="e.g. smoke, to read cache/gsm8k_dev_smoke")
     args = ap.parse_args()
-    drafts = ROOT / args.cache / f"{args.dataset}_{args.split}" / "drafts.jsonl"
+    tag = f"_{args.cache_tag}" if args.cache_tag else ""
+    drafts = ROOT / args.cache / f"{args.dataset}_{args.split}{tag}" / "drafts.jsonl"
     if not drafts.exists():
         print(f"error: {drafts} not found. Run the draft stage first (or download it from the Modal volume).")
         return 1
@@ -83,7 +85,7 @@ def main() -> int:
               "drafts_sha256": hashlib.sha256(drafts.read_bytes()).hexdigest()[:12],
               "settings": {"k": 0.6, "window": 2, "position_cutoff": 150},
               "shares": summarize(per_draft, lengths)}
-    suffix = f"_n{args.limit}" if args.limit else ""
+    suffix = (f"_n{args.limit}" if args.limit else "") + tag
     out = ROOT / "results" / f"mask_shares_{args.split}{suffix}.json"
     out.write_text(json.dumps(result, indent=2))
     for key, v in result["shares"].items():

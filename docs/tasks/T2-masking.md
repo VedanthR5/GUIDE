@@ -1,18 +1,36 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
 RQ: RQ2, RQ3, RQ7    Status: todo
-Depends on: T1 (dev drafts)
-Steps (both arenas, docs/protocol.md rule 2):
-  1. Budgets on dev drafts. Bisect each rule's parameter (k, τ, τ_lo with w ∈ {0.1, 0.2, 0.3}) with mask.bisect_param so that:
-     a. Selective math (`specref_expand: false`): the mean masked share hits ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}.
-     b. All math hidden (`specref_expand: true`, `choose_from: non_math`): the share of visible tokens hidden hits ρ_free ∈ {0.25, 0.50, 0.75, ρ_free,SpecRef}.
-     ρ_SpecRef and ρ_free,SpecRef come from results/mask_shares_dev.json (T1). Save chosen params to configs/budgets_dev.yaml, and set `target_share` in each run's config (`specref` for the SpecRef column).
-  2. Dev pilot in both arenas: TopK, Thresh, Graded, Soft, Random at each budget, S = 64 (or 32 for the pilot), seeds [0,1,2] for random rules. Midway: at least TopK and Graded at one budget per arena.
-  3. Fixed-count runs (no expansion, exactly SpecRef's n_i per draft): `mask: {name: fixed_count, count_from: specref, pick: entropy}` and `pick: random`.
-  3b. RQ3 decomposition (midway if budget allows): the six configs/decomp_*_dev.yaml runs. They fill reports/midway/tables/specref_decomposition_dev.tex.
-      Estimate: about 8 run-equivalents on 500 dev problems (the random run has three seeds). At SpecRef's 6.8 s/problem on an RTX 4090 that's about 1 GPU-h each, so 8 to 11 GPU-h, roughly $9 to $12 on an A10G. Check the real speed in T0 first.
-  4. Soft at fixed strengths 0.25, 0.5, 1.0 on Thresh's tokens.
-  5. Final: same grid on test with frozen params.
-Outputs: results/rq2_*/ ; tables masking_{dev,test}.tex (selective math) and masking_nonmath_{dev,test}.tex (all math hidden); figure F and B vs budget, one panel per arena
-Acceptance checks: masked share within ±1 point of each target; Eq. 1 holds; same cached drafts across rules; every run is in exactly one arena (selective math: specref_expand false; all math hidden: specref_expand true and choose_from non_math); decomposition runs share one drafts hash
-Compute estimate: to be measured in T0/T1, likely the largest cost of the project. Two arenas double the grid, so pilot with the fewest rules and budgets that answer RQ2 in each arena first
-Feeds: Figure (F/B vs ρ), RQ2/RQ3/RQ7 rows
+Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
+Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
+
+Configs ready (26 configs, 46 passes over the subset):
+
+  | Block | Configs | Passes |
+  |---|---|---|
+  | Selective math (primary) | m_sel_{topk,graded}_{15,30,45}_dev, m_sel_{thresh,random,soft}_30_dev | 17 |
+  | All math hidden | m_nm_{topk,graded}_{25,50,75}_dev, m_nm_{thresh,random,soft}_50_dev | 17 |
+  | Ablations | decomp_{specref,fixed_only,count_entropy,entropy_only,count_random,specref_punct}_dev | 8 |
+  | Exact count | exact_sel_topk_specref_total_dev, exact_nm_graded_specref_extra_dev | 4 |
+
+Suggested launch order (by what each answers per GPU-hour):
+  1. decomp_specref_dev, decomp_fixed_only_dev, decomp_count_entropy_dev. Fixed rules only vs same count by entropy holds the mask size fixed, so it asks only whether the fixed rules pick better positions.
+  2. m_sel_topk_30_dev and m_sel_graded_30_dev (the primary RQ2 contrast), then m_nm_topk_50_dev and m_nm_graded_50_dev.
+  3. The other budgets: selective 0.15 and 0.45, all math hidden 0.25 and 0.75.
+  4. exact_nm_graded_specref_extra_dev and exact_sel_topk_specref_total_dev (both pair with decomp_specref_dev).
+  5. decomp_entropy_only_dev, decomp_count_random_dev.
+  6. Thresh, Random, and Soft at the middle budget in each arena, then decomp_specref_punct_dev (most useful if the replication misses 54.28% by more than 3 points).
+
+Steps:
+  1. `make calibrate` (T1 step 6) fills every `auto` parameter. Graded and Soft use w = 0.2.
+  2. Launch in the order above. Runs read the same cached dev drafts and can run in parallel on Modal.
+  3. `make report-data`. Tables: masking_dev.tex (selective), masking_nonmath_dev.tex (all math hidden, with total share), specref_decomposition_dev.tex (ablations and exact count), rq2_paired_dev.tex (each rule minus TopK at the same budget, and the exact-count runs minus full SpecRef, paired).
+  4. Size: these are pilot curves. 100 problems detects differences of roughly 9 to 12 points, and F rests on about 50 wrong drafts. Say so in the report. To resize, change `limit` in every dev config of the set together and rerun `make calibrate`.
+  After the midway: expand the paired sample, finish whatever didn't run, add the ρ_SpecRef and ρ_free,SpecRef columns and Soft at fixed strengths 0.25, 0.5, 1.0 on Thresh's tokens, then run the frozen settings on test.
+Acceptance checks:
+  - Every run's achieved share (masked_share, or free_masked_share in the all-math-hidden arena) within ±0.01 of its target on the subset
+  - Both exact-count runs: every draft's hidden count equals full SpecRef's (asserted in code, counts saved per draft)
+  - Runs that are compared have the same ids_sha256 and drafts_sha256 (the tables refuse to pair runs that don't)
+  - Eq. 1 holds; every run is in exactly one arena; compute_log rows have run_name
+  - A second person spot-checks 5 edits per arena with masked_view
+Compute estimate: the whole set is 46 passes × 100 problems ≈ 8.7 GPU-h at the paper's 6.8 s/problem (RTX 4090). An A10G is likely slower. Measure in T0, then size the subset and how far down the order to go so T1 plus T2 stay under the Modal cap. Colab GPUs are a free fallback.
+Feeds: Figure (F/B vs budget, one panel per arena), RQ2/RQ3/RQ7 rows, midway tables above

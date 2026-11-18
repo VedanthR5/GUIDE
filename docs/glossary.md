@@ -34,3 +34,6 @@
 | Final run | A run with `final: true` in its config. Only final runs fill report tables. |
 | Masked view | The draft with each stretch of hidden tokens wrapped in `[[ ]]` (`per_problem.jsonl`, W&B table). |
 | Run index | `results/index.csv`: one row per `results/<run>/`, rebuilt by `make index`. |
+| Exact-count comparison | Two runs that hide exactly the same number of tokens on every draft, set by full SpecRef's mask on that draft (`fixed_count` with `count_from: specref` or `specref_extra`). |
+| Fixed-count Graded | Graded with the count fixed: samples that many tokens without replacement, with probability proportional to clip((s − τ_lo)/w, 0, 1). Ordinary Graded draws each token independently. |
+| Shared dev subset | The fixed set of dev problems every midway dev run uses (`data.limit`, `data.subset_seed`), so runs can be paired. Recorded as `ids_sha256`. |
