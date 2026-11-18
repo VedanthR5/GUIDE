@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -108,14 +109,34 @@ def draft_and_features(model, tok, question: str, max_new_tokens: int = 256) -> 
     }
 
 
+def load_hidden(npz: Path) -> dict[str, np.ndarray]:
+    """Line hidden states saved so far, or {} if the file is missing or unreadable."""
+    if not npz.exists():
+        return {}
+    try:
+        with np.load(npz) as f:
+            return {k: f[k] for k in f.files}
+    except Exception as exc:  # e.g. a save cut off by an older version of this code
+        print(f"warning: could not read {npz} ({exc}); treating it as empty")
+        return {}
+
+
+def save_hidden(npz: Path, hidden: dict[str, np.ndarray]) -> None:
+    """Write to a temporary file and then rename it, so a crash mid-save never leaves a broken archive."""
+    tmp = npz.with_name(npz.stem + ".partial.npz")
+    np.savez_compressed(tmp, **hidden)
+    os.replace(tmp, npz)
+
+
 def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_tokens: int = 256,
         append: bool = False) -> Path:
     """Write drafts.jsonl (one row per problem, flushed as it goes) and line_hidden.npz to out_dir.
     append=True adds to an existing cache (resuming an interrupted run) instead of replacing it.
-    Line hidden states are also saved every 50 problems, so an interruption keeps most of them."""
+    Line hidden states are saved every 50 problems. On resume, pipeline.run_draft keeps only drafts
+    whose hidden states were saved and redrafts the rest, so the cache never has drafts without features."""
     out_dir.mkdir(parents=True, exist_ok=True)
     npz = out_dir / "line_hidden.npz"
-    hidden = dict(np.load(npz)) if append and npz.exists() else {}
+    hidden = load_hidden(npz) if append else {}
     if not problems:
         return out_dir
     model, tok = load_phi2(quant_4bit)
@@ -128,6 +149,6 @@ def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_to
             f.write(json.dumps(row) + "\n")
             f.flush()
             if k % 50 == 0:
-                np.savez_compressed(npz, **hidden)
-    np.savez_compressed(npz, **hidden)
+                save_hidden(npz, hidden)
+    save_hidden(npz, hidden)
     return out_dir
