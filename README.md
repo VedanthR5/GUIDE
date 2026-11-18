@@ -15,10 +15,12 @@ A small model (Phi-2) writes an answer, and a diffusion model (LLaDA-8B) rewrite
 pip install -e ".[dev]" && make test                 # CPU tests
 make report-data                                      # rebuild results/index.csv and report tables
 
-# Colab (GPU runtime)
+# Colab (GPU runtime; mount Google Drive first so outputs survive a disconnect)
 pip install -e ".[gpu]"
-python scripts/run.py --config configs/smoke_draft.yaml  --platform colab --gpu T4
-python scripts/run.py --config configs/smoke_refine.yaml --platform colab --gpu T4
+python scripts/run.py --config configs/smoke_draft.yaml  --platform colab --gpu <GPU> \
+    --cache /content/drive/MyDrive/guide/cache --results /content/drive/MyDrive/guide/results
+python scripts/run.py --config configs/smoke_refine.yaml --platform colab --gpu <GPU> \
+    --cache /content/drive/MyDrive/guide/cache --results /content/drive/MyDrive/guide/results
 
 # Modal
 pip install modal && modal setup
@@ -26,7 +28,18 @@ modal secret create huggingface HF_TOKEN=<your token>
 modal run modal_app.py --config configs/smoke_draft.yaml
 ```
 
-Add `--wandb` to either command to log the run to Weights & Biases (below).
+Add `--wandb` to either command to log the run to Weights & Biases (below). Use any GPU that fits LLaDA-8B (its bf16 weights are about 16 GB). Write `--gpu` with the name Modal uses (`L4`, `A10G`, `A100-40GB`, ...) so the compute table can price it.
+
+**Colab or Modal?** Whatever works for the run. A rough guide:
+- Colab is handy for runs you want to watch, like the smoke test and debugging.
+- Modal is handy for many runs launched at once and left alone. It counts against the $30 cap.
+
+A few habits keep results comparable:
+- Make each split's drafts once and copy that exact file to the other platform (`modal volume put guide-data <local> <remote>` / `modal volume get guide-data cache/gsm8k_<split> cache/`). The tables check the drafts hash.
+- Keep the runs of one table on one GPU type, since timing differs across GPUs.
+- Copy finished Colab results into the repo's `results/` before `make report-data`.
+
+**Interrupted runs resume.** Drafts and refine results are written one problem at a time. Rerun the same command with the same paths and it picks up where it stopped. A rerun with different settings under the same `run_name` stops with an error instead of mixing results.
 
 ## Layout
 
@@ -37,7 +50,7 @@ docs/                protocol, glossary, decisions, RQ map, task cards, AI-use a
 reports/midway/      midway report, synced two ways with Overleaf (see reports/README.md)
 results/             one folder per run + index.csv (see results/README.md)
 rubrics/             course rubric workbook + one Markdown file per deliverable
-scripts/             run.py (GPU stages), make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
+scripts/             run.py (GPU stages), calibrate_budgets.py, mask_shares.py, make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
 modal_app.py         run a stage on Modal
 src/guide/           data, drafting, alignment, masking, LLaDA refine, checker, metrics, pipeline
 tests/               CPU tests (checker, masks, metrics, alignment, protocol guards)

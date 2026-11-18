@@ -108,17 +108,26 @@ def draft_and_features(model, tok, question: str, max_new_tokens: int = 256) -> 
     }
 
 
-def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_tokens: int = 256) -> Path:
-    """Write drafts.jsonl (one row per problem) and line_hidden.npz to out_dir."""
+def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_tokens: int = 256,
+        append: bool = False) -> Path:
+    """Write drafts.jsonl (one row per problem, flushed as it goes) and line_hidden.npz to out_dir.
+    append=True adds to an existing cache (resuming an interrupted run) instead of replacing it.
+    Line hidden states are also saved every 50 problems, so an interruption keeps most of them."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    npz = out_dir / "line_hidden.npz"
+    hidden = dict(np.load(npz)) if append and npz.exists() else {}
+    if not problems:
+        return out_dir
     model, tok = load_phi2(quant_4bit)
-    hidden = {}
-    with (out_dir / "drafts.jsonl").open("w") as f:
-        for p in problems:
+    with (out_dir / "drafts.jsonl").open("a" if append else "w") as f:
+        for k, p in enumerate(problems, 1):
             feats = draft_and_features(model, tok, p["question"], max_new_tokens)
             hidden[p["id"]] = feats.pop("_line_hidden")
             gold = gold_answer(p["answer"])
             row = {**p, **feats, "gold": str(gold), "draft_correct": int(is_correct(feats["draft"], gold))}
             f.write(json.dumps(row) + "\n")
-    np.savez_compressed(out_dir / "line_hidden.npz", **hidden)
+            f.flush()
+            if k % 50 == 0:
+                np.savez_compressed(npz, **hidden)
+    np.savez_compressed(npz, **hidden)
     return out_dir

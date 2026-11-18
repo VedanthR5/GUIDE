@@ -19,7 +19,7 @@ Feeds: <paper table/figure>
 |---|---|---|---|
 | 0 Plumbing | T0-smoke | everything | yes |
 | 1 Baselines | T1-baselines | RQ1 | **yes (required baseline results)** |
-| 2 Masking rules | T2-masking | RQ2, RQ3, RQ7 | dev pilot if time |
+| 2 Masking rules | T2-masking | RQ2, RQ3, RQ7 | dev pilot + RQ3 decomposition if time |
 | 3 Code | T3-code (to write) | RQ4 | no |
 | 4 Selection | T4-selection (to write) | RQ5 | no |
 | 5 Finding mistakes | T5-finding | RQ6 | checker coverage number |

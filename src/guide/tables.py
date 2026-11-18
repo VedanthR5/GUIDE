@@ -8,9 +8,15 @@ written: people add \\begin{table}, the caption, and the label in main.tex.
 from __future__ import annotations
 
 import csv
+import json
 from collections import defaultdict
 from collections.abc import Callable
 from pathlib import Path
+
+import numpy as np
+
+from .evaluate import bootstrap_ci
+from .results_index import load_outcomes
 
 MISSING = "--"
 
@@ -64,7 +70,7 @@ def _same_share(target, want) -> bool:
 def replication(rows: list[dict], ref: dict) -> str:
     """RQ1: SpecRef replication on GSM8K test, ours vs the paper."""
     final = [r for r in rows if r["final"] and r["rq"] == "RQ1" and r["split"] == "test"
-             and r["rule"] == "topk" and r["specref_expand"]]
+             and r["rule"] == "topk" and r["specref_expand"] and r["choose_from"] == "all"]
     s64 = pick(final, "RQ1 SpecRef S = 64 on test", lambda r: r["steps"] == 64)
     s8 = pick(final, "RQ1 SpecRef S = 8 on test", lambda r: r["steps"] == 8)
     used = [r for r in (s64, s8) if r]
@@ -107,8 +113,10 @@ MASK_SHARES = [(0.15, "0.15"), (0.30, "0.30"), (0.45, "0.45"), ("specref", "$\\r
 
 
 def masking(rows: list[dict], split: str) -> str:
-    """RQ2, RQ3, RQ7: F / B (%) per masking rule at matched masked share, entropy scores."""
-    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"]
+    """RQ2, RQ3, RQ7, selective-math arena: F / B (%) per masking rule at matched masked share rho
+    over all tokens, entropy scores, SpecRef's fixed rules off (docs/protocol.md rule 2)."""
+    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"
+             and not r["specref_expand"] and r["choose_from"] == "all"]
     used, body = [], []
     for label, rule in MASK_RULES:
         cells = []
@@ -120,7 +128,7 @@ def masking(rows: list[dict], split: str) -> str:
             cells.append(f"{pct(r['fix_rate'])} / {pct(r['break_rate'])}" if r else MISSING)
         body.append(f"{label} & " + " & ".join(cells) + " \\\\")
     return header(f"results/ (final entropy-score runs on {split})", [r["run_name"] for r in used],
-                  "Cells are F / B in percent at the target masked share rho.") + "\n".join([
+                  "Selective-math arena: SpecRef's fixed rules off, rho is the share of all draft tokens. Cells are F / B in percent.") + "\n".join([
         "\\begin{tabular}{l" + "c" * len(MASK_SHARES) + "}",
         "\\hline",
         f" & \\multicolumn{{{len(MASK_SHARES)}}}{{c}}{{$F$ / $B$ (\\%) at masked share $\\rho$}} \\\\",
@@ -132,8 +140,11 @@ def masking(rows: list[dict], split: str) -> str:
     ]) + "\n"
 
 
-def compute(compute_log: Path) -> str:
-    """GPU time and estimated cost by platform and GPU, from docs/compute_log.csv."""
+def compute(compute_log: Path, prices: dict | None = None) -> str:
+    """GPU time and cost by platform and GPU, from docs/compute_log.csv. "At Modal rates" prices every
+    job at Modal's on-demand rate for the same GPU (configs/compute_prices.yaml), which gives Colab hours a
+    dollar equivalent for the report."""
+    modal_rates = (prices or {}).get("modal", {})
     groups: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0, 0.0, 0.0])
     if compute_log.exists():
         with compute_log.open() as f:
@@ -142,16 +153,221 @@ def compute(compute_log: Path) -> str:
                 g[0] += 1
                 g[1] += float(r["gpu_hours"] or 0)
                 g[2] += float(r["usd_estimate"] or 0)
-    body = [f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} \\\\" for (p, gpu), (j, h, usd) in sorted(groups.items())]
+    body, eq_total, eq_known = [], 0.0, True
+    for (p, gpu), (j, h, usd) in sorted(groups.items()):
+        rate = modal_rates.get(gpu)
+        eq_known &= rate is not None
+        eq_total += h * rate if rate is not None else 0.0
+        eq = f"{h * rate:.2f}" if rate is not None else MISSING
+        body.append(f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} & {eq} \\\\")
     tj, th, tu = (sum(g[i] for g in groups.values()) for i in range(3))
-    return header("docs/compute_log.csv", None, "GPU hours and USD estimates use configs/compute_prices.yaml.") + "\n".join([
-        "\\begin{tabular}{llrrr}",
+    eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
+    return header("docs/compute_log.csv", None,
+                  "Paid = estimate at the platform's own rate (Colab counts as 0). At Modal rates = GPU hours times "
+                  "Modal's on-demand price for that GPU (configs/compute_prices.yaml). -- = GPU name not on Modal's list.") + "\n".join([
+        "\\begin{tabular}{llrrrr}",
         "\\hline",
-        "Platform & GPU & Jobs & GPU hours & USD (est.) \\\\",
+        "Platform & GPU & Jobs & GPU hours & USD paid (est.) & USD at Modal rates \\\\",
         "\\hline",
-        *(body or [f"{MISSING} & {MISSING} & 0 & 0.00 & 0.00 \\\\"]),
+        *(body or [f"{MISSING} & {MISSING} & 0 & 0.00 & 0.00 & 0.00 \\\\"]),
         "\\hline",
-        f"Total & & {int(tj)} & {th:.2f} & {tu:.2f} \\\\",
+        f"Total & & {int(tj)} & {th:.2f} & {tu:.2f} & {eq_cell} \\\\",
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def _sel(r: dict) -> bool:
+    return r["choose_from"] == "all"
+
+
+DECOMP_ROWS = [
+    ("SpecRef (TopK 60\\% + fixed rules)",
+     lambda r: _sel(r) and r["rule"] == "topk" and r["specref_expand"] and r["math_chars"] == "strict"),
+    ("Fixed rules only",
+     lambda r: _sel(r) and r["rule"] == "none" and r["specref_expand"]),
+    ("TopK 60\\% only",
+     lambda r: _sel(r) and r["rule"] == "topk" and not r["specref_expand"]),
+    ("Entropy, fixed rules' count",
+     lambda r: r["rule"] == "fixed_count" and "count_from=fixed_rules" in r["rule_params"]
+     and "pick=entropy" in r["rule_params"] and not r["specref_expand"]),
+    ("Random, fixed rules' count",
+     lambda r: r["rule"] == "fixed_count" and "count_from=fixed_rules" in r["rule_params"]
+     and "pick=random" in r["rule_params"] and not r["specref_expand"]),
+    ("SpecRef, math chars incl.\\ . \\$ \\%",
+     lambda r: _sel(r) and r["rule"] == "topk" and r["specref_expand"] and r["math_chars"] == "with_punct"),
+    ("Selective TopK, SpecRef's total count",
+     lambda r: _sel(r) and r["rule"] == "fixed_count" and "count_from=specref " in r["rule_params"] + " "
+     and "pick=entropy" in r["rule_params"] and not r["specref_expand"]),
+    ("All math + Graded, SpecRef's extra count",
+     lambda r: r["choose_from"] == "non_math" and r["rule"] == "fixed_count"
+     and "count_from=specref_extra" in r["rule_params"] and "pick=graded" in r["rule_params"]),
+]
+
+
+def decomposition(rows: list[dict], split: str) -> str:
+    """RQ3: which part of SpecRef's mask brings the fixes and which brings the breaks."""
+    final = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split and r["target_share"] is None]
+    used, body = [], []
+    for label, pred in DECOMP_ROWS:
+        r = pick(final, f"'{label}' (RQ3, {split})", pred)
+        if r:
+            used.append(r)
+            body.append(f"{label} & {num(r['masked_share'], '.2f')} & {pct_ci(r['a'], r['a_lo'], r['a_hi'])} & "
+                        f"{pct(r['fix_rate'])} & {pct(r['break_rate'])} \\\\")
+        else:
+            body.append(f"{label} & {MISSING} & {MISSING} & {MISSING} & {MISSING} \\\\")
+    if len({(r["drafts_sha256"], r["ids_sha256"]) for r in used}) > 1:
+        raise TableError(f"The RQ3 decomposition runs on {split} used different drafts or problem subsets.")
+    return header(f"results/ (final RQ3 decomposition runs on {split})", [r["run_name"] for r in used],
+                  "Fixed rules = math window (+/-2 tokens) and every token past position 150.") + "\n".join([
+        "\\begin{tabular}{lcccc}",
+        "\\hline",
+        "Mask & $\\rho$ & $A$ & $F$ & $B$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+NONMATH_SHARES = [(0.25, "0.25"), (0.50, "0.50"), (0.75, "0.75"), ("specref", "SpecRef's")]
+
+
+def masking_nonmath(rows: list[dict], split: str) -> str:
+    """RQ2, RQ3, RQ7, all-math-hidden arena: SpecRef's fixed rules always on, each rule chooses only among
+    the remaining (non-math) tokens. Budget rho_free = share of those tokens hidden (docs/protocol.md rule 2)."""
+    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"
+             and r["specref_expand"] and r["choose_from"] == "non_math"]
+    used, body = [], []
+    for label, rule in MASK_RULES:
+        cells = []
+        for share, share_label in NONMATH_SHARES:
+            r = pick(final, f"{label} at rho_free = {share_label} on {split} (all math hidden)",
+                     lambda r, rule=rule, share=share: r["rule"] == rule and _same_share(r["target_share"], share))
+            if r:
+                used.append(r)
+            cells.append(f"{pct(r['fix_rate'])} / {pct(r['break_rate'])}" if r else MISSING)
+        body.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    totals = []
+    for share, _ in NONMATH_SHARES:
+        vals = [r["masked_share"] for r in used if _same_share(r["target_share"], share) and r["masked_share"] is not None]
+        totals.append(num(float(np.mean(vals)), ".2f") if vals else MISSING)
+    body += ["\\hline", "Total share of the draft hidden & " + " & ".join(totals) + " \\\\"]
+    return header(f"results/ (final entropy-score runs on {split}, all math hidden)", [r["run_name"] for r in used],
+                  "All-math-hidden arena: SpecRef's fixed rules always on. rho_free is the share of the remaining "
+                  "tokens hidden. Cells are F / B in percent.") + "\n".join([
+        "\\begin{tabular}{l" + "c" * len(NONMATH_SHARES) + "}",
+        "\\hline",
+        f" & \\multicolumn{{{len(NONMATH_SHARES)}}}{{c}}{{$F$ / $B$ (\\%) at share of non-math tokens hidden}} \\\\",
+        "Rule & " + " & ".join(lbl for _, lbl in NONMATH_SHARES) + " \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+SHARE_ROWS = [("TopK 60\\% by entropy", "topk_alone"), ("Math window ($\\pm 2$)", "math_window"),
+              ("Tail (past position 150)", "tail"), ("Fixed rules (math window + tail)", "fixed_rules"),
+              ("Full SpecRef mask", "specref"), ("Full SpecRef, math chars incl.\\ . \\$ \\%", "specref_with_punct"),
+              ("Left visible by the fixed rules", "free_tokens"),
+              ("Share of those that SpecRef's TopK hides", "specref_share_of_free")]
+SHARE_COLS = [("dev_n100", "Dev (midway subset)"), ("dev", "Dev"), ("test", "Test")]
+
+
+def mask_shares(results_dir: Path) -> str:
+    """Mean share of draft tokens each part of SpecRef's mask hides (scripts/mask_shares.py)."""
+    data = {}
+    for key, _ in SHARE_COLS:
+        f = results_dir / f"mask_shares_{key}.json"
+        if f.exists():
+            data[key] = json.loads(f.read_text())
+    body = []
+    for label, key in SHARE_ROWS:
+        cells = [pct(data[c]["shares"][key]["mean"]) if c in data and key in data[c]["shares"] else MISSING
+                 for c, _ in SHARE_COLS]
+        body.append(f"{label} & " + " & ".join(cells) + " \\\\")
+    zero = [str(data[c]["shares"]["drafts_without_free_tokens"]) if c in data
+            and "drafts_without_free_tokens" in data[c]["shares"] else MISSING for c, _ in SHARE_COLS]
+    body.append("Drafts with nothing left visible (count) & " + " & ".join(zero) + " \\\\")
+    ns = ", ".join(f"{c}: n = {d['n']}, drafts {d['drafts_sha256']}" for c, d in data.items())
+    return header("results/mask_shares_<split>.json (scripts/mask_shares.py)", None,
+                  f"Mean percent of LLaDA draft tokens hidden, GSM8K. {ns or 'No measurements yet.'}") + "\n".join([
+        "\\begin{tabular}{l" + "c" * len(SHARE_COLS) + "}",
+        "\\hline",
+        "Part of the mask & " + " & ".join(lbl for _, lbl in SHARE_COLS) + " \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def _delta(vals: np.ndarray) -> str:
+    if len(vals) == 0:
+        return MISSING
+    lo, hi = bootstrap_ci(vals)
+    return f"{100 * vals.mean():+.1f} {{\\scriptsize [{100 * lo:+.1f}, {100 * hi:+.1f}]}}"
+
+
+def _paired_cells(a: dict, ref: dict) -> list[str]:
+    """Delta A, F, B (points) of run a minus reference run ref on their shared problems, paired 95% bootstrap."""
+    oa, orf = load_outcomes(a), load_outcomes(ref)
+    if oa is None or orf is None:
+        return [MISSING] * 4
+    if a["ids_sha256"] != ref["ids_sha256"] or a["drafts_sha256"] != ref["drafts_sha256"]:
+        raise TableError(f"{a['run_name']} and {ref['run_name']} used different problems or drafts, so they can't be paired.")
+    ids = sorted(oa)
+    before = np.array([orf[i][0] for i in ids])
+    da = np.array([oa[i][1] - orf[i][1] for i in ids])
+    return [str(len(ids)), _delta(da), _delta(da[before == 0]), _delta(-da[before == 1])]
+
+
+# (arena label, arena test, target, rule) for the per-budget comparisons against TopK at the same budget
+PAIRED_GRID = [
+    ("Selective math", "all", 0.15, "graded"), ("Selective math", "all", 0.30, "graded"),
+    ("Selective math", "all", 0.45, "graded"), ("Selective math", "all", 0.30, "thresh"),
+    ("Selective math", "all", 0.30, "random"), ("Selective math", "all", 0.30, "soft"),
+    ("All math hidden", "non_math", 0.25, "graded"), ("All math hidden", "non_math", 0.50, "graded"),
+    ("All math hidden", "non_math", 0.75, "graded"), ("All math hidden", "non_math", 0.50, "thresh"),
+    ("All math hidden", "non_math", 0.50, "random"), ("All math hidden", "non_math", 0.50, "soft"),
+]
+RULE_LABEL = {"graded": "Graded", "thresh": "Thresh", "random": "Random", "soft": "Soft", "topk": "TopK"}
+
+
+def rq2_paired(rows: list[dict], split: str) -> str:
+    """RQ2 and RQ3: each rule minus TopK at the same budget and arena, and the exact-count runs minus full
+    SpecRef, on the same problems. Delta A, F, B in points with paired 95% bootstrap intervals."""
+    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"]
+    used, body = [], []
+    for arena_label, arena, target, rule in PAIRED_GRID:
+        def at(r, rule_name, arena=arena, target=target):
+            return (r["choose_from"] == arena and r["specref_expand"] == (arena == "non_math")
+                    and r["rule"] == rule_name and _same_share(r["target_share"], target))
+        what = f"{arena_label}, {RULE_LABEL[rule]} at {target:.2f} on {split}"
+        a = pick(final, what, lambda r, rule=rule, at=at: at(r, rule))
+        ref = pick(final, f"{arena_label}, TopK at {target:.2f} on {split}", lambda r, at=at: at(r, "topk"))
+        cells = _paired_cells(a, ref) if a and ref else [MISSING] * 4
+        used += [x for x in (a, ref) if x and x not in used]
+        budget = f"$\\rho = {target:.2f}$" if arena == "all" else f"$\\rho_{{\\mathrm{{free}}}} = {target:.2f}$"
+        body.append(f"{arena_label} & {budget} & {RULE_LABEL[rule]} $-$ TopK & " + " & ".join(cells) + " \\\\")
+    rq3 = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split and r["target_share"] is None]
+    spec = pick(rq3, f"full SpecRef on {split}", DECOMP_ROWS[0][1])
+    for label, pred, arena_label in [("Selective TopK, same total count $-$ SpecRef", DECOMP_ROWS[6][1], "Exact count"),
+                                     ("Graded extra $-$ SpecRef (TopK extra)", DECOMP_ROWS[7][1], "Exact count")]:
+        a = pick(rq3, f"{label} on {split}", pred)
+        cells = _paired_cells(a, spec) if a and spec else [MISSING] * 4
+        used += [x for x in (a, spec) if x and x not in used]
+        body.append(f"{arena_label} & per draft & {label} & " + " & ".join(cells) + " \\\\")
+    return header(f"results/<run>/outcomes.csv (final runs on {split})", [r["run_name"] for r in used],
+                  "Differences in percentage points, paired on the same problems, 95% bootstrap intervals. "
+                  "Delta B > 0 means more breaks than the reference.") + "\n".join([
+        "\\begin{tabular}{lllcccc}",
+        "\\hline",
+        "Arena & Budget & Comparison & $n$ & $\\Delta A$ & $\\Delta F$ & $\\Delta B$ \\\\",
+        "\\hline",
+        *body,
         "\\hline",
         "\\end{tabular}",
     ]) + "\n"

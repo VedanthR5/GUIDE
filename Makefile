@@ -3,13 +3,16 @@
 OVERLEAF_PROJECT ?= 6afc8add2959938fe3b107be
 export OVERLEAF_PROJECT
 
-.PHONY: test lint check-configs index tables report-data overleaf-pull overleaf-push
+.PHONY: test lint check-configs calibrate index tables report-data overleaf-pull overleaf-push
 test:
 	python -m pytest -q
 lint:
 	ruff check src tests scripts modal_app.py
 check-configs:
 	python scripts/check_configs.py
+# Calibrate every `auto` mask parameter on the cached dev drafts (CPU) -> configs/budgets_dev.yaml.
+calibrate:
+	python scripts/calibrate_budgets.py
 # Rebuild results/index.csv from results/<run>/ (one row per run).
 index:
 	python scripts/make_index.py

@@ -1,1 +1,1 @@
-run_name,date,git_sha,rq,split,final,score,rule,rule_params,specref_expand,steps,seeds,temperature,target_share,masked_share,n,a0,a0_lo,a0_hi,a,a_lo,a_hi,fix_rate,f_lo,f_hi,break_rate,b_lo,b_hi,seconds_per_problem,gpu_hours,usd,drafts_sha256
+run_name,date,git_sha,rq,split,final,score,rule,rule_params,specref_expand,math_chars,choose_from,steps,seeds,temperature,target_share,masked_share,free_masked_share,n,a0,a0_lo,a0_hi,a,a_lo,a_hi,fix_rate,f_lo,f_hi,break_rate,b_lo,b_hi,seconds_per_problem,forward_passes_mean,gpu_hours,usd,ids_sha256,drafts_sha256

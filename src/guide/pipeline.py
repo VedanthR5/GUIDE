@@ -11,10 +11,12 @@ import hashlib
 import json
 import subprocess
 import time
+import zlib
 from pathlib import Path
 
 import numpy as np
 
+from . import budgets
 from . import mask as M
 from .align import transfer_scores
 from .answers import is_correct, normalize_number
@@ -64,7 +66,29 @@ def masked_view(text: str, spans, hide, open_: str = "[[", close: str = "]]") ->
 
 
 def cache_dir(cfg: dict) -> Path:
-    return Path(cfg["paths"]["cache"]) / f"{cfg['data']['dataset']}_{cfg['data']['split']}"
+    """cache/<dataset>_<split>, plus _<cache_tag> if set (smoke tests use their own cache)."""
+    d = cfg["data"]
+    tag = d.get("cache_tag")
+    return Path(cfg["paths"]["cache"]) / (f"{d['dataset']}_{d['split']}" + (f"_{tag}" if tag else ""))
+
+
+def run_ids(cfg: dict) -> list[str]:
+    """The problem IDs a run uses. Draft and refine both call this, so a `limit` selects the same
+    fixed subset in both stages."""
+    from .data import problem_ids
+
+    d = cfg["data"]
+    return problem_ids(d["split"], d.get("limit"), d.get("subset_seed", 0), d.get("dataset", "gsm8k"))
+
+
+def ids_sha256(ids: list[str]) -> str:
+    return hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest()[:12]
+
+
+def problem_seed(seed: int, problem_id: str) -> int:
+    """Seed for one problem: derived from the run seed and the problem ID, so random rules draw
+    independently across problems and reproducibly across runs."""
+    return int(np.random.SeedSequence([seed, zlib.crc32(problem_id.encode())]).generate_state(1)[0])
 
 
 def run_draft(cfg: dict) -> Path:
@@ -72,10 +96,28 @@ def run_draft(cfg: dict) -> Path:
     from .draft import run
 
     d = cfg["data"]
-    problems = load_gsm8k(d["split"], limit=d.get("limit"), subset_seed=d.get("subset_seed", 0))
+    drafts_file = cache_dir(cfg) / "drafts.jsonl"
+    wanted = set(run_ids(cfg))
+    have = set()
+    if drafts_file.exists():
+        good = []
+        for line in drafts_file.read_text().splitlines():
+            try:
+                good.append(json.loads(line))
+            except json.JSONDecodeError:
+                break  # cut off by an interruption
+        drafts_file.write_text("".join(json.dumps(r) + "\n" for r in good))
+        have = {r["id"] for r in good}
+        if wanted <= have:
+            print(f"{drafts_file} already has all {len(wanted)} drafts. Not redrafting (protocol rule 3).")
+            return cache_dir(cfg)
+        if have:
+            print(f"Resuming drafts: {len(wanted & have)} of {len(wanted)} already cached. Existing drafts are kept.")
+    problems = [p for p in load_gsm8k(d["split"], limit=d.get("limit"), subset_seed=d.get("subset_seed", 0))
+                if p["id"] not in have]
     with Tracker(cfg, "draft") as tracker:
         out = run(problems, cache_dir(cfg), quant_4bit=cfg["draft"]["quant_4bit"],
-                  max_new_tokens=cfg["draft"]["max_new_tokens"])
+                  max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have))
         if tracker.enabled:
             correct = np.array([json.loads(l)["draft_correct"]
                                 for l in (cache_dir(cfg) / "drafts.jsonl").read_text().splitlines()], dtype=float)
@@ -83,8 +125,29 @@ def run_draft(cfg: dict) -> Path:
     return out
 
 
-def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng) -> tuple[np.ndarray, np.ndarray | None]:
-    s = transfer_scores(phi_spans, phi_scores, llada_spans)
+def _fixed_rules(rule: dict, texts, n: int, base: np.ndarray | None = None) -> np.ndarray:
+    """SpecRef's fixed rules with this config's options, added to `base` (default: nothing hidden)."""
+    return M.specref_expand(np.zeros(n, dtype=bool) if base is None else base, texts,
+                            window=rule.get("window", 2), position_cutoff=rule.get("position_cutoff", 150),
+                            math=rule.get("math_expand", True),
+                            math_chars=M.MATH_CHAR_SETS[rule.get("math_chars", "strict")])
+
+
+def _free_tokens(rule: dict, texts, n: int) -> np.ndarray | None:
+    """In the all-math-hidden arena (choose_from: non_math), the tokens the fixed rules leave visible.
+    None in the selective-math arena, where every token is a candidate."""
+    choose_from = rule.get("choose_from", "all")
+    if choose_from == "all":
+        return None
+    if choose_from != "non_math":
+        raise ValueError(f"unknown choose_from {choose_from}")
+    if not rule.get("specref_expand", False):
+        raise ValueError("choose_from: non_math needs specref_expand: true (the fixed rules hide the math tokens)")
+    return ~_fixed_rules(rule, texts, n)
+
+
+def _rule_mask(rule: dict, s: np.ndarray, rng) -> tuple[np.ndarray, np.ndarray | None]:
+    """Apply one masking rule to the scores of its candidate tokens."""
     name = rule["name"]
     strength = None
     if name == "topk":
@@ -102,13 +165,68 @@ def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts, rng)
         m = np.zeros(len(s), dtype=bool)
     else:
         raise ValueError(f"unknown rule {name}")
+    return m, strength
+
+
+# fixed_count picks: which mask rule chooses the tokens once the count is fixed
+PICKS = {"entropy": "topk", "random": "random", "graded": "graded"}
+
+
+def _count_target(rule: dict, s: np.ndarray, fixed: np.ndarray, free: np.ndarray | None) -> int:
+    """How many tokens a fixed_count run hides on this draft (among its candidates)."""
+    count_from = rule.get("count_from", "fixed_rules")
+    specref_top = M.topk(s, rule.get("count_k", 0.6))  # SpecRef's entropy part, ranked over all tokens
+    if count_from == "specref_extra":
+        # SpecRef's entropy picks that fall outside the fixed rules: the all-math-hidden comparison
+        if free is None:
+            raise ValueError("count_from: specref_extra needs choose_from: non_math")
+        return int((specref_top & ~fixed).sum())
+    if free is not None:
+        raise ValueError(f"count_from: {count_from} needs choose_from: all")
+    if count_from == "fixed_rules":
+        return int(fixed.sum())
+    if count_from == "specref":
+        return int((specref_top | fixed).sum())  # SpecRef's whole mask on this draft
+    raise ValueError(f"unknown count_from {count_from}")
+
+
+def _make_mask(rule: dict, phi_spans, phi_scores, llada_spans, llada_texts,
+               rng) -> tuple[np.ndarray, np.ndarray | None, dict]:
+    """Returns (hide, strength or None, counts). counts records, per draft: tokens, what the fixed
+    rules would hide, how many candidates the rule had, how many it picked, how many end up hidden,
+    and for fixed_count the count it had to match."""
+    s = transfer_scores(phi_spans, phi_scores, llada_spans)
+    n = len(s)
+    fixed = _fixed_rules(rule, llada_texts, n)
+    free = _free_tokens(rule, llada_texts, n)
+    cand = np.arange(n) if free is None else np.flatnonzero(free)
+    target = None
+    if rule["name"] == "fixed_count":
+        target = _count_target(rule, s, fixed, free)
+        pick = rule.get("pick", "entropy")
+        if pick not in PICKS:
+            raise ValueError(f"unknown pick {pick}")
+        sub = M.fixed_count(s[cand], target, PICKS[pick], rng, tau_lo=rule.get("tau_lo", 0.0), w=rule.get("w", 1.0))
+        if int(sub.sum()) != min(target, len(cand)):
+            raise AssertionError(f"fixed_count hid {int(sub.sum())} tokens, expected {target}")
+        sub_strength = None
+    else:
+        sub, sub_strength = _rule_mask(rule, s[cand], rng)
+    m = np.zeros(n, dtype=bool)
+    m[cand] = sub
+    strength = None
+    if sub_strength is not None:
+        strength = np.zeros(n)
+        strength[cand] = sub_strength
+    picked = int(m.sum())
     if rule.get("specref_expand", False):
-        expanded = M.specref_expand(m, llada_texts, window=rule.get("window", 2),
-                                    position_cutoff=rule.get("position_cutoff", 150))
+        expanded = _fixed_rules(rule, llada_texts, n, base=m)
         if strength is not None:
             strength = np.where(expanded & ~m, 1.0, strength)
         m = expanded
-    return m, strength
+    counts = {"tokens": n, "fixed_rules": int(fixed.sum()), "candidates": len(cand), "picked": picked,
+              "hidden": int(m.sum()), "count_target": target}
+    return m, strength, counts
 
 
 def run_refine(cfg: dict) -> Path:
@@ -117,62 +235,130 @@ def run_refine(cfg: dict) -> Path:
     sha = cfg.get("_git_sha") or git_sha()  # Modal sets _git_sha locally, since the container has no .git
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     drafts_file = cache_dir(cfg) / "drafts.jsonl"
-    rows = [json.loads(l) for l in drafts_file.read_text().splitlines()]
+    ids = run_ids(cfg)
+    by_id = {r["id"]: r for r in map(json.loads, drafts_file.read_text().splitlines()) if r}
+    missing = [i for i in ids if i not in by_id]
+    if missing:
+        raise ValueError(f"{len(missing)} of this run's {len(ids)} problems have no cached draft in {drafts_file} "
+                         f"(first: {missing[0]}). Run the draft stage on the full split first.")
+    rows = [by_id[i] for i in ids]
     out = Path(cfg["paths"]["results"]) / cfg["run_name"]
     out.mkdir(parents=True, exist_ok=True)
-    model, tok = load_llada()
-    rule, ref = cfg["mask"], cfg["refine"]
+    rule = budgets.resolve(cfg)  # replaces `auto` parameters with the values calibrated on dev
+    cfg = {**cfg, "mask": rule}
+    ref = cfg["refine"]
     seeds = ref.get("seeds", [0])
+    # Resume: finished problems are appended to per_problem.jsonl one by one, so a disconnect or a
+    # preempted container loses at most the problem in progress. A rerun with the same settings skips
+    # what's done. progress.json holds a fingerprint of the settings, so a rerun with different ones stops.
+    fingerprint = hashlib.sha256(json.dumps(
+        {"mask": rule, "refine": ref, "data": cfg["data"], "ids": ids_sha256(ids), "drafts": _sha256(drafts_file)},
+        sort_keys=True, default=str).encode()).hexdigest()[:16]
+    per_problem = _load_partial(out, fingerprint, cfg["run_name"])
+    (out / "progress.json").write_text(json.dumps({"fingerprint": fingerprint, "ids_sha256": ids_sha256(ids)}))
+    done_ids = {p["id"] for p in per_problem}
+    todo = [r for r in rows if r["id"] not in done_ids]
+    if per_problem:
+        print(f"Resuming {cfg['run_name']}: {len(per_problem)} of {len(rows)} problems already done.")
+    model, tok = load_llada() if todo else (None, None)
     t0 = time.time()
-    per_problem = []
+    pp_file = (out / "per_problem.jsonl").open("a")
     with Tracker({**cfg, "_git_sha": sha}, "refine") as tracker:
-        for i, r in enumerate(rows, 1):
+        for r in todo:
             _, d_ids, d_spans = tokenize_draft(tok, r["question"], r["draft"])
             texts = [r["draft"][a:b] for a, b in d_spans]
             gold = normalize_number(r["gold"]) if r["gold"] != "None" else None
-            outcomes, shares = [], []
+            outcomes, shares, touched, free_shares, passes, counts_all = [], [], [], [], [], []
+            t_problem = time.time()
             for seed in seeds:
-                rng = np.random.default_rng(seed)
-                hide, strength = _make_mask(rule, r["token_spans"], r["entropy_norm"], d_spans, texts, rng)
-                shares.append(float(strength.mean()) if strength is not None else float(hide.mean()))
-                edited = infill(model, tok, r["question"], r["draft"], hide, ref["steps"], strength,
-                                temperature=ref.get("temperature", 0.0), seed=seed) if hide.any() else r["draft"]
+                pseed = problem_seed(seed, r["id"])
+                rng = np.random.default_rng(pseed)
+                hide, strength, counts = _make_mask(rule, r["token_spans"], r["entropy_norm"], d_spans, texts, rng)
+                hidden = strength if strength is not None else hide.astype(float)
+                shares.append(float(hidden.mean()) if len(hidden) else 0.0)
+                touched.append(float(hide.mean()) if len(hide) else 0.0)  # differs from shares only for Soft
+                free = _free_tokens(rule, texts, len(hide))
+                if free is not None and free.any():
+                    free_shares.append(float(hidden[free].mean()))
+                stats: dict = {}
+                edited = (infill(model, tok, r["question"], r["draft"], hide, ref["steps"], strength,
+                                 temperature=ref.get("temperature", 0.0), seed=pseed, stats=stats)
+                          if hide.any() else r["draft"])
+                passes.append(stats.get("passes", 0))
+                counts_all.append(counts)
                 outcomes.append(int(is_correct(edited, gold)))
                 if seed == seeds[0]:
                     first_edit, first_view = edited, masked_view(r["draft"], d_spans, hide)
             per_problem.append({"id": r["id"], "before": r["draft_correct"], "after": float(np.mean(outcomes)),
-                                "masked_share": float(np.mean(shares)), "edited": first_edit,
-                                "masked_view": first_view})
+                                "masked_share": float(np.mean(shares)), "touched_share": float(np.mean(touched)),
+                                "free_masked_share": float(np.mean(free_shares)) if free_shares else None,
+                                "forward_passes": float(np.mean(passes)), "seconds": time.time() - t_problem,
+                                "counts": counts_all[0] if len(seeds) == 1 else counts_all,
+                                "edited": first_edit, "masked_view": first_view})
+            pp_file.write(json.dumps(per_problem[-1]) + "\n")
+            pp_file.flush()
+            i = len(per_problem)
             if tracker.enabled and (i % 25 == 0 or i == len(rows)):
                 done_before = np.array([p["before"] for p in per_problem], dtype=float)
                 done_after = np.array([p["after"] for p in per_problem], dtype=float)
                 tracker.log({"progress/problems": i, "progress/a": float(done_after.mean()),
                              "progress/a0": float(done_before.mean()),
                              "progress/masked_share": float(np.mean([p["masked_share"] for p in per_problem])),
-                             "progress/seconds_per_problem": (time.time() - t0) / i})
-        secs = time.time() - t0
+                             "progress/seconds_per_problem": (time.time() - t0) / max(1, i - len(done_ids))})
+        pp_file.close()
+        order = {pid: k for k, pid in enumerate(ids)}
+        per_problem.sort(key=lambda p: order[p["id"]])
+        secs = float(sum(p["seconds"] for p in per_problem))  # summed over sessions if the run was resumed
         before = np.array([p["before"] for p in per_problem], dtype=float)
         after = np.array([p["after"] for p in per_problem], dtype=float)
         fb = fix_break(before, after)
         assert check_eq1(fb), "Eq. 1 identity failed; metric bug"
+        free_vals = [p["free_masked_share"] for p in per_problem if p["free_masked_share"] is not None]
         metrics = {**fb.as_dict(), "a0_ci95": _ci(before), "a_ci95": _ci(after),
                    "f_ci95": _ci(after[before == 0]), "b_ci95": _ci(1 - after[before == 1]),
                    "masked_share": float(np.mean([p["masked_share"] for p in per_problem])),
+                   "touched_share": float(np.mean([p["touched_share"] for p in per_problem])),
+                   "free_masked_share": float(np.mean(free_vals)) if free_vals else None,
+                   "drafts_without_free_tokens": (sum(p["free_masked_share"] is None for p in per_problem)
+                                                  if rule.get("choose_from", "all") == "non_math" else None),
+                   "forward_passes_mean": float(np.mean([p["forward_passes"] for p in per_problem])),
                    "seconds": secs, "seconds_per_problem": secs / max(1, len(per_problem))}
         manifest = {"config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
-                    "drafts": str(drafts_file), "drafts_sha256": _sha256(drafts_file)}
-        (out / "per_problem.jsonl").write_text("\n".join(json.dumps(p) for p in per_problem))
+                    "ids_sha256": ids_sha256(ids), "drafts": str(drafts_file), "drafts_sha256": _sha256(drafts_file)}
+        (out / "per_problem.jsonl").write_text("".join(json.dumps(p) + "\n" for p in per_problem))
+        # Small, committed per-problem outcomes so report tables can compute paired comparisons.
+        (out / "outcomes.csv").write_text("id,before,after,masked_share\n" + "".join(
+            f"{p['id']},{p['before']},{p['after']:.6g},{p['masked_share']:.6g}\n" for p in per_problem))
         (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
         tracker.summary(metrics)
         if tracker.enabled:
-            by_id = {r["id"]: r for r in rows}
             tracker.table("problems", [{"id": p["id"], "question": by_id[p["id"]]["question"],
                                         "masked_draft": p["masked_view"], "edited": p["edited"],
                                         "before": p["before"], "after": p["after"],
                                         "outcome": _outcome(p["before"], p["after"]),
                                         "masked_share": p["masked_share"]} for p in per_problem])
     return out
+
+
+def _load_partial(out: Path, fingerprint: str, run_name: str) -> list[dict]:
+    """Rows already finished by an earlier, interrupted session of this same run."""
+    pp = out / "per_problem.jsonl"
+    if not pp.exists() or not pp.read_text().strip():
+        return []
+    prog = out / "progress.json"
+    old = json.loads(prog.read_text()).get("fingerprint") if prog.exists() else None
+    if old != fingerprint:
+        raise RuntimeError(f"{out} already has results from different settings for run '{run_name}'. "
+                           "Give the new run its own run_name, or move the old folder away.")
+    rows = []
+    for line in pp.read_text().splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            break  # a line cut off by the interruption: redo that problem
+    pp.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return rows
 
 
 def _outcome(before: int, after: float) -> str:

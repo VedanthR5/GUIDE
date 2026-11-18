@@ -17,13 +17,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 COLUMNS = [
     "run_name", "date", "git_sha", "rq", "split", "final", "score", "rule", "rule_params", "specref_expand",
-    "steps", "seeds", "temperature", "target_share", "masked_share", "n",
+    "math_chars", "choose_from",    "steps", "seeds", "temperature", "target_share", "masked_share", "free_masked_share", "n",
     "a0", "a0_lo", "a0_hi", "a", "a_lo", "a_hi", "fix_rate", "f_lo", "f_hi", "break_rate", "b_lo", "b_hi",
-    "seconds_per_problem", "gpu_hours", "usd", "drafts_sha256",
+    "seconds_per_problem", "forward_passes_mean", "gpu_hours", "usd", "ids_sha256", "drafts_sha256",
 ]
 # Mask settings that define each rule (anything else in the mask block is shared).
 RULE_PARAMS = {"topk": ["k"], "thresh": ["tau"], "graded": ["tau_lo", "w"], "soft": ["tau_lo", "w"],
-               "random": ["frac"], "none": []}
+               "random": ["frac"], "none": [], "fixed_count": ["count_from", "pick"]}
 
 
 def run_costs(compute_log: Path) -> dict[str, tuple[float, float]]:
@@ -63,12 +63,16 @@ def load_runs(results_dir: Path, compute_log: Path | None = None) -> list[dict]:
             "rq": cfg.get("rq") or "", "split": cfg.get("data", {}).get("split", ""),
             "final": bool(cfg.get("final", False)), "score": cfg.get("score", "entropy"), "rule": rule,
             "rule_params": " ".join(f"{p}={mask[p]}" for p in RULE_PARAMS.get(rule, []) if p in mask),
-            "specref_expand": bool(mask.get("specref_expand", False)), "steps": ref.get("steps"),
+            "specref_expand": bool(mask.get("specref_expand", False)),
+            "math_chars": mask.get("math_chars", "strict"), "choose_from": mask.get("choose_from", "all"),
+            "steps": ref.get("steps"),
             "seeds": man.get("seeds", len(ref.get("seeds", [0]))), "temperature": ref.get("temperature"),
-            "target_share": cfg.get("target_share"), "masked_share": m.get("masked_share"), "n": m.get("n"),
+            "target_share": cfg.get("target_share"), "masked_share": m.get("masked_share"),
+            "free_masked_share": m.get("free_masked_share"), "n": m.get("n"),
             "a0": m.get("a0"), "a": m.get("a"), "fix_rate": m.get("fix_rate"), "break_rate": m.get("break_rate"),
             "seconds_per_problem": m.get("seconds_per_problem"), "gpu_hours": gpu_h, "usd": usd,
-            "drafts_sha256": man.get("drafts_sha256", ""),
+            "drafts_sha256": man.get("drafts_sha256", ""), "ids_sha256": man.get("ids_sha256", ""),
+            "forward_passes_mean": m.get("forward_passes_mean"), "dir": str(mpath.parent),
         }
         row["a0_lo"], row["a0_hi"] = _ci(m, "a0_ci95")
         row["a_lo"], row["a_hi"] = _ci(m, "a_ci95")
@@ -76,6 +80,15 @@ def load_runs(results_dir: Path, compute_log: Path | None = None) -> list[dict]:
         row["b_lo"], row["b_hi"] = _ci(m, "b_ci95")
         rows.append(row)
     return sorted(rows, key=lambda r: (r["date"], r["run_name"]))
+
+
+def load_outcomes(row: dict) -> dict[str, tuple[float, float]] | None:
+    """Per-problem (before, after) from results/<run>/outcomes.csv, or None if the run has none."""
+    f = Path(row["dir"]) / "outcomes.csv"
+    if not f.exists():
+        return None
+    with f.open() as fh:
+        return {r["id"]: (float(r["before"]), float(r["after"])) for r in csv.DictReader(fh)}
 
 
 def _fmt(v) -> str:

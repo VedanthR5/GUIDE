@@ -17,9 +17,13 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 ## Hard rules
 
 1. **Never tune on test.** Cutoffs, budgets, router penalties, filter thresholds, and go/no-go decisions use dev only. Configs are rejected if `tune_on: test`.
-2. **Matched budgets.** Every comparison between masking rules or score sources is at the same mean masked share ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}, counting any extra masking (SpecRef expansion, dependents). Report the natural amount for the checker, then fill the rest of the budget by entropy ("checker plus entropy").
-3. **Same drafts.** All refine runs read the cached Phi-2 drafts for that split. Never redraft for a comparison.
-4. **Seeds.** Random rules (Graded, Random, sampling) use seeds [0, 1, 2] for final runs. Outcomes are averaged per problem before computing F and B.
+2. **Matched budgets, within an arena.** Masking rules and error finders are compared at the same mean masked share, counting any extra masking (such as dependents), in one of two arenas (`decisions.md`, 2026-11-17 evening):
+   - **Selective math** (`specref_expand: false`): every token is a candidate, numbers included. ρ ∈ {0.15, 0.30, 0.45, ρ_SpecRef}, where ρ_SpecRef is the full SpecRef mask's mean share on that split (`scripts/mask_shares.py`).
+   - **All math hidden** (`specref_expand: true`, `choose_from: non_math`): SpecRef's fixed rules (±2 tokens around math characters, every token past position 150) always apply, and the rule chooses only among the tokens they leave visible. The budget ρ_free ∈ {0.25, 0.50, 0.75, ρ_free,SpecRef} is the share of those visible tokens hidden, where ρ_free,SpecRef is the share SpecRef's TopK 60% hides. Report the overall ρ too.
+
+   Selective math is the primary arena for RQ2 (`decisions.md`, 2026-11-17 night). Never compare runs from different arenas as if their budgets matched. Exact-count comparisons match SpecRef's count on each draft instead of on average (`fixed_count`). Report the natural amount for the checker, then fill the rest of the budget by entropy ("checker plus entropy").
+3. **Same drafts, same problems.** All refine runs read the cached Phi-2 drafts for that split. Never redraft for a comparison. Runs that are compared use the same problem IDs (`data.limit` and `data.subset_seed` select a fixed subset, recorded as `ids_sha256`). Smoke tests use their own cache (`data.cache_tag`).
+4. **Seeds.** Random rules (Graded, Random, sampling) use seeds [0, 1, 2] for final runs. Each problem's seed is derived from the run seed and the problem ID, so draws are independent across problems and reproducible. Outcomes are averaged per problem before computing F and B.
 5. **K > 1 with deterministic rules.** TopK and greedy LLaDA give identical edits. Use LLaDA sampling (temperature > 0) for every K = 4 run, or don't compare TopK at K = 4.
 6. **Every number comes from a file.** Tables and figures are generated from `results/` by scripts. Nobody types a result into the paper.
 7. **Log compute.** Every GPU job appends to `docs/compute_log.csv` (automatic in `scripts/run.py` and `modal_app.py`).
@@ -37,6 +41,8 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 ## Metrics
 
 - A₀, A, F, B (Eq. 1: A = A₀ + (1 − A₀)F − A₀B), with 95% bootstrap intervals.
-- Paired exact McNemar tests between methods on the same problems.
+- Share of each split's drafts hidden by each part of SpecRef's mask (`results/mask_shares_<split>.json`).
+- Paired comparisons between methods on the same problems: differences in A, F, and B with paired 95% bootstrap intervals, and exact McNemar tests where outcomes are 0 or 1.
+- Per draft: tokens hidden by the fixed rules, candidates, tokens the rule picked, total hidden, and LLaDA forward passes actually run.
 - Masked share ρ, LLaDA passes (K × S), seconds per problem, GPU type.
 - Step-level: checker errors removed and introduced by editing.

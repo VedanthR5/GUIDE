@@ -1,0 +1,11 @@
+# Midway dev grid (decisions.md 2026-11-17 night). Shared dev subset: 100 problems, subset_seed 0.
+# The `auto` parameter comes from configs/budgets_dev.yaml (scripts/calibrate_budgets.py).
+# All-math-hidden arena: target_share is rho_free, the share of the tokens the fixed rules leave visible.
+stage: refine
+run_name: m_nm_graded_25_dev
+rq: RQ2
+final: true
+target_share: 0.25
+data: {split: dev, limit: 100}
+mask: {name: graded, tau_lo: auto, w: 0.2, specref_expand: true, choose_from: non_math}
+refine: {steps: 64, seeds: [0, 1, 2]}

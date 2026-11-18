@@ -1,0 +1,9 @@
+# RQ3 sensitivity: full SpecRef mask with . $ % also counted as math characters.
+# SpecRef's code is not public, so we don't know which set they used (decisions.md 2026-11-17).
+stage: refine
+run_name: decomp_specref_punct_dev
+rq: RQ3
+final: true
+data: {split: dev, limit: 100}
+mask: {name: topk, k: 0.6, specref_expand: true, math_chars: with_punct}
+refine: {steps: 64}

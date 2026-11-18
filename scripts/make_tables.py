@@ -30,7 +30,14 @@ def build() -> dict[str, str]:
         "replication.tex": tables.replication(rows, ref),
         "masking_test.tex": tables.masking(rows, "test"),
         "masking_dev.tex": tables.masking(rows, "dev"),
-        "compute.tex": tables.compute(log),
+        "masking_nonmath_test.tex": tables.masking_nonmath(rows, "test"),
+        "masking_nonmath_dev.tex": tables.masking_nonmath(rows, "dev"),
+        "specref_decomposition_test.tex": tables.decomposition(rows, "test"),
+        "specref_decomposition_dev.tex": tables.decomposition(rows, "dev"),
+        "mask_shares.tex": tables.mask_shares(ROOT / "results"),
+        "rq2_paired_dev.tex": tables.rq2_paired(rows, "dev"),
+        "rq2_paired_test.tex": tables.rq2_paired(rows, "test"),
+        "compute.tex": tables.compute(log, yaml.safe_load((ROOT / "configs" / "compute_prices.yaml").read_text())),
     }
 
 
