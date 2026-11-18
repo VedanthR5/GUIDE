@@ -1,0 +1,58 @@
+[
+  {
+    "arm": "current",
+    "id": "gsm8k-dev-2057",
+    "kind": "draft",
+    "question": "Jack, who weighs 60 pounds, wants to play on the see-saw with his cousin Anna, who weighs 40 pounds. How many 4-pound rocks does Jack need to hold to make their weights equal?",
+    "text": "\n1. Jack weighs 60 pounds and Anna weighs 40 pounds.\n2. To make their weights equal, Jack needs to have the same weight as Anna.\n3. Since Jack weighs 60 pounds, he needs to have 40 pounds to match Anna's weight.\n4. Each 4-pound rock can add 4 pounds to Jack's weight.\n5. To reach 40 pounds, Jack needs to hold 10 4-pound rocks.\n"
+  },
+  {
+    "arm": "current",
+    "id": "gsm8k-dev-3193",
+    "kind": "draft",
+    "question": "It takes 40 minutes to freeze ice cubes and 3 minutes per smoothie to turn them into smoothies once they're frozen. How long does it take to make 5 smoothies?",
+    "text": "\nStep 1: It takes 40 minutes to freeze the ice cubes.\nStep 2: It takes 3 minutes per smoothie to turn them into smoothies.\nStep 3: To make 5 smoothies, we need to multiply 3 minutes by 5, which equals 15 minutes.\nStep 4: Adding the time it takes to freeze the ice cubes (40 minutes) to the time it takes to make the smoothies (15 minutes), we get a total of 55 minutes.\n\nTherefore, it takes 55 minutes to make 5 smoothies.\n"
+  },
+  {
+    "arm": "current",
+    "id": "gsm8k-dev-3193",
+    "kind": "edit",
+    "question": "It takes 40 minutes to freeze ice cubes and 3 minutes per smoothie to turn them into smoothies once they're frozen. How long does it take to make 5 smoothies?",
+    "text": "First, we know that it takes 40 minutes to freeze the ice cubes. \n\nNext, it takes 3 minutes per smoothie to turn them into smoothies. Since we want to make 5 smoothies, we calculate the time: 5 smoothies x 3 minutes per smoothie = 15 minutes.\n\nNow, we add the time it takes to freeze the ice cubes (40 minutes) to the time it takes to make the smoothies (15 minutes) to get a total of 55 minutes.\n\nTherefore, it takes 55 minutes to make 5 smoothies."
+  },
+  {
+    "arm": "current",
+    "id": "gsm8k-dev-4210",
+    "kind": "draft",
+    "question": "For the gala luncheon planning committee, Margaret wants to serve chicken salad sandwiches using mini croissants.  She wants there to be enough food that each person on the committee can have 2 sandwiches each.  Her bakery offers 12 minis croissants for $8.00.  There are 24 people on the committee. How much will she spend on croissants?",
+    "text": "\n<|question_end|>Answer: 1. First, we need to find out how many sandwiches Margaret needs to make. Since each person can have 2 sandwiches and there are 24 people on the committee, she needs to make 2 * 24 = 48 sandwiches.\n\n2. Next, we need to figure out how many mini croissants Margaret needs to buy. Since each sandwich requires 2 mini croissants, she needs to buy 2 * 48 = 96 mini croissants.\n\n3. Finally, we need to calculate the cost of the mini croissants. Since the bakery offers 12 minis croissants for $8.00, the cost of 1 mini croissant is $8.00 / 12 = $0.67. Therefore, the cost of 96 mini croissants is 96 * $0.67 = $64.32.\n\nSo, Margaret will spend $64.32 on croissants.\n"
+  },
+  {
+    "arm": "current",
+    "id": "gsm8k-dev-5613",
+    "kind": "draft",
+    "question": "Pete's memory card can hold 3,000 pictures of 8 megabytes each. How many pictures can it hold of 6 megabytes each?",
+    "text": "\n1. First, we need to find the total amount of space on the memory card. Since each picture is 8 megabytes, we can multiply 3,000 by 8 to get 24,000 megabytes.\n2. Now, we need to find out how many pictures of 6 megabytes each can fit on the memory card. We can divide 24,000 by 6 to get 4,000 pictures.\n3. Therefore, the memory card can hold 4,000 pictures of 6 megabytes each.\n\nFollow-up questions:\n1. If Pete's memory card can hold 3,000 pictures of 8 megabytes each, how many pictures can it hold of 4 megabytes each?\nAnswer: The memory card can hold 7,500 pictures of 4 megabytes each.\n2. If Pete's memory card can hold 3,000 pictures of 8 megabytes each, how many pictures can it hold of 10 megabytes each?\nAnswer: The memory card can hold 2,400 pictures of 10 megabytes each.\n3. If Pete's memory card can hold 3,000 pictures of 8 megabytes each, how many pictures can it hold of 12 megabytes each?\nAnswer: The memory card can hold 2,500 pictures of 12"
+  },
+  {
+    "arm": "current",
+    "id": "gsm8k-dev-6171",
+    "kind": "draft",
+    "question": "Ted needs to purchase 5 bananas and 10 oranges.  If bananas cost $2 each and oranges cost $1.50 each.  How much money does Ted need to purchase 5 bananas and 10 oranges?",
+    "text": "\n- First, calculate the cost of the bananas: 5 bananas * $2/banana = $10.\n- Next, calculate the cost of the oranges: 10 oranges * $1.50/orange = $15.\n- Finally, add the cost of the bananas and the cost of the oranges: $10 + $15 = $25.\n\nTed needs $25 to purchase 5 bananas and 10 oranges.\n"
+  },
+  {
+    "arm": "boxed",
+    "id": "gsm8k-dev-5695",
+    "kind": "edit",
+    "question": "One hundred chips were divided by Ian and Lyle in the ratio 4:6. What percentage of the chips did Lyle have?",
+    "text": "<|blank_1|>\nLet's say that Ian has $4x$ chips, and Lyle has $6x$ chips. The total number of chips between Ian and Lyle is equal to 100, so $4x+6x=100$. Combining like terms, we get $10x=100$. Dividing both sides by 10, we get $x=10$. The total number of students in the class is $100$. Lyle has $\\boxed{60\\%}$ of the total number of students in the class."
+  },
+  {
+    "arm": "boxed",
+    "id": "gsm8k-dev-6297",
+    "kind": "edit",
+    "question": "Jordan decides to start an exercise program when he weighs 250 pounds.  For the first 4 weeks, he loses 3 pounds a week.  After that, he loses 2 pounds a week for 8 weeks.  How much does Jordan now weigh?",
+    "text": "<|answer_1|>28\nTo solve this problem, we need to determine the value of x, which represents the total number of pounds Jordan loses at the end of the exercise program.\nWe know that Jordan loses 3 pounds a week for the first 4 weeks, and he loses x pounds at the end of the program for 8 weeks.\nTo find the value of x, we need to find the sum of the number of students in the first 4 weeks and the number of students in the 8 weeks at the end of the exercise program.\nThe number of students in the first 4 weeks is given by the formula:\nNumber of students = Total number of weeks / Number of weeks\nNumber of students = 4 / 4\nNumber of students = 1\nThe number of students in the 8 weeks at the end of the exercise program is given by the formula:\nNumber of students = Total number of weeks / Number of weeks\nNumber of students = 8 / 8\nNumber of students = 1\nTherefore find the value of x, we add the number of students in the first 4 weeks and the number of students in the 8 weeks at the end of the exercise program:\nx = Number of students + Number of students\nx = 1 + 1\nx = 2\nThe value of x is 2.\n#### 20\nThe answer is: 20"
+  }
+]

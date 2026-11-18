@@ -1,0 +1,36 @@
+{
+  "split": "dev",
+  "final": false,
+  "prompt": "current",
+  "ids_sha256": "404f8326a6c6",
+  "n": 50,
+  "stop_reason": {
+    "eos": 12,
+    "stop_string": 29,
+    "max_tokens": 9
+  },
+  "truncation_rate": 0.18,
+  "draft_extract_method": {
+    "boxed": 0,
+    "hash": 0,
+    "phrase": 1,
+    "last_number": 47,
+    "none": 2
+  },
+  "edit_extract_method": {
+    "boxed": 12,
+    "hash": 0,
+    "phrase": 2,
+    "last_number": 34,
+    "none": 2
+  },
+  "draft_seconds_per_problem": 3.74132769732,
+  "refine_seconds_per_problem": 2.3345656967163086,
+  "a0": 0.46,
+  "a": 0.52,
+  "fix_rate": 0.3333333333333333,
+  "break_rate": 0.2608695652173913,
+  "n_wrong": 27,
+  "n_right": 23,
+  "masked_share": 0.8537581647763329
+}

@@ -12,6 +12,7 @@ data:
   limit: null            # null = full split; an int = fixed random subset
   subset_seed: 0
 draft:
+  prompt: current
   quant_4bit: true
   max_new_tokens: 256
 mask:

@@ -2,3 +2,8 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-17,VedanthR5,modal,L40S,draft,configs/smoke_draft.yaml,smoke_draft,89.9,0.025,0.0487,
 2026-11-17,VedanthR5,modal,L40S,refine,configs/smoke_refine.yaml,smoke_specref_s8,90.9,0.0252,0.0492,
 2026-11-17,VedanthR5,modal,L40S,refine,configs/smoke_refine_s64.yaml,smoke_specref_s64,74.3,0.0206,0.0403,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t0b_current_draft.yaml,t0b_current_draft,255.2,0.0709,0.1382,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t0b_boxed_draft.yaml,t0b_boxed_draft,277.8,0.0772,0.1505,
+2026-11-18,vedanthramanthan,modal,L40S,refine,configs/t0b_current_refine_s64.yaml,t0b_current_refine_s64,202.6,0.0563,0.1097,
+2026-11-18,vedanthramanthan,modal,L40S,refine,configs/t0b_boxed_refine_s64.yaml,t0b_boxed_refine_s64,212.7,0.0591,0.1152,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t0b_current_cap384_draft.yaml,t0b_current_cap384_draft,819.9,0.2277,0.4441,

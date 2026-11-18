@@ -19,7 +19,7 @@ import numpy as np
 from . import budgets
 from . import mask as M
 from .align import transfer_scores
-from .answers import is_correct, normalize_number
+from .answers import SCORER_VERSION, extract_with_method, normalize_number
 from .evaluate import bootstrap_ci, check_eq1, fix_break
 from .tracking import Tracker
 
@@ -78,7 +78,15 @@ def run_ids(cfg: dict) -> list[str]:
     from .data import problem_ids
 
     d = cfg["data"]
-    return problem_ids(d["split"], d.get("limit"), d.get("subset_seed", 0), d.get("dataset", "gsm8k"))
+    available = problem_ids(d["split"], d.get("limit"), d.get("subset_seed", 0), d.get("dataset", "gsm8k"))
+    explicit = d.get("ids")
+    if explicit is None:
+        return available
+    if not explicit or len(set(explicit)) != len(explicit):
+        raise ValueError("data.ids must be nonempty and unique")
+    if not set(explicit) <= set(available):
+        raise ValueError("data.ids must belong to the selected split and subset")
+    return explicit
 
 
 def ids_sha256(ids: list[str]) -> str:
@@ -91,33 +99,62 @@ def problem_seed(seed: int, problem_id: str) -> int:
     return int(np.random.SeedSequence([seed, zlib.crc32(problem_id.encode())]).generate_state(1)[0])
 
 
+def _draft_settings(cfg: dict) -> dict:
+    from .answers import STOP_STRINGS
+    from .draft import MODEL_ID, PROMPTS
+
+    opts = cfg.get("draft", {})
+    prompt = opts.get("prompt", "current")
+    return {"version": 1, "model": MODEL_ID, "prompt": prompt, "template": PROMPTS[prompt],
+            "stops": list(STOP_STRINGS), "max_new_tokens": opts.get("max_new_tokens", 256),
+            "quant_4bit": opts.get("quant_4bit", True)}
+
+
+def _check_draft_cache(cfg: dict) -> tuple[Path, dict]:
+    settings = _draft_settings(cfg)
+    path = cache_dir(cfg) / "draft_settings.json"
+    if path.exists():
+        if json.loads(path.read_text()) != settings:
+            raise ValueError(f"{path} records different draft settings. Select another cache_tag.")
+    elif path.with_name("drafts.jsonl").exists() and settings["prompt"] != "current":
+        raise ValueError("An unversioned draft cache cannot be used for this prompt. Select another cache_tag.")
+    return path, settings
+
+
 def run_draft(cfg: dict) -> Path:
     from .data import load_gsm8k
     from .draft import run
 
     d = cfg["data"]
     drafts_file = cache_dir(cfg) / "drafts.jsonl"
+    settings_path, settings = _check_draft_cache(cfg)
     wanted = set(run_ids(cfg))
     have = set()
     if drafts_file.exists():
         from .draft import load_hidden, save_hidden
 
         good = []
+        truncated = False
         for line in drafts_file.read_text().splitlines():
             try:
                 good.append(json.loads(line))
             except json.JSONDecodeError:
+                truncated = True
                 break  # cut off by an interruption
         # A draft counts as done only if its line hidden states were saved too (they're saved every 50
         # problems). Drafts without them are dropped here and redrafted, so the router's features are complete.
         hidden = load_hidden(cache_dir(cfg) / "line_hidden.npz")
         complete = [r for r in good if r["id"] in hidden]
+        have = {r["id"] for r in complete}
+        needs_repair = truncated or len(complete) != len(good) or set(hidden) != have
+        if not settings_path.exists() and (needs_repair or not wanted <= have):
+            raise ValueError("Cannot extend or repair an unversioned draft cache. Select another cache_tag.")
         if len(complete) < len(good):
             print(f"{len(good) - len(complete)} cached drafts have no saved hidden states. Redrafting them.")
-        repaired = drafts_file.with_suffix(".partial.jsonl")
-        repaired.write_text("".join(json.dumps(r) + "\n" for r in complete))
-        repaired.replace(drafts_file)
-        have = {r["id"] for r in complete}
+        if needs_repair:
+            repaired = drafts_file.with_suffix(".partial.jsonl")
+            repaired.write_text("".join(json.dumps(r) + "\n" for r in complete))
+            repaired.replace(drafts_file)
         if set(hidden) - have:  # hidden states whose draft row was lost: drop them too
             save_hidden(cache_dir(cfg) / "line_hidden.npz", {k: v for k, v in hidden.items() if k in have})
         if wanted <= have:
@@ -125,11 +162,15 @@ def run_draft(cfg: dict) -> Path:
             return cache_dir(cfg)
         if have:
             print(f"Resuming drafts: {len(wanted & have)} of {len(wanted)} already cached. Existing drafts are kept.")
+    if not settings_path.exists():
+        settings_path.parent.mkdir(parents=True, exist_ok=True)
+        with settings_path.open("x") as f:
+            json.dump(settings, f, indent=2)
     problems = [p for p in load_gsm8k(d["split"], limit=d.get("limit"), subset_seed=d.get("subset_seed", 0))
-                if p["id"] not in have]
+                if p["id"] in wanted and p["id"] not in have]
     with Tracker(cfg, "draft") as tracker:
         out = run(problems, cache_dir(cfg), quant_4bit=cfg["draft"]["quant_4bit"],
-                  max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have))
+                  max_new_tokens=cfg["draft"]["max_new_tokens"], append=bool(have), prompt_name=settings["prompt"])
         if tracker.enabled:
             correct = np.array([json.loads(l)["draft_correct"]
                                 for l in (cache_dir(cfg) / "drafts.jsonl").read_text().splitlines()], dtype=float)
@@ -247,6 +288,7 @@ def run_refine(cfg: dict) -> Path:
     sha = cfg.get("_git_sha") or git_sha()  # Modal sets _git_sha locally, since the container has no .git
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     drafts_file = cache_dir(cfg) / "drafts.jsonl"
+    _check_draft_cache(cfg)
     ids = run_ids(cfg)
     by_id = {r["id"]: r for r in map(json.loads, drafts_file.read_text().splitlines()) if r}
     missing = [i for i in ids if i not in by_id]
@@ -264,7 +306,8 @@ def run_refine(cfg: dict) -> Path:
     # preempted container loses at most the problem in progress. A rerun with the same settings skips
     # what's done. progress.json holds a fingerprint of the settings, so a rerun with different ones stops.
     fingerprint = hashlib.sha256(json.dumps(
-        {"mask": rule, "refine": ref, "data": cfg["data"], "ids": ids_sha256(ids), "drafts": _sha256(drafts_file)},
+        {"scoring_version": SCORER_VERSION, "mask": rule, "refine": ref, "data": cfg["data"],
+         "ids": ids_sha256(ids), "drafts": _sha256(drafts_file)},
         sort_keys=True, default=str).encode()).hexdigest()[:16]
     per_problem = _load_partial(out, fingerprint, cfg["run_name"])
     (out / "progress.json").write_text(json.dumps({"fingerprint": fingerprint, "ids_sha256": ids_sha256(ids)}))
@@ -280,7 +323,9 @@ def run_refine(cfg: dict) -> Path:
             _, d_ids, d_spans = tokenize_draft(tok, r["question"], r["draft"])
             texts = [r["draft"][a:b] for a, b in d_spans]
             gold = normalize_number(r["gold"]) if r["gold"] != "None" else None
-            outcomes, shares, touched, free_shares, passes, counts_all = [], [], [], [], [], []
+            draft_value, draft_method = extract_with_method(r["draft"])
+            before = int(draft_value is not None and draft_value == gold)
+            seed_edits, shares, touched, free_shares, passes, counts_all = [], [], [], [], [], []
             t_problem = time.time()
             for seed in seeds:
                 pseed = problem_seed(seed, r["id"])
@@ -300,15 +345,23 @@ def run_refine(cfg: dict) -> Path:
                 if "visible_verified" in stats:
                     counts["visible_ids_verified"] = stats["visible_verified"]
                 counts_all.append(counts)
-                outcomes.append(int(is_correct(edited, gold)))
+                value, method = extract_with_method(edited)
+                seed_edits.append({"seed": seed, "edited": edited, "scorer_version": SCORER_VERSION, "extract_method": method,
+                                   "extracted_answer": str(value) if value is not None else None,
+                                   "correct": int(value is not None and value == gold)})
                 if seed == seeds[0]:
-                    first_edit, first_view = edited, masked_view(r["draft"], d_spans, hide)
-            per_problem.append({"id": r["id"], "before": r["draft_correct"], "after": float(np.mean(outcomes)),
+                    first_view = masked_view(r["draft"], d_spans, hide)
+            first = seed_edits[0]
+            per_problem.append({"id": r["id"], "before": before, "after": float(np.mean([e["correct"] for e in seed_edits])),
+                                "draft_extract_method": draft_method,
+                                "draft_extracted_answer": str(draft_value) if draft_value is not None else None,
+                                "extract_method": first["extract_method"], "extracted_answer": first["extracted_answer"],
+                                "seed_edits": seed_edits,
                                 "masked_share": float(np.mean(shares)), "touched_share": float(np.mean(touched)),
                                 "free_masked_share": float(np.mean(free_shares)) if free_shares else None,
                                 "forward_passes": float(np.mean(passes)), "seconds": time.time() - t_problem,
                                 "counts": counts_all[0] if len(seeds) == 1 else counts_all,
-                                "edited": first_edit, "masked_view": first_view})
+                                "edited": first["edited"], "masked_view": first_view})
             pp_file.write(json.dumps(per_problem[-1]) + "\n")
             pp_file.flush()
             i = len(per_problem)
@@ -337,7 +390,7 @@ def run_refine(cfg: dict) -> Path:
                                                   if rule.get("choose_from", "all") == "non_math" else None),
                    "forward_passes_mean": float(np.mean([p["forward_passes"] for p in per_problem])),
                    "seconds": secs, "seconds_per_problem": secs / max(1, len(per_problem))}
-        manifest = {"config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
+        manifest = {"scorer_version": SCORER_VERSION, "config": cfg, "git_sha": sha, "date": started, "n": len(per_problem), "seeds": len(seeds),
                     "ids_sha256": ids_sha256(ids), "drafts": str(drafts_file), "drafts_sha256": _sha256(drafts_file)}
         (out / "per_problem.jsonl").write_text("".join(json.dumps(p) + "\n" for p in per_problem))
         # Small, committed per-problem outcomes so report tables can compute paired comparisons.

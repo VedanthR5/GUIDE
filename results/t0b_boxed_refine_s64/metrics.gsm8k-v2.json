@@ -1,0 +1,85 @@
+{
+  "scorer_version": "gsm8k-v2",
+  "split": "dev",
+  "final": false,
+  "arm": "boxed",
+  "original_metrics": {
+    "n": 50,
+    "a0": 0.16,
+    "a": 0.44,
+    "fix_rate": 0.35714285714285715,
+    "break_rate": 0.125,
+    "n_wrong": 42,
+    "n_right": 8,
+    "a0_ci95": [
+      0.06,
+      0.26
+    ],
+    "a_ci95": [
+      0.3,
+      0.58
+    ],
+    "f_ci95": [
+      0.21428571428571427,
+      0.5
+    ],
+    "b_ci95": [
+      0.0,
+      0.375
+    ],
+    "masked_share": 0.8623710843329089,
+    "touched_share": 0.8623710843329089,
+    "free_masked_share": null,
+    "drafts_without_free_tokens": null,
+    "forward_passes_mean": 60.1,
+    "seconds": 124.93502187728882,
+    "seconds_per_problem": 2.4987004375457764
+  },
+  "primary": {
+    "n": 50,
+    "a0": 0.18,
+    "a": 0.48,
+    "fix_rate": 0.4146341463414634,
+    "break_rate": 0.2222222222222222,
+    "n_wrong": 41,
+    "n_right": 9,
+    "draft_extract_method": {
+      "boxed": 0,
+      "hash": 0,
+      "phrase": 0,
+      "answer_token": 0,
+      "conclusion": 13,
+      "last_number": 34,
+      "ambiguous": 0,
+      "none": 3
+    },
+    "edit_extract_method": {
+      "boxed": 13,
+      "hash": 0,
+      "phrase": 2,
+      "answer_token": 1,
+      "conclusion": 9,
+      "last_number": 21,
+      "ambiguous": 1,
+      "none": 3
+    }
+  },
+  "sensitivity": {
+    "version": "llada-opencompass-9182493",
+    "n": 50,
+    "a0": 0.14,
+    "a": 0.44,
+    "fix_rate": 0.37209302325581395,
+    "break_rate": 0.14285714285714285,
+    "n_wrong": 43,
+    "n_right": 7
+  },
+  "changed_draft_readings": 2,
+  "conclusion_changed_draft_readings": 1,
+  "source_sha256": {
+    "cache/gsm8k_dev_t0b_boxed/drafts.jsonl": "f0f2a46d8fa374b69339a168746fe3f8beb1c534f6e647604f5506147dc40c73",
+    "results/t0b_boxed_refine_s64/per_problem.jsonl": "f577ce92d62612111c2bf48219ba4b4c3e6962141261a63ea2c10df1eec6c47f",
+    "results/t0b_boxed_refine_s64/metrics.json": "854f8e91d2b428f9dab9c2bdad38ca8b4c12957ce788cb7cfde6c970fdc0b101",
+    "results/t0b_boxed_refine_s64/review_input.jsonl": "3a7d9e9f781ca123a7a79d9481438646a476e8de94bc46f725d5416825fb7800"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "reviewer_model": "GPT-6.2 Sol (medium)",
+  "total_outputs": 100,
+  "valid_outputs": 100,
+  "invalid_outputs": 0,
+  "valid_status_counts": {
+    "answer": 85,
+    "none": 7,
+    "ambiguous": 1,
+    "incomplete": 7
+  },
+  "answer_agreements": 79,
+  "answer_disagreements": 21,
+  "agreement_rate": 0.79,
+  "total_pairs": 50,
+  "comparable_pairs": 50,
+  "excluded_pairs": 0,
+  "individual_disagreements_changing_fix_or_break": 7,
+  "fix_or_break_flips": 5,
+  "fix_or_break_flip_rate": 0.1,
+  "interpretation": "Agreement uses valid outputs. Non-answer statuses abstain and score incorrect. A flip changes whether a valid pair is a fix or a break under the reviewer's unadjudicated reading. Invalid evidence excludes the pair from this rate. The individual count substitutes one valid disputed text at a time."
+}

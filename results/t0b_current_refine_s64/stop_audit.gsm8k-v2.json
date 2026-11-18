@@ -1,0 +1,98 @@
+{
+  "scorer_version": "gsm8k-v2",
+  "pilot_drafts_scanned": 100,
+  "reference_solutions_scanned": 500,
+  "reference_split": "dev",
+  "reference_file_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "sources_sha256": {
+    "results/t0b_current_refine_s64/review_input.jsonl": "ceedbe0bf9dcb6f22f2f30c7e3e92d1b7a33da0004c94fccd66b1b2d84292219",
+    "results/t0b_boxed_refine_s64/review_input.jsonl": "3a7d9e9f781ca123a7a79d9481438646a476e8de94bc46f725d5416825fb7800"
+  },
+  "reference_source": "https://github.com/openai/grade-school-math/blob/master/grade_school_math/data/train.jsonl",
+  "markers": [
+    {
+      "marker": "\nFollow-up",
+      "pilot_hits": [
+        {
+          "arm": "current",
+          "id": "gsm8k-dev-3818",
+          "position": 628,
+          "before": "that there were 168 balloons in each group.\nStep 7: Now, we know that Anya took half of the yellow balloons home.\nStep 8: Since there were 168 balloons in each group, half of 168 is 84.\nStep 9: Therefore, Anya took 84 yellow balloons home.\n",
+          "heading": "Follow-up Puzzle:"
+        },
+        {
+          "arm": "current",
+          "id": "gsm8k-dev-5613",
+          "position": 378,
+          "before": "get 24,000 megabytes.\n2. Now, we need to find out how many pictures of 6 megabytes each can fit on the memory card. We can divide 24,000 by 6 to get 4,000 pictures.\n3. Therefore, the memory card can hold 4,000 pictures of 6 megabytes each.\n",
+          "heading": "Follow-up questions:"
+        }
+      ],
+      "reference_hits": []
+    },
+    {
+      "marker": "\nExercise",
+      "pilot_hits": [
+        {
+          "arm": "current",
+          "id": "gsm8k-dev-2384",
+          "position": 284,
+          "before": "gs to pfennigs.\n54 farthings = 54/6 pfennigs = 9 pfennigs\n\nStep 2: Subtract the cost of the pie from the amount of pfennigs Gerald has.\n9 pfennigs - 2 pfennigs = 7 pfennigs\n\nTherefore, Gerald will have 7 pfennigs left after buying the pie.\n",
+          "heading": "Exercise 2:"
+        },
+        {
+          "arm": "current",
+          "id": "gsm8k-dev-4648",
+          "position": 256,
+          "before": "nce's earnings: $18 per head * 80 customers = $1440\n2. Calculate the amount allocated for recreation and relaxation: 20% of $1440 = $288\n3. Calculate the amount left for savings: $1440 - $280 - $288 = $912\n\nSo, Vince saves $912 each month.\n",
+          "heading": "Exercise 2:"
+        },
+        {
+          "arm": "boxed",
+          "id": "gsm8k-dev-2101",
+          "position": 469,
+          "before": "d to determine how many pizzas are needed to provide 20 slices. Since each pizza has 4 slices, we can calculate the number of pizzas needed as 20 slices / 4 slices/pizza = 5 pizzas.\n\nTherefore, Brenda and her friends should order 5 pizzas.\n",
+          "heading": "Exercise: A group of friends wants to order pizzas. Each person will eat 3 slices, and each pizza has 6 slices. How many pizzas should they order?"
+        }
+      ],
+      "reference_hits": []
+    },
+    {
+      "marker": "\nPh.D.-level Essay:",
+      "pilot_hits": [
+        {
+          "arm": "current",
+          "id": "gsm8k-dev-4207",
+          "position": 736,
+          "before": ": x = $14 / 0.35 = $40.\n\n5. Therefore, Mitzel's allowance is $40. To find out how much money is left, we need to subtract the amount she spent from her allowance. So, $40 - $14 = $26.\n\n6. Therefore, there is $26 left in Mitzel's allowance.\n",
+          "heading": "Ph.D.-level Essay:"
+        }
+      ],
+      "reference_hits": []
+    },
+    {
+      "marker": "\nTopic:",
+      "pilot_hits": [
+        {
+          "arm": "current",
+          "id": "gsm8k-dev-4207",
+          "position": 756,
+          "before": "40.\n\n5. Therefore, Mitzel's allowance is $40. To find out how much money is left, we need to subtract the amount she spent from her allowance. So, $40 - $14 = $26.\n\n6. Therefore, there is $26 left in Mitzel's allowance.\n\nPh.D.-level Essay:\n",
+          "heading": "Topic: <biography>"
+        }
+      ],
+      "reference_hits": []
+    },
+    {
+      "marker": "\nComplete detailed textbook-level solutions",
+      "pilot_hits": [],
+      "reference_hits": []
+    },
+    {
+      "marker": "\nQuestion:",
+      "pilot_hits": [],
+      "reference_hits": []
+    }
+  ],
+  "numbered_question_headings_preserved": 39
+}

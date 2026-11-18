@@ -1,0 +1,876 @@
+id,kind,issue,question,text,extractor_answer,status,answer,evidence,validation_error,human_confirm
+gsm8k-dev-62,draft,answer_disagreement,"There are 290 liters of oil in 24 cans. If 10 of the cans are holding 8 liters each, how much oil is each of the remaining cans holding?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of cans holding 8 liters each is x.
+So, the number of cans holding 5 liters each is 24 - x.
+The total amount of oil in the cans holding 8 liters each is 8x liters.
+The total amount of oil in the cans holding 5 liters each is 5(24 - x) liters.
+According to the problem, the total amount of oil is 290 liters.
+So, 8x + 5(24 - x) = 290.
+8x + 120 - 5x = 290.
+3x + 120 = 290.
+3x = 290 - 120.
+3x = 170.
+x = 170/3.
+x ≈ 56.67.
+So, there are approximately 56 cans holding 8 liters each.
+And the remaining cans are holding 5 liters each.
+The number of remaining cans is 24 - 56.67 ≈ -32.67.
+Since we can't have a negative number of cans, the remaining cans are not holding any oil.
+
+Question 2:
+Let's assume the number of cans holding 8 liters each is",8,ambiguous,,"And the remaining cans are holding 5 liters each.
+The number of remaining cans is 24 - 56.67 ≈ -32.67.
+Since we can't have a negative number of cans, the remaining cans are not holding any oil.",,
+gsm8k-dev-82,draft,answer_disagreement,"Irene earns $500 if she works for 40 hours a week and gets an extra $20 for every hour of overtime. If she worked 50 hours last week, calculate her total income.","
+<|question_end|>Solution:
+
+Question 1:
+Irene earns $500 if she works for 40 hours a week.
+
+Question 2:
+Irene earns $500 if she works for 40 hours a week.
+
+Question 3:
+Irene earns $500 if she works for 40 hours a week.
+
+<|endofgeneration|>
+",40,none,,Irene earns $500 if she works for 40 hours a week.,,
+gsm8k-dev-82,edit,answer_disagreement,"Irene earns $500 if she works for 40 hours a week and gets an extra $20 for every hour of overtime. If she worked 50 hours last week, calculate her total income.","<|startofthought|> 
+
+Step 1: We know that Irene earns $500 if she works for 40 hours a week.
+Step 2: We know that Irene earns $500 if she works for 40 hours a week.
+Step 3: We know that Irene earns $600 if she works for 50 hours a week.
+
+<|endofgeneration|>
+",50,answer,600,We know that Irene earns $600 if she works for 50 hours a week.,,
+gsm8k-dev-128,draft,answer_disagreement,"A school principal is booking hotel rooms for a class of 30 students to stay at during an overnight field trip.  Each of the hotel's rooms has two queen size beds, which can fit two students each, and a pull-out couch, which can fit one student.  How many rooms does the principal need to book to fit all of the students in the class?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume that the number of students in the class is x.
+The number of students who can be accommodated in the classroom is x/2.
+The number of students who can be accommodated in the computer lab is x/2.
+The number of students who can be accommodated in the library is x/2.
+The number of students who can be accommodated in the gym is x/2.
+The number of students who can be accommodated in the cafeteria is x/2.
+The number of students who can be accommodated in the playground is x/2.
+The number of students who can be accommodated in the auditorium is x/2.
+The number of students who can be accommodated in the art room is x/2.
+The number of students who can be accommodated in the music room is x/2.
+The number of students who can be accommodated in the science lab is x/2.
+The number of students who can be accommodated in the gym is x/2.
+The number of students who can be accommodated in the cafeteria is x/2.
+The number of students",2,none,,The number of students who can be accommodated in the classroom is x/2.,,
+gsm8k-dev-128,edit,answer_disagreement,"A school principal is booking hotel rooms for a class of 30 students to stay at during an overnight field trip.  Each of the hotel's rooms has two queen size beds, which can fit two students each, and a pull-out couch, which can fit one student.  How many rooms does the principal need to book to fit all of the students in the class?","<|blank_1|>
+
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+# Calculate the total number of students that can be accommodated in one room
+
+
+# Calculate the total number of students that can be accommodated in one room",1,incomplete,,# Calculate the total number of students that can be accommodated in one room,,
+gsm8k-dev-167,draft,answer_disagreement,"Janet filmed a new movie that is 60% longer than her previous 2-hour long movie.  Her previous movie cost $50 per minute to film, and the newest movie cost twice as much per minute to film as the previous movie.  What was the total amount of money required to film Janet's entire newest film?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of students in the class is x.
+The number of boys in the class is 3/4 * x = 3x/4.
+The number of girls in the class is x - 3x/4 = 4x/4 - 3x/4 = x/4.
+The total number of students in the class is 3x/4 + x/4 = 4x/4 = x.
+Therefore, the number of students in the class is x.
+
+Question 2:
+Let's assume the number of students in the class is x.
+The number of boys in the class is 3/4 * x = 3x/4.
+The number of girls in the class is x - 3x/4 = 4x/4 - 3x/4 = x/4.
+The total number of students in the class is 3x/4 + x/4 = 4x/4 = x.
+Therefore, the number of students in the class is x.
+
+Question 3:
+Let's assume the number of students in the class is x.
+The number of boys in the class is 3/",3,none,,"Therefore, the number of students in the class is x.",,
+gsm8k-dev-167,edit,answer_disagreement,"Janet filmed a new movie that is 60% longer than her previous 2-hour long movie.  Her previous movie cost $50 per minute to film, and the newest movie cost twice as much per minute to film as the previous movie.  What was the total amount of money required to film Janet's entire newest film?","<|answer_1|>9600If the number of boys in the class is 20 and the number of girls in the class is 3/4 the number of boys in the class, what is the number of girls in the class?
+If the number of boys in the class is 20 and the number of boys in the class is 3/4 the number of girls in the class, then the number of girls in the class is 3/4 * 20.
+So, the number of girls in the class is 3/4 * 20 = 3/4 * 20 = 15.
+The number of girls in the class is 15.
+Conclusively: 15",15,answer,9600,<|answer_1|>9600,,
+gsm8k-dev-224,draft,answer_disagreement,"A library cabinet houses five ancient scrolls. The first scroll is 4080 years old. If each scroll is older than the last by half as many years as the last scroll’s age, how old is the fifth scroll?","
+<|question_end|>Solution:
+
+Question 1:
+The first scroll is 4080 years old.
+The second scroll is older than the first by half as many years as the first scroll’s age.
+So, the second scroll is 4080/2 = 2040 years old.
+The third scroll is older than the second by half as many years as the second scroll’s age.
+So, the third scroll is 2040/2 = 1020 years old.
+The fourth scroll is older than the third by half as many years as the third scroll’s age.
+So, the fourth scroll is 1020/2 = 510 years old.
+The fifth scroll is older than the fourth by half as many years as the fourth scroll’s age.
+So, the fifth scroll is 510/2 = 255 years old.
+
+Question 2:
+The first scroll is 4080 years old.
+The second scroll is older than the first by half as many years as the first scroll’s age.
+So, the second scroll is 4080/2 = 2040 years old.
+The third scroll is older than the second by half as many years as the second scroll�",2040,answer,255,"So, the fifth scroll is 510/2 = 255 years old.",,
+gsm8k-dev-287,draft,answer_disagreement,"Bran's tuition fee is $90. He does a part-time job that pays him $15 per month and he has a scholarship that takes care of 30% of his tuition fee. If he needs to pay his tuition fee within 3 months, how much does Bran still need to pay?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume that the total cost of the laptop is $x.
+The cost of the laptop after the discount is x - (20/100)x = 0.8x.
+The cost of the laptop after the additional discount is 0.8x - (10/100)0.8x = 0.8x - 0.08x = 0.72x.
+The cost of the laptop after the additional discount is $720.
+0.72x = $720
+x = $720 / 0.72
+x = $1000.
+
+Question 2:
+Let's assume that the total cost of the laptop is $x.
+The cost of the laptop after the first discount is x - (20/100)x = 0.8x.
+The cost of the laptop after the second discount is 0.8x - (10/100)0.8x = 0.8x - 0.08x = 0.72x.
+The cost of the laptop after the second discount is $720.
+0.72x = $720
+x = $720 / 0.72
+x = $1000.
+",1000,none,,The cost of the laptop after the second discount is $720.,,
+gsm8k-dev-287,edit,answer_disagreement,"Bran's tuition fee is $90. He does a part-time job that pays him $15 per month and he has a scholarship that takes care of 30% of his tuition fee. If he needs to pay his tuition fee within 3 months, how much does Bran still need to pay?","<|im_1|> 
+
+Bran's tuition fee is $90. and he has a scholarship that takes care of 30% of his tuition fee. 
+
+First, let's calculate the amount that tuition is covered by the scholarship:
+
+\[ \text{Scholarship amount} = 0.30 \times 90 = 27 \]
+
+Next, let's calculate the remaining tuition fee by subtracting the scholarship amount from the total tuition fee:
+
+\[ \text{Remaining tuition fee} = 90 - 27 = 63 \]
+
+Bran's part-time-time job pays him $15 per month. Over 3 months, he will earn:
+
+\[ \text{Earnings from part-time job} = 15 \times 3 = 45 \]
+
+Now, let's calculate the total amount Bran has by from the scholarship and his earnings from his part-time job:
+
+\[ \text{Total amount available} = 27 + 45 = 72 \]
+
+Finally, let's calculate the amount Bran still needs to pay by subtracting his-time earnings from the remaining tuition fee:
+
+\[ \text{Amount amount to pay} = 63 - 45 = 18 \]
+
+Therefore, Bran still needs to pay $18 to pay his tuition fee within 3 months.",3,answer,18,"Therefore, Bran still needs to pay $18 to pay his tuition fee within 3 months.",,
+gsm8k-dev-522,draft,answer_disagreement,"One barnyard owl makes 5 hoot sounds per minute.  If 5 less than 20 hoots per minute are heard coming out of the barn, how many Barnyard owls would this noise be coming from?","
+<|question_end|>Solution:
+
+Question 1:
+The number of students in the class is 20.
+
+Question 2:
+The number of students in the class is 20.
+
+Question 3:
+The number of students in the class is 20.
+
+Question 4:
+The number of students in the class is 20.
+
+Question 5:
+The number of students in the class is 20.
+
+Question 6:
+The number of students in the class is 20.
+
+Question 7:
+The number of students in the class is 20.
+
+Question 8:
+The number of students in the class is 20.
+
+Question 9:
+The number of students in the class is 20.
+
+Question 10:
+The number of students in the class is 20.
+
+Question 11:
+The number of students in the class is 20.
+
+Question 12:
+The number of students in the class is 20.
+
+Question 13:
+The number of students in the class is 20.
+
+Question 14:
+The number of students in the class is 20.
+
+Question 15:
+The number of students in the class is 20.
+
+Question 16:
+",16,none,,The number of students in the class is 20.,,
+gsm8k-dev-522,edit,answer_disagreement,"One barnyard owl makes 5 hoot sounds per minute.  If 5 less than 20 hoots per minute are heard coming out of the barn, how many Barnyard owls would this noise be coming from?","<|blank_1|>The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.
+
+The number of hoots is directly proportional to the number of students in the class.",1,none,,The number of hoots is directly proportional to the number of students in the class.,,
+gsm8k-dev-883,draft,answer_disagreement,"For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased 3 boxes of nuts with each box containing 15 nuts. He ended up finishing the project 6 days early and with 3 bolts and 6 nuts left over. How many bolts and nuts did he use for the project?","
+<|question_end|>Solution:
+
+Question 1:
+The builder used 7 boxes of bolts with 11 bolts in each box, so he used 7 * 11 = 77 bolts.
+He used 3 boxes of nuts with 15 nuts in each box, so he used 3 * 15 = 45 nuts.
+Therefore, he used 77 + 45 = 122 bolts and nuts in total.
+
+Question 2:
+The builder used 7 boxes of bolts with 11 bolts in each box, so he used 7 * 11 = 77 bolts.
+He used 3 boxes of nuts with 15 nuts in each box, so he used 3 * 15 = 45 nuts.
+He finished the project 6 days early, so he used 77 + 45 = 122 bolts and nuts in total.
+He had 3 bolts and 6 nuts left over, so he used 122 - 3 - 6 = 115 bolts and nuts for the project.
+
+Question 3:
+The builder used 7 boxes of bolts with 11 bolts in each box, so he used 7 * 11 = 77 bolts.
+He used 3 boxes of nuts with 15 nuts in each box, so he used 3 * 15 = 45 nuts.
+He finished the project 6 days early, so he used 77 + 45 = 122",122,answer,115,"He had 3 bolts and 6 nuts left over, so he used 122 - 3 - 6 = 115 bolts and nuts for the project.",,
+gsm8k-dev-883,edit,answer_disagreement,"For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased 3 boxes of nuts with each box containing 15 nuts. He ended up finishing the project 6 days early and with 3 bolts and 6 nuts left over. How many bolts and nuts did he use for the project?","<|blank_1|>To find the the number of bolts used:
+He purchased 7 boxes of bolts with 11 bolts in each box, so he purchased 7 * 11 = 77 bolts.
+He purchased 3 boxes of nuts with 15 nuts in each box, so he purchased 3 * 15 = 45 nuts.
+Therefore, he used 77 bolts - 45 nuts = 32 bolts.
+To find the the number of nuts used:
+He purchased 7 boxes of bolts with 11 bolts in each box, so he purchased 7 * 11 = 77 bolts.
+He purchased 3 boxes of nuts with 15 nuts in each box, so he purchased 3 * 15 = 45 nuts.
+Therefore, he used 77 bolts - 45 nuts = 32.",32,incomplete,,"Therefore, he used 77 bolts - 45 nuts = 32 bolts.
+To find the the number of nuts used:",,
+gsm8k-dev-1324,draft,answer_disagreement,"After working out for 3 hours, three friends go out for lunch. Adam spends two-thirds as much money on lunch as Rick. Rick and Jose eat lunch of the same price. If Jose ate lunch worth $45, what is the cost of lunch for all three?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of students in the class is x.
+The number of boys in the class is 3/5 * x = 3x/5.
+The number of girls in the class is 2/5 * x = 2x/5.
+The total number of students in the class is 3x/5 + 2x/5 = 5x/5 = x.
+Therefore, the number of students in the class is x.
+
+Question 2:
+Let's assume the number of students in the class is x.
+The number of boys in the class is 3/5 * x = 3x/5.
+The number of girls in the class is 2/5 * x = 2x/5.
+The total number of students in the class is 3x/5 + 2x/5 = 5x/5 = x.
+Therefore, the number of students in the class is x.
+The number of boys in the class is 3x/5.
+The number of girls in the class is 2x/5.
+
+Question 3:
+Let's assume the number of students in the class is x.
+",3,none,,"Therefore, the number of students in the class is x.",,
+gsm8k-dev-1324,edit,answer_disagreement,"After working out for 3 hours, three friends go out for lunch. Adam spends two-thirds as much money on lunch as Rick. Rick and Jose eat lunch of the same price. If Jose ate lunch worth $45, what is the cost of lunch for all three?","<|blank_1|>
+If there are 24 students in a class and 2/3 of them are boys, what is the number of girls in the class?
+If 2/3 of the class students are boys, then the number of boys in the class is 1/3 * 24 = 8.
+To find the number of girls in the class, we need to subtract the number of boys and girls from the total number of students in the class.
+So, the number of girls in the class is 24 - (8 + 0) = 24 - 8 = 16.
+The number of girls in the class is 16.
+Conclusively: 16",16,none,,"The number of girls in the class is 16.
+Conclusively: 16",,
+gsm8k-dev-1969,draft,answer_disagreement,"Stacy has 32 berries. Steve takes 4 of Stacy's berries, and still has 7 less berries than Stacy started with. How many berries did Steve start with?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume that Stacy has x berries.
+After Steve takes 4 of Stacy's berries, Stacy will have x - 4 berries.
+According to the problem, Steve has 7 less berries than Stacy started with, so Steve has x - 4 - 7 = x - 11 berries.
+We know that Steve has 32 berries, so we can set up the equation:
+x - 11 = 32
+Now, let's solve for x:
+x = 32 + 11
+x = 43
+Therefore, Stacy started with 43 berries.
+
+Question 2:
+Let's assume that Stacy has x berries.
+After Steve takes 4 of Stacy's berries, Stacy will have x - 4 berries.
+According to the problem, Steve has 7 less berries than Stacy started with, so Steve has x - 4 - 7 = x - 11 berries.
+We know that Steve has 32 berries, so we can set up the equation:
+x - 11 = 32
+Now, let's solve for x:
+x = 32 + 11
+x = 43
+Therefore, Stacy started with 43 berries.
+Now, let's find out how many berries Stacy has left:
+Stacy has",43,none,,"Therefore, Stacy started with 43 berries.",,
+gsm8k-dev-2057,draft,answer_disagreement,"Jack, who weighs 60 pounds, wants to play on the see-saw with his cousin Anna, who weighs 40 pounds. How many 4-pound rocks does Jack need to hold to make their weights equal?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of apples in the box is x.
+According to the problem, the number of oranges is 3x.
+The total number of fruits is x + 3x = 4x.
+The problem states that there are 12 fruits in the box.
+So, 4x = 12.
+Dividing both sides by 4, we get x = 3.
+Therefore, there are 3 apples in the box.
+
+Question 2:
+Let's assume the number of red balls is x.
+According to the problem, the number of blue balls is 2x.
+The total number of balls is x + 2x = 3x.
+The problem states that there are 15 balls in the box.
+So, 3x = 15.
+Dividing both sides by 3, we get x = 5.
+Therefore, there are 5 red balls in the box.
+
+Question 3:
+Let's assume the number of 4-pound rocks Jack needs to hold is x.
+According to the problem, Jack weighs 60 pounds and Anna weighs 40 pounds.
+The total weight of Jack and Anna is 60 + 40 = 100 pounds.
+",100,incomplete,,"Let's assume the number of 4-pound rocks Jack needs to hold is x.
+According to the problem, Jack weighs 60 pounds and Anna weighs 40 pounds.
+The total weight of Jack and Anna is 60 + 40 = 100 pounds.",,
+gsm8k-dev-2057,edit,answer_disagreement,"Jack, who weighs 60 pounds, wants to play on the see-saw with his cousin Anna, who weighs 40 pounds. How many 4-pound rocks does Jack need to hold to make their weights equal?","<|blank_1|>Let's reason step by step:
+
+Step 1: Determine the number of balls in the box.
+According to the problem, the weight of the box is 6 pounds.
+The weight of the box is 3 times the weight of the balls in the box.
+Let x be the number of balls in the box.
+So, 3x = 6 pounds.
+Dividing both sides by 3, we get x = 2.
+Therefore, there are 2 balls in the box.
+
+Step 2: Determine the weight of the 2 balls in the box.
+According to the problem, the weight of the balls is 6 pounds.
+The weight of the balls is 2 times the weight of the balls in the box.
+Let, y, be the weight of the balls in the box.
+So, 2y = 6 pounds.
+Dividing both sides by 2, we get y = 3 pounds.
+Therefore, the weight of the balls in the box is 3 pounds.
+Since there are 2 balls in the box, the weight of the 2 balls in the box is 2 * 3 = 6 pounds.
+Therefore, the weight of the 2 balls in the box is 6 pounds.
+
+Final Answer: \boxed{6}",6,none,,"Therefore, the weight of the 2 balls in the box is 6 pounds.",,
+gsm8k-dev-2101,draft,answer_disagreement,"Brenda and nine of her friends want to order a pizza. They decide that each person will eat 2 slices. If each pizza has 4 slices, how many pizzas should they order?","
+1. First, we need to find out how many slices are needed in total. Since each person will eat 2 slices and there are 10 people, we can calculate the total slices needed as 2 slices/person * 10 people = 20 slices.
+2. Next, we need to determine how many pizzas are needed to provide 20 slices. Since each pizza has 4 slices, we can calculate the number of pizzas needed as 20 slices / 4 slices/pizza = 5 pizzas.
+
+Therefore, Brenda and her friends should order 5 pizzas.
+
+Exercise: A group of friends wants to order pizzas. Each person will eat 3 slices, and each pizza has 6 slices. How many pizzas should they order?
+Answer: Let's think step by step.
+
+1. First, we need to find out how many slices are needed in total. Since each person will eat 3 slices and there are 8 people, we can calculate the total slices needed as 3 slices/person * 8 people = 24 slices.
+2. Next, we need to determine how many pizzas are needed to provide 24 slices. Since each pizza has 6 slices, we can calculate the number of pizzas needed as 24 slices / 6 slices/p",6,answer,5,"Therefore, Brenda and her friends should order 5 pizzas.",,
+gsm8k-dev-2101,edit,answer_disagreement,"Brenda and nine of her friends want to order a pizza. They decide that each person will eat 2 slices. If each pizza has 4 slices, how many pizzas should they order?","To solve how many pizzas they need to order, we first need to calculate the total number of slices required. There are 10 people, and each person will eat 2 slices.
+
+\[
+Total slices = 10 \times 2 = 20
+\]
+
+Next, we need to determine how many pizzas are required to provide 20 slices, given each pizza has 4 slices.
+
+\[
+Number of pizzas = \frac{20}{4} per\ pizza = 5
+\]
+
+Therefore, Brenda and her nine friends should order 5 pizzas. This will ensure that all of them get to have enough pizza, considering each person eats 2 slices and each pizza has 4 slices.",4,answer,5,"Therefore, Brenda and her nine friends should order 5 pizzas.",,
+gsm8k-dev-2209,draft,answer_disagreement,"At the aquarium, there are twice as many sharks as stingrays. If there are 28 stingrays, how many fish are there?","
+<|question_end|>Solution:
+
+Question 1:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 2:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 3:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 4:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 5:
+\[
+\frac{3}{",3,none,,Question 5:,,
+gsm8k-dev-2384,draft,answer_disagreement,"Gerald wants to buy a meat pie that costs 2 pfennigs. Gerald has 54 farthings, and there are 6 farthings to a pfennig. How many pfennigs will Gerald have left after buying the pie?","
+First, we need to convert the given amount of farthings to pfennigs. Since there are 6 farthings to a pfennig, we can divide the number of farthings by 6 to find the number of pfennigs.
+
+54 farthings ÷ 6 farthings/pfennig = 9 pfennigs
+
+Now, we subtract the cost of the pie from the number of pfennigs Gerald has.
+
+9 pfennigs - 2 pfennigs = 7 pfennigs
+
+Therefore, Gerald will have 7 pfennigs left after buying the pie.
+
+\subsection{Real-World Use Cases}
+
+Now that we have learned about the \texttt{\textbackslash subfloat[subfloat][subcaption][subref]\{...\}} command and its variants, let's explore some real-world use cases where this knowledge can be applied.
+
+\subsubsection{Use Case 1: Creating a Photo Collage}
+
+Imagine you are creating a photo collage for a school project. You have taken multiple photos of different subjects, such as landscapes, animals, and people. To showcase these photos in an",1,answer,7,"Therefore, Gerald will have 7 pfennigs left after buying the pie.",,
+gsm8k-dev-3193,draft,answer_disagreement,It takes 40 minutes to freeze ice cubes and 3 minutes per smoothie to turn them into smoothies once they're frozen. How long does it take to make 5 smoothies?,"
+<|question_end|>Solution:
+
+Question 1:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 2:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 3:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 4:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 5:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 6:
+\[
+\frac{",6,none,,Question 6:,,
+gsm8k-dev-3818,draft,answer_disagreement,"There were 672 balloons that were either green, blue, yellow, or red. They were divided into equal groups and then Anya took half of the yellow ones home. How many balloons did Anya take home?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of green apples is G, the number of red apples is R, the number of yellow apples is Y, and the number of blue apples is B.
+
+From the given information, we can form the following equations:
+G + R + Y + B = 672 (Total number of apples)
+G = R = Y = B (All apples are either green, red, yellow, or blue)
+
+Since all apples are either green, red, yellow, or blue, the number of green, red, yellow, and blue apples is the same. Let's assume each of them is x.
+
+G = R = Y = B = x
+
+Substituting the values of G, R, Y, and B in the first equation, we get:
+x + x + x + x = 672
+4x = 672
+x = 672/4
+x = 168
+
+Therefore, the number of green, red, yellow, and blue apples is 168.
+
+Question 2:
+Let's assume the number of red marbles is R, the number of blue marbles is B,",2,none,,"Therefore, the number of green, red, yellow, and blue apples is 168.",,
+gsm8k-dev-4120,draft,answer_disagreement,"Bridget counted 14 shooting stars in the night sky.  Reginald counted two fewer shooting stars than did Bridget, but Sam counted four more shooting stars than did Reginald.  How many more shooting stars did Sam count in the night sky than was the average number of shooting stars observed for the three of them?","
+<|question_end|>Solution:
+
+Question 1:
+The number of students in the class is 20.
+
+Question 2:
+The number of students in the class is 20.
+
+Question 3:
+The number of students in the class is 20.
+<|endofgeneration|>
+",20,none,,The number of students in the class is 20.,,
+gsm8k-dev-4120,edit,answer_disagreement,"Bridget counted 14 shooting stars in the night sky.  Reginald counted two fewer shooting stars than did Bridget, but Sam counted four more shooting stars than did Reginald.  How many more shooting stars did Sam count in the night sky than was the average number of shooting stars observed for the three of them?","<|nextquestioncontext|>
+
+
+
+
+<|nextquestioncontext|>
+
+
+
+
+
+In a class, the number of boys is three times the number of girls. If there are 15 girls in the class, what is the total number of students in the class?
+
+
+
+
+<|endofgeneration|>
+",15,none,,"In a class, the number of boys is three times the number of girls. If there are 15 girls in the class, what is the total number of students in the class?",,
+gsm8k-dev-4207,draft,answer_disagreement,"Mitzel spent 35% of her allowance. If she spent $14, how much money is left in her allowance?","
+<|question_end|>Solution:
+
+Question 1:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 2:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 3:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 4:
+\[
+\frac{3}{4} \times \frac{2}{3} = \frac{3 \times 2}{4 \times 3} = \frac{6}{12} = \frac{1}{2}
+\]
+
+Question 5:
+\[
+\frac{3}{",3,none,,Question 5:,,
+gsm8k-dev-4212,draft,answer_disagreement,"Braden had $400 in his money box. He had also placed a bet today with Byan that the Raptors will beat the Bulls. If the game's outcome was as Braden predicted, and he and Bryan had agreed to give the winner twice as much money as Braden had in his money box, calculate the total amount of money Braden had in his money box after winning the bet?","
+<|question_end|>Solution:
+
+Question 1:
+The total amount of money Braden had in his money box after winning the bet is $400 + 2 * $400 = $800.
+
+Question 2:
+The total amount of money Braden had in his money box after winning the bet is $800 + 2 * $800 = $2400.
+
+Question 3:
+The total amount of money Braden had in his money box after winning the bet is $2400 + 2 * $2400 = $7200.
+<|endofgeneration|>
+",7200,ambiguous,,"The total amount of money Braden had in his money box after winning the bet is $400 + 2 * $400 = $800.
+
+Question 2:
+The total amount of money Braden had in his money box after winning the bet is $800 + 2 * $800 = $2400.
+
+Question 3:
+The total amount of money Braden had in his money box after winning the bet is $2400 + 2 * $2400 = $7200.",,
+gsm8k-dev-4224,draft,answer_disagreement,"Peter bought 4 new notebooks for school. 2 of them are green, one is black and the other one is pink. The total cost was $45. If the black notebook cost $15, and the pink one cost $10, how much did the green notebooks cost each?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the cost of the first book is x dollars.
+The cost of the second book is 2x dollars.
+The cost of the third book is 3x dollars.
+The cost of the fourth book is 4x dollars.
+The cost of the fifth book is 5x dollars.
+The cost of the sixth book is 6x dollars.
+The cost of the seventh book is 7x dollars.
+The cost of the eighth book is 8x dollars.
+The cost of the ninth book is 9x dollars.
+The cost of the tenth book is 10x dollars.
+The cost of the eleventh book is 11x dollars.
+The cost of the twelfth book is 12x dollars.
+The cost of the thirteenth book is 13x dollars.
+The cost of the fourteenth book is 14x dollars.
+The cost of the fifteenth book is 15x dollars.
+The cost of the sixteenth book is 16x dollars.
+The cost of the seventeenth book is 17x dollars.
+The cost of the eighteenth book is 18x dollars.
+The cost of the nineteenth book is 19x dollars.
+The cost",19,none,,The cost of the nineteenth book is 19x dollars.,,
+gsm8k-dev-4420,draft,answer_disagreement,"Steve has 2 boxes of pencils with 12 pencils in each box. He gave Matt 3 more pencils than he gave to Lauren. If Steve gave 6 pencils to Lauren, how many pencils does he have left?","
+<|question_end|>Solution:
+
+Question 1:
+a) The number of pencils in the first box is 12.
+b) The number of pencils in the second box is 12.
+c) The number of pencils in the third box is 12.
+d) The number of pencils in the fourth box is 12.
+e) The number of pencils in the fifth box is 12.
+f) The number of pencils in the sixth box is 12.
+g) The number of pencils in the seventh box is 12.
+h) The number of pencils in the eighth box is 12.
+i) The number of pencils in the ninth box is 12.
+j) The number of pencils in the tenth box is 12.
+
+Question 2:
+a) The number of pencils in the first box is 12.
+b) The number of pencils in the second box is 12.
+c) The number of pencils in the third box is 12.
+d) The number of pencils in the fourth box is 12.
+e) The number of pencils in the fifth box is 12.
+f) The number of pencils in the sixth",12,none,,The number of pencils in the first box is 12.,,
+gsm8k-dev-4485,draft,answer_disagreement,"Jack bought an ice cream cone before jogging to the beach. If the ice cream cone will melt in 10 minutes, the beach is 16 blocks away, and each block is 1/8th of a mile, how fast does Jack need to jog (in miles per hour) to get to the beach before the ice cream melts?","
+<|question_end|>Solution:
+
+Question 1:
+a) The equation of the line that passes through the points (2, 3) and (4, 5) is y = x + 1.
+b) The slope of the line is (5-3)/(4-2) = 2/2 = 1.
+c) The y-intercept of the line is 1.
+
+Question 2:
+a) The equation of the line that passes through the points (2, 3) and (4, 5) is y = x + 1.
+b) The slope of the line is (5-3)/(4-2) = 2/2 = 1.
+c) The y-intercept of the line is 1.
+d) The equation of the line that passes through the points (2, 3) and (4, 5) is y = x + 1.
+e) The slope of the line is (5-3)/(4-2) = 2/2 = 1.
+f) The y-intercept of the line is 1.
+g) The equation of the line that passes through the points (2, 3) and (4, 5",5,none,,The y-intercept of the line is 1.,,
+gsm8k-dev-4485,edit,answer_disagreement,"Jack bought an ice cream cone before jogging to the beach. If the ice cream cone will melt in 10 minutes, the beach is 16 blocks away, and each block is 1/8th of a mile, how fast does Jack need to jog (in miles per hour) to get to the beach before the ice cream melts?","<|blank_4|> 
+
+Which of the following statements is true about the equation of a line that passes through the point (2, 5)?
+
+A) The x-intercept of the line is 2.
+B) The slope of the line is 2.
+C) The equation of the line is  y = 5.
+D) The y-intercept of the line is 5.
+
+Answer: 
+
+D) The equation of the line that passes through the point (2, 5) is y = 2x + 1.
+
+The correct answer is B) The slope of the line is 2.",2,none,,The correct answer is B) The slope of the line is 2.,,
+gsm8k-dev-4648,draft,answer_disagreement,Vince owns a hair salon and he earns $18 per head. His monthly expenses are $280 for rent and electricity and 20% of his earnings are allocated for recreation and relaxation. He will save the rest. How much does he save if he serves 80 customers a month?,"
+<|question_end|>Solution:
+
+Question 1:
+The total amount of money Vince earns in a month is 80 customers * $18/customer = $1440.
+His monthly expenses are $280 for rent and electricity.
+His earnings after expenses are $1440 - $280 = $1120.
+20% of his earnings are allocated for recreation and relaxation, which is 20/100 * $1120 = $224.
+The amount he saves is $1120 - $224 = $896.
+
+Question 2:
+The total amount of money Vince earns in a month is 80 customers * $18/customer = $1440.
+His monthly expenses are $280 for rent and electricity.
+His earnings after expenses are $1440 - $280 = $1120.
+20% of his earnings are allocated for recreation and relaxation, which is 20/100 * $1120 = $224.
+The amount he saves is $1120 - $224 = $896.
+
+Question 3:
+The total amount of money Vince earns in a month is 80 customers * $18/customer = $1440.
+His monthly expenses are $280 for rent and electricity.
+His",280,answer,896,The amount he saves is $1120 - $224 = $896.,,
+gsm8k-dev-4887,draft,answer_disagreement,"Oliver had 135 stickers. He used 1/3 of his stickers, gave 2/5 of the remaining to his friend, and kept the remaining stickers. How many stickers did he keep?","
+<|question_end|>Solution:
+
+Question 1:
+Oliver had 135 stickers.
+He used 1/3 of his stickers, which is (1/3) * 135 = 45 stickers.
+The remaining stickers are 135 - 45 = 90 stickers.
+He gave 2/5 of the remaining stickers to his friend, which is (2/5) * 90 = 36 stickers.
+The remaining stickers he kept is 90 - 36 = 54 stickers.
+
+Question 2:
+Oliver had 135 stickers.
+He used 1/3 of his stickers, which is (1/3) * 135 = 45 stickers.
+The remaining stickers are 135 - 45 = 90 stickers.
+He gave 2/5 of the remaining stickers to his friend, which is (2/5) * 90 = 36 stickers.
+The remaining stickers he kept is 90 - 36 = 54 stickers.
+
+Question 3:
+Oliver had 135 stickers.
+He used 1/3 of his stickers, which is (1/3) * 135 = 45 stickers.
+The remaining stickers are 135 - 45 = 90 stickers.
+He gave 2/5 of the remaining stickers to his friend, which is (2/5) * 90",90,answer,54,The remaining stickers he kept is 90 - 36 = 54 stickers.,,
+gsm8k-dev-4959,draft,answer_disagreement,Meryll wants to write 35 multiple-choice questions and 15 problem-solving questions for her Chemistry class. She already has written 2/5 of the multiple-choice and 1/3 of the problem-solving questions. How many more questions does she need to write for both multiple-choice and problem-solving?,"
+<|question_end|>Solution:
+
+Question 1:
+The total number of questions Meryll wants to write is 35 multiple-choice questions + 15 problem-solving questions = 50 questions.
+The number of multiple-choice questions she has already written is 2/5 of 35 = (2/5) * 35 = 14 questions.
+The number of problem-solving questions she has already written is 1/3 of 15 = (1/3) * 15 = 5 questions.
+The number of questions she still needs to write for multiple-choice is 50 - 14 = 36 questions.
+The number of questions she still needs to write for problem-solving is 50 - 5 = 45 questions.
+
+Question 2:
+The total number of questions Meryll wants to write is 35 multiple-choice questions + 15 problem-solving questions = 50 questions.
+The number of multiple-choice questions she has already written is 2/5 of 35 = (2/5) * 35 = 14 questions.
+The number of problem-solving questions she has already written is 1/3 of 15 = (1/3) * 15 = 5 questions.
+The number of questions she still needs to write for",5,incomplete,,"The number of questions she still needs to write for multiple-choice is 50 - 14 = 36 questions.
+The number of questions she still needs to write for problem-solving is 50 - 5 = 45 questions.",,
+gsm8k-dev-5047,draft,answer_disagreement,"Alina and her best friend Lucia like to chat a lot. On a particular day, Alina sent 20 fewer messages than her friend Lucia, who sent 120 messages. The next day, Lucia sent 1/3 of the messages she sent the previous day, while Alina doubled the messages she sent on the first day. If they sent the same number of messages on the third day as the first day, what is the total number of messages they sent in those three days?","
+<|question_end|>Solution:
+
+Question 1:
+Let's denote the number of messages Alina sent on the first day as A and the number of messages Lucia sent on the first day as L.
+From the problem, we know that A = L - 20.
+We also know that L = 120.
+Substituting L = 120 into the equation A = L - 20, we get A = 120 - 20 = 100.
+Therefore, Alina sent 100 messages on the first day.
+
+Question 2:
+Let's denote the number of messages Alina sent on the second day as A2 and the number of messages Lucia sent on the second day as L2.
+From the problem, we know that A2 = 2A1 and L2 = L1 - 30.
+We also know that A1 = 100 and L1 = 120.
+Substituting A1 = 100 into the equation A2 = 2A1, we get A2 = 2(100) = 200.
+Substituting L1 = 120 into the equation L2 = L1 - 30, we get L2 = 120 - 30 = 90.
+Therefore, Alina sent 200 messages on",200,incomplete,,"Therefore, Alina sent 200 messages on",,
+gsm8k-dev-5695,draft,answer_disagreement,One hundred chips were divided by Ian and Lyle in the ratio 4:6. What percentage of the chips did Lyle have?,"
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of boys in the class is 4x and the number of girls is 6x.
+According to the question, 4x + 6x = 100.
+Combining like terms, 10x = 100.
+Dividing both sides by 10, x = 10.
+So, the number of boys in the class is 4x = 4(10) = 40.
+And the number of girls in the class is 6x = 6(10) = 60.
+
+Question 2:
+Let's assume the number of boys in the class is 4x and the number of girls is 6x.
+According to the question, 4x + 6x = 100.
+Combining like terms, 10x = 100.
+Dividing both sides by 10, x = 10.
+So, the number of boys in the class is 4x = 4(10) = 40.
+And the number of girls in the class is 6x = 6(10) = 60.
+
+Question 3:
+Let's assume the number of chips that Ian has is 4x and the number of chips that Lyle has is 6x.",6,incomplete,,Let's assume the number of chips that Ian has is 4x and the number of chips that Lyle has is 6x.,,
+gsm8k-dev-5695,edit,answer_disagreement,One hundred chips were divided by Ian and Lyle in the ratio 4:6. What percentage of the chips did Lyle have?,"<|blank_1|>
+Let's say that Ian has $4x$ chips, and Lyle has $6x$ chips. The total number of chips between Ian and Lyle is equal to 100, so $4x+6x=100$. Combining like terms, we get $10x=100$. Dividing both sides by 10, we get $x=10$. The total number of students in the class is $100$. Lyle has $\boxed{60\%}$ of the total number of students in the class.",,answer,60,Lyle has $\boxed{60\%}$ of the total number of students in the class.,,
+gsm8k-dev-5706,draft,answer_disagreement,"Peggy buys 3 folders, one each in the colors red, green, and blue.  She puts ten sheets of paper in each folder, and then, she puts star-shaped stickers on each sheet of paper.  In the red folder, each sheet of paper gets 3 stickers.  In the green folder, each sheet of paper gets 2 stickers, and in the blue folder, each sheet gets 1 sticker.  What is the total number of stickers Peggy uses?","
+<|question_end|>Solution:
+
+Question 1:
+Let's represent the number of red balls as R, the number of blue balls as B, and the number of green balls as G.
+From the problem, we have the following equations:
+R + B + G = 20 (equation 1)
+R = 2B (equation 2)
+G = 3R (equation 3)
+
+Substitute equation 2 into equation 3:
+G = 3(2B)
+G = 6B
+
+Substitute equation 2 and 3 into equation 1:
+2B + B + 6B = 20
+9B = 20
+B = 20/9
+
+Substitute B = 20/9 into equation 2:
+R = 2(20/9)
+R = 40/9
+
+Substitute R = 40/9 and B = 20/9 into equation 3:
+G = 3(40/9)
+G = 120/9
+G = 40
+
+Therefore, there are 40 red balls, 20 blue balls, and 40 green balls.
+
+Question 2:
+Let's represent the number of red balls as R, the number of blue balls as",2,none,,"Therefore, there are 40 red balls, 20 blue balls, and 40 green balls.",,
+gsm8k-dev-5706,edit,answer_disagreement,"Peggy buys 3 folders, one each in the colors red, green, and blue.  She puts ten sheets of paper in each folder, and then, she puts star-shaped stickers on each sheet of paper.  In the red folder, each sheet of paper gets 3 stickers.  In the green folder, each sheet of paper gets 2 stickers, and in the blue folder, each sheet gets 1 sticker.  What is the total number of stickers Peggy uses?","<|blank_1|>40
+
+To solve this problem, let's denote the number of red balls as R, the number of green balls as G, and the number of blue balls as B.
+
+From the problem, we already know that:
+
+R = 10
+G = 20
+B = 10
+
+We need to find the total number of balls, which is the sum of red, green, and blue balls. So, we can write the equation:
+
+Total number of balls = R + G + B
+
+Substitute the given",10,answer,40,<|blank_1|>40,,
+gsm8k-dev-6285,draft,answer_disagreement,"Maggie went to Lou's aquarium and saw 100 goldfish in the aquarium. She asked if she could take some home to care for, and she was allowed to catch half of them. While using a catching net, she caught 3/5 of the total number of goldfish she was allowed to take home. How many goldfish does Maggie remain with to catch to get the total number she was allowed to take home?","
+1. Maggie was allowed to take home half of the goldfish, which is 100/2 = 50 goldfish.
+2. While using a catching net, she caught 3/5 of the total number of goldfish she was allowed to take home. This means she caught 3/5 * 50 = 30 goldfish.
+3. To find out how many goldfish Maggie remains with to catch, we subtract the number of goldfish she caught from the total number she was allowed to take home. Maggie remains with 50 - 30 = 20 goldfish to catch.
+
+\subsection{Real-World Use Cases}
+
+Now that we have learned about the \texttt{\textbackslash subfloat[subfloat][subcaption][subref]\{...\}} command and its variants, let's explore some real-world use cases where this knowledge can be applied.
+
+\subsubsection{Use Case 1: Creating a Photo Album}
+
+Imagine you are creating a photo album of your recent vacation. You have taken multiple photos of different activities, such as swimming, hiking, and sightseeing. To showcase these photos in an organized and visually appealing way, you can use the \texttt{\textbacksl",1,answer,20,Maggie remains with 50 - 30 = 20 goldfish to catch.,,
+gsm8k-dev-6297,draft,answer_disagreement,"Jordan decides to start an exercise program when he weighs 250 pounds.  For the first 4 weeks, he loses 3 pounds a week.  After that, he loses 2 pounds a week for 8 weeks.  How much does Jordan now weigh?","
+<|question_end|>Solution:
+
+Question 1:
+Let's denote the number of weeks as x.
+The number of weeks it takes for the number of students to reach 200 is given by the equation:
+200 = 50x
+Solving for x, we get:
+x = 200/50 = 4
+Therefore, it will take 4 weeks for the number of students to reach 200.
+
+Question 2:
+Let's denote the number of weeks as x.
+The number of students in the class after x weeks is given by the equation:
+y = 30x + 10
+Substituting x = 4, we get:
+y = 30(4) + 10 = 130
+Therefore, there will be 130 students in the class after 4 weeks.
+
+Question 3:
+Let's denote the number of weeks as x.
+The number of pounds Jordan loses after x weeks is given by the equation:
+250 - 3x
+After the first 4 weeks, Jordan loses 3 pounds a week for 4 weeks, so he loses 3 * 4 = 12 pounds.
+After that, he loses 2 pounds a week for 8 weeks, so he loses 2 * 8 = 16 pounds.
+Therefore, the",16,incomplete,,"After that, he loses 2 pounds a week for 8 weeks, so he loses 2 * 8 = 16 pounds.
+Therefore, the",,
+gsm8k-dev-6297,edit,answer_disagreement,"Jordan decides to start an exercise program when he weighs 250 pounds.  For the first 4 weeks, he loses 3 pounds a week.  After that, he loses 2 pounds a week for 8 weeks.  How much does Jordan now weigh?","<|answer_1|>28
+To solve this problem, we need to determine the value of x, which represents the total number of pounds Jordan loses at the end of the exercise program.
+We know that Jordan loses 3 pounds a week for the first 4 weeks, and he loses x pounds at the end of the program for 8 weeks.
+To find the value of x, we need to find the sum of the number of students in the first 4 weeks and the number of students in the 8 weeks at the end of the exercise program.
+The number of students in the first 4 weeks is given by the formula:
+Number of students = Total number of weeks / Number of weeks
+Number of students = 4 / 4
+Number of students = 1
+The number of students in the 8 weeks at the end of the exercise program is given by the formula:
+Number of students = Total number of weeks / Number of weeks
+Number of students = 8 / 8
+Number of students = 1
+Therefore find the value of x, we add the number of students in the first 4 weeks and the number of students in the 8 weeks at the end of the exercise program:
+x = Number of students + Number of students
+x = 1 + 1
+x = 2
+The value of x is 2.
+#### 20
+The answer is: 20",20,answer,28,<|answer_1|>28,,
+gsm8k-dev-6769,draft,answer_disagreement,"Ken caught twice as many fish as Kendra, but Ken released 3 fish back into the lake. Kendra caught 30 fish and did not release any of them back into the lake. How many fish did Ken and Kendra bring home?","First, we know that Kendra caught 30 fish and did not release any of them back into the lake. So Kendra brought home 30 fish.
+Next, we know that Ken caught twice as many fish as Kendra. Since Kendra caught 30 fish, Ken caught 2 * 30 = 60 fish.
+However, Ken released 3 fish back into the lake. So Ken brought home 60 - 3 = 57 fish.
+Therefore, Kendra brought home 30 fish and Ken brought home 57 fish.
+",57,incomplete,,"Therefore, Kendra brought home 30 fish and Ken brought home 57 fish.",,
+gsm8k-dev-6769,edit,answer_disagreement,"Ken caught twice as many fish as Kendra, but Ken released 3 fish back into the lake. Kendra caught 30 fish and did not release any of them back into the lake. How many fish did Ken and Kendra bring home?","First, we know that Kendra caught 30 fish and did not release any of them back into the lake, so Kendra brought home 30 fish.
+Next, we know that Ken caught twice as many fish as Kendra. Since Kendra caught 30 fish, Ken caught 2 * 30 = 60 fish.
+However, Ken released 3 fish back into the lake, so Ken brought home 60 - 3 = 57 fish.
+Therefore, Kendra brought home 30 fish and Ken brought home 57 fish.",57,incomplete,,"Therefore, Kendra brought home 30 fish and Ken brought home 57 fish.",,
