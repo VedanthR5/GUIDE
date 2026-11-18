@@ -20,10 +20,7 @@ from pathlib import Path
 import modal
 
 ROOT = Path(__file__).parent
-# L40S: 48 GB (LLaDA-8B's bf16 weights are about 16 GB), $1.95/h, and Modal's recommended GPU for inference.
-# An H100 runs LLaDA about 1.5x faster than an A100 but costs about 1.9x as much per hour, so it only pays off
-# when time matters more than money. Prices: configs/compute_prices.yaml (decisions.md, 2026-11-17).
-GPU = os.environ.get("GUIDE_MODAL_GPU", "L40S")
+GPU = (os.environ.get("GUIDE_MODAL_GPU") or "L40S").upper()
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
@@ -58,6 +55,8 @@ def main(config: str, wandb: bool = False):
     from guide.config import load_config
     from guide.pipeline import git_sha
 
+    if compute_log.price_per_hour("modal", GPU) <= 0:
+        raise ValueError(f"No Modal rate for {GPU!r} in configs/compute_prices.yaml. Add a verified rate before launch.")
     compute_log.check_budget("modal")
     cfg = load_config(config)
     if wandb:
