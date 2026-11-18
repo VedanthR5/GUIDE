@@ -1,7 +1,7 @@
 # RQ1: SpecRef replication (TopK 60% + SpecRef expansion), S = 64. Paper: 54.28% on GSM8K.
 stage: refine
 run_name: specref_topk_s64_test
-data: {split: test}
+data: {split: test, cache_tag: t1_frozen_v2_cap384}
 mask: {name: topk, k: 0.6, specref_expand: true}
 refine: {steps: 64}
 rq: RQ1

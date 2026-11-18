@@ -1,7 +1,7 @@
 # T1-baselines  Baseline results for the midway (RQ1)
-RQ: RQ1              Status: in progress, dev drafting and blind scorer validation only
+RQ: RQ1              Status: dev scorer frozen. See the 2026-11-18 v3 handoff below.
 Depends on: T0-smoke and T0b-stop-and-score (done, settings approved in PR10)
-## Authorized dev stage, 2026-11-18
+## Original dev drafting stage, 2026-11-18
 
 The team froze 384 new tokens, the current prompt, `gsm8k-v2`, and all six stop markers in `docs/decisions.md`. The user authorized T1 dev drafting and a fresh blind check. This stage does not launch test drafting or refinement and does not change the frozen scorer.
 
@@ -31,12 +31,12 @@ Dev acceptance checks
 - Source hashes for the scorer, protocol, splits, and evaluator match the pre-run snapshot. No test or refinement work.
 - Compute log, AI-use log, result artifacts, and generated report data are committed. All checks pass.
 
-## Remaining baseline work, separate authorization
+## Original baseline acceptance checks
 
 After the fresh-dev scorer check is reviewed, T1 can proceed with `configs/draft_gsm8k_test.yaml`, `configs/specref_topk_s64_test.yaml`, and `configs/specref_topk_s8_test.yaml`, using the same test IDs and a separately frozen cache. CPU mask-share analysis and dev calibration for T2 remain subsequent tasks. The full-baseline acceptance checks below are not completed by the dev stage.
 
 Replication settings to state in the report: SpecRef's three-part mask (top 60% by entropy, ±2 tokens around math characters, every token past position 150), our math character set (digits and + - * / = × ÷, since the paper doesn't give its regex and its code isn't public), our drafting prompt (decisions.md, 2026-11-17), and answer extraction (src/guide/answers.py).
-Outputs: cache/gsm8k_test/, cache/gsm8k_dev_t1_frozen_v2_cap384/, results/t1_dev_draft_v2/, results/specref_topk_s64_test/, results/specref_topk_s8_test/, results/mask_shares_*.json, configs/budgets_dev.yaml; then `make report-data` fills results/index.csv and reports/midway/tables/{replication,mask_shares}.tex
+Outputs: cache/gsm8k_test_t1_frozen_v2_cap384/, cache/gsm8k_dev_t1_frozen_v2_cap384/, results/t1_dev_draft_v2/, results/specref_topk_s64_test/, results/specref_topk_s8_test/, results/mask_shares_*.json, configs/budgets_dev.yaml; then `make report-data` fills results/index.csv and reports/midway/tables/{replication,mask_shares}.tex
 Acceptance checks:
   - Phi-2 A0 reported with 95% CI (paper: 47.38%)
   - SpecRef A, F, B, masked share, seconds/problem, and forward passes reported (paper: 54.28% at S = 64)
@@ -48,3 +48,32 @@ Acceptance checks:
   - `make report-data` run and its outputs committed
 Compute estimate: drafting ~1 GPU-h; SpecRef S = 64 on 1,319 problems ~2.5 GPU-h at the paper's reported RTX 4090 speed (6.8 s/problem). Measure real speed in T0
 Feeds: midway Table (replication: paper vs ours), mask-shares table, midway Section 7 (compute)
+
+
+## V3 development scorer and replication handoff, 2026-11-18
+
+The original PR #11 draw excluded 58 T0 and T0b IDs. For this validation, the first
+preselection excluded those 58 and the original 50. Five of the selected IDs also
+appeared in PR #11's marker-scan lists. We kept the first review, removed every
+listed scan ID from eligibility, and committed five random reserve IDs before their
+blind reading. The scorer stayed fixed. The [final selection](../../results/t1_dev_draft_v3/fresh_selection.json)
+identifies the replacements, seed, and sampling pool. The 50 baseline edit IDs were
+drawn from the shared 100 and committed before inference in `2277082`.
+
+Fresh GPT-6.2 Sol reviewers read only the questions and verbatim generated texts.
+The comparisons validated evidence before joining gold. [Random draft check](../../results/t1_dev_draft_v3/fresh_unseen_review/summary.json)
+and [targeted changes](../../results/t1_dev_draft_v3/changed_review/summary.json) include
+status counts, flips, and disagreements. The targeted check has one invalid numerical
+quotation. The reviewer converted “2 hours and 15 minutes” to 2.25 hours. The existing
+validator requires a directly stated value and excluded that row from the flip rate.
+
+The canonical development cache remains on `guide-data` at
+`cache/gsm8k_dev_t1_frozen_v2_cap384`. The full set and its fixed shared 100 have
+separate mask-share files. The 18 calibrated rules in `configs/budgets_dev.yaml`
+apply to the tagged shared 100. The mean fraction of remaining visible tokens
+masked excludes drafts with zero visible tokens.
+
+The test draft job uses `configs/draft_gsm8k_test.yaml`. Eight detached workers each
+generated a disjoint set of IDs. Generation-only mode stores the raw text, per-token
+features, and line hidden states with scoring deferred. The S = 64 and S = 8 test
+configs both select the entire tagged test cache for the next task.
