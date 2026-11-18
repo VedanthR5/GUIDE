@@ -12,14 +12,19 @@ from __future__ import annotations
 import json
 import math
 import os
+import time
 from pathlib import Path
 
 import numpy as np
 
-from .answers import gold_answer, is_correct
+from .answers import STOP_STRINGS, extract_with_method, gold_answer, trim_at_stop
 from .checker import split_lines
 
 PROMPT = "Question: {question}\nAnswer: Let's think step by step.\n"
+PROMPTS = {
+    "current": PROMPT,
+    "boxed": "Question: {question}\nPut your final numeric answer in \\boxed{{...}}.\nAnswer: Let's think step by step.\n",
+}
 MODEL_ID = "microsoft/phi-2"
 
 
@@ -39,12 +44,51 @@ def load_phi2(quant_4bit: bool = True):
 
 def _token_spans(tok, ids: list[int]) -> tuple[str, list[tuple[int, int]]]:
     """Decode token by token so each draft token gets [start, end) char offsets."""
-    spans, text = [], ""
-    for k in range(len(ids)):
-        new = tok.decode(ids[: k + 1], skip_special_tokens=True)
-        spans.append((len(text), len(new)))
-        text = new
+    text = _decode(tok, ids)
+    spans, start = [], 0
+    for i in range(len(ids)):
+        prefix = _decode(tok, ids[:i + 1])
+        # Byte-level BPE may split a Unicode character across several tokens.
+        # Each contributing token overlaps that character until it decodes in full.
+        stable = prefix
+        while stable and not text.startswith(stable):
+            stable = stable[:-1]
+        end = len(stable)
+        partial = len(stable) < len(prefix)
+        spans.append((start, min(len(text), end + int(partial))))
+        start = end
     return text, spans
+
+
+def _decode(tok, ids):
+    return tok.decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+
+
+def kept_generation(tok, ids, max_new_tokens):
+    eos = tok.eos_token_id in ids
+    generated = ids[:ids.index(tok.eos_token_id)] if eos else ids
+    text, spans = _token_spans(tok, generated)
+    kept, marker = trim_at_stop(text)
+    if marker is not None:
+        size = sum(end <= len(kept) for _, end in spans)
+        generated = generated[:size]
+        # A multi-character token may straddle the boundary. Retokenize only
+        # its retained characters, then teacher-force those exact IDs.
+        prefix = _decode(tok, generated)
+        if not kept.startswith(prefix):
+            raise ValueError("Stop boundary splits an undecodable token prefix")
+        generated += tok.encode(kept[len(prefix):], add_special_tokens=False)
+        text, spans = _token_spans(tok, generated)
+        if text != kept:
+            raise ValueError("Retained IDs do not decode to the stopped draft")
+        reason = "stop_string"
+    elif eos:
+        reason = "eos"
+    elif len(generated) == max_new_tokens:
+        reason = "max_tokens"
+    else:
+        raise ValueError("Generation ended without EOS, a stop string, or the token limit")
+    return generated, text, spans, reason
 
 
 def _line_spans(text: str) -> list[tuple[int, int]]:
@@ -58,24 +102,15 @@ def _line_spans(text: str) -> list[tuple[int, int]]:
     return spans
 
 
-def draft_and_features(model, tok, question: str, max_new_tokens: int = 256) -> dict:
+def draft_and_features(model, tok, question: str, max_new_tokens: int = 256, prompt_name: str = "current") -> dict:
     import torch
 
-    prompt = PROMPT.format(question=question)
+    prompt = PROMPTS[prompt_name].format(question=question)
     p_ids = tok(prompt, return_tensors="pt").input_ids.to(model.device)
     with torch.no_grad():
         gen = model.generate(p_ids, max_new_tokens=max_new_tokens, do_sample=False,
-                             pad_token_id=tok.eos_token_id)
-    d_ids = gen[0, p_ids.shape[1]:].tolist()
-    if tok.eos_token_id in d_ids:
-        d_ids = d_ids[: d_ids.index(tok.eos_token_id)]
-    # Phi-2 often keeps going with a new "Question:"; cut there.
-    text, spans = _token_spans(tok, d_ids)
-    cut = text.find("\nQuestion:")
-    if cut > 0:
-        keep = [i for i, (s, _) in enumerate(spans) if s < cut]
-        d_ids, spans = d_ids[: len(keep)], spans[: len(keep)]
-        text = text[:cut]
+                             pad_token_id=tok.eos_token_id, stop_strings=list(STOP_STRINGS), tokenizer=tok)
+    d_ids, text, spans, stop_reason = kept_generation(tok, gen[0, p_ids.shape[1]:].tolist(), max_new_tokens)
 
     full = torch.tensor([p_ids[0].tolist() + d_ids], device=model.device)
     with torch.no_grad():
@@ -86,7 +121,7 @@ def draft_and_features(model, tok, question: str, max_new_tokens: int = 256) -> 
     probs = logp.exp()
     ent = -(probs * logp).sum(-1)
     V = logits.shape[-1]
-    chosen = torch.tensor(d_ids, device=logits.device)
+    chosen = torch.tensor(d_ids, dtype=torch.long, device=logits.device)
     top2 = probs.topk(2, dim=-1).values
     mid = out.hidden_states[len(out.hidden_states) // 2][0, P: P + len(d_ids)].float()
 
@@ -96,7 +131,8 @@ def draft_and_features(model, tok, question: str, max_new_tokens: int = 256) -> 
         idx = [i for i, (s, e) in enumerate(spans) if s < le and e > ls]
         line_hidden.append(mid[idx].mean(0).cpu().numpy() if idx else np.zeros(mid.shape[-1], dtype=np.float32))
 
-    return {
+    features = {
+        "stop_reason": stop_reason,
         "draft": text,
         "token_ids": d_ids,
         "token_spans": spans,
@@ -106,6 +142,21 @@ def draft_and_features(model, tok, question: str, max_new_tokens: int = 256) -> 
         "top2_gap": (top2[:, 0] - top2[:, 1]).cpu().numpy().tolist(),
         "_line_hidden": np.stack(line_hidden).astype(np.float16) if line_hidden else np.zeros((0, mid.shape[-1]), np.float16),
     }
+
+
+    validate_alignment(features, tok)
+    return features
+
+
+def validate_alignment(features, tok):
+    ids, text = features["token_ids"], features["draft"]
+    if any(len(features[key]) != len(ids) for key in ("token_spans", "entropy_norm", "logprob", "top2_gap")):
+        raise ValueError("Draft token and feature counts differ")
+    spans = features["token_spans"]
+    if _decode(tok, ids) != text or any(not 0 <= a <= b <= len(text) for a, b in spans):
+        raise ValueError("Draft token offsets or decoded text differ")
+    if features["line_spans"] != _line_spans(text) or len(features["_line_hidden"]) != len(features["line_spans"]):
+        raise ValueError("Draft line offsets and hidden states differ")
 
 
 def load_hidden(npz: Path) -> dict[str, np.ndarray]:
@@ -128,7 +179,7 @@ def save_hidden(npz: Path, hidden: dict[str, np.ndarray]) -> None:
 
 
 def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_tokens: int = 256,
-        append: bool = False) -> Path:
+        append: bool = False, prompt_name: str = "current") -> Path:
     """Write drafts.jsonl (one row per problem, flushed as it goes) and line_hidden.npz to out_dir.
     append=True adds to an existing cache (resuming an interrupted run) instead of replacing it.
     Line hidden states are saved every 50 problems. On resume, pipeline.run_draft keeps only drafts
@@ -141,10 +192,14 @@ def run(problems: list[dict], out_dir: Path, quant_4bit: bool = True, max_new_to
     model, tok = load_phi2(quant_4bit)
     with (out_dir / "drafts.jsonl").open("a" if append else "w") as f:
         for k, p in enumerate(problems, 1):
-            feats = draft_and_features(model, tok, p["question"], max_new_tokens)
+            started = time.perf_counter()
+            feats = draft_and_features(model, tok, p["question"], max_new_tokens, prompt_name)
+            feats["draft_seconds"] = time.perf_counter() - started
             hidden[p["id"]] = feats.pop("_line_hidden")
             gold = gold_answer(p["answer"])
-            row = {**p, **feats, "gold": str(gold), "draft_correct": int(is_correct(feats["draft"], gold))}
+            value, method = extract_with_method(feats["draft"])
+            row = {**p, **feats, "gold": str(gold), "draft_correct": int(value is not None and value == gold),
+                   "extract_method": method, "extracted_answer": str(value) if value is not None else None}
             f.write(json.dumps(row) + "\n")
             f.flush()
             if k % 50 == 0:

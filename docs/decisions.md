@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-18 (T0b draft stopping and scoring, needs team approval)
+
+Before generating T1 drafts, stop Phi-2 on the newline-prefixed follow-up heading or trailing textbook boilerplate found in the smoke drafts. Keep the existing duplicate-prompt boundary. Trim the delimiter before the feature pass. Preserve numbered reasoning subquestions. See the T0b card for the exact strings.
+
+This changes the measurement of a correct response. Use the same gold-blind extractor for drafts and all refinement seeds. Before the earliest stop marker, prefer the last valid numeric box, then the last hash answer, then an answer phrase. Otherwise take the last number. Abstain on an unfinished equals sign or malformed box when there is no explicit answer. Count abstentions as wrong. The pilot compares prompt variants on dev with separate caches. The team must approve the extraction policy, draft prompt, and length limit before T1.
+
 ## 2026-11-17 (T0 smoke)
 - T0 uses a process interrupt and a fresh worker on the same smoke cache to verify resume. Its independent S = 64 timing probe uses one cached dev example and has its own compute-log row.
 - A rate with an empty conditioning group is written as JSON null. The underlying metric definition is unchanged.
