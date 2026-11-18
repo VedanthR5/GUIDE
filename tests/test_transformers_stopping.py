@@ -3,11 +3,11 @@
 import pytest
 
 from guide.answers import STOP_STRINGS
-from guide.draft import kept_generation
+from guide.draft import PROMPT, draft_and_features, kept_generation
 
 
-def test_multitoken_followup_stops_generation_before_eos():
-    pytest.importorskip("torch")
+def test_multitoken_followup_stops_generation_before_eos(monkeypatch):
+    torch = pytest.importorskip("torch")
     pytest.importorskip("transformers")
     from tokenizers import Tokenizer, decoders, models
     from transformers import PhiConfig, PhiForCausalLM, PreTrainedTokenizerFast
@@ -55,3 +55,23 @@ def test_multitoken_followup_stops_generation_before_eos():
     assert tokenizer.decode(stopped) == "3\nFollow-up Questions"
     assert tokenizer.eos_token_id not in stopped and len(stopped) < len(planned)
     assert kept_generation(tokenizer, stopped, len(planned)) == ([vocab["3"]], "3", [(0, 1)], "stop_string")
+
+    # Exercise the production generation + feature entry point. Compare its
+    # retained token against an independent forward pass over prompt + "3".
+    original_generate = model.generate
+
+    def forced_generate(input_ids, **kwargs):
+        size = input_ids.shape[1]
+        return original_generate(input_ids, prefix_allowed_tokens_fn=lambda _, ids: [planned[len(ids) - size]], **kwargs)
+
+    monkeypatch.setattr(model, "generate", forced_generate)
+    row = draft_and_features(model, tokenizer, "Q", max_new_tokens=len(planned))
+    assert (row["draft"], row["token_ids"], row["stop_reason"]) == ("3", [vocab["3"]], "stop_string")
+    assert row["line_spans"] == row["token_spans"] == [(0, 1)]
+    ids = tokenizer.encode(PROMPT.format(question="Q")) + [vocab["3"]]
+    with torch.no_grad():
+        reference = model(torch.tensor([ids]), output_hidden_states=True)
+    log_probs = reference.logits[0, -2].log_softmax(-1)
+    assert row["logprob"] == pytest.approx([log_probs[vocab["3"]].item()])
+    hidden = reference.hidden_states[len(reference.hidden_states) // 2][0, -1]
+    assert torch.equal(torch.from_numpy(row["_line_hidden"][0]), hidden.half())
