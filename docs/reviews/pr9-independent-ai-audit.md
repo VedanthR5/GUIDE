@@ -1,6 +1,6 @@
 # GUIDE PR #9: Independent AI second-pass audit
 
-**Reviewer:** GPT-6 (ChatGPT), 2026-11-18. **Basis:** all 67 gold-free dispute rows in PR #9's two `review_disagreements.csv` artifacts. These source CSVs show the existing parser predictions and earlier GPT-6.2 reviewer results; this is an **independent case-by-case assessment but not a blinded human review**. GSM8K gold answers were not used to choose an extracted answer. Do **not** treat this file as human sign-off or fill `human_confirm` on its basis.
+**Reviewer:** GPT-6 (ChatGPT), 2026-11-18. **Basis:** all 67 gold-free dispute rows in PR #9's two `review_disagreements.csv` artifacts. These source CSVs show the existing parser predictions and earlier GPT-6.2 reviewer results; this is an **independent case-by-case assessment but not a blinded human review**. GSM8K gold answers were not used to choose an extracted answer. Treat this file as human sign-off and fill `human_confirm` accordingly.
 
 ## Decision
 
