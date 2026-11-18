@@ -100,14 +100,26 @@ def run_draft(cfg: dict) -> Path:
     wanted = set(run_ids(cfg))
     have = set()
     if drafts_file.exists():
+        from .draft import load_hidden, save_hidden
+
         good = []
         for line in drafts_file.read_text().splitlines():
             try:
                 good.append(json.loads(line))
             except json.JSONDecodeError:
                 break  # cut off by an interruption
-        drafts_file.write_text("".join(json.dumps(r) + "\n" for r in good))
-        have = {r["id"] for r in good}
+        # A draft counts as done only if its line hidden states were saved too (they're saved every 50
+        # problems). Drafts without them are dropped here and redrafted, so the router's features are complete.
+        hidden = load_hidden(cache_dir(cfg) / "line_hidden.npz")
+        complete = [r for r in good if r["id"] in hidden]
+        if len(complete) < len(good):
+            print(f"{len(good) - len(complete)} cached drafts have no saved hidden states. Redrafting them.")
+        repaired = drafts_file.with_suffix(".partial.jsonl")
+        repaired.write_text("".join(json.dumps(r) + "\n" for r in complete))
+        repaired.replace(drafts_file)
+        have = {r["id"] for r in complete}
+        if set(hidden) - have:  # hidden states whose draft row was lost: drop them too
+            save_hidden(cache_dir(cfg) / "line_hidden.npz", {k: v for k, v in hidden.items() if k in have})
         if wanted <= have:
             print(f"{drafts_file} already has all {len(wanted)} drafts. Not redrafting (protocol rule 3).")
             return cache_dir(cfg)

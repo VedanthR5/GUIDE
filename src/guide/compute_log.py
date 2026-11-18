@@ -14,6 +14,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 LOG = ROOT / "docs" / "compute_log.csv"
+
+
+def log_path() -> Path:
+    """docs/compute_log.csv, or GUIDE_COMPUTE_LOG if set (the Colab notebook keeps its log on Google Drive,
+    since the Colab copy of the repo is deleted when the session ends)."""
+    return Path(os.environ.get("GUIDE_COMPUTE_LOG") or LOG)
 FIELDS = ["date", "user", "platform", "gpu", "job", "config", "run_name", "seconds", "gpu_hours", "usd_estimate", "notes"]
 
 
@@ -31,6 +37,8 @@ def append(platform: str, gpu: str, job: str, config: str, seconds: float, notes
         "seconds": round(seconds, 1), "gpu_hours": round(hours, 4),
         "usd_estimate": round(hours * price_per_hour(platform, gpu), 4), "notes": notes,
     }
+    LOG = log_path()
+    LOG.parent.mkdir(parents=True, exist_ok=True)
     new = not LOG.exists() or not LOG.read_text().strip()
     if not new:
         with LOG.open() as f:
@@ -46,6 +54,7 @@ def append(platform: str, gpu: str, job: str, config: str, seconds: float, notes
 
 
 def spent_this_month(platform: str = "modal") -> float:
+    LOG = log_path()
     if not LOG.exists():
         return 0.0
     month = dt.date.today().isoformat()[:7]

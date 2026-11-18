@@ -444,6 +444,7 @@ def test_draft_stage_only_drafts_missing_problems(tmp_path, monkeypatch):
     d = pipeline.cache_dir(cfg)
     d.mkdir(parents=True)
     (d / "drafts.jsonl").write_text(json.dumps({"id": ids[0]}) + "\n" + json.dumps({"id": ids[1]}) + "\n" + '{"id": "cut')
+    draft.save_hidden(d / "line_hidden.npz", {i: np.zeros((1, 4), np.float16) for i in ids[:2]})
     pipeline.run_draft(cfg)
     assert seen == {"ids": ids[2:], "append": True}
     assert len((d / "drafts.jsonl").read_text().splitlines()) == 2  # the cut-off line was dropped
@@ -457,3 +458,52 @@ def test_compute_table_prices_colab_at_modal_rates(tmp_path):
     tex = tables.compute(log, {"modal": {"A100-40GB": 2.10, "A10G": 1.10}})
     assert "colab & A100-40GB & 1 & 2.00 & 0.00 & 4.20 \\\\" in tex
     assert "Total & & 2 & 3.00 & 1.10 & 5.30 \\\\" in tex
+
+
+def test_compute_log_path_can_live_elsewhere(tmp_path, monkeypatch):
+    from guide import compute_log
+
+    target = tmp_path / "drive" / "compute_log.csv"
+    monkeypatch.setenv("GUIDE_COMPUTE_LOG", str(target))
+    compute_log.append("colab", "A100-40GB", "refine", "c.yaml", 3600, run_name="r")
+    lines = target.read_text().splitlines()
+    assert lines[0].startswith("date,user,platform") and ",colab,A100-40GB,refine,c.yaml,r," in lines[1]
+
+
+def test_draft_resume_redrafts_drafts_without_hidden_states(tmp_path, monkeypatch):
+    """A crash after 23 drafts but before the every-50 save leaves text rows with no hidden states.
+    Those must be redrafted, not skipped, so the router never sees drafts without features."""
+    from guide import data, draft, pipeline
+
+    cfg = {"run_name": "d", "stage": "draft", "data": {"dataset": "gsm8k", "split": "dev", "limit": 30},
+           "draft": {"quant_4bit": True, "max_new_tokens": 8}, "paths": {"cache": str(tmp_path)}, "wandb": {}}
+    ids = pipeline.run_ids(cfg)
+    monkeypatch.setattr(data, "load_gsm8k", lambda *a, **k: [{"id": i, "index": 0, "question": "q",
+                                                               "answer": "#### 1"} for i in ids])
+    seen = {}
+
+    def fake_run(problems, out_dir, quant_4bit=True, max_new_tokens=256, append=False):
+        seen["ids"] = [p["id"] for p in problems]
+        return out_dir
+
+    monkeypatch.setattr(draft, "run", fake_run)
+    d = pipeline.cache_dir(cfg)
+    d.mkdir(parents=True)
+    (d / "drafts.jsonl").write_text("".join(json.dumps({"id": i}) + "\n" for i in ids[:23]))
+    draft.save_hidden(d / "line_hidden.npz", {i: np.zeros((1, 4), np.float16) for i in ids[:20]})
+    pipeline.run_draft(cfg)
+    assert seen["ids"] == ids[20:]  # drafts 21-23 had text but no hidden states
+    assert len((d / "drafts.jsonl").read_text().splitlines()) == 20
+
+    (d / "line_hidden.npz").write_bytes(b"not a zip file")  # a save cut off mid-write
+    pipeline.run_draft(cfg)
+    assert seen["ids"] == ids  # nothing trustworthy left, so everything is redrafted
+
+
+def test_save_hidden_is_atomic_and_roundtrips(tmp_path):
+    from guide import draft
+
+    npz = tmp_path / "line_hidden.npz"
+    draft.save_hidden(npz, {"a": np.ones((2, 3), np.float16)})
+    assert set(draft.load_hidden(npz)) == {"a"} and not (tmp_path / "line_hidden.partial.npz").exists()
+    assert draft.load_hidden(tmp_path / "missing.npz") == {}
