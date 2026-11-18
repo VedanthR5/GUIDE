@@ -114,7 +114,9 @@ def run_draft(cfg: dict) -> Path:
         complete = [r for r in good if r["id"] in hidden]
         if len(complete) < len(good):
             print(f"{len(good) - len(complete)} cached drafts have no saved hidden states. Redrafting them.")
-        drafts_file.write_text("".join(json.dumps(r) + "\n" for r in complete))
+        repaired = drafts_file.with_suffix(".partial.jsonl")
+        repaired.write_text("".join(json.dumps(r) + "\n" for r in complete))
+        repaired.replace(drafts_file)
         have = {r["id"] for r in complete}
         if set(hidden) - have:  # hidden states whose draft row was lost: drop them too
             save_hidden(cache_dir(cfg) / "line_hidden.npz", {k: v for k, v in hidden.items() if k in have})
