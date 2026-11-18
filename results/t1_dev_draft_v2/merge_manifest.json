@@ -1,0 +1,54 @@
+{
+  "n": 500,
+  "preserved_rows": 50,
+  "sources": [
+    {
+      "path": ".planning/2026-11-18-t1-dev-drafting-and-blind-scorer-check/interrupted_cache/gsm8k_dev_t1_frozen_v2_cap384",
+      "selected_rows": 50,
+      "sha256": "e5d9360b656b0a6efbe5ab35f3daaa99e4eb5e6c79e85c27dc6b48f792bf0abb"
+    },
+    {
+      "config": "configs/t1_dev_shard0.yaml",
+      "path": "cache/gsm8k_dev_t1_frozen_v2_cap384_shard0",
+      "selected_rows": 113,
+      "sha256": "0c94a893040a7d310dee492167a52f65704a382ce538df8b7dd7de356c8311c1"
+    },
+    {
+      "config": "configs/t1_dev_shard1.yaml",
+      "path": "cache/gsm8k_dev_t1_frozen_v2_cap384_shard1",
+      "selected_rows": 113,
+      "sha256": "9d84eedae4c4e24dfb8716eab82d1c5642bb383cacea9806d675b3aec5560804"
+    },
+    {
+      "config": "configs/t1_dev_shard2.yaml",
+      "path": "cache/gsm8k_dev_t1_frozen_v2_cap384_shard2",
+      "selected_rows": 112,
+      "sha256": "6d1b6513a43d52fac22358d390e3242d13690a5450545d6d9d8b1f9b8c1dce89"
+    },
+    {
+      "config": "configs/t1_dev_shard3.yaml",
+      "path": "cache/gsm8k_dev_t1_frozen_v2_cap384_shard3",
+      "selected_rows": 112,
+      "sha256": "c51dbc0be0787554c14fad2f4dc4ef5ae5223320afcd915637a9356e45d0aa7d"
+    }
+  ],
+  "canonical_cache": "cache/gsm8k_dev_t1_frozen_v2_cap384",
+  "drafts_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "hidden_sha256": "eee86ad692b2bdb00cab0356a077b3c3a57b6e40af56daf87e7c7633d2b0b1e8",
+  "settings": {
+    "version": 1,
+    "model": "microsoft/phi-2",
+    "prompt": "current",
+    "template": "Question: {question}\nAnswer: Let's think step by step.\n",
+    "stops": [
+      "\nFollow-up",
+      "\nExercise",
+      "\nPh.D.-level Essay:",
+      "\nTopic:",
+      "\nComplete detailed textbook-level solutions",
+      "\nQuestion:"
+    ],
+    "max_new_tokens": 384,
+    "quant_4bit": true
+  }
+}

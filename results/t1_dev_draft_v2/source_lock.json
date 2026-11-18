@@ -1,0 +1,17 @@
+{
+  "generation_git_sha": "5579a172a91ee4dc458d39e028b6ffc784eac692",
+  "predeclared_utc": "2026-11-18T07:31:32+00:00",
+  "frozen_source_sha256": {
+    "src/guide/answers.py": "15b0f0eceef508e7e906f90e77a6dcfd96211a593797eabe543e2ff451f90436",
+    "src/guide/draft.py": "837c234ac882285171cfd6c3ada8d036224658ae5baa5d566d038be651a87bf0",
+    "src/guide/pipeline.py": "61c166612952733ea984cb89c90f16f0a635b7ec4298425bab25df3f1ab3b5b9",
+    "src/guide/data.py": "bd35d8fef959dbc62b8c205c31802d566113f321957a58be955daf914f9f2497",
+    "src/guide/evaluate.py": "a0ef5079b91111c450632c278060892f9f71198850cd92e3cbeb59fc3100e60b",
+    "docs/protocol.md": "ba2d9ee315362c493823ed1e1a46eb461c3589ac6f1e117d00775784ebab8a9c",
+    "data/splits/gsm8k_splits.json": "6a0358e6b2c74d91a858b94d9be2c265d2c2da1cb9a7b5b8becd84547495532a",
+    "configs/base.yaml": "e1b3d338bd83a78c8d7c06407f80022bb624bfc4825169f234ecc6e559a532b9",
+    "configs/t1_dev_draft.yaml": "ae2395ab42828dcfaecb739f3bf1a0224daf5545808191a70c2172fd8b87346e"
+  },
+  "scorer_version": "gsm8k-v2",
+  "approval": "https://github.com/VedanthR5/GUIDE/pull/9#issuecomment-6971698800"
+}

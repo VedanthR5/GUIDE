@@ -1,0 +1,61 @@
+[
+  {
+    "app_id": "ap-wWXq5NmleRmseYdIzBn58T",
+    "git_sha": "5579a172a91ee4dc458d39e028b6ffc784eac692",
+    "mode": "attached",
+    "status": "interrupted_client_disconnect",
+    "started": "2026-11-18T07:31:33+00:00",
+    "stopped": "2026-11-18T07:46:07+00:00",
+    "complete_checkpoint_rows": 50
+  },
+  {
+    "app_id": "ap-Zd4FfxmdibbayCTPvtI6nM",
+    "git_sha": "b1fd905",
+    "mode": "detached",
+    "status": "stopped_stalled_model_download",
+    "started": "2026-11-18T07:51:42+00:00",
+    "stopped": "2026-11-18T08:02:12+00:00",
+    "resumed_complete_rows": 50,
+    "new_complete_rows": 0
+  },
+  {
+    "app_id": "ap-OuxAhU7QVtBs1kd2Qw5mQ0",
+    "git_sha": "099738a",
+    "mode": "detached",
+    "status": "completed",
+    "config": "configs/t1_dev_shard0.yaml",
+    "started": "2026-11-18T08:10:31+00:00",
+    "stopped": "2026-11-18T08:21:08+00:00",
+    "complete_rows": 113
+  },
+  {
+    "app_id": "ap-lobkN2O5QF8pekPrAt3fwQ",
+    "git_sha": "099738a",
+    "mode": "detached",
+    "status": "completed",
+    "config": "configs/t1_dev_shard1.yaml",
+    "started": "2026-11-18T08:10:31+00:00",
+    "stopped": "2026-11-18T08:24:36+00:00",
+    "complete_rows": 113
+  },
+  {
+    "app_id": "ap-dijXlG7Qot2VlMiYQ8iUoU",
+    "git_sha": "099738a",
+    "mode": "detached",
+    "status": "completed",
+    "config": "configs/t1_dev_shard2.yaml",
+    "started": "2026-11-18T08:10:31+00:00",
+    "stopped": "2026-11-18T08:23:18+00:00",
+    "complete_rows": 112
+  },
+  {
+    "app_id": "ap-2SSqSy8bh0ASq5hUM2C9yJ",
+    "git_sha": "099738a",
+    "mode": "detached",
+    "status": "completed",
+    "config": "configs/t1_dev_shard3.yaml",
+    "started": "2026-11-18T08:10:31+00:00",
+    "stopped": "2026-11-18T08:22:39+00:00",
+    "complete_rows": 112
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "scorer_version": "gsm8k-v2",
+  "reviewer_model": "Claude subagent (Claude Opus 5.5, fresh general-purpose agent in Claude Code; saw only review_input.jsonl)",
+  "total_outputs": 50,
+  "valid_outputs": 50,
+  "invalid_outputs": 0,
+  "answer_agreements": 46,
+  "answer_disagreements": 4,
+  "abstention_category_disagreements": 0,
+  "agreement_rate": 0.92,
+  "scorer_errors_text_states_answer": 3,
+  "disagreement_kinds": {
+    "text_states_answer_scorer_differs": {
+      "n": 3,
+      "ids": [
+        "gsm8k-dev-2547",
+        "gsm8k-dev-6956",
+        "gsm8k-dev-7389"
+      ]
+    },
+    "text_gives_no_answer": {
+      "n": 1,
+      "ids": [
+        "gsm8k-dev-681"
+      ]
+    },
+    "text_ambiguous": {
+      "n": 0,
+      "ids": []
+    },
+    "abstention_category": {
+      "n": 0,
+      "ids": []
+    },
+    "invalid_evidence": {
+      "n": 0,
+      "ids": []
+    }
+  },
+  "valid_status_counts": {
+    "answer": 48,
+    "none": 1,
+    "incomplete": 1
+  },
+  "correctness_labels_changing_under_blind_reading": 2,
+  "human_disputes": 4,
+  "human_confirmations": 0,
+  "review_input_sha256": "1199bae0640cff21c37f1ea3c3f939ac1beb317cd1bc58eefd6f477f61f724be",
+  "review_output_sha256": "b48f73ff1874ae2bc815086640628f3c43f4271aab42ce0f1a0b14f54196bc8d",
+  "interpretation": "Gold excluded from review inputs and reading comparison. Gold joined afterward only for score sensitivity. Agreement does not establish accuracy. New disputes require human review. Frozen scorer unchanged."
+}

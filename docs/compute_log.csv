@@ -7,3 +7,9 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-18,vedanthramanthan,modal,L40S,refine,configs/t0b_current_refine_s64.yaml,t0b_current_refine_s64,202.6,0.0563,0.1097,
 2026-11-18,vedanthramanthan,modal,L40S,refine,configs/t0b_boxed_refine_s64.yaml,t0b_boxed_refine_s64,212.7,0.0591,0.1152,
 2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t0b_current_cap384_draft.yaml,t0b_current_cap384_draft,819.9,0.2277,0.4441,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_draft.yaml,t1_dev_draft_v2,874.0,0.2428,0.4734,"Interrupted: local client disconnected. App ap-wWXq5NmleRmseYdIzBn58T. Conservative full app elapsed time from Modal metadata, including startup/download/teardown. Runner exited before automatic log append. Resume same cache."
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_draft.yaml,t1_dev_draft_v2,630.0,0.175,0.3412,Stopped stalled model download for parallel restart. App ap-Zd4FfxmdibbayCTPvtI6nM. Conservative app elapsed including startup/teardown. No new complete drafts beyond50.
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard0.yaml,t1_dev_shard0,537.5,0.1493,0.2912,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard3.yaml,t1_dev_shard3,724.6,0.2013,0.3925,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard2.yaml,t1_dev_shard2,762.5,0.2118,0.413,
+2026-11-18,vedanthramanthan,modal,L40S,draft,configs/t1_dev_shard1.yaml,t1_dev_shard1,769.9,0.2138,0.417,

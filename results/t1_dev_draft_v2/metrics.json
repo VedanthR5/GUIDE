@@ -1,0 +1,31 @@
+{
+  "stage": "draft",
+  "scorer_version": "gsm8k-v2",
+  "n": 500,
+  "a0": 0.488,
+  "a0_ci95": [
+    0.442,
+    0.53
+  ],
+  "a": null,
+  "fix_rate": null,
+  "break_rate": null,
+  "seconds": 3088.1702392189995,
+  "seconds_per_problem": 6.176340478437999,
+  "stop_reason": {
+    "stop_string": 321,
+    "eos": 139,
+    "max_tokens": 40
+  },
+  "extract_method": {
+    "last_number": 221,
+    "conclusion": 255,
+    "none": 15,
+    "phrase": 9
+  },
+  "kept_tokens_mean": 171.508,
+  "kept_tokens_median": 149.0,
+  "kept_tokens_total": 85754,
+  "at_cap": 40,
+  "interpretation": "Draft-only dev audit. F and B are undefined. Blind review is not human verification or task accuracy."
+}

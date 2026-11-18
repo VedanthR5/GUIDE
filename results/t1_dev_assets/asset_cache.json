@@ -1,0 +1,11 @@
+{
+  "model": "microsoft/phi-2",
+  "revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "weights_bytes": {
+    "model-00001-of-00002.safetensors": 4995584424,
+    "model-00002-of-00002.safetensors": 563832976
+  },
+  "seconds": 44.71290421485901,
+  "gpu": null,
+  "cache": "/vol/t1_assets"
+}

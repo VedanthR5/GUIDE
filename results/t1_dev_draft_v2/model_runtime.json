@@ -1,0 +1,7 @@
+{
+  "model": "microsoft/phi-2",
+  "revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "hidden_size": 2560,
+  "config_sha256": "fbd955b298fdbd35fb81b3350a0d68d12616da7b7e9d81397ef632038ccc1111",
+  "observed_in_container": "ta-01M7PS2ZZZY3GE4SC2CVVCJFDR"
+}

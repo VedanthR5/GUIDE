@@ -1,0 +1,688 @@
+{
+  "n": 500,
+  "stop_markers": [
+    "\nFollow-up",
+    "\nExercise",
+    "\nPh.D.-level Essay:",
+    "\nTopic:",
+    "\nComplete detailed textbook-level solutions",
+    "\nQuestion:"
+  ],
+  "stop_reason": {
+    "stop_string": 321,
+    "eos": 139,
+    "max_tokens": 40
+  },
+  "new_material_missed": {
+    "real_world_use_cases": {
+      "pattern": "Now, let's move on to some real-world use cases",
+      "drafts": 3,
+      "hits": [
+        {
+          "id": "gsm8k-dev-1073",
+          "stop_reason": "max_tokens",
+          "line": 9,
+          "lines": 18,
+          "scorer_reading": "40",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5345",
+          "stop_reason": "max_tokens",
+          "line": 13,
+          "lines": 27,
+          "scorer_reading": "3",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-6397",
+          "stop_reason": "max_tokens",
+          "line": 12,
+          "lines": 24,
+          "scorer_reading": "10",
+          "scorer_method": "conclusion"
+        }
+      ]
+    },
+    "logical_puzzles_tag": {
+      "pattern": "<\\|begin_logical_puzzles\\|>",
+      "drafts": 1,
+      "hits": [
+        {
+          "id": "gsm8k-dev-7389",
+          "stop_reason": "stop_string",
+          "line": 10,
+          "lines": 13,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        }
+      ]
+    },
+    "numbered_new_problem": {
+      "pattern": "Question \\d+: .+\\n\\s*Answer:",
+      "drafts": 2,
+      "hits": [
+        {
+          "id": "gsm8k-dev-3837",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 11,
+          "scorer_reading": "4",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5292",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 12,
+          "scorer_reading": "180",
+          "scorer_method": "last_number"
+        }
+      ]
+    }
+  },
+  "checked_not_new_material": {
+    "question_end_tag": {
+      "pattern": "<\\|question_end\\|>",
+      "drafts": 49,
+      "hits": [
+        {
+          "id": "gsm8k-dev-263",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 10,
+          "scorer_reading": "30",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-278",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 9,
+          "scorer_reading": "3232",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-307",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 30,
+          "scorer_reading": "1110",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-522",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 13,
+          "scorer_reading": "20",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-565",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 38,
+          "scorer_reading": "294",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-717",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 7,
+          "scorer_reading": "6",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-883",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 35,
+          "scorer_reading": "125",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-923",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 21,
+          "scorer_reading": "2240",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-1186",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 18,
+          "scorer_reading": "1",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-1371",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 23,
+          "scorer_reading": "7/10",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-1584",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 19,
+          "scorer_reading": "162",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-1832",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 34,
+          "scorer_reading": "58",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-2009",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 15,
+          "scorer_reading": "10",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-2049",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 23,
+          "scorer_reading": "7",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-2078",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 4,
+          "scorer_reading": "1",
+          "scorer_method": "phrase"
+        },
+        {
+          "id": "gsm8k-dev-2127",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 64,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-2680",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 36,
+          "scorer_reading": "6",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-2702",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 18,
+          "scorer_reading": "9",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-2736",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 41,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3049",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 44,
+          "scorer_reading": "46",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3109",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 25,
+          "scorer_reading": "3",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3468",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 21,
+          "scorer_reading": "35",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3547",
+          "stop_reason": "eos",
+          "line": 3,
+          "lines": 14,
+          "scorer_reading": "40000",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3955",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 15,
+          "scorer_reading": "2",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-4120",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 21,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4191",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 31,
+          "scorer_reading": "12",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4210",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 9,
+          "scorer_reading": "1608/25",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-4225",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 12,
+          "scorer_reading": "3333/100",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4263",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 5,
+          "scorer_reading": "1",
+          "scorer_method": "phrase"
+        },
+        {
+          "id": "gsm8k-dev-4516",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 40,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4562",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 22,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4571",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 19,
+          "scorer_reading": "108",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-4632",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 35,
+          "scorer_reading": "24",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5090",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 19,
+          "scorer_reading": "170000",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5127",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 13,
+          "scorer_reading": "45",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5339",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 12,
+          "scorer_reading": "1",
+          "scorer_method": "phrase"
+        },
+        {
+          "id": "gsm8k-dev-5393",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 13,
+          "scorer_reading": "300000",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5507",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 28,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5603",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 16,
+          "scorer_reading": "50",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5646",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 50,
+          "scorer_reading": "21",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5882",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 11,
+          "scorer_reading": "11",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5979",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 25,
+          "scorer_reading": "3",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-6293",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 28,
+          "scorer_reading": "1331",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-6361",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 39,
+          "scorer_reading": "3",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-6883",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 6,
+          "scorer_reading": "1",
+          "scorer_method": "phrase"
+        },
+        {
+          "id": "gsm8k-dev-6980",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 23,
+          "scorer_reading": "5",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-7098",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 13,
+          "scorer_reading": "70",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-7120",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 18,
+          "scorer_reading": "1",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-7377",
+          "stop_reason": "max_tokens",
+          "line": 1,
+          "lines": 24,
+          "scorer_reading": "76",
+          "scorer_method": "conclusion"
+        }
+      ]
+    },
+    "endofgeneration_tag": {
+      "pattern": "<\\|endofgeneration\\|>",
+      "drafts": 18,
+      "hits": [
+        {
+          "id": "gsm8k-dev-307",
+          "stop_reason": "eos",
+          "line": 29,
+          "lines": 30,
+          "scorer_reading": "1110",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-522",
+          "stop_reason": "eos",
+          "line": 12,
+          "lines": 13,
+          "scorer_reading": "20",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-883",
+          "stop_reason": "eos",
+          "line": 33,
+          "lines": 35,
+          "scorer_reading": "125",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-923",
+          "stop_reason": "eos",
+          "line": 20,
+          "lines": 21,
+          "scorer_reading": "2240",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-1371",
+          "stop_reason": "eos",
+          "line": 21,
+          "lines": 23,
+          "scorer_reading": "7/10",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3049",
+          "stop_reason": "eos",
+          "line": 43,
+          "lines": 44,
+          "scorer_reading": "46",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-3884",
+          "stop_reason": "eos",
+          "line": 10,
+          "lines": 12,
+          "scorer_reading": "29",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4120",
+          "stop_reason": "eos",
+          "line": 20,
+          "lines": 21,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4562",
+          "stop_reason": "eos",
+          "line": 21,
+          "lines": 22,
+          "scorer_reading": "2",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-4632",
+          "stop_reason": "eos",
+          "line": 34,
+          "lines": 35,
+          "scorer_reading": "24",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5090",
+          "stop_reason": "eos",
+          "line": 18,
+          "lines": 19,
+          "scorer_reading": "170000",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5127",
+          "stop_reason": "eos",
+          "line": 12,
+          "lines": 13,
+          "scorer_reading": "45",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5393",
+          "stop_reason": "eos",
+          "line": 12,
+          "lines": 13,
+          "scorer_reading": "300000",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5603",
+          "stop_reason": "eos",
+          "line": 15,
+          "lines": 16,
+          "scorer_reading": "50",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5646",
+          "stop_reason": "eos",
+          "line": 48,
+          "lines": 50,
+          "scorer_reading": "21",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-6293",
+          "stop_reason": "eos",
+          "line": 27,
+          "lines": 28,
+          "scorer_reading": "1331",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-6980",
+          "stop_reason": "eos",
+          "line": 21,
+          "lines": 23,
+          "scorer_reading": "5",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-7333",
+          "stop_reason": "eos",
+          "line": 6,
+          "lines": 8,
+          "scorer_reading": "2000",
+          "scorer_method": "conclusion"
+        }
+      ]
+    },
+    "singular_textbook_heading": {
+      "pattern": "Complete detailed textbook-level solution:",
+      "drafts": 6,
+      "hits": [
+        {
+          "id": "gsm8k-dev-642",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 33,
+          "scorer_reading": "15",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5006",
+          "stop_reason": "stop_string",
+          "line": 1,
+          "lines": 20,
+          "scorer_reading": "3",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-5378",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 25,
+          "scorer_reading": "270",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-5703",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 20,
+          "scorer_reading": "50",
+          "scorer_method": "last_number"
+        },
+        {
+          "id": "gsm8k-dev-6559",
+          "stop_reason": "eos",
+          "line": 1,
+          "lines": 20,
+          "scorer_reading": "7",
+          "scorer_method": "conclusion"
+        },
+        {
+          "id": "gsm8k-dev-6642",
+          "stop_reason": "eos",
+          "line": 7,
+          "lines": 15,
+          "scorer_reading": "133",
+          "scorer_method": "last_number"
+        }
+      ]
+    }
+  }
+}

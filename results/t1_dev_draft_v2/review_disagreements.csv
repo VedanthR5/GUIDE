@@ -1,0 +1,76 @@
+id,kind,issue,question,text,extractor_answer,status,answer,evidence,validation_error,human_confirm
+gsm8k-dev-2547,draft,answer_disagreement,John buys 3 reels of 100m fishing line.  He cuts it into 10m sections.  How many sections does he get?,"
+- First, we need to find out how many sections John gets from one reel. Since each reel is 100m and he cuts it into 10m sections, he gets 100/10 = 10 sections from one reel.
+- Now, we need to find out how many sections he gets from 3 reels. Since he gets 10 sections from one reel, he gets 10*3 = 30 sections from 3 reels.
+
+So, John gets 30 sections from 3 reels.
+",3,answer,30,"So, John gets 30 sections from 3 reels.",,"answer 30; The draft explicitly states 30 sections (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-681,draft,answer_disagreement,"Fernanda purchased six audiobooks from Audible to listen to from her audible app. If each audiobook was 30 hours long and she listened to 2 hours of an audiobook each day, calculate the total time it took her to finish the six audiobooks?","
+Step 1: Calculate the total number of hours in the six audiobooks.
+6 audiobooks x 30 hours per audiobook = 180 hours
+
+Step 2: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+180 hours / 2 hours per day = 90 days
+
+Step 3: Calculate the total number of weeks it took Fernanda to finish the six audiobooks.
+90 days / 7 days per week = 12.86 weeks
+
+Step 4: Round up to the nearest whole number.
+12.86 weeks ≈ 13 weeks
+
+Step 5: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+13 weeks x 7 days per week = 91 days
+
+Step 6: Calculate the total number of hours it took Fernanda to finish the six audiobooks.
+91 days x 2 hours per day = 182 hours
+
+Step 7: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+182 hours / 2 hours per day = 91 days
+
+Step 8: Calculate the total number of weeks it took Fernanda to finish the six audiobooks.
+91 days / 7 days per week = 13 weeks
+
+Step 9: Calculate the total number of days it took Fernanda to finish the six audiobooks.
+91 days / 2 hours per day = 45.5 days
+
+Step 10: Round up to the nearest whole number.
+45.5 days ≈ 46 days
+
+Step 11: Calculate the total number of hours it took Fernanda to finish the six audiobooks.
+46 days x 2 hours per day = 92 hours
+
+Step 12: Calculate the total number of days it took Fernanda to finish the six audiobooks.",12,incomplete,,Step 12: Calculate the total number of days it took Fernanda to finish the six audiobooks.,,"incomplete; reaches 90 days in Step 2, then asserts 13 weeks, 91 days, 46 days, and 92 hours, and is cut off mid-step with no final answer. (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-6956,draft,answer_disagreement,"Viggo spent $80 on a shirt. He paid the shirt using $20 and $10 bills. If she gave the clerk one more $20 bill than $10 bills, how many $10 bills did he give?","
+Step 1: Let's assume the number of $10 bills Viggo gave as x.
+
+Step 2: The total amount of money Viggo paid using $10 bills is 10x.
+
+Step 3: The total amount of money Viggo paid using $20 bills is (x + 1) * 20.
+
+Step 4: The total amount of money Viggo paid is the sum of the amounts paid using $10 and $20 bills.
+
+Step 5: We can write the equation: 10x + (x + 1) * 20 = 80.
+
+Step 6: Simplifying the equation, we have: 10x + 20x + 20 = 80.
+
+Step 7: Combining like terms, we get: 30x + 20 = 80.
+
+Step 8: Subtracting 20 from both sides, we have: 30x = 60.
+
+Step 9: Dividing both sides by 30, we get: x = 2.
+
+Therefore, Viggo gave 2 $10 bills to the clerk.
+",10,answer,2,"Therefore, Viggo gave 2 $10 bills to the clerk.",,"answer 2; The draft explicitly states 2 ten-dollar bills (Vedanth Ramanathan, 2026-11-18)"
+gsm8k-dev-7389,draft,answer_disagreement,"Teresa is 59 and her husband Morio is 71 years old. Their daughter, Michiko was born when Morio was 38.  How old was Teresa when she gave birth to Michiko?","
+<|begin_step_by_step_answer|>
+1. First, we need to find the age difference between Morio and Teresa.
+2. We know that Morio is 71 and Teresa is 59, so the age difference is 71 - 59 = 12 years.
+3. Next, we need to find the age difference between Michiko and Teresa.
+4. We know that Michiko was born when Morio was 38, so the age difference is 38 - 59 = -21 years.
+5. Finally, we need to find the age of Teresa when she gave birth to Michiko.
+6. Since the age difference between Michiko and Teresa is -21 years, we can subtract this from the age difference between Morio and Teresa to find the age of Teresa when she gave birth to Michiko.
+7. The age of Teresa when she gave birth to Michiko is 59 - (-21) = 80 years old.
+
+<|begin_logical_puzzles|>
+
+Puzzle 2:",2,answer,80,The age of Teresa when she gave birth to Michiko is 59 - (-21) = 80 years old.,,"answer 80; The draft explicitly states 80 years old (Vedanth Ramanathan, 2026-11-18)"

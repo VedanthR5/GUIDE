@@ -1,0 +1,8 @@
+stage: draft
+run_name: t1_dev_draft_v2
+rq: RQ1
+score: entropy
+target_share: null
+final: false
+data: {split: dev, limit: null, subset_seed: 0, cache_tag: t1_frozen_v2_cap384}
+draft: {prompt: current, max_new_tokens: 384}

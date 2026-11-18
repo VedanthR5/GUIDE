@@ -1,0 +1,11 @@
+stage: draft
+run_name: t1_dev_assets
+rq: RQ1
+score: entropy
+target_share: null
+final: false
+data:
+  split: dev
+assets:
+  model: microsoft/phi-2
+  revision: 810d367871c1d460086d9f82db8696f2e0a0fcd0
