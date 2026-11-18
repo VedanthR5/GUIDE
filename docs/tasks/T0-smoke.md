@@ -1,7 +1,7 @@
 # T0-smoke  End-to-end smoke test on 8 dev problems
 RQ: all              Status: todo
 Depends on: none
-Command (any platform and any GPU that fits LLaDA-8B; see README "Colab or Modal?"; on Colab, notebooks/colab.ipynb runs these):
+Command (any platform and any GPU that fits LLaDA-8B; see README "Colab or Modal?"; on Colab, notebooks/colab_guide.ipynb runs these):
   python scripts/run.py --config configs/smoke_draft.yaml --platform <colab|local> --gpu <GPU> [--cache ... --results ...]
   python scripts/run.py --config configs/smoke_refine.yaml --platform <colab|local> --gpu <GPU> [--cache ... --results ...]
   (or: modal run modal_app.py --config configs/smoke_draft.yaml, then smoke_refine.yaml)

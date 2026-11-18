@@ -15,7 +15,7 @@ A small model (Phi-2) writes an answer, and a diffusion model (LLaDA-8B) rewrite
 pip install -e ".[dev]" && make test                 # CPU tests
 make report-data                                      # rebuild results/index.csv and report tables
 
-# Colab: open notebooks/colab.ipynb (see "Running on Colab" below)
+# Colab: open notebooks/colab_guide.ipynb (see "Running on Colab" below)
 
 # Modal
 pip install modal && modal setup
@@ -25,7 +25,7 @@ modal run modal_app.py --config configs/smoke_draft.yaml
 
 Add `--wandb` to either command to log the run to Weights & Biases (below). Use any GPU that fits LLaDA-8B (its bf16 weights are about 16 GB). Write `--gpu` with the name Modal uses (`L4`, `A10G`, `A100-40GB`, ...) so the compute table can price it.
 
-**Running on Colab.** Open [`notebooks/colab.ipynb`](notebooks/colab.ipynb) in Colab: [open from GitHub](https://colab.research.google.com/github/VedanthR5/GUIDE/blob/main/notebooks/colab.ipynb). The repo is private, so the first time, Colab asks to connect your GitHub account. You can also use File → Open notebook → GitHub with "Include private repos" ticked.
+**Running on Colab.** Open [`notebooks/colab_guide.ipynb`](notebooks/colab_guide.ipynb) in Colab: [open from GitHub](https://colab.research.google.com/github/VedanthR5/GUIDE/blob/main/notebooks/colab_guide.ipynb). The repo is private, so the first time, Colab asks to connect your GitHub account. You can also use File → Open notebook → GitHub with "Include private repos" ticked.
 
 The notebook mounts Drive, reads your secrets, clones the repo, installs it, and detects the GPU. It then runs any config with its cache, results, and compute log on Drive, does the CPU steps (mask shares, calibration), and can push finished results to a GitHub branch. It needs three Colab secrets: `HF_TOKEN`, `GITHUB_TOKEN` (fine-grained, this repo), and optionally `WANDB_API_KEY`.
 
@@ -47,7 +47,7 @@ configs/             one YAML per experiment, merged over base.yaml
 data/splits/         fixed GSM8K train/dev split (committed)
 docs/                protocol, glossary, decisions, RQ map, task cards, AI-use and compute logs, course notes
 reports/midway/      midway report, synced two ways with Overleaf (see reports/README.md)
-notebooks/           colab.ipynb: run any config on Colab (outputs on Drive, resumes after disconnects)
+notebooks/           colab_guide.ipynb: run any config on Colab (outputs on Drive, resumes after disconnects)
 results/             one folder per run + index.csv (see results/README.md)
 rubrics/             course rubric workbook + one Markdown file per deliverable
 scripts/             run.py (GPU stages), calibrate_budgets.py, mask_shares.py, make_index.py, make_tables.py, overleaf_sync.sh, check_configs.py
