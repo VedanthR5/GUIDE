@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-17 (late night, Modal GPU)
+- **Agents verify objective claims** (prices, specs, commands, formats, paper details) with a search or the docs before stating them, cite the source, and label anything unverified. Added to `AGENTS.md` hard rules after unverified estimates caused confusion.
+- **Modal's default GPU is now the L40S** (was the A10G), and `GUIDE_MODAL_GPU` overrides it per launch. Modal lists the L40S at about $1.95 per GPU-hour. GUIDE throughput and cost per problem will be measured in T0. The price table records the on-demand GPU rates from [Modal pricing](https://modal.com/pricing).
+
 ## 2026-11-17 (late night)
 - **Platforms:** any GPU that fits LLaDA-8B, on Colab, Modal, or anywhere else. No platform is required for any card. README "Colab or Modal?" has guidance, not rules.
 - **Resume:** drafts and refine results are written one problem at a time, and a rerun with the same settings continues where it stopped. A rerun with different settings under the same `run_name` stops with an error.
