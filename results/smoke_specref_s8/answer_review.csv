@@ -1,0 +1,9 @@
+id,gold,draft_extracted,draft_review,draft_note,edit_extracted,edit_review,edit_note
+gsm8k-dev-139,24,24,matches,The answer sentence says 24 flights.,20,matches,The conclusion says 20 flights.
+gsm8k-dev-307,1210,110,incomplete,Stops after Remaining calories =. The extracted value is an operand.,1111,ambiguous,Conflicting corrupted numerical lines end the edit. The parser returns the last number.
+gsm8k-dev-519,468,468,matches,The conclusion says 468 dollars.,6,ambiguous,The sum explicitly gives 468. A malformed boxed fragment ends in the unrelated digit 6.
+gsm8k-dev-2124,15,15,matches,The last step gives 15 dollars.,15,matches,The final answer is 15.
+gsm8k-dev-2527,123,123,matches,The conclusion gives 123 chairs.,123,matches,The boxed answer gives 123 chairs.
+gsm8k-dev-4098,40,3,mismatch,The main conclusion is 5 ounces. The parser takes the denominator in a follow-up question.,2,matches,The conclusion gives 2 ounces.
+gsm8k-dev-4766,3,8,mismatch,The original question is answered with 3 hours. Follow-ups cause the parser to take 8.,3,matches,The edit says 3 additional hours despite inconsistent arithmetic.
+gsm8k-dev-6291,72,16,incomplete,Stops after an equals sign. The parser takes an intermediate factor.,34,matches,The edit ends with a boxed 34.

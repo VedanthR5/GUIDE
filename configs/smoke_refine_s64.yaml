@@ -1,0 +1,5 @@
+# One timing probe on the first cached T0 problem (gsm8k-dev-139).
+stage: refine
+run_name: smoke_specref_s64
+data: {split: dev, limit: 1, subset_seed: 495, cache_tag: smoke}
+refine: {steps: 64}

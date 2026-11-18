@@ -292,11 +292,13 @@ def run_refine(cfg: dict) -> Path:
                 free = _free_tokens(rule, texts, len(hide))
                 if free is not None and free.any():
                     free_shares.append(float(hidden[free].mean()))
-                stats: dict = {}
+                stats: dict = {"check_visible": cfg["data"].get("cache_tag") == "smoke"}
                 edited = (infill(model, tok, r["question"], r["draft"], hide, ref["steps"], strength,
                                  temperature=ref.get("temperature", 0.0), seed=pseed, stats=stats)
                           if hide.any() else r["draft"])
                 passes.append(stats.get("passes", 0))
+                if "visible_verified" in stats:
+                    counts["visible_ids_verified"] = stats["visible_verified"]
                 counts_all.append(counts)
                 outcomes.append(int(is_correct(edited, gold)))
                 if seed == seeds[0]:
@@ -341,7 +343,12 @@ def run_refine(cfg: dict) -> Path:
         # Small, committed per-problem outcomes so report tables can compute paired comparisons.
         (out / "outcomes.csv").write_text("id,before,after,masked_share\n" + "".join(
             f"{p['id']},{p['before']},{p['after']:.6g},{p['masked_share']:.6g}\n" for p in per_problem))
-        (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
+        # An empty conditioning group has an undefined rate. JSON represents it as null.
+        if fb.n_wrong == 0:
+            metrics["fix_rate"] = None
+        if fb.n_right == 0:
+            metrics["break_rate"] = None
+        (out / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False))
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
         tracker.summary(metrics)
         if tracker.enabled:

@@ -1,1 +1,4 @@
 date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
+2026-11-17,VedanthR5,modal,L40S,draft,configs/smoke_draft.yaml,smoke_draft,89.9,0.025,0.0487,
+2026-11-17,VedanthR5,modal,L40S,refine,configs/smoke_refine.yaml,smoke_specref_s8,90.9,0.0252,0.0492,
+2026-11-17,VedanthR5,modal,L40S,refine,configs/smoke_refine_s64.yaml,smoke_specref_s64,74.3,0.0206,0.0403,

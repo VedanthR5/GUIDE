@@ -507,3 +507,18 @@ def test_save_hidden_is_atomic_and_roundtrips(tmp_path):
     draft.save_hidden(npz, {"a": np.ones((2, 3), np.float16)})
     assert set(draft.load_hidden(npz)) == {"a"} and not (tmp_path / "line_hidden.partial.npz").exists()
     assert draft.load_hidden(tmp_path / "missing.npz") == {}
+
+
+@pytest.mark.parametrize(("correct", "undefined_rate"), [(1, "fix_rate"), (0, "break_rate")])
+def test_smoke_metrics_with_empty_group_are_valid_json(tmp_path, monkeypatch, correct, undefined_rate):
+    from guide import pipeline
+
+    cfg, _ = _fake_refine_setup(tmp_path, monkeypatch)
+    drafts = pipeline.cache_dir(cfg) / "drafts.jsonl"
+    rows = [json.loads(line) for line in drafts.read_text().splitlines()]
+    for row in rows:
+        row["draft_correct"] = correct
+    drafts.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    raw = (pipeline.run_refine(cfg) / "metrics.json").read_text()
+    assert "NaN" not in raw
+    assert json.loads(raw)[undefined_rate] is None
