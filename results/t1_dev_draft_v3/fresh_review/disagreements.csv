@@ -1,0 +1,131 @@
+id,kind,issue,question,text,extractor_answer,status,answer,evidence,validation_error,human_confirm
+gsm8k-dev-1371,draft,answer_disagreement,"Natalie's father has saved up $10,000 to split up between his kids.  Natalie will get half, as she is the oldest.  Rick will get 60 percent of the remaining money, and Lucy will get whatever is left after Natilie and Rick get paid.  How much money does Lucy get?","
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the total amount of money Natalie's father saved up is x.
+Natalie will get half of the total amount, which is x/2.
+Rick will get 60 percent of the remaining money, which is (x/2) * 60/100 = 0.3x.
+Lucy will get whatever is left after Natalie and Rick get paid, which is x - (x/2) - 0.3x = 0.7x.
+
+Question 2:
+Let's assume the total amount of money Natalie's father saved up is x.
+Natalie will get half of the total amount, which is x/2.
+Rick will get 60 percent of the remaining money, which is (x/2) * 60/100 = 0.3x.
+Lucy will get whatever is left after Natalie and Rick get paid, which is x - (x/2) - 0.3x = 0.7x.
+
+Question 3:
+Let's assume the total amount of money Natalie's father saved up is x.
+Natalie will get half of the total amount, which is x/2.
+Rick will get 60 percent of the remaining money, which is (x/2) * 60/100 = 0.3x.
+Lucy will get whatever is left after Natalie and Rick get paid, which is x - (x/2) - 0.3x = 0.7x.
+
+<|endofgeneration|>
+",7/10,incomplete,,"Lucy will get whatever is left after Natalie and Rick get paid, which is x - (x/2) - 0.3x = 0.7x.",,
+gsm8k-dev-1887,draft,answer_disagreement,"On his calculator, August had solved a math problem with an answer of 600. The following math problem had an answer twice as big as the answer of the first math problem, and the third math problem had an answer 400 less than the combined total answers of the first and the second math problems. What's the total of August's answers from solving the three math problems on his calculator?","
+Step 1: Let's represent the first math problem's answer as x.
+Step 2: The second math problem's answer is twice as big as the first math problem's answer, so it is 2x.
+Step 3: The third math problem's answer is 400 less than the combined total of the first and second math problems, so it is (x + 2x) - 400.
+Step 4: The total of August's answers is the sum of the first, second, and third math problems, which is x + 2x + (x + 2x) - 400.
+Step 5: Simplifying the expression, we get 6x - 400.
+Step 6: We know that the answer to the first math problem is 600, so we can substitute x with 600 in the expression.
+Step 7: 6(600) - 400 = 3600 - 400 = 3200.
+Step 8: Therefore, the total of August's answers is 3200.
+",400,answer,3200,"Step 8: Therefore, the total of August's answers is 3200.",,
+gsm8k-dev-5412,draft,answer_disagreement,"There are 30 players on a football team. The coach has 8 liters of water. She pours 200 milliliters of water for every player so they can get hydrated. Unfortunately, there was a water spill and 250ml of water was spilled. How much water was left over?","
+Step 1: The coach has 8 liters of water, which is equal to 8000 milliliters.
+Step 2: She pours 200 milliliters of water for every player, so for 30 players, she would need 200 x 30 = 6000 milliliters of water.
+Step 3: Unfortunately, there was a water spill and 250 milliliters of water was spilled, so we need to subtract 250 from 6000, which gives us 5650 milliliters of water left over.
+",250,answer,5650,which gives us 5650 milliliters of water left over.,,
+gsm8k-dev-5507,draft,answer_disagreement,John's weight bench can support 1000 pounds.  He wants to make sure to stay 20% under that weight for safety.  If he weighs 250 pounds how much weight can he put on the bar?,"
+<|question_end|>Solution:
+
+Question 1:
+a) The equation of the line is y = 2x + 3.
+b) The slope of the line is 2.
+c) The y-intercept of the line is 3.
+
+Question 2:
+a) The equation of the line is y = 2x + 3.
+b) The slope of the line is 2.
+c) The y-intercept of the line is 3.
+d) The equation of the line in slope-intercept form is y = 2x + 3.
+e) The equation of the line in standard form is 2x - y = 3.
+
+Question 3:
+a) The equation of the line is y = 2x + 3.
+b) The slope of the line is 2.
+c) The y-intercept of the line is 3.
+d) The equation of the line in slope-intercept form is y = 2x + 3.
+e) The equation of the line in standard form is 2x - y = 3.
+f) The equation of the line in point-slope form is y - 3 = 2(x - 250).
+g) The equation of the line in slope-intercept form is y = 2x + 3.
+h) The equation of the line in standard form is 2x - y = 3.
+i) The equation of the line in point-slope form is y - 3 = 2(x - 250).
+j) The equation of the line in slope-intercept form is y = 2x + 3.
+k) The equation of the line in standard form is 2x - y = 3.
+l) The equation of the line in point-slope form is y - 3 = 2(x",2,none,,a) The equation of the line is y = 2x + 3.,,
+gsm8k-dev-5715,draft,answer_disagreement,"Three days' temperatures were recorded for Bucyrus, Ohio. The temperatures were -14 degrees Fahrenheit, -8 degrees Fahrenheit, and +1 degree Fahrenheit. What was the average number of degrees (Fahrenheit) in Bucyrus, Ohio on the 3 days recorded?","
+To determine what is irrelevant to the average number of degrees in Bucyrus, Ohio on the 3 days recorded, we need to consider the following lists: (1) the temperatures recorded on the 3 days, (2) the location of Bucyrus, Ohio, (3) the time period of the 3 days, (4) the weather conditions on the 3 days, (5) the population of Bucyrus, Ohio, (6) the average temperature in other cities in Ohio, (7) the average temperature in other states in the US, (8) the average temperature in other countries in the world, (9) the average temperature in the future, (10) the average temperature in the past.
+
+1. The temperatures recorded on the 3 days are relevant because they are the data we are trying to find the average of.
+2. The location of Bucyrus, Ohio is irrelevant because the average temperature is not affected by the location.
+3. The time period of the 3 days is irrelevant because the average temperature is not affected by the time period.
+4. The weather conditions on the 3 days are irrelevant because the average temperature is not affected by the weather conditions.
+5. The population of Bucyrus, Ohio is irrelevant because the average temperature is not affected by the population.
+6. The average temperature in other cities in Ohio is irrelevant because we are only looking at the average temperature in Bucyrus, Ohio.
+7. The average temperature in other states in the US is irrelevant because we are only looking at the average temperature in Bucyrus, Ohio.
+8. The average temperature in other countries in the world is irrelevant because we are only looking at the average temperature in Bucyrus, Ohio.
+9. The average temperature in the future is irrelevant because we are only looking at the average temperature in Bucyrus,",3,none,,"To determine what is irrelevant to the average number of degrees in Bucyrus, Ohio on the 3 days recorded, we need to consider the following lists:",,
+gsm8k-dev-5931,draft,answer_disagreement,"Jake's dad can drive the distance from their house to the water park in 30 minutes. He spends half that journey driving 28 miles per hour and the other half driving 60 miles per hour on the highway. If Jake can bike 11 miles per hour, how many hours will it take him to bike to the water park?","
+1. Jake's dad spends half the journey driving 28 miles per hour, so he covers half the distance in half the time.
+2. This means that the other half of the journey, which is also half the distance, takes twice the time.
+3. So, the total time for the journey is 30 minutes + 30 minutes = 1 hour.
+4. Now, let's find the distance from their house to the water park.
+5. Since Jake's dad covers half the distance in half the time, the total distance is twice the distance covered.
+6. Therefore, the distance from their house to the water park is 2 * 28 miles = 56 miles.
+7. Now, let's find the time it takes for Jake to bike to the water park.
+8. Jake can bike 11 miles per hour, so the time it takes for him to bike 56 miles is 56 miles / 11 miles per hour = 5.18 hours.
+9. However, we need to convert this time to minutes.
+10. There are 60 minutes in an hour, so 5.18 hours is equal to 5.18 * 60 = 308.8 minutes.
+11. Rounding this to the nearest whole number, it takes Jake approximately 309 minutes to bike to the water park.
+",309,answer,5.18,"Jake can bike 11 miles per hour, so the time it takes for him to bike 56 miles is 56 miles / 11 miles per hour = 5.18 hours.",,
+gsm8k-dev-6361,draft,answer_disagreement,The teacher assigned a minimum of 25 pages of reading for homework.  Harrison read 10 more pages than assigned.  Pam read 15 more pages than Harrison and Sam read twice the amount of Pam.  How many pages did Sam read?,"
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of apples in the basket is x.
+The number of apples Harrison took is x + 5.
+The number of apples Pam took is 2(x + 5).
+The number of apples Sam took is 3(2(x + 5)).
+
+According to the problem, the total number of apples in the basket is 20.
+So, x + (x + 5) + 2(x + 5) + 3(2(x + 5)) = 20.
+
+Simplifying the equation, we get:
+x + x + 5 + 2x + 10 + 6x + 30 = 20.
+10x + 45 = 20.
+10x = -25.
+x = -2.5.
+
+Since the number of apples cannot be negative, there is no solution to this problem.
+
+Question 2:
+Let's assume the number of apples in the basket is x.
+The number of apples Harrison took is x + 5.
+The number of apples Pam took is 2(x + 5).
+The number of apples Sam took is 3(2(x + 5)).
+
+According to the problem, the total number of apples in the basket is 20.
+So, x + (x + 5) + 2(x + 5) + 3(2(x + 5)) = 20.
+
+Simplifying the equation, we get:
+x + x + 5 + 2x + 10 + 6x + 30 = 20.
+10x + 45 = 20.
+10x = -25.
+x = -2.5.
+
+Since the number of apples cannot be negative, there is no solution to this problem.
+
+Question 3:
+Let's assume the number of pages assigned",3,incomplete,,Let's assume the number of pages assigned,,

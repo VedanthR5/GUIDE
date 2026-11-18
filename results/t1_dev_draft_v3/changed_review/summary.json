@@ -1,0 +1,31 @@
+{
+  "reviewer": "fresh GPT-6.2 Sol, medium",
+  "scorer_version": "gsm8k-v3",
+  "n": 26,
+  "valid": 25,
+  "invalid": 1,
+  "agreements": 18,
+  "disagreements": 8,
+  "statuses": {
+    "answer": 18,
+    "none": 3,
+    "incomplete": 3,
+    "ambiguous": 1
+  },
+  "issue_counts": {
+    "answer_disagreement": 6,
+    "abstention_category_disagreement": 1,
+    "invalid_evidence": 1
+  },
+  "correctness_label_flip_ids": [
+    "gsm8k-dev-405",
+    "gsm8k-dev-6968"
+  ],
+  "flips": 2,
+  "flip_rate": 0.08,
+  "exact_95_interval": null,
+  "selection_sha256": "7f82e1b698ff3b2b538680993b94817bb9246c6e797c141e92d1593c43273236",
+  "review_input_sha256": "2a60cecceeff1962f924b80e3ff46c597cd5b66645d283d82e622591230547d5",
+  "review_output_sha256": "eb250f4313ad3ebe3d06d9fee53d603a737e8686cdafaa76842e8198a413664c",
+  "source_readings_sha256": "f467217682040c92faa4886ae86bd7c697c398dd60c633c19c3b5f0892b8a5d6"
+}
