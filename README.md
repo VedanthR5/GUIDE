@@ -25,7 +25,7 @@ modal run modal_app.py --config configs/smoke_draft.yaml
 
 Add `--wandb` to either command to log the run to Weights & Biases (below). Use any GPU that fits LLaDA-8B (its bf16 weights are about 16 GB). Write `--gpu` with the name Modal uses (`L4`, `A10G`, `A100-40GB`, ...) so the compute table can price it.
 
-**Running on Colab.** Open [`notebooks/colab.ipynb`](notebooks/colab.ipynb) in Colab: [open from GitHub](https://colab.research.google.com/github/VedanthR5/GUIDE/blob/main/notebooks/colab.ipynb). The repo is private, so the first time, Colab asks to connect your GitHub account. You can also use File → Open notebook → GitHub with "Include private repos" ticked. Before PR #4 is merged, upload the file instead and set `BRANCH = "protocol/expansion-factor"` in its first cell.
+**Running on Colab.** Open [`notebooks/colab.ipynb`](notebooks/colab.ipynb) in Colab: [open from GitHub](https://colab.research.google.com/github/VedanthR5/GUIDE/blob/main/notebooks/colab.ipynb). The repo is private, so the first time, Colab asks to connect your GitHub account. You can also use File → Open notebook → GitHub with "Include private repos" ticked.
 
 The notebook mounts Drive, reads your secrets, clones the repo, installs it, and detects the GPU. It then runs any config with its cache, results, and compute log on Drive, does the CPU steps (mask shares, calibration), and can push finished results to a GitHub branch. It needs three Colab secrets: `HF_TOKEN`, `GITHUB_TOKEN` (fine-grained, this repo), and optionally `WANDB_API_KEY`.
 
