@@ -9,7 +9,7 @@ import sys
 import time
 from pathlib import Path
 
-from .pipeline import run_ids
+from .pipeline import run_ids, run_refine
 
 
 def verify_resume(cfg: dict) -> Path:
@@ -34,7 +34,8 @@ def verify_resume(cfg: dict) -> Path:
             if code not in (-signal.SIGINT, 128 + signal.SIGINT):
                 raise RuntimeError(f"Expected an interrupted smoke worker, got exit {code}")
     if evidence.exists():
-        return output
+        # Keep the normal fingerprint check on repeat invocations.
+        return run_refine(cfg)
     saved = rows.read_bytes()
     prefix = [json.loads(line)["id"] for line in saved.splitlines()]
     if not 0 < len(prefix) < len(ids) or prefix != ids[:len(prefix)]:

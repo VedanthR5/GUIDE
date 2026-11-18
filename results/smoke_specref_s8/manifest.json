@@ -1,0 +1,58 @@
+{
+  "config": {
+    "stage": "refine",
+    "run_name": "smoke_specref_s8",
+    "tune_on": "dev",
+    "rq": null,
+    "score": "entropy",
+    "target_share": null,
+    "final": false,
+    "data": {
+      "dataset": "gsm8k",
+      "split": "dev",
+      "limit": 8,
+      "subset_seed": 0,
+      "cache_tag": "smoke"
+    },
+    "draft": {
+      "quant_4bit": true,
+      "max_new_tokens": 256
+    },
+    "mask": {
+      "name": "topk",
+      "k": 0.6,
+      "specref_expand": true,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150
+    },
+    "refine": {
+      "steps": 8,
+      "seeds": [
+        0
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "/vol/cache",
+      "results": "/vol/results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    },
+    "smoke_interrupt_after": 2,
+    "_config_path": "configs/smoke_refine.yaml",
+    "_git_sha": "0875163"
+  },
+  "git_sha": "0875163",
+  "date": "2026-11-18T03:58:01+00:00",
+  "n": 8,
+  "seeds": 1,
+  "ids_sha256": "9170983b91d9",
+  "drafts": "/vol/cache/gsm8k_dev_smoke/drafts.jsonl",
+  "drafts_sha256": "40bee38f13b8"
+}

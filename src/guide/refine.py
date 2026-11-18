@@ -5,8 +5,7 @@ position and commits its |M|/S most confident guesses (low-confidence
 remasking, as in the official LLaDA code). Visible tokens never change.
 Soft mode feeds (1 - p) e(d_i) + p e([M]) for still-uncommitted positions.
 
-STATUS: written against the LLaDA-8B-Instruct HF interface, not yet run on a GPU.
-Check MASK_ID and the chat template against github.com/ML-GSAI/LLaDA on first run.
+T0 smoke evidence and timings: docs/tasks/T0-smoke.md.
 """
 from __future__ import annotations
 
@@ -15,7 +14,7 @@ import math
 import numpy as np
 
 MODEL_ID = "GSAI-ML/LLaDA-8B-Instruct"
-MASK_ID = 126336  # LLaDA's [M] token id (verify against the official repo)
+MASK_ID = 126336  # LLaDA's <|mdm_mask|> token (ML-GSAI/LLaDA generate.py)
 
 
 def load_llada():

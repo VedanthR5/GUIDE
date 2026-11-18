@@ -343,7 +343,12 @@ def run_refine(cfg: dict) -> Path:
         # Small, committed per-problem outcomes so report tables can compute paired comparisons.
         (out / "outcomes.csv").write_text("id,before,after,masked_share\n" + "".join(
             f"{p['id']},{p['before']},{p['after']:.6g},{p['masked_share']:.6g}\n" for p in per_problem))
-        (out / "metrics.json").write_text(json.dumps(metrics, indent=2))
+        # An empty conditioning group has an undefined rate. JSON represents it as null.
+        if fb.n_wrong == 0:
+            metrics["fix_rate"] = None
+        if fb.n_right == 0:
+            metrics["break_rate"] = None
+        (out / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False))
         (out / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
         tracker.summary(metrics)
         if tracker.enabled:

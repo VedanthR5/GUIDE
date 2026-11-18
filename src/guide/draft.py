@@ -5,8 +5,7 @@ per draft token: normalized entropy s_i = H_i / log|V|, log-prob of the chosen
 token, top-2 probability gap, and (per line) the mean middle-layer hidden state.
 Everything is cached so later stages never rerun Phi-2.
 
-STATUS: written against the transformers API, not yet run on a GPU.
-First run on Colab/Modal with `limit: 8` and fix anything that breaks.
+T0 smoke evidence and answer-extraction caveats: docs/tasks/T0-smoke.md.
 """
 from __future__ import annotations
 

@@ -1,0 +1,9 @@
+id,before,after,masked_share
+gsm8k-dev-139,1,0,0.778802
+gsm8k-dev-307,0,0,0.91958
+gsm8k-dev-519,1,0,0.859091
+gsm8k-dev-2124,1,1,0.925
+gsm8k-dev-2527,1,1,0.889831
+gsm8k-dev-4098,0,0,0.915441
+gsm8k-dev-4766,0,1,0.949821
+gsm8k-dev-6291,0,0,0.928839

@@ -46,7 +46,7 @@ def append(platform: str, gpu: str, job: str, config: str, seconds: float, notes
         if header != FIELDS:
             raise RuntimeError(f"{LOG} has columns {header}, expected {FIELDS}. Fix the header before logging.")
     with LOG.open("a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
         if new:
             w.writeheader()
         w.writerow(row)

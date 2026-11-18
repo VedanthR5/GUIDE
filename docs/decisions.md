@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-17 (T0 smoke)
+- T0 uses a process interrupt and a fresh worker on the same smoke cache to verify resume. Its independent S = 64 timing probe uses one cached dev example and has its own compute-log row.
+- A rate with an empty conditioning group is written as JSON null. The underlying metric definition is unchanged.
+- The smoke answer review found follow-up text and unfinished answers that the current numeric fallback misreads. See `results/smoke_specref_s8/answer_review.csv`. Scoring remains open for review before T1.
+
 ## 2026-11-17 (late night, Modal GPU)
 - **Agents verify objective claims** (prices, specs, commands, formats, paper details) with a search or the docs before stating them, cite the source, and label anything unverified. Added to `AGENTS.md` hard rules after unverified estimates caused confusion.
 - **Modal's default GPU is now the L40S** (was the A10G), and `GUIDE_MODAL_GPU` overrides it per launch. Modal lists the L40S at about $1.95 per GPU-hour. GUIDE throughput and cost per problem will be measured in T0. The price table records the on-demand GPU rates from [Modal pricing](https://modal.com/pricing).
