@@ -2,6 +2,7 @@
 
     python scripts/mask_shares.py --split dev      # needs cache/gsm8k_dev/drafts.jsonl
     python scripts/mask_shares.py --split test
+    python scripts/mask_shares.py --split dev --limit 100   # the shared midway dev subset
 
 Writes results/mask_shares_<split>.json, which `make tables` turns into
 reports/midway/tables/mask_shares.tex. It needs only the cached drafts and LLaDA's tokenizer
@@ -36,6 +37,7 @@ def summarize(per_draft: list[dict[str, float]], lengths: list[int]) -> dict:
         out[key] = {"mean": float(v.mean()), "median": float(np.median(v)),
                     "p10": float(np.quantile(v, 0.1)), "p90": float(np.quantile(v, 0.9))}
     lens = np.array(lengths)
+    out["drafts_without_free_tokens"] = int(sum(d["free_tokens"] == 0 for d in per_draft))
     out["llada_tokens"] = {"mean": float(lens.mean()), "median": float(np.median(lens)),
                            "p10": float(np.quantile(lens, 0.1)), "p90": float(np.quantile(lens, 0.9)),
                            "share_over_150": float((lens > 150).mean())}
@@ -47,6 +49,8 @@ def main() -> int:
     ap.add_argument("--split", required=True, choices=["dev", "test", "train"])
     ap.add_argument("--dataset", default="gsm8k")
     ap.add_argument("--cache", default="cache")
+    ap.add_argument("--limit", type=int, default=None, help="fixed random subset, as in data.limit")
+    ap.add_argument("--subset-seed", type=int, default=0)
     args = ap.parse_args()
     drafts = ROOT / args.cache / f"{args.dataset}_{args.split}" / "drafts.jsonl"
     if not drafts.exists():
@@ -54,24 +58,38 @@ def main() -> int:
         return 1
     from transformers import AutoTokenizer
 
+    from guide.data import problem_ids
     from guide.refine import MODEL_ID, tokenize_draft
 
     tok = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
+    by_id = {r["id"]: r for r in map(json.loads, drafts.read_text().splitlines()) if r}
+    ids = problem_ids(args.split, args.limit, args.subset_seed, args.dataset)
+    missing = [i for i in ids if i not in by_id]
+    if missing:
+        print(f"error: {len(missing)} problems have no cached draft (first: {missing[0]}).")
+        return 1
     per_draft, lengths = [], []
-    for line in drafts.read_text().splitlines():
-        r = json.loads(line)
+    for pid in ids:
+        r = by_id[pid]
         _, _, spans = tokenize_draft(tok, r["question"], r["draft"])
         scores = transfer_scores(r["token_spans"], r["entropy_norm"], spans)
         per_draft.append(share_breakdown(scores, [r["draft"][a:b] for a, b in spans]))
         lengths.append(len(spans))
-    result = {"dataset": args.dataset, "split": args.split, "n": len(per_draft),
+    from guide.pipeline import ids_sha256
+
+    result = {"dataset": args.dataset, "split": args.split, "n": len(per_draft), "limit": args.limit,
+              "ids_sha256": ids_sha256(ids),
               "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "drafts_sha256": hashlib.sha256(drafts.read_bytes()).hexdigest()[:12],
               "settings": {"k": 0.6, "window": 2, "position_cutoff": 150},
               "shares": summarize(per_draft, lengths)}
-    out = ROOT / "results" / f"mask_shares_{args.split}.json"
+    suffix = f"_n{args.limit}" if args.limit else ""
+    out = ROOT / "results" / f"mask_shares_{args.split}{suffix}.json"
     out.write_text(json.dumps(result, indent=2))
     for key, v in result["shares"].items():
+        if not isinstance(v, dict):
+            print(f"{key:24s} {v}")
+            continue
         print(f"{key:24s} mean {v['mean']:.3f}  median {v['median']:.3f}  p10 {v['p10']:.3f}  p90 {v['p90']:.3f}")
     print(f"Wrote {out.relative_to(ROOT)}")
     return 0

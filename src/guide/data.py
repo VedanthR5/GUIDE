@@ -35,20 +35,32 @@ def load_split_ids() -> dict[str, list[int]]:
     return json.loads(path.read_text())
 
 
+GSM8K_TEST_SIZE = 1319
+
+
+def subset_indices(split: str, limit: int | None = None, subset_seed: int = 0) -> list[int]:
+    """Dataset indices for a split, or a fixed random subset of them. No download needed, so the
+    draft and refine stages (and CPU scripts) all select exactly the same problems."""
+    ids = list(range(GSM8K_TEST_SIZE)) if split == "test" else load_split_ids()[split]
+    if limit is not None and limit < len(ids):
+        ids = sorted(np.random.default_rng(subset_seed).choice(ids, size=limit, replace=False).tolist())
+    return ids
+
+
+def problem_ids(split: str, limit: int | None = None, subset_seed: int = 0, dataset: str = "gsm8k") -> list[str]:
+    return [f"{dataset}-{split}-{i}" for i in subset_indices(split, limit, subset_seed)]
+
+
 def load_gsm8k(split: str, limit: int | None = None, subset_seed: int = 0) -> list[dict]:
     """split in {'train', 'dev', 'test'}. Returns dicts with id, question, answer."""
     from datasets import load_dataset  # imported lazily so CPU tests don't need it
 
     name, cfg = HF_IDS["gsm8k"]
+    ds = load_dataset(name, cfg, split="test" if split == "test" else "train")
     if split == "test":
-        ds = load_dataset(name, cfg, split="test")
-        ids = list(range(len(ds)))
-    else:
-        ds = load_dataset(name, cfg, split="train")
-        ids = load_split_ids()[split]
-    if limit is not None and limit < len(ids):
-        ids = sorted(np.random.default_rng(subset_seed).choice(ids, size=limit, replace=False).tolist())
-    return [{"id": f"gsm8k-{split}-{i}", "index": i, "question": ds[i]["question"], "answer": ds[i]["answer"]} for i in ids]
+        assert len(ds) == GSM8K_TEST_SIZE
+    return [{"id": f"gsm8k-{split}-{i}", "index": i, "question": ds[i]["question"], "answer": ds[i]["answer"]}
+            for i in subset_indices(split, limit, subset_seed)]
 
 
 if __name__ == "__main__":

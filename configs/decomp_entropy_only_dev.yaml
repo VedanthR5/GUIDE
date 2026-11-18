@@ -3,6 +3,6 @@ stage: refine
 run_name: decomp_entropy_only_dev
 rq: RQ3
 final: true
-data: {split: dev}
+data: {split: dev, limit: 100}
 mask: {name: topk, k: 0.6, specref_expand: false}
 refine: {steps: 64}

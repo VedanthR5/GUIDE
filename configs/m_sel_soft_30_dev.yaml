@@ -1,0 +1,10 @@
+# Midway dev grid (decisions.md 2026-11-17 night). Shared dev subset: 100 problems, subset_seed 0.
+# The `auto` parameter comes from configs/budgets_dev.yaml (scripts/calibrate_budgets.py).
+stage: refine
+run_name: m_sel_soft_30_dev
+rq: RQ7
+final: true
+target_share: 0.30
+data: {split: dev, limit: 100}
+mask: {name: soft, tau_lo: auto, w: 0.2, specref_expand: false, choose_from: all}
+refine: {steps: 64}

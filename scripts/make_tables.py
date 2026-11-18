@@ -35,6 +35,8 @@ def build() -> dict[str, str]:
         "specref_decomposition_test.tex": tables.decomposition(rows, "test"),
         "specref_decomposition_dev.tex": tables.decomposition(rows, "dev"),
         "mask_shares.tex": tables.mask_shares(ROOT / "results"),
+        "rq2_paired_dev.tex": tables.rq2_paired(rows, "dev"),
+        "rq2_paired_test.tex": tables.rq2_paired(rows, "test"),
         "compute.tex": tables.compute(log),
     }
 

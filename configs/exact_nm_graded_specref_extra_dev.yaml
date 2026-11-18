@@ -1,0 +1,11 @@
+# Exact-count control (decisions.md 2026-11-17 night): all math hidden, plus exactly as many extra tokens
+# as SpecRef's entropy part adds outside the fixed rules on each draft, chosen by fixed-count Graded:
+# sampled without replacement with probability proportional to clip((s - tau_lo) / w, 0, 1) = s here.
+# Full SpecRef (decomp_specref_dev) is the TopK version of this same comparison.
+stage: refine
+run_name: exact_nm_graded_specref_extra_dev
+rq: RQ3
+final: true
+data: {split: dev, limit: 100}
+mask: {name: fixed_count, count_from: specref_extra, pick: graded, tau_lo: 0.0, w: 1.0, specref_expand: true, choose_from: non_math}
+refine: {steps: 64, seeds: [0, 1, 2]}

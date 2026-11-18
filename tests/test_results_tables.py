@@ -119,20 +119,28 @@ def test_refine_writes_what_the_index_needs(tmp_path, monkeypatch):
             pos = a + len(w)
         d["token_spans"] = spans
         d["entropy_norm"] = [0.0] * (len(words) - 1) + [1.0]  # the answer token is the most uncertain
+    cfg = {"run_name": "fake", "rq": "RQ1", "final": True, "score": "entropy", "target_share": None,
+           "data": {"dataset": "gsm8k", "split": "test", "limit": 4},
+           "mask": {"name": "topk", "k": 0.25, "specref_expand": False},
+           "refine": {"steps": 64, "seeds": [0], "temperature": 0.0},
+           "paths": {"cache": str(tmp_path / "cache"), "results": str(tmp_path / "results")}}
+    ids = pipeline.run_ids(cfg)
+    for d, pid in zip(drafts, ids):
+        d["id"] = pid
+    extra = {**drafts[0], "id": "gsm8k-test-99999"}  # cached but outside this run's subset: must be skipped
     cache = tmp_path / "cache" / "gsm8k_test"
     cache.mkdir(parents=True)
-    (cache / "drafts.jsonl").write_text("\n".join(json.dumps(d) for d in drafts))
+    (cache / "drafts.jsonl").write_text("\n".join(json.dumps(d) for d in [extra, *drafts]))
 
     fixes = {"q1": "so 2 + 2 = 4", "q2": "so 3 + 3 = 9", "q3": "so 1 + 1 = 2", "q4": "so 5 + 5 = 11"}
     monkeypatch.setattr(refine, "load_llada", lambda: (None, None))
     monkeypatch.setattr(refine, "tokenize_draft",
                         lambda tok, q, d: (None, None, next(x["token_spans"] for x in drafts if x["draft"] == d)))
-    monkeypatch.setattr(refine, "infill", lambda model, tok, q, d, hide, *a, **k: fixes[q])
-    cfg = {"run_name": "fake", "rq": "RQ1", "final": True, "score": "entropy", "target_share": None,
-           "data": {"dataset": "gsm8k", "split": "test"},
-           "mask": {"name": "topk", "k": 0.25, "specref_expand": False},
-           "refine": {"steps": 64, "seeds": [0], "temperature": 0.0},
-           "paths": {"cache": str(tmp_path / "cache"), "results": str(tmp_path / "results")}}
+    def fake_infill(model, tok, q, d, hide, steps, strength=None, temperature=0.0, seed=0, stats=None):
+        stats["passes"] = min(steps, int(hide.sum()))
+        return fixes[q]
+
+    monkeypatch.setattr(refine, "infill", fake_infill)
     out = pipeline.run_refine(cfg)
     m = json.loads((out / "metrics.json").read_text())
     assert (m["a0"], m["a"], m["fix_rate"], m["break_rate"]) == (0.5, 0.5, 0.5, 0.5)
@@ -140,6 +148,10 @@ def test_refine_writes_what_the_index_needs(tmp_path, monkeypatch):
         assert len(m[key]) == 2
     man = json.loads((out / "manifest.json").read_text())
     assert man["date"] and man["git_sha"] and len(man["drafts_sha256"]) == 12
+    assert man["n"] == 4 and man["ids_sha256"] == pipeline.ids_sha256(ids)
+    assert m["forward_passes_mean"] > 0 and m["touched_share"] == m["masked_share"]
+    lines = (out / "outcomes.csv").read_text().splitlines()
+    assert lines[0] == "id,before,after,masked_share" and len(lines) == 5 and "99999" not in "".join(lines)
     first = json.loads((out / "per_problem.jsonl").read_text().splitlines()[0])
     assert first["masked_view"].endswith("2 + 2 = [[5]]")  # the uncertain answer token is hidden
     row = load_runs(tmp_path / "results")[0]
@@ -195,7 +207,7 @@ def test_mask_shares_table_reads_measurements(tmp_path):
                                                  "fixed_rules": 0.72, "specref": 0.9,
                                                  "specref_with_punct": 0.93}.items()}}))
     tex = tables.mask_shares(tmp_path)
-    assert "Fixed rules (math window + tail) & 72.0 & -- \\\\" in tex and "n = 500" in tex
+    assert "Fixed rules (math window + tail) & -- & 72.0 & -- \\\\" in tex and "n = 500" in tex
 
 
 def test_non_math_arena_chooses_only_among_visible_tokens():
@@ -209,7 +221,7 @@ def test_non_math_arena_chooses_only_among_visible_tokens():
     assert m[8:13].all() and m[[0, 1, 2]].all() and m.sum() == 8
     with pytest.raises(ValueError, match="needs specref_expand"):
         _mask_for({**base, "specref_expand": False, "name": "topk", "k": 0.2, "choose_from": "non_math"}, texts, scores)
-    with pytest.raises(ValueError, match="fixed_count"):
+    with pytest.raises(ValueError, match="needs choose_from: all"):
         _mask_for({**base, "name": "fixed_count", "choose_from": "non_math"}, texts, scores)
 
 
@@ -232,3 +244,118 @@ def test_arenas_never_share_a_table(tmp_path):
     assert "Graded & -- & 30.0 / 10.0 & -- & -- \\\\" in nonmath and "graded30_sel" not in nonmath
     assert "Graded & -- & 30.0 / 10.0 & -- & -- \\\\" in selective and "graded_free50" not in selective
     assert "graded_free50" not in tables.replication(rows, REF)
+
+
+def _counts_for(rule, texts, scores, seed=0):
+    from guide.pipeline import _make_mask
+    spans = [(i, i + 1) for i in range(len(texts))]
+    return _make_mask(rule, spans, list(scores), spans, texts, np.random.default_rng(seed))
+
+
+def test_exact_count_controls_match_specref_per_draft():
+    """SpecRef's entropy picks outside the fixed rules are exactly the top remaining tokens at that count,
+    and both exact-count runs hide exactly as many tokens as full SpecRef on every draft."""
+    rng = np.random.default_rng(7)
+    base = {"window": 2, "position_cutoff": 150, "math_expand": True, "math_chars": "strict"}
+    for trial in range(300):
+        n = int(rng.integers(5, 60))
+        texts = [str(rng.integers(10)) if rng.random() < 0.15 else "w" for _ in range(n)]
+        scores = np.round(rng.random(n), 1)  # coarse values, so ties are common
+        spec, _, _ = _counts_for({**base, "name": "topk", "k": 0.6, "specref_expand": True}, texts, scores)
+        fixed, _, _ = _counts_for({**base, "name": "none", "specref_expand": True}, texts, scores)
+        extra_entropy, _, c1 = _counts_for({**base, "name": "fixed_count", "count_from": "specref_extra",
+                                            "pick": "entropy", "specref_expand": True, "choose_from": "non_math"},
+                                           texts, scores)
+        assert np.array_equal(spec, extra_entropy), trial  # the exact identity
+        graded, _, c2 = _counts_for({**base, "name": "fixed_count", "count_from": "specref_extra", "pick": "graded",
+                                     "specref_expand": True, "choose_from": "non_math"}, texts, scores, seed=trial)
+        assert graded.sum() == spec.sum() and (graded & fixed).sum() == fixed.sum()
+        assert c2["count_target"] == c2["picked"] == (spec & ~fixed).sum()
+        sel, _, c3 = _counts_for({**base, "name": "fixed_count", "count_from": "specref", "pick": "entropy",
+                                  "specref_expand": False}, texts, scores)
+        assert sel.sum() == spec.sum() == c3["count_target"]
+
+
+def test_counts_are_logged():
+    texts = list("abcdefghij5klmnopqrs")
+    base = {"window": 2, "position_cutoff": 150, "math_expand": True, "math_chars": "strict"}
+    _, _, c = _counts_for({**base, "name": "topk", "k": 0.2, "specref_expand": True, "choose_from": "non_math"},
+                          texts, np.linspace(1, 0, 20))
+    assert c == {"tokens": 20, "fixed_rules": 5, "candidates": 15, "picked": 3, "hidden": 8, "count_target": None}
+
+
+def test_problem_ids_and_seeds():
+    from guide import pipeline
+    from guide.data import problem_ids
+
+    a = problem_ids("dev", 100, 0)
+    assert a == problem_ids("dev", 100, 0) and len(a) == 100 and a != problem_ids("dev", 100, 1)
+    assert set(a) <= set(problem_ids("dev"))
+    cfg = {"data": {"dataset": "gsm8k", "split": "dev", "limit": 100}}
+    assert pipeline.run_ids(cfg) == a
+    seeds = {pipeline.problem_seed(0, i) for i in a}
+    assert len(seeds) == 100 and pipeline.problem_seed(0, a[0]) == pipeline.problem_seed(0, a[0])
+    assert pipeline.problem_seed(1, a[0]) != pipeline.problem_seed(0, a[0])
+
+
+def test_cache_tag_isolates_smoke_drafts():
+    from guide.pipeline import cache_dir
+    cfg = {"paths": {"cache": "cache"}, "data": {"dataset": "gsm8k", "split": "dev"}}
+    assert str(cache_dir(cfg)) == "cache/gsm8k_dev"
+    assert str(cache_dir({**cfg, "data": {**cfg["data"], "cache_tag": "smoke"}})) == "cache/gsm8k_dev_smoke"
+
+
+def test_budget_calibration_and_resolution(tmp_path):
+    import yaml
+
+    from guide import budgets
+
+    rng = np.random.default_rng(0)
+    drafts = [budgets.Draft(rng.random(40), [str(rng.integers(10)) if rng.random() < 0.2 else "w" for _ in range(40)])
+              for _ in range(30)]
+    for rule, target in [({"name": "topk"}, 0.30), ({"name": "thresh"}, 0.30), ({"name": "graded", "w": 0.2}, 0.15),
+                         ({"name": "soft", "w": 0.2}, 0.45), ({"name": "random"}, 0.30),
+                         ({"name": "graded", "w": 0.2, "specref_expand": True, "choose_from": "non_math"}, 0.50)]:
+        out = budgets.calibrate(drafts, rule, target)
+        assert abs(out["achieved"] - target) < 0.02, (rule, out)
+    sr = budgets.calibrate(drafts, {"name": "topk"}, "specref")
+    assert 0.6 < sr["target"] <= 1.0
+    f = tmp_path / "budgets.yaml"
+    f.write_text(yaml.safe_dump({"selective/graded/0.30": {"tau_lo": 0.42}}))
+    cfg = {"run_name": "x", "target_share": 0.3, "mask": {"name": "graded", "tau_lo": "auto", "w": 0.2}}
+    assert budgets.resolve(cfg, f)["tau_lo"] == 0.42
+    with pytest.raises(KeyError):
+        budgets.resolve({**cfg, "target_share": 0.45}, f)
+
+
+def _with_outcomes(d, rows, ids_sha="ids1", mask=None, target=None):
+    (d / "outcomes.csv").write_text("id,before,after,masked_share\n" + "".join(
+        f"p{i},{b},{a},0.3\n" for i, (b, a) in enumerate(rows)))
+    man = json.loads((d / "manifest.json").read_text())
+    man["ids_sha256"] = ids_sha
+    if mask:
+        man["config"]["mask"] = mask
+    man["config"]["target_share"] = target
+    (d / "manifest.json").write_text(json.dumps(man))
+
+
+def test_rq2_paired_table(tmp_path):
+    sel = {"specref_expand": False, "choose_from": "all"}
+    # 4 wrong drafts, 4 right drafts. TopK fixes 1 and breaks 2; Graded fixes 2 and breaks 1.
+    topk = [(0, 1), (0, 0), (0, 0), (0, 0), (1, 0), (1, 0), (1, 1), (1, 1)]
+    graded = [(0, 1), (0, 1), (0, 0), (0, 0), (1, 0), (1, 1), (1, 1), (1, 1)]
+    _with_outcomes(make_run(tmp_path, "t30", split="dev", rq="RQ2", rule="topk"), topk,
+                   mask={"name": "topk", "k": 0.3, **sel}, target=0.3)
+    _with_outcomes(make_run(tmp_path, "g30", split="dev", rq="RQ2", rule="graded"), graded,
+                   mask={"name": "graded", "tau_lo": 0.4, "w": 0.2, **sel}, target=0.3)
+    tex = tables.rq2_paired(load_runs(tmp_path / "results"), "dev")
+    line = next(x for x in tex.splitlines() if x.startswith("Selective math & $\\rho = 0.30$ & Graded"))
+    cells = line.split(" & ")
+    assert cells[3] == "8" and cells[4].startswith("+25.0") and cells[5].startswith("+25.0")
+    assert cells[6].startswith("-25.0")  # one fewer break out of four right drafts
+    assert "% Runs: g30, t30" in tex
+    # different problem subsets can't be paired
+    d = tmp_path / "results" / "g30"
+    _with_outcomes(d, graded, ids_sha="other", mask={"name": "graded", "tau_lo": 0.4, "w": 0.2, **sel}, target=0.3)
+    with pytest.raises(tables.TableError, match="different problems"):
+        tables.rq2_paired(load_runs(tmp_path / "results"), "dev")

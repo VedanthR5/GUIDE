@@ -37,9 +37,11 @@ def tokenize_draft(tok, question: str, draft: str):
 
 
 def infill(model, tok, question: str, draft: str, hide: np.ndarray, steps: int,
-           strength: np.ndarray | None = None, temperature: float = 0.0, seed: int = 0) -> str:
+           strength: np.ndarray | None = None, temperature: float = 0.0, seed: int = 0,
+           stats: dict | None = None) -> str:
     """hide: bool per LLaDA draft token. strength: Soft blend p_i (None = hard mask).
-    temperature > 0 samples (needed for K > 1 with deterministic rules like TopK)."""
+    temperature > 0 samples (needed for K > 1 with deterministic rules like TopK).
+    stats, if given, gets "passes": the number of LLaDA forward passes actually run (min(S, |M|))."""
     import torch
 
     p_ids, d_ids, _ = tokenize_draft(tok, question, draft)
@@ -58,9 +60,11 @@ def infill(model, tok, question: str, draft: str, hide: np.ndarray, steps: int,
         blend[0, P:] = torch.tensor(strength, device=x.device, dtype=torch.float32)
 
     n_left = int(pending.sum())
+    passes = 0
     for step in range(steps):
         if n_left == 0:
             break
+        passes += 1
         with torch.no_grad():
             if blend is None:
                 logits = model(x).logits
@@ -83,4 +87,6 @@ def infill(model, tok, question: str, draft: str, hide: np.ndarray, steps: int,
         x[0, idx] = x0[0, idx]
         pending[0, idx] = False
         n_left = int(pending.sum())
+    if stats is not None:
+        stats["passes"] = passes
     return tok.decode(x[0, P:].tolist(), skip_special_tokens=True)
