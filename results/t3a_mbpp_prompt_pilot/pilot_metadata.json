@@ -1,0 +1,74 @@
+{
+  "model_load_seconds": 6.620270381999999,
+  "generation_seconds": 308.506964752,
+  "config": {
+    "stage": "draft",
+    "run_name": "t3a_mbpp_prompt_pilot",
+    "tune_on": "validation",
+    "rq": "RQ1",
+    "score": "entropy",
+    "target_share": null,
+    "final": false,
+    "data": {
+      "dataset": "mbpp",
+      "split": "validation",
+      "limit": 24,
+      "subset_seed": 10423
+    },
+    "draft": {
+      "prompt": "python-continuation-v1",
+      "quant_4bit": true,
+      "max_new_tokens": 384
+    },
+    "mask": {
+      "name": "topk",
+      "k": 0.6,
+      "specref_expand": true,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150
+    },
+    "refine": {
+      "steps": 64,
+      "seeds": [
+        0
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "cache",
+      "results": "results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    },
+    "assets": {
+      "model": "microsoft/phi-2",
+      "revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0"
+    },
+    "pilot": {
+      "reserved_usd": 7.8
+    },
+    "_config_path": "configs/t3a_mbpp_prompt_pilot.yaml"
+  },
+  "data_revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "prompts_sha256": "d498504ecf7b77e2ab534001a39a104159c30a574275b1591c2e19615cb84d52",
+  "reserved_cost_ceiling_usd": 0.3525472533333333,
+  "compute_log": {
+    "date": "2026-11-19",
+    "user": "vedanthramanthan",
+    "platform": "modal",
+    "gpu": "L40S",
+    "job": "draft",
+    "config": "configs/t3a_mbpp_prompt_pilot.yaml",
+    "run_name": "t3a_mbpp_prompt_pilot",
+    "seconds": 335.3,
+    "gpu_hours": 0.0932,
+    "usd_estimate": 0.1816,
+    "notes": "MBPP validation only; raw Phi-2 completions; generation only, locally sandboxed grading."
+  }
+}

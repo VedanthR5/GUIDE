@@ -1,0 +1,98 @@
+{
+  "evaluator_version": "0.3.1",
+  "runtime": "gvisor",
+  "network_disabled": true,
+  "outbound_check": "OSError",
+  "sandbox_id": "sb-01M7SH67ZVG83ZFHDKEZ431V54",
+  "suites": {
+    "humaneval": {
+      "fixture_task_id": "HumanEval/90001",
+      "suite_metadata": {
+        "suite": "HumanEvalPlus",
+        "release": "v0.1.10",
+        "evaluator": "0.3.1",
+        "base_split_count": 1,
+        "release_count": 1,
+        "overlap_count": 1,
+        "dataset_override_env": "HUMANEVAL_OVERRIDE_PATH"
+      },
+      "outcomes": [
+        {
+          "base_status": "pass",
+          "plus_status": "pass",
+          "base_fail_tests": [],
+          "plus_fail_tests": []
+        },
+        {
+          "base_status": "pass",
+          "plus_status": "fail",
+          "base_fail_tests": [],
+          "plus_fail_tests": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "base_status": "fail",
+          "plus_status": "fail",
+          "base_fail_tests": [
+            [
+              0
+            ]
+          ],
+          "plus_fail_tests": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "mbpp": {
+      "fixture_task_id": "Mbpp/90001",
+      "suite_metadata": {
+        "suite": "MbppPlus",
+        "release": "v0.2.0",
+        "evaluator": "0.3.1",
+        "base_split_count": 1,
+        "release_count": 1,
+        "overlap_count": 1,
+        "dataset_override_env": "MBPP_OVERRIDE_PATH"
+      },
+      "outcomes": [
+        {
+          "base_status": "pass",
+          "plus_status": "pass",
+          "base_fail_tests": [],
+          "plus_fail_tests": []
+        },
+        {
+          "base_status": "pass",
+          "plus_status": "fail",
+          "base_fail_tests": [],
+          "plus_fail_tests": [
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "base_status": "fail",
+          "plus_status": "fail",
+          "base_fail_tests": [
+            [
+              0
+            ]
+          ],
+          "plus_fail_tests": [
+            [
+              2
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "elapsed_seconds_including_image": 108.53402333299164
+}

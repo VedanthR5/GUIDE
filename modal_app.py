@@ -112,12 +112,16 @@ def validate_draft_assets() -> str:
 
 
 @app.local_entrypoint()
-def main(config: str, wandb: bool = False, prepare_cache: bool = False, cached_assets: bool = False):
+def main(config: str, wandb: bool = False, prepare_cache: bool = False, cached_assets: bool = False,
+         t3_prompt_pilot: bool = False):
     import sys
     sys.path.insert(0, str(ROOT / "src"))
     from guide import compute_log
     from guide.config import load_config
     from guide.pipeline import git_sha
+
+    if t3_prompt_pilot:
+        return _run_t3_prompt_pilot_local(config)
 
     cfg = load_config(config)
     if prepare_cache:
@@ -145,3 +149,110 @@ def main(config: str, wandb: bool = False, prepare_cache: bool = False, cached_a
     out = fn.remote(cfg)
     row = compute_log.append("modal", GPU, cfg["stage"], config, time.time() - t0, run_name=cfg["run_name"])
     print(f"done: {out}  ({row['gpu_hours']} GPU-h, ~${row['usd_estimate']})")
+
+
+_T3_PILOT_STARTUP_SECONDS = 120
+_T3_PILOT_EXECUTION_SECONDS = 480
+_T3_PILOT_IDLE_SECONDS = 2
+
+
+@app.function(gpu="L40S", cpu=2, memory=8192, timeout=_T3_PILOT_EXECUTION_SECONDS,
+              startup_timeout=_T3_PILOT_STARTUP_SECONDS, retries=0, max_containers=1,
+              scaledown_window=_T3_PILOT_IDLE_SECONDS, env=CACHED_ASSET_ENV, volumes={"/vol": volume})
+def run_t3_prompt_pilot(prompts: list[dict[str, str]], revision: str, max_new_tokens: int) -> dict:
+    """Generate text for the MBPP validation pilot using the frozen offline Phi-2 snapshot."""
+    import json
+
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    started = time.monotonic()
+    prepared = json.loads(Path("/vol/t1_assets/prepared.json").read_text())
+    if prepared["revision"] != revision or prepared["model"] != "microsoft/phi-2":
+        raise ValueError("Prepared Phi-2 assets differ from the pilot config")
+    snapshot = Path("/vol/t1_assets/hub/models--microsoft--phi-2/snapshots") / revision
+    if not snapshot.is_dir():
+        raise FileNotFoundError("Frozen offline Phi-2 snapshot is missing")
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        snapshot, local_files_only=True, device_map="auto", torch_dtype=torch.float16,
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16),
+    )
+    model.eval()
+    loaded = time.monotonic()
+    rows = []
+    for item in prompts:
+        inputs = tokenizer(item["prompt"], return_tensors="pt").to(model.device)
+        with torch.inference_mode():
+            tokens = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False,
+                                    pad_token_id=tokenizer.eos_token_id)
+        generated = tokens[0, inputs["input_ids"].shape[1]:].tolist()
+        rows.append({"id": item["id"], "completion": tokenizer.decode(
+            generated, skip_special_tokens=True, clean_up_tokenization_spaces=False),
+            "generated_tokens": len(generated),
+            "generation_stop": "eos" if tokenizer.eos_token_id in generated else "max_tokens",
+        })
+    return {"rows": rows, "model_load_seconds": loaded - started, "generation_seconds": time.monotonic() - loaded}
+
+
+def _run_t3_prompt_pilot_local(config: str):
+    import hashlib
+    import json
+    import random
+    import sys
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from guide import compute_log
+    from guide.code_data import CODE_REVISIONS, load_code_problems
+    from guide.code_prompt import PROMPT_VERSION, code_prompt
+    from guide.config import load_config
+
+    cfg = load_config(config)
+    data, draft, assets = cfg["data"], cfg["draft"], cfg["assets"]
+    run_name = cfg["run_name"]
+    if ((data["dataset"], data["split"]) != ("mbpp", "validation") or cfg["final"]
+            or cfg["tune_on"] != "validation" or run_name != "t3a_mbpp_prompt_pilot"
+            or not 1 <= data["limit"] <= 24 or not 1 <= draft["max_new_tokens"] <= 384
+            or draft["prompt"] != PROMPT_VERSION or not draft["quant_4bit"]
+            or assets["model"] != "microsoft/phi-2"):
+        raise ValueError("The bounded T3-A pilot accepts only its non-final MBPP validation config")
+
+    out = ROOT / "results" / run_name
+    destination = out / "raw_completions.jsonl"
+    if destination.exists():
+        raise FileExistsError(f"Pilot output already exists: {destination}")
+
+    rate = compute_log.price_per_hour("modal", "L40S")
+    budget = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    if rate <= 0:
+        raise ValueError("No verified L40S rate in the compute price table")
+    # Provider timeouts cover startup and execution separately. Include scale-down,
+    # plus a conservative allowance for CPU and memory at Modal's published prices.
+    max_seconds = _T3_PILOT_STARTUP_SECONDS + _T3_PILOT_EXECUTION_SECONDS + _T3_PILOT_IDLE_SECONDS
+    upper_cost = max_seconds * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    spent = compute_log.spent_this_month("modal")
+    if spent + cfg["pilot"]["reserved_usd"] + upper_cost > budget:
+        raise RuntimeError("The MBPP validation pilot would exceed the unreserved monthly budget")
+    print(f"One L40S, {data['limit']} MBPP validation prompts, up to {max_seconds}s, "
+          f"estimated resource ceiling ${upper_cost:.2f}; ${spent:.2f} logged, "
+          f"${cfg['pilot']['reserved_usd']:.2f} reserved.", flush=True)
+
+    problems = sorted(load_code_problems("mbpp", "validation"), key=lambda problem: problem.id)
+    picked = random.Random(data["subset_seed"]).sample(problems, data["limit"])
+    prompts = [{"id": problem.id, "prompt": code_prompt(problem)} for problem in picked]
+
+    now = time.monotonic()
+    notes = "MBPP validation only; raw Phi-2 completions; generation only, locally sandboxed grading."
+    try:
+        report = run_t3_prompt_pilot.remote(prompts, assets["revision"], draft["max_new_tokens"])
+    finally:
+        compute = compute_log.append("modal", "L40S", "draft", config, time.monotonic() - now,
+                                     notes=notes, run_name=run_name)
+    files = {**report, "config": cfg, "data_revision": CODE_REVISIONS["mbpp"],
+             "prompts_sha256": hashlib.sha256(json.dumps(prompts).encode()).hexdigest(),
+             "reserved_cost_ceiling_usd": upper_cost, "compute_log": compute}
+    raw = "".join(json.dumps(row) + "\n" for row in files.pop("rows"))
+    out.mkdir(parents=True, exist_ok=True)
+    destination.write_text(raw, encoding="utf-8")
+    (out / "pilot_metadata.json").write_text(json.dumps(files, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {destination} ({compute['gpu_hours']} GPU-h, ~${compute['usd_estimate']})", flush=True)

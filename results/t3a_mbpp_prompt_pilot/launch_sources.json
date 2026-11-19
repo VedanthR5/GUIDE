@@ -1,0 +1,11 @@
+{
+  "command": "modal run modal_app.py::t3_prompt_pilot --config configs/t3a_mbpp_prompt_pilot.yaml",
+  "app_id": "ap-2dDtqq7ixJFSNkN9InkKFQ",
+  "source_base_commit": "eb3c58f377400bbaa0af37f9bb31de6cfbc18ef0",
+  "sources_sha256": {
+    "modal_app.py": "0c1910e6067b056435786ce79af69ba85a9422b151b74667798fd36f40a1a6cb",
+    "configs/t3a_mbpp_prompt_pilot.yaml": "0a172e6c7323f04651e1a7d024cb0e48038dbee94d5519a95b4763169f064f44",
+    "src/guide/code_data.py": "91fd82968efcb1dd3fc696872349d230af8b575a6773009f1f0b97178f4cf52d",
+    "src/guide/code_prompt.py": "828da943ea14156860a204889092eb8a3c33cb91c248bcc2e41fc9ac4d8c7f83"
+  }
+}
