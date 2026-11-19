@@ -1,11 +1,11 @@
 # T9-midway-report  Midway executive summary (due Fri Nov 20, 11:59 pm)
-Status: todo
+Status: outline proposed for team discussion on Nov 20. Section drafting awaits Vedanth’s instruction.
 Depends on: T1 (baseline results are required)
 Where: reports/midway/ (synced with Overleaf). First step: the team decides the structure and which tables and figures to use (optionally one file per section in sections/). Drafting procedure: docs/report_drafting.md (`/draft-section midway <section>`). Rubric: rubrics/midway-report.md. Requirements: docs/course/project-handout.md §2.3. Feedback to address: docs/proposal/feedback.md.
 Checklist:
   - Direction (`decisions.md`, 2026-11-19): state RQ1 accurately. GSM8K is replicated, and the code half is the next milestone (T3). Present the four objectives, and put code (T3), finding errors with the checker, labels, judge, and router (T5), and finding vs fixing (T7) in the plan as dated milestones. Stretch goals are named as stretch, not dropped silently
-  - Name each change from the proposal with its reason. The five-rule pilot covers TopK, Graded, and Random, with Thresh and Soft if they land. Code and the checker haven't run yet. LLaDA alone is now stretch
-  - Report the results plainly (AGENTS.md "Reporting results"). Graded did not beat TopK. SpecRef's fixes come from its fixed rules, not entropy. The math window and the tail each bring about half
+  - Name each change from the proposal with its reason. The five-rule pilot covers TopK, Graded, and Random, with Thresh and Soft completed in PR 18. Report code validation and checker coverage according to their verified status at the writing cutoff. LLaDA alone is now stretch
+  - Report the results plainly (AGENTS.md "Reporting results"). Describe the pilot’s point estimates and paired uncertainty. At the identical per-draft count, the fixed rules repaired more wrong final answers than entropy. The two component masks have overlapping repairs and different sizes.
   - Template margins unchanged (lost points in the proposal); 3-4 pages + refs; no appendices
   - Baseline results table + timing + why the numbers are right (rubric item 5)
   - Skeleton tables/plots for each RQ, each referenced in prose (rubric item 4)
@@ -19,3 +19,14 @@ Checklist:
   - Explain the change from the proposal in two or three sentences, for example: "We keep SpecRef's published three-part mask for the replication. Its math window and tail rule set a floor on how much gets hidden, so our main matched-budget comparison lets each rule choose from all draft tokens, numbers included. We also test masking with SpecRef's fixed rules on, report both budget denominators, and compare against SpecRef's exact count on each draft."
   - Methods: describe both arenas, the exact-count comparisons, and how fixed-count Graded samples (without replacement, in proportion to the score)
   - Compute section numbers come from tables/compute.tex
+
+## Proposed outline for Nov 20
+
+| Section | Material to select | Evidence and status |
+|---|---|---|
+| Question, proposal changes and prior work | Where should a diffusion editor rewrite an external draft? Introduce four core objectives, models, datasets and evaluation. | Existing `figures/pipeline.tex`. The code and finder objectives each get an explicit milestone. |
+| Baseline and evaluation | Frozen drafts, extraction checks and fix/break accounting. Give the exact scope of the GSM8K replication. | `tables/replication.tex` and `figures/fix_break_test.pdf`. The earlier human verification is on T1. |
+| What each part of the mask does | Explain the two arenas, count-matched fixed-rules contrast and how partial masking changes the share exposed to editing. | `tables/specref_decomposition_dev.tex`, `figures/fb_vs_budget_dev.pdf`, and the PR 18 token audit. Use `mask_shares.tex`, `masking_dev.tex`, `masking_nonmath_dev.tex` and `rq2_paired_dev.tex` for supporting entries. PR 18's manual sample was waived. Record a second-person check or approved exception before using its numbers. |
+| Next experiments and resources | Present the completed T2 confirmation separately from the exploratory sample if a second person verifies it by the writing cutoff. Give T3 code controls, T5 natural-error labels, judge and router, and T7 oracle comparisons with planned result columns. Close with contributions, AI checks, compute and the credit scenarios. | `tables/compute.tex`, task cards, compute and AI-use logs. Mark each result as verified, awaiting human verification, preregistered or planned at the writing cutoff. |
+
+Team decision for tomorrow: select the evidence that fits the course page limit, designate human section reviewers, and decide when writing begins. The confirmation, code benchmarks and router training can continue beyond the submission.

@@ -1,5 +1,5 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
-RQ: RQ2, RQ3, RQ7    Status: **GSM8K masking paused.** 22 of 28 dev configs have verified results. The scheduled middle-budget Thresh and Soft runs are complete. The five-edit human review for these runs is pending. See the run record below and the earlier completed spot-check in `results/t2_dev_spot_check.csv`.
+RQ: RQ2, RQ3, RQ7    Status: **Exploratory GSM8K masking complete.** 22 of 28 dev configs have verified results. The scheduled middle-budget Thresh and Soft runs are complete. Vedanth waived the five-edit PR 18 sample. Its judgments remain blank. The [separately preregistered confirmation](https://github.com/VedanthR5/GUIDE/pull/21) completed on the exact development complement. See the run record below and the earlier completed spot-check in `results/t2_dev_spot_check.csv`.
 Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
 Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
 
@@ -125,7 +125,7 @@ Per `decisions.md` (2026-11-19), GSM8K ablations are paused once these finish:
 
   No Soft result is called a matched-budget win without those numbers next to it.
 - **Lower priority, not scheduled:** `m_sel_{topk,graded}_15_dev`, `m_nm_random_50_dev`, `decomp_specref_punct_dev`, and the two `exact_*` runs.
-- **After the midway:** a held-out confirmation on the 400 dev problems outside the shared 100, with its hypotheses written in `decisions.md` before it runs:
+- **Earlier proposal, superseded by the dated confirmation decision above.** The prior proposal listed these three hypotheses. Only the first was selected for the confirmation on the 400 development problems:
   - the fixed rules fix more wrong drafts than entropy at the same count
   - TopK at ρ_free = 0.50 matches full SpecRef's accuracy with fewer breaks
   - wrong drafts run longer than correct ones
@@ -143,4 +143,4 @@ These runs complete the scheduled GSM8K work for RQ3 and RQ7 on the shared dev s
 
 The selective share is over all draft tokens, with empty drafts contributing zero. The all-math-hidden share is over the free tokens in drafts that have any. For Soft both columns measure blend strength. The [paired checks and token audit](../../results/t2_middle_checks.json) give the overall strength, touched share, mean forward passes, and changed-token share for Soft, TopK, and Thresh.
 
-Run `python scripts/t2_middle_checks.py --preflight` to replay the frozen parameters on CPU. Run it without the flag to reproduce the checks, paired intervals, and exact tests. Each new run folder contains its original outputs, its live revision record, and its verification. The [five-edit spot-check](../../results/t2_middle_spot_check.csv) covers all four runs. A second person fills in `human_check` before the results are used in the report.
+Run `python scripts/t2_middle_checks.py --preflight` to replay the frozen parameters on CPU. Run it without the flag to reproduce the checks, paired intervals, and exact tests. Each new run folder contains its original outputs, its live revision record, and its verification. The [five-edit spot-check](../../results/t2_middle_spot_check.csv) covers all four runs. Vedanth waived this manual sample for PR 18. The five cells remain blank. Report use follows protocol rule 8. [Waiver](https://github.com/VedanthR5/GUIDE/pull/18#issuecomment-7004243711).
