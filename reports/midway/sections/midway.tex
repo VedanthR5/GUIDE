@@ -1,0 +1,79 @@
+\begin{abstract}
+A diffusion model can repair an autoregressive draft by rewriting selected tokens. The same edit can break an answer that was already correct. GUIDE studies which tokens to expose to an editor, using the same drafts and editor across policies. We reproduce the reported direction and scale of SpecRef's improvement on GSM8K. We measure fixes and breaks separately, and compare masking policies at matched budgets. The next stage tests whether locating the first wrong step is sufficient for repair and whether the same repair-and-break tension appears in code.
+\end{abstract}
+
+\section{Introduction}
+Speculative refinement uses a small autoregressive model to draft a solution and a diffusion model to refill selected pieces of that draft \citep{gupta2026specref}. The original study reports improvement on grade-school math and deterioration on HumanEval. This raises a practical question: where can an editor intervene without damaging correct reasoning? Our contribution is a controlled study of this question. We hold the draft fixed, vary which tokens can change and record both gains and damage. A second set of experiments will measure what the editor can repair when a person supplies the location of the first mistake.
+
+The proposal originally grouped masking policies by their overall share. SpecRef also forces certain tokens to be masked. We now study two arenas with explicit denominators and use a separate exact-count comparison to isolate token placement. This also addresses the proposal feedback on separating the quality of an error signal from how much editing it triggers. We prioritize the code control and human error labels before further selection or latent-editor work.
+
+\section{Data and evaluation}
+GSM8K supplies word problems whose final numeric answers can be checked \citep{cobbe2021gsm8k}. We reserve a fixed development pool from its training split. An exploratory subset guides the masking analysis. A disjoint complement within development is reserved for the preregistered placement comparison. The official test split supplies the baseline replication. Every pair uses the same cached Phi-2 draft, problem and scorer. The frozen numeric extractor has known limitations for conclusions that echo input quantities, numbers written as words and mixed units. We track these issues in the human audit.
+
+For code, MBPP validation is the only source for choosing prompts, extraction, masking and evaluator settings \citep{austin2021mbpp}. After the settings freeze, we will score paired draft and edit completions on HumanEval and MBPP with base tests and EvalPlus where task IDs overlap \citep{chen2021humaneval,liu2023evalplus}. The code runner isolates generated code, disables networking and imposes a time limit per test. Current code evidence consists of validation and controlled fixtures.
+
+Let $A_0$ denote draft accuracy and $A$ denote edited accuracy. The fix rate $F$ is the fraction of initially wrong drafts corrected. The break rate $B$ is the fraction of initially correct drafts made wrong. These quantities satisfy $A=A_0+(1-A_0)F-A_0B$. We report paired uncertainty by resampling problems and use exact McNemar tests for binary paired outcomes.
+
+\section{Related work}
+\citet{gupta2026specref} combine autoregressive drafting with discrete diffusion refinement. We use LLaDA's masked-token generation \citep{nie2025llada} and compare what the editor can see or replace at the handoff. Remasking can also revise a diffusion model's own outputs \citep{wang2025remasking}. Latent Refinement Decoding applies continuous mixtures during diffusion \citep{zhu2025latent}. Our partial mask instead starts with a mixture of each selected draft token and the mask embedding.
+
+ProcessBench annotates the first mistaken step in a solution \citep{zheng2025processbench}. We use that annotation target to test whether an external editor can repair a known mistake. \citet{orgad2025intrinsic} motivate testing hidden-state signals for error detection. GSM8K and its verification setup motivate answer-level checks \citep{cobbe2021gsm8k}. HumanEval and MBPP provide executable tasks, while EvalPlus strengthens code tests \citep{chen2021humaneval,austin2021mbpp,liu2023evalplus}. The evaluation goal here is to connect error location to the fix and break rates of an actual edit.
+
+\section{Approach}
+Figure~\ref{fig:pipeline} shows how each draft moves through the system. Phi-2 generates once and rereads its own draft to score tokens by entropy. We transfer scores by character overlap into the LLaDA tokenization. SpecRef hides the highest-entropy sixty percent, a window around each math character and all tokens from the zero-based tail cutoff onward. LLaDA repeatedly predicts the hidden positions and preserves visible ones.
+
+\begin{figure}[t]
+\centering
+\input{figures/pipeline}
+\caption{Drafting, token selection, masked infilling and paired scoring. Candidate selection is a later extension.}
+\label{fig:pipeline}
+\end{figure}
+
+In the selective arena, all draft tokens compete for the budget. In the all-math-hidden arena, the fixed rules apply first and the budget counts only the remaining eligible tokens. We still track the overall masked share. TopK uses an entropy ranking, Thresh uses a cutoff, Graded uses entropy-dependent probabilities, Soft uses partial masking and Random samples uniformly. A partial mask's mean strength and its fraction of tokens exposed to rewriting measure different things. In the placement comparison, one policy selects the fixed math and tail tokens. Its control uses the same count for each individual draft and selects by entropy. Both policies use the same frozen refiner.
+
+\section{Experiments}
+Table~\ref{tab:replication} shows our verified GSM8K replication. The aggregate comparison preserves the different denominators for fixes and breaks. Changes in accuracy depend on both rates and on the share of drafts that were correct at the start. At the higher step count the editor fixes enough wrong drafts to outweigh the correct drafts it breaks. At the lower step count the net gain disappears. The comparison with the paper is at the level of benchmark accuracy.
+
+\begin{table*}[t]
+\centering
+\input{tables/replication}
+\caption{GSM8K test replication. $\rho$ is the mean masked share, $S$ is the number of diffusion steps, and $A$ is final answer accuracy. The accuracy, fix and break columns are percentages with bootstrap intervals where shown.}
+\label{tab:replication}
+\end{table*}
+
+The exploratory decomposition and the preregistered development confirmation have completed. The confirmation tests repair at identical token counts. The author recorded a non-blinded spot-check of the selected cases. An independent confirmation review is pending. The scoped waiver on the exploratory middle-budget runs covered their PR checklist. Those values and the confirmation effect estimate are omitted from this draft pending the report checks. \draftnote{Before adding masking results, record the independent review in the relevant PR and use a generated figure or table.}
+
+For the next experiments, Table~\ref{tab:planned} specifies which observations distinguish finding a mistake from fixing it. We will compare the first wrong step alone with that step plus the lines that depend on it. Each intervention gets an entropy control with the same number of tokens on each draft. A human review of changed reasoning will complement the final-answer scorer. Code will use the same starting completion for the draft and SpecRef control. The code table will report repairs and breaks on the same tasks.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{p{0.34\columnwidth}p{0.56\columnwidth}}
+\hline
+Planned comparison & Paired outcomes \\
+\hline
+Code draft and SpecRef & Test pass rate, fixes, breaks \\
+Entropy, checker, judge, router & First-error recall and false alarms \\
+First step and dependencies & Correct final answer and coherent repair \\
+\hline
+\end{tabular}
+\caption{Result columns for the next phase. Code test outcomes await the validation freeze. Judge and router evaluation and oracle interventions await human labels.}
+\label{tab:planned}
+\end{table}
+
+\section{Plan, human work and AI use}
+The team chose the research questions, controls and evaluation rules, and Vedanth personally adjudicated earlier numeric extraction disputes. Vedanth Ramanathan and Shyamak Singh received separate first-pass assignments. Shiva Soundappan received the independent overlap. They will mark the first wrong step and its dependencies. The overlap measures reader agreement before adjudication. The judge's predictions stay sealed until the relevant human labels are locked. The code control advances in parallel by calibrating on MBPP validation before scoring either held-out benchmark. After the midway review we will first complete the blinded labels and the code freeze, then run the paired code control and the oracle comparison when their inputs are ready.
+
+\draftnote{Confirm individual assignments and remaining milestone dates. Confirm who verified each result selected for the submitted report.}
+
+The proposal anticipated using AI for boilerplate. In practice, we also used AI to implement and check scoring, produce evaluation scripts and tables, help run experiments and draft this summary. We checked those contributions with unit tests, paired recomputation from saved outputs, source hashes and human review of selected results. We will use AI for implementation, analysis and a separate-family error judge. Humans will supply independent gold labels and approve the final claims and report. \draftnote{Team to edit and approve the account of human and AI contributions.}
+
+\section{Compute}
+Table~\ref{tab:compute} summarizes the recorded GPU jobs and estimated cost. The same cached drafts serve all compared policies. We use CPU checks for token alignment and paired statistics between GPU runs. With the additional credits described in the handout, we would first fund the paired code control and masked-edit comparisons on both code suites. A smaller credit allocation would prioritize the two code controls and the verified oracle cohort. Larger allocations would support more independently verified runs and repetition to measure variation across seeds.
+
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/compute}}
+\caption{Logged GPU use and estimated dollar equivalents for the project to date.}
+\label{tab:compute}
+\end{table}
