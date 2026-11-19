@@ -1,0 +1,208 @@
+arena,run_name,id,seed,source_path,source_line,draft_extracted_answer,edit_extracted_answer,draft_correct,edit_correct,masked_view,edit,human_check,human_reviewer,review_date
+selective_math,m_sel_topk_30_dev,gsm8k-dev-5115,0,results/m_sel_topk_30_dev/per_problem.jsonl,71,5,4,0,1,"
+[[To find the number]] of weeks Janet needs to work to purchase the car, we[[ need]] to[[ calculate]] her[[ total]] earnings[[ and divide it]] by her[[ weekly earnings]].
+
+[[First]],[[ let]]'s calculate[[ her total]] earnings[[ for a week:]]
+[[Regular]] earnings[[ for]] 40 hours[[ = $]]20[[/hour *]] 40 hours = $[[800]]
+Overtime earnings for[[ 12]] hours =[[ ($]]20/hour * 1.5) * 12 hours = $[[360]]
+[[Total]] earnings for a week =[[ $]]800 + $360 = $1160
+
+[[Now]], let's calculate the number of weeks[[ she]] needs to work to[[ purchase]] the car:
+[[Number]] of weeks =[[ $]]4640[[ /]] $1160[[ = 4.14 weeks]]
+
+[[Since we cannot]] have a fraction of a week,[[ we need]] to round up to the nearest whole number.[[
+]]
+[[Therefore]], Janet needs to work[[ 5]] weeks to purchase the car.[[
+
+]]","
+To determine the number of weeks Janet needs to work to purchase the car, we need to calculate her total earnings and then divide by her weekly earnings.
+
+First, let's calculate her total earnings for a week:
+Regular earnings for 40 hours = $20/hour * 40 hours = $800
+Overtime earnings for 12 hours = ($20/hour * 1.5) * 12 hours = $360
+Total earnings for a week = $800 + $360 = $1160
+
+Now, let's calculate the number of weeks she needs to work to purchase the car:
+Number of weeks = $4640 / $1160/week ≈ 3.98
+
+Since Janet cannot have a fraction of a week, she needs to round up to the nearest whole number.
+
+Therefore, Janet needs to work 4 weeks to purchase the car.","fixed; draft answers 5 weeks, edit answers 4, matching gold. $4640 / $1160 = 4. Edit's intermediate approximation of 3.98 is inaccurate, but final answer is correct.",Vedanth Ramanathan,2026-11-18
+selective_math,m_sel_topk_45_dev,gsm8k-dev-1779,0,results/m_sel_topk_45_dev/per_problem.jsonl,19,4180,4380,0,1,"[[
+Step]] 1:[[ Calculate the number]] of[[ dreams Gavin had this]] year[[.
+Since Gavin had 4]] dreams[[ every]] day[[ for a year, the total]] number of dreams[[ he had this]] year[[ is 4 dreams/day *]] 365 days[[/year = 14]]60 dreams[[.]]
+
+Step 2:[[ Calculate]] the number of dreams[[ Gavin]] had last year.
+[[If Gavin]] had twice as many dreams[[ last]] year[[ as he had]] this year,[[ then the number]] of dreams[[ he]] had last year[[ is 2 *]] 1460[[ dreams]] =[[ 29]]20 dreams.
+
+Step 3: Calculate the total number of dreams[[ Gavin has]] had[[ in the]] two years.
+[[The]] total number of dreams[[ Gavin]] has had in the two years is[[ 14]]60 dreams[[ +]] 2920 dreams =[[ 4180]] dreams.[[
+
+Therefore]],[[ Gavin]] has had[[ 4180]] dreams in[[ the]] two years[[.
+]]","## Step 1: Calculate the number of dreams Gavin had this year.
+Gavin had 4 dreams every day for a year, so the number of dreams he had this year is 4 dreams/day * 365 days/year = 1460 dreams.
+
+Step 2: Calculate the number of dreams Gavin had last year.
+Gavin had twice as many dreams last year as he had this year, so the number of dreams he had last year is 2 * 1460 dreams = 2920 dreams.
+
+Step 3: Calculate the total number of dreams Gavin has had in the two years.
+The total number of dreams Gavin has had in the two years is 1460 dreams + 2920 dreams = 4380 dreams.
+
+Therefore, Gavin has had 4380 dreams in the two years.","fixed; draft answers 4180, edit answers 4380, matching gold. 1460 + 2920 = 4380. The edited final answer and arithmetic are correct.",Vedanth Ramanathan,2026-11-18
+selective_math,m_sel_graded_30_dev,gsm8k-dev-520,0,results/m_sel_graded_30_dev/per_problem.jsonl,13,3,5,1,0,"[[
+1. There]] are[[ ]]25 different layers of[[ rock]] in[[ the]] canyon[['s]] strata.
+2. Five of[[ the]] layers[[ are]] limestone.[[
+]]3.[[ Half of]] the[[ rest are]] sandstone.[[ This means there]] are[[ 12 layers]] of sandstone[[ (25-5]]=[[2]]0, 2[[0]]/2[[=]]1[[0]],[[ 1]]0[[/]]2=5).
+4. Four[[ of]] the remaining are quartz. This means there are[[ 6 layers]] of quartz ([[5-]]4=1,[[ ]]1/2[[=]]0[[.]]5,[[ 0]].5[[*6=]]3).[[
+]]5. Half of the rest are shale. This means there[[ are ]]3 layers of[[ shale (]]6-4=2, 2/2=1[[, 1/]]2=0.5, 0.5*[[3]]=[[1]].[[5]]).
+[[6.]] The rest are all different kinds[[ of]] rock[[. This means there are 3 layers of different kinds]] of rock[[ (25]]-5-[[12]]-6-3[[=1]]).
+7.[[ Therefore]],[[ there]] are [[3]] kinds of rock that[[ make]] up only one[[ layer]] in the canyon[['s]] strata[[.]]
+","1. Given there are 25 different layers of rock in the canyon's strata.
+2. Five of the layers are limestone.
+3. Half of the rest are sandstone. This means there are 10 layers of sandstone (25-5=20, 20/2=10, 10/2=5).
+4. Four of the remaining are quartz. This means there are 6 layers of quartz (5-4=1, 1/2=0.5, 0.5*6=3).
+5. Half of the rest are shale. This means there are 3 layers of shale (6-4=2, 2/2=1, 1/2=0.5, 0.5*3=1.5).
+6. The rest are all different kinds of rock. This means there are 5 layers of different kinds of rock (25-5-10-6-3=1).
+7. Therefore, there are 5 kinds of rock that make up only one layer in the canyon’s strata
+","broken; draft answers 3, matching gold, but seed-0 edit answers 5. The edited rock-layer calculations are internally inconsistent. Seeds 1 and 2 preserve the correct final answer of 3.",Vedanth Ramanathan,2026-11-18
+selective_math,m_sel_graded_45_dev,gsm8k-dev-254,0,results/m_sel_graded_45_dev/per_problem.jsonl,7,31,31,0,0,"[[
+Step]] 1:[[ Calculate the total]] number of cars[[ in]] Section G[[.
+15 rows x]] 10 cars[[ per row = ]]15[[0 cars
+]]
+Step 2:[[ Calculate]] the total number of cars in[[ Section]] H.[[
+]]2[[0 rows]] x [[9]] cars per[[ row]] = 1[[8]]0 cars[[
+]]
+Step 3:[[ Calculate the]] total number of[[ cars Nate had to search for.]]
+150[[ cars +]] [[1]]80 cars[[ =]] 330 cars
+
+Step[[ 4]]: Calculate the[[ total number of]] minutes[[ Nate]] spent searching[[.
+3]]30 cars ÷ 11[[ cars]] per minute = [[3]]0[[.91 minutes
+]]
+[[Step]] 5:[[ Round up to the nearest whole]] number[[.
+N]]ate spent 31[[ minutes searching for]] his car.
+","## Step 1: Calculate the total number of cars in Section G.
+15 rows x 10 cars per row = 150 cars
+
+Step 2: Calculate the total number of cars in Section H.
+20 rows x 9 cars per row = 180 cars
+
+Step 3: Calculate the total number of cars Nate had to walk past.
+150 cars + 180 cars = 330 cars
+
+Step 4: Calculate the total number of minutes Nate spent searching.
+330 cars ÷ 11 cars per minute = 30.00 minutes
+
+Step 5: Round up to the nearest whole number.
+Nate spent 31 minutes searching for his car.
+","stayed_wrong; draft answers 31 and edit still answers 31, while gold is 30. The edit correctly computes 330 / 11 = 30 but incorrectly concludes 31. All three seeds remain wrong.",Vedanth Ramanathan,2026-11-18
+selective_math,m_sel_graded_45_dev,gsm8k-dev-70,0,results/m_sel_graded_45_dev/per_problem.jsonl,3,19,19,1,1,"[[First, we know]] that[[ Tim]] has[[ ]]3[[0 less]] apples[[ than Martha, so we]] can[[ subtract]] 30 from Martha[['s number of]] apples[[ to]] find Tim's number of apples[[.
+Martha]]'s[[ number of apples =]] 68
+[[Tim's number]] of apples =[[ Martha]]'s[[ number]] of apples -[[ 3]]0 = [[6]]8 - [[30]] =[[ ]]38
+[[
+]]Next, we know that[[ Harry has]] half as many[[ apples as Tim]].[[ To]] find[[ Harry]]'s[[ number]] of apples, we[[ can divide]] Tim's number of apples by 2.[[
+Harry]]'s number of apples =[[ Tim's number]] of apples / 2 = [[38]] / 2 = [[1]]9
+
+Therefore, Harry has 19 apples.
+","First, we know that Tim has 30 less apples than Martha, so we can subtract 30 from Martha's number of apples to find Tim's number of apples.
+Martha's number of apples = 68
+Tim's number of apples = Martha's number of apples - 30 = 68 - 30 = 38
+
+Next, we know that Harry has half as many apples as Tim. To find Harry's number of apples, we can divide Tim's number of apples by 2.
+Harry's number of apples = Tim's number of apples / 2 = 38 / 2 = 19
+
+Therefore, Harry has 19 apples.
+","stayed_correct; draft and edit both answer 19, matching gold. The edit correctly calculates (68 - 30) / 2 = 19. All three seeds preserve correctness.",Vedanth Ramanathan,2026-11-18
+all_math_hidden,m_nm_topk_25_dev,gsm8k-dev-332,0,results/m_nm_topk_25_dev/per_problem.jsonl,9,48000,49200,0,1,"
+[[Step 1: Calculate]] the[[ amount]] of[[ tax]] Dorothy needs to pay[[.
+Tax amount = 18% of $60000 = 0.18 * $60000 = $10800
+
+Step 2: Sub]]tract the tax amount from[[ Dorothy]]'s[[ annual earnings to]] find[[ out]] how much money she will have left.
+[[Money]] left[[ after taxes = $60000 - $10800 = $48000
+
+Therefore]], Dorothy will[[ have $48000 left after]] she pays the taxes.
+","
+Step 1: Calculate the amount of taxes Dorothy needs to pay.
+Tax amount = 18% of $60000 = 0.18 * $60000 = $10800
+
+Step 2: Subtract the tax amount from Dorothy's annual earnings to find out how much money she will have left.
+Money left after taxes = $60000 - $10800 = $49200
+
+Therefore, Dorothy will have $49200 left after she pays the taxes.
+","fixed; draft answers 48000, edit answers 49200, matching gold. The tax calculation is 60000 - 10800 = 49200. Final arithmetic and extraction are correct.",Vedanth Ramanathan,2026-11-18
+all_math_hidden,m_nm_graded_25_dev,gsm8k-dev-4493,0,results/m_nm_graded_25_dev/per_problem.jsonl,61,90,9,1,0,"[[
+1. First,]] we need to find out how many posts[[ Janet can]] check in[[ an]] hour[[. Since]] she[[ gets paid 25 cents per]] post, we[[ can divide 60 minutes by 10 seconds to find]] out how many posts she can check in an hour[[.
+2. 60 minutes is equal to 3600 seconds.]] So[[, we can divide 3600 seconds by 10 seconds to get 360 posts.
+3. Now]],[[ we]] can multiply the number of posts by the[[ amount]] Janet gets paid[[ per]] post[[. 360 posts x 25 cents = $90.
+4. Therefore]], Janet[[ earns $90 per hour.]]
+","To solve this problem, we need to find out how many posts Janet can check in an hour. Since she gets paid 25 cents per post, we can calculate her hourly earnings.
+
+First, let's find out how many posts she can check in an hour. There are 60 minutes and 3600 seconds in an hour. So, Janet can check: 3600 seconds / 10 seconds/post = 360 posts.
+
+Now, we can multiply the number of posts by the amount Janet gets paid per post: 360 posts * $0.25/post = $9.
+
+Therefore, Janet earns $9 per hour.
+","broken; draft correctly answers $90 per hour, but edit concludes $9. It correctly derives 360 posts per hour, then incorrectly computes 360 × $0.25 = $9. All three seeds break the correct answer.",Vedanth Ramanathan,2026-11-18
+all_math_hidden,m_nm_topk_50_dev,gsm8k-dev-278,0,results/m_nm_topk_50_dev/per_problem.jsonl,8,3232,333200,0,1,"[[
+<]]|question[[_end]]|>[[Answer: Step 1: Calculate]] the[[ total square footage of]] the[[ property by]] adding the[[ square]] footage of the house[[ and]] the[[ barn.
+Total square footage = 2,400 sq ft + 1,000 sq ft = 3,400 sq ft
+]]
+[[Step 2: Multiply]] the total square footage by the[[ price]] per square foot[[ to find]] the[[ total price of]] the property.
+[[Total price = 3,400 sq ft * $98/sq ft = $3,232
+
+Therefore]],[[ the property is worth $3,232.
+]]","##<|question_type|>
+
+Step 1: Calculate the total square footage of the property by adding the square footage of the house and the barn.
+Total square footage = 2,400 sq ft + 1,000 sq ft = 3,400 sq ft
+
+Step 2: Multiply the total square footage by the price per square foot to find the total price of the property.
+Total price = 3,400 sq ft * $98 per sq ft
+
+The total price is $333,200
+
+<|answer_type|>","fixed; draft answers 3232, edit answers 333200, matching gold. The correct calculation is (2400 + 1000) × 98 = 333200. Extraneous formatting tokens do not change the stated final answer.",Vedanth Ramanathan,2026-11-18
+all_math_hidden,m_nm_graded_50_dev,gsm8k-dev-54,0,results/m_nm_graded_50_dev/per_problem.jsonl,1,11,3,1,0,"[[
+Step 1: Leah earned $28.
+Step 2: She]] spent a[[ seventh of it]] on[[ a mil]]kshake,[[ which is $28/7 = $4.
+Step 3: The remaining]] money in her wallet[[ is $28 - $4 = $24.
+Step 4: Leah]] put[[ half]] of the remaining[[ money in her]] savings[[ account]], which[[ is $24/2 = $12.
+Step 5: Her]] dog[[ shredded]] all the[[ money in her wallet, so she lost $12.
+Step 6: However]],[[ she found $1, so she actually lost $12 - $1 = $11.
+]]
+[[Therefore]], Leah[[ lost $11.
+]]","1. Leah earned $28 in total from odd jobs.
+2. She spent a seventh of it on a milkshake, which is 28 / 7 = 4 dollars.
+3. The remaining money in her wallet would be 28 - 4 = 24 dollars.
+4. She put half of the remaining money in her savings account, which is 24 / 2 = 12 dollars.
+5. Her dog shredded all the money in her wallet except for $1. She spent $4 on the milkshake, so the amount of money left in her wallet is 4 - 1 = 3 dollars.
+
+Therefore, Leah lost $3.","broken; draft correctly answers $11 lost, but seed-0 edit concludes $3. The correct calculation is (28 - 4) / 2 - 1 = 11. Seeds 0 and 1 break the answer; seed 2 preserves 11.",Vedanth Ramanathan,2026-11-18
+all_math_hidden,m_nm_graded_75_dev,gsm8k-dev-254,0,results/m_nm_graded_75_dev/per_problem.jsonl,7,31,30,0,1,"[[
+Step 1: Calculate the total]] number[[ of cars in Section]] G[[.
+15 rows x 10 cars per row = 150 cars
+]]
+[[Step 2: Calculate]] the[[ total]] number of[[ cars]] in[[ Section]] H[[.
+20 rows x 9 cars per row = 180 cars
+
+Step 3: Calculate the]] total number[[ of]] cars[[ Nate had to search for.
+150 cars + 180 cars = 330 cars
+
+Step 4: Calculate the total number of minutes Nate]] spent[[ searching.
+330 cars ÷ 11 cars per minute = 30.91 minutes
+
+Step 5: Round up to the nearest whole number.
+Nate spent 31 minutes searching for his car.
+]]","First, we need to find the total number of cars in Section G:
+15 rows x 10 cars in each row = 150 cars
+
+Next, we find the total number of cars in Section H:
+20 rows x 9 cars in each row = 180 cars
+
+Now, we find the total number of cars Nate searched:
+150 cars in Section G + 180 cars in Section H = 330 cars
+
+Finally, we determine how many minutes Nate spent searching the parking lot total:
+330 cars / 11 cars per minute = 30 minutes
+
+Therefore, Nate spent 30 minutes searching the parking lot.
+Upon calculation, we find: 30","fixed; draft answers 31, seed-0 edit answers 30, matching gold. The edit correctly computes 330 / 11 = 30. Seed 1 also fixes the answer; seed 2 incorrectly concludes 29.",Vedanth Ramanathan,2026-11-18
