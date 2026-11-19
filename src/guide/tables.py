@@ -399,3 +399,81 @@ def rq2_paired(rows: list[dict], split: str) -> str:
         "\\hline",
         "\\end{tabular}",
     ]) + "\n"
+
+
+def _p(v: float | None) -> str:
+    if v is None:
+        return MISSING
+    return "$<$0.001" if v < 0.001 else f"{v:.2g}"
+
+
+def _count(events: int | None, n: int | None) -> str:
+    if events is None or not n:
+        return MISSING
+    return f"{events}/{n} ({100 * events / n:.1f})"
+
+
+def _ci_points(d: dict | None) -> str:
+    if not d:
+        return MISSING
+    lo, hi = d["paired_bootstrap_ci95_points"]
+    return (f"{signed_points(d['difference_points'] / 100)} "
+            f"{{\\scriptsize [{signed_points(lo / 100)}, {signed_points(hi / 100)}]}}")
+
+
+def placement_confirmation(results_dir: Path) -> str:
+    """RQ3 confirmation: fixed rules vs entropy at the same hidden count on every draft, 400 held-out dev drafts.
+
+    Reads the preregistered summary results/t2_confirm400_summary.json (docs/tasks/T2-confirm-400.md). Those runs
+    are final: false by design and feed the report only through this summary.
+    """
+    f = results_dir / "t2_confirm400_summary.json"
+    s = json.loads(f.read_text()) if f.exists() else None
+    rows = [("Wrong drafts fixed ($F$)", "primary_fixed_minus_entropy_fix_rate"),
+            ("Correct drafts broken ($B$)", "secondary_fixed_minus_entropy_break_rate"),
+            ("Final accuracy ($A$)", "secondary_fixed_minus_entropy_accuracy")]
+    body = []
+    for label, key in rows:
+        d = s.get(key) if s else None
+        body.append(f"{label} & {_count(d and d['fixed_events'], d and d['n'])} & "
+                    f"{_count(d and d['entropy_events'], d and d['n'])} & {_ci_points(d)} & "
+                    f"{_p(d and d['exact_mcnemar_p'])} \\\\")
+    note = (f"n = {s['n']} dev drafts outside the {s['pilot_n_excluded']}-draft pilot, S = {s['refine_steps']}, "
+            f"scorer {s['scorer_version']}, preregistered at {s['preregistration_commit'][:7]}." if s else "Not run yet.")
+    return header("results/t2_confirm400_summary.json", None, note) + "\n".join([
+        "\\begin{tabular}{lcccc}",
+        "\\hline",
+        "Outcome & Fixed rules & Entropy, same count & Difference & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+CODE_ROWS = [("MBPP validation", "t3b_mbpp_validation"), ("MBPP test", None), ("HumanEval", None)]
+
+
+def code_control(results_dir: Path) -> str:
+    """RQ4: SpecRef on code, paired per problem. Validation rows are filled; test rows stay planned (protocol rule 9)."""
+    body, used = [], []
+    for label, run in CODE_ROWS:
+        f = results_dir / run / "paired_summary.json" if run else None
+        s = json.loads(f.read_text()) if f and f.exists() else None
+        if s:
+            m = s["metrics"]
+            used.append(run)
+            body.append(f"{label} & {m['n']} & {pct(m['a0'])} & {pct(m['a'])} & "
+                        f"{s['fixes']}/{m['n_wrong']} & {s['breaks']}/{m['n_right']} & {_p(s['mcnemar']['p'])} \\\\")
+        else:
+            body.append(f"{label} & {MISSING} & {MISSING} & {MISSING} & {MISSING} & {MISSING} & {MISSING} \\\\")
+    return header("results/<code run>/paired_summary.json", used,
+                  "Pass rates are percentages. Test rows wait until settings are fixed on validation.") + "\n".join([
+        "\\begin{tabular}{lcccccc}",
+        "\\hline",
+        "Problems & $n$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"

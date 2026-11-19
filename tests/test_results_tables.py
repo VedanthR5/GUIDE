@@ -561,3 +561,35 @@ def test_decomposition_distinguishes_fixed_rule_components_on_dev(tmp_path):
     assert "Tail only & 0.62 & 53.0" in tex
     assert "Math window only" not in tables.decomposition(rows, "test")
     assert "Tail only" not in tables.decomposition(rows, "test")
+
+
+def test_placement_confirmation_reads_the_summary(tmp_path):
+    import json
+
+    from guide.tables import placement_confirmation
+    assert "--" in placement_confirmation(tmp_path)
+    arm = {"n": 199, "fixed_events": 52, "entropy_events": 26, "difference_points": 13.07,
+           "paired_bootstrap_ci95_points": [6.53, 19.6], "exact_mcnemar_p": 0.000156}
+    s = {"n": 400, "pilot_n_excluded": 100, "refine_steps": 64, "scorer_version": "gsm8k-v3",
+         "preregistration_commit": "54a38c5abc", "primary_fixed_minus_entropy_fix_rate": arm,
+         "secondary_fixed_minus_entropy_break_rate": dict(arm, n=201, fixed_events=15, entropy_events=5,
+                                                          exact_mcnemar_p=0.0129),
+         "secondary_fixed_minus_entropy_accuracy": dict(arm, n=400, exact_mcnemar_p=0.0519)}
+    (tmp_path / "t2_confirm400_summary.json").write_text(json.dumps(s))
+    t = placement_confirmation(tmp_path)
+    assert "52/199 (26.1)" in t and "26/199 (13.1)" in t and "15/201 (7.5)" in t
+    assert "+13.1" in t and "$<$0.001" in t and "0.013" in t and "0.052" in t
+
+
+def test_code_control_fills_validation_and_leaves_test_planned(tmp_path):
+    import json
+
+    from guide.tables import code_control
+    d = tmp_path / "t3b_mbpp_validation"
+    d.mkdir()
+    (d / "paired_summary.json").write_text(json.dumps({
+        "metrics": {"n": 90, "a0": 1 / 3, "a": 0.3, "n_wrong": 60, "n_right": 30},
+        "fixes": 1, "breaks": 4, "mcnemar": {"p": 0.375}}))
+    t = code_control(tmp_path)
+    assert "MBPP validation & 90 & 33.3 & 30.0 & 1/60 & 4/30 & 0.38" in t
+    assert "HumanEval & -- & -- & -- & -- & -- & --" in t

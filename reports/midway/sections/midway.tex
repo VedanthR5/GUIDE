@@ -1,77 +1,152 @@
 \begin{abstract}
-When an editor rewrites a model's answer, it can repair a wrong solution or damage a correct one. GUIDE studies how the choice of editable tokens affects both outcomes. We reproduce SpecRef's overall improvement on GSM8K and find that its fix and break rates change with the diffusion step budget. Our next comparison holds the number of edited tokens fixed for each draft and varies where those tokens are placed. Human annotations let us test whether successful repair comes from exposing the first wrong step or also requires exposing the reasoning that depends on it. A paired code benchmark tests whether the same tradeoff holds when correctness is determined by execution.
+Speculative Refinement (SpecRef) lets a diffusion model rewrite part of an autoregressive draft. It raises accuracy on grade-school math and lowers it on code. We replicate its GSM8K result and count, for every draft, whether the edit fixes a wrong answer or breaks a right one. At a matched budget, ranking tokens by uncertainty in other ways does not lower the break rate. Where tokens are hidden matters more: at the same count per draft, SpecRef's fixed rules repair twice as many wrong drafts as entropy and break more correct ones. We now test why those edits work, using human labels of the first error, and whether the same tradeoff holds on code.
 \end{abstract}
 
 \section{Introduction}
-SpecRef uses Phi-2 to draft an answer and LLaDA to refill selected tokens \citep{gupta2026specref}. The original study reports gains on grade-school math and losses on HumanEval. An editor has to expose enough of a mistake to repair it while preserving correct reasoning. Accuracy alone can hide very different patterns of fixes and breaks.
+\label{sec:intro}
+SpecRef has Phi-2 write a draft and LLaDA-8B-Instruct, a masked diffusion model, refill a selected set of its tokens \citep{gupta2026specref,nie2025llada}. On GSM8K it raises accuracy from 47.38\% to 54.28\%, and on HumanEval it lowers accuracy from 44.51\% to 25.61\%. An editor that rewrites a draft can repair a mistake or damage correct work, and accuracy alone mixes the two. GUIDE counts both. The fix rate $F$ is the share of wrong drafts that the edit makes right, and the break rate $B$ is the share of right drafts that it makes wrong.
 
-The GSM8K replication gives us a common draft and editor for comparing placements. SpecRef always masks math neighborhoods and the tail, so its entropy selection explains only part of the edit budget. We track the whole mask and the extra positions selected after the fixed rules. We also compare placements at the same count per draft. These controls let us test what happens when a human supplies the error location.
+We replicate SpecRef on the full GSM8K test set within one point of the paper (Section~\ref{sec:baseline}). Our proposal compared masking rules that rank tokens by uncertainty. None reduced breaks, so the study turned to three questions (Figure~\ref{fig:pipeline}).
 
-\section{Data and evaluation}
-GSM8K provides word problems with numeric final answers \citep{cobbe2021gsm8k}. We use the official test split for the baseline replication. Within a fixed development pool drawn from training, an exploratory subset guided the masking study. The preregistered placement comparison uses the remaining development problems. For each problem, all policies start from the same cached Phi-2 draft. They share the frozen answer extractor, which can misread conclusions that repeat input quantities, numbers written as words and answers expressed in mixed units. Human checks distinguish extractor errors from wrong answers.
+\textbf{Q1. Where should the editor rewrite?} SpecRef always hides the tokens around every number and operator, and everything after token 150. At an equal count per draft, those fixed positions repair twice as many wrong drafts as the most uncertain tokens (Section~\ref{sec:where}).
 
-For code, MBPP validation supplies the prompt, extraction and masking calibration \citep{austin2021mbpp}. After the settings freeze, we will grade the same starting completions before and after refinement on HumanEval and MBPP. EvalPlus provides stronger tests for the overlapping task IDs \citep{chen2021humaneval,liu2023evalplus}. The runner isolates each generated program, disables network access and applies a time limit per test. Its current evidence comes from MBPP validation and controlled fixtures.
+\textbf{Q2. Why do those edits work?} The fixed rules may find the mistake more often, give LLaDA enough context to fix it, or let LLaDA reconstruct a better solution whether or not they cover it. Human labels of the first wrong step separate these explanations (Section~\ref{sec:why}).
 
-Let $A_0$ denote draft accuracy and $A$ denote accuracy after editing. The fix rate $F$ is the fraction of initially wrong drafts made correct. The break rate $B$ is the fraction of initially correct drafts made wrong. The relation $A=A_0+(1-A_0)F-A_0B$ shows how both rates contribute to accuracy. We resample problem pairs for uncertainty intervals and use exact McNemar tests for paired binary outcomes.
-
-\section{Related work}
-\citet{gupta2026specref} show how to combine autoregressive drafting with masked generation from LLaDA \citep{nie2025llada}. Remasking lets a diffusion model revise tokens from its own generation \citep{wang2025remasking}. GUIDE examines the earlier decision of which tokens to expose when the draft comes from a different model. Latent Refinement Decoding uses continuous mixtures during diffusion \citep{zhu2025latent}. This motivates asking how much of the original token to retain in a partial mask and motivates reporting how many positions the editor can actually rewrite.
-
-A different line of work asks where a solution first goes wrong. ProcessBench defines this annotation task \citep{zheng2025processbench}, and \citet{orgad2025intrinsic} show why a model's hidden states may carry useful error signals. These findings motivate comparing entropy, an arithmetic checker, a separate-family judge and a learned router against independent labels. We then give the known location to the editor and measure repair. GSM8K makes the endpoint easy to check, while HumanEval, MBPP and EvalPlus require the edited programs to pass tests.
-
-\section{Approach}
-Figure~\ref{fig:pipeline} follows a draft from generation to scoring. Phi-2 generates once and rereads its own text to measure entropy at each token. We transfer the scores to LLaDA tokens by character overlap. SpecRef combines three masks. It hides the highest-entropy sixty percent of draft tokens, a window extending two tokens on either side of each math character and the tail from zero-based position 150. LLaDA fills hidden positions over successive steps and preserves the visible tokens.
+\textbf{Q3. Does the same tradeoff appear in code?} We run SpecRef on MBPP and HumanEval with paired fixes and breaks, so every later masking rule is compared with it on the same programs (Section~\ref{sec:code}).
 
 \begin{figure}[t]
 \centering
 \input{figures/pipeline}
-\caption{The same draft and entropy scores feed every masking policy. LLaDA refills positions exposed by the mask, and we score the draft and edit as a pair. Candidate selection is a later extension.}
+\caption{How one problem moves through GUIDE. Every method edits the same Phi-2 draft, and the draft and edit are scored as a pair. Gray text names each step's code file. Q1, Q2, and Q3 mark where each question sits.}
 \label{fig:pipeline}
 \end{figure}
 
-In the selective arena, all positions compete for the budget. In the all-math-hidden arena, the fixed rules mark positions first and the budget applies to the remaining positions. We record the overall masked share in both settings. TopK ranks tokens, Thresh uses a cutoff, Graded assigns entropy-dependent probabilities and Random samples uniformly. Soft blends the starting token with the mask embedding. Its mean blend strength measures how much signal is removed at initialization, while its touched share measures how many positions LLaDA can rewrite. An exact-count comparison isolates placement more directly. For each draft, we count the positions marked by the math and tail rules, then construct an entropy mask with that same count.
+\section{Dataset and task}
+\label{sec:data}
+The input is a problem and a fixed Phi-2 draft, and the output is an edited solution, scored like any answer to the problem. GSM8K gives grade-school word problems with a single numeric answer \citep{cobbe2021gsm8k}. We split its 7,473 training problems once, with a fixed seed, into 6,973 for training the router and 500 for development, and keep the 1,319 test problems for final numbers. A fixed random sample of 100 development problems is the pilot for every masking comparison. The other 400 confirm the pilot's main finding under a plan registered before the runs. MBPP gives short Python functions with unit tests \citep{austin2021mbpp}. Its 90 validation problems set the code prompt, stopping rule, and masking budgets, and its 500 test problems and HumanEval's 164 are scored once those settings are fixed \citep{chen2021humaneval}. EvalPlus adds stricter tests for the same tasks \citep{liu2023evalplus}. All three load from their Hugging Face releases. They fit the question because correctness is exact: a numeric match for math and passing tests for code.
+
+With $A_0$ the share of correct drafts and $A$ the share correct after editing,
+\begin{equation}
+A = A_0 + (1-A_0)\,F - A_0\,B.
+\label{eq:acc}
+\end{equation}
+We report $A$, $F$, and $B$ with paired bootstrap intervals over problems, and exact McNemar tests on paired outcomes. Every method edits the same cached drafts, so differences come from the edit alone.
+
+Scoring reads each draft's final answer. Phi-2 often keeps writing after it answers, so drafting stops when it starts a new question or exercise. The scorer takes the answer a draft states, counts conflicting stated answers as no answer, and otherwise reads the final sentence. Another model read 50 fresh development drafts without the gold answers, and a team member settled every disagreement with the scorer. A person also checked ten test problems by hand. Generated code runs in a macOS sandbox with no network access and a one-second limit per test.
+
+\section{Related work}
+\label{sec:related}
+LLaDA generates text by unmasking tokens over several steps and can attend to the whole sequence \citep{nie2025llada}. Remasking lets a diffusion model revise tokens from its own output \citep{wang2025remasking}, and Latent Refinement Decoding feeds the model blends of predicted tokens and the mask \citep{zhu2025latent}, which our Soft rule borrows. SpecRef applies diffusion refinement to a draft from a different model \citep{gupta2026specref}. GUIDE studies the step SpecRef fixes by rule: which draft tokens to expose.
+
+Language models that revise their own reasoning without outside feedback often change right answers to wrong ones, and their accuracy can fall \citep{huang2024selfcorrect}. That is why we report fixes and breaks separately.
+
+SpecRef chooses tokens by entropy. In reasoning traces most tokens have low entropy, and the high-entropy minority are the words that decide the direction of the reasoning \citep{wang2025entropy}. That suggests entropy will rarely point at an arithmetic slip, which motivates other finders. ProcessBench defines the task of marking the first wrong step in a math solution \citep{zheng2025processbench}, and a model's hidden states locate its own errors better than its output probabilities \citep{orgad2025intrinsic}. GUIDE compares entropy, an arithmetic checker, an LLM judge, and a hidden-state router against human labels of the first wrong step.
+
+\section{Approach}
+\label{sec:approach}
+\textbf{Baseline.} Phi-2 writes each draft once with greedy decoding, then rereads it to record the entropy of every token. Each LLaDA token takes the highest entropy among the Phi-2 tokens whose characters it overlaps. SpecRef hides the union of three sets: the 60\% of tokens with the highest entropy, every token within two positions of a number or operator, and every token from position 150 on. We call the last two the fixed rules. LLaDA fills the hidden positions over $S$ steps, committing its most confident guesses at each step, and visible tokens never change.
+
+\textbf{Masking rules at a matched budget.} TopK hides the highest-entropy tokens, Thresh hides every token above an entropy cutoff, Graded hides each token with a probability that rises with its entropy, and Random hides tokens uniformly. Soft hides tokens partly by blending each token's embedding with the mask embedding. We set each rule's parameter on development drafts so that every rule hides the same mean share $\rho$ of tokens. Rules compete in two settings. In selective math, every token is a candidate. With all math hidden, the fixed rules always apply, and each rule chooses only among the tokens they leave visible.
+
+\textbf{Placement at an exact count.} To separate where tokens are hidden from how many, we hide as many highest-entropy tokens as the fixed rules hide in each draft. We also run the math window and the tail alone.
+
+\textbf{Finding the first error.} The arithmetic checker recomputes each equation in a draft. The judge, a model from a different family than Phi-2 and LLaDA, marks the first wrong line without seeing the correct answer. The router is a logistic regression on each line's Phi-2 hidden states, entropy, and token probabilities, trained on separate training drafts. Two team members label the first wrong line in Phi-2's own wrong drafts, and a third labels an overlapping set to measure agreement. Evaluation uses only these natural errors.
+
+\textbf{Oracle edits.} Given a labeled first error, we hide that line alone, then that line and the later lines that depend on it. Each oracle mask is paired with an entropy mask of the same size on the same draft.
 
 \section{Experiments}
-Table~\ref{tab:replication} shows the GSM8K test replication. At the higher number of diffusion steps, repaired answers outnumber damaged answers and accuracy rises to the level reported in the paper. At the lower setting, the same masked share yields fewer fixes and more breaks, wiping out the gain. We therefore hold the step setting fixed when comparing masks.
+\label{sec:experiments}
+
+\subsection{Baseline replication}
+\label{sec:baseline}
+Table~\ref{tab:replication} gives the GSM8K test results. Our draft accuracy matches the paper's, and SpecRef at 64 steps lands within one point of its reported accuracy, fixing 30.7\% of wrong drafts and breaking 18.0\% of correct ones. At 8 steps the same mask fixes fewer drafts and breaks more, so editing no longer helps. All later comparisons use 64 steps.
 
 \begin{table*}[t]
 \centering
 \input{tables/replication}
-\caption{GSM8K test replication. $\rho$ is the mean masked share and $S$ is the number of diffusion steps. $A_0$ is draft accuracy, $A$ is edited accuracy, $F$ is the fix rate and $B$ is the break rate. Rates are percentages. Brackets show bootstrap intervals.}
+\caption{SpecRef on the 1,319 GSM8K test problems. $\rho$ is the mean share of tokens hidden, $S$ the number of diffusion steps, $A_0$ draft accuracy, and $A$ edited accuracy. Rates are percentages with 95\% bootstrap intervals.}
 \label{tab:replication}
 \end{table*}
 
-The baseline leaves open whether its repairs come from favoring structured regions of the draft or simply from exposing many positions to the editor. The exploratory decomposition and preregistered development comparison address that question with the two exact-count masks. Both comparisons have been run. The confirmation awaits a separate independent check for report use. \draftnote{Add the generated placement results after the required verification is recorded.}
+\subsection{Q1: Where should the editor rewrite?}
+\label{sec:where}
+Figure~\ref{fig:budget} compares the five rules at matched budgets on the 100-problem pilot. With numbers visible, no rule fixes more than 3 of the 48 wrong drafts, so editing at these budgets barely changes answers. With all math hidden, every rule fixes about a third of wrong drafts. At the middle budget, every rule breaks at least as many correct drafts as TopK. Graded, our proposed rule, breaks fewer correct drafts than TopK at only one of the five budgets we ran. Which uncertain tokens a rule picks matters less than the fixed rules underneath.
 
-An advantage for structured placement would still leave the mechanism unresolved. The first wrong step may need to be rewritten, or the editor may need access to later steps that propagate the error. The interventions in Table~\ref{tab:planned} distinguish these explanations. We will mark the first mistake and its dependencies, edit the first step alone or together with those dependencies and compare each intervention with entropy at its own per-draft count. We will check both the final answer and whether the rewritten reasoning is coherent. On code, the paired SpecRef control measures how often edits rescue failing completions and break passing ones.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fb_vs_budget_dev}
+\caption{Fix rate $F$ and break rate $B$ against the share of tokens hidden on the 100-problem pilot. Left: every token is a candidate. Right: the fixed rules always apply, and the x-axis is the share of the remaining tokens hidden. Points are offset by rule, bars are 95\% intervals, the star is full SpecRef, and gray lines mark planned budgets.}
+\label{fig:budget}
+\end{figure*}
+
+Table~\ref{tab:decomp} isolates placement on the pilot. The fixed rules alone hide 65\% of a draft on average and fix 31\% of wrong drafts. The same number of highest-entropy tokens fixes 6\%, and the same number of random tokens about 1\%. The math window and the tail each fix about half as many drafts as the two together. The 400 held-out problems confirm the pilot (Table~\ref{tab:confirm}): at an identical count on every draft, the fixed rules fix twice as many wrong drafts as entropy and break three times as many correct drafts. Both differences are clear. The net accuracy gain of four points has an interval that reaches zero.
+
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/specref_decomposition_dev}}
+\caption{Parts of SpecRef's mask on the 100-problem pilot. The fixed rules are the math window ($\pm 2$ tokens) and the tail (position 150 on). ``Fixed rules' count'' rows hide as many tokens as the fixed rules on each draft. Empty rows are planned.}
+\label{tab:decomp}
+\end{table}
+
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/placement_confirmation}}
+\caption{Fixed rules against the same number of highest-entropy tokens on the 400 development problems outside the pilot. Cells give events over group size (percent). Differences are points with 95\% paired bootstrap intervals, and $p$ is an exact McNemar test.}
+\label{tab:confirm}
+\end{table}
+
+\draftnote{Before submission, record the second-person checks for the Thresh and Soft runs, the decomposition runs, the 400-problem confirmation, and the MBPP validation control (protocol rule 8).}
+
+\subsection{Q2: Why do those edits work?}
+\label{sec:why}
+We can tell whether each final answer is right, but not where Phi-2's reasoning first went wrong. Three explanations fit Q1. In finding, the fixed rules cover the actual mistake more often than entropy does. In fixing, they expose enough of the surrounding calculation for LLaDA to repair the mistake and the steps that depend on it. In reconstruction, LLaDA writes a better solution from a large hidden region, whether or not it contains the mistake.
+
+Human labels of the first wrong step separate these explanations (Table~\ref{tab:planned}). For each Q1 mask, we count how often it covers the labeled error and how often covered and missed errors end up fixed. Fixes on drafts whose error the mask missed point to reconstruction. The oracle edits then give LLaDA the location directly. Hiding only the first wrong line tests finding, and adding the dependent lines tests fixing. If neither beats entropy at the same count, the location adds nothing. The checker has run on all 500 development drafts, the judge has labeled 64 pilot cases, and two team members are labeling first errors now.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}>{\raggedright\arraybackslash}p{0.57\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\columnwidth}>{\raggedright\arraybackslash}p{0.58\columnwidth}@{}}
 \hline
-Comparison & Planned outcomes \\
+Comparison & Result \\
 \hline
-Code draft and SpecRef & Draft and edit pass rates, fixes and breaks \\
-Entropy, checker, judge and router & First-error recall and false alarms \\
-First step and dependencies & Final-answer repair and coherent reasoning repair \\
+Four finders & First-error recall, false alarms on correct drafts \\
+Each Q1 mask & Errors covered, fixes when covered or missed \\
+Oracle edits & $F$ and verified repairs against entropy at the same count \\
 \hline
 \end{tabular}
-\caption{Planned results. The code test waits for validation settings to be frozen. Finder evaluation and oracle interventions use independent human labels.}
+\caption{Q2 skeleton. Every result is scored against human labels of the first wrong step.}
 \label{tab:planned}
 \end{table}
 
-\section{Plan, human work and AI use}
-Vedanth Ramanathan adjudicated earlier answer-extraction disputes and split the first-pass error labels with Shyamak Singh. Shiva Soundappan received the independent overlap. The first-pass responses will be locked before comparison, and the overlap will measure agreement before adjudication. The judge predictions remain sealed during this work. In parallel, we aim to freeze the code settings by the proposed Nov.~25 checkpoint and complete the code control and reviewed finder comparisons by the next liaison window. After the human labels and token alignment are verified, the oracle comparison will measure what the editor can repair at known error locations. \draftnote{Team to confirm milestone dates and ownership of code and oracle runs.}
+\subsection{Q3: Does the same tradeoff appear in code?}
+\label{sec:code}
+Table~\ref{tab:code} gives SpecRef on the 90 MBPP validation problems, which set our code prompt and budgets. The edit fixes 1 of 60 failing programs and breaks 4 of 30 passing ones, the same direction as the paper's HumanEval result. Ninety problems cannot separate this from no change. The MBPP and HumanEval test rows follow once the code settings are fixed on validation, and each masking rule from Q1 then runs on the same programs.
 
-The proposal anticipated AI assistance for boilerplate. Claude Code and OpenAI Codex also helped implement the scorer and runner, run experiments, analyze saved outputs and draft this report. The team chose the comparisons, controlled the data splits and supplied human judgments. We checked AI-assisted work against pinned inputs, unit tests, paired recalculations and human spot-checks. We plan to use AI for implementation and analysis and as a separate-family error judge. Independent human labels anchor the judge evaluation, and the team approves the final claims. \draftnote{Team to review the contribution and AI-use statement.}
+\begin{table}[t]
+\centering
+\resizebox{\columnwidth}{!}{\input{tables/code_control}}
+\caption{SpecRef at 64 steps on code, paired per problem. Pass rates are percentages of problems passing every test. Fixed counts failing drafts that pass after editing, broken counts passing drafts that fail, and $p$ is an exact McNemar test. Empty rows are planned.}
+\label{tab:code}
+\end{table}
+
+\section{Plan, human work, and AI use}
+\label{sec:plan}
+\textbf{Plan.} By November 25 we fix the code settings on MBPP validation. By the second liaison meeting (November 28 to December 1) we finish the SpecRef code control and the finder comparison against reviewed human labels. Once the human labels and their token alignment are checked, the oracle edits measure what LLaDA repairs at known error locations. \draftnote{Team to confirm milestone dates and owners of the code and oracle runs.}
+
+\textbf{Responding to proposal feedback.} The graders asked for three or four core questions, tests on natural errors, human review of the LLM judge, early compute profiling, and a fuller AI-use statement. The study now centers on Q1 to Q3. Human labels of natural errors are the test set, and router training leaves checker-passing lines in wrong drafts unlabeled, since a correct equation can still be the wrong step. People review the judge's labels before they count. Every GPU job logs its time and cost, and scripts build every table and plot here from saved outputs. Development problems set every parameter, and held-out problems confirm the main finding under a plan registered in advance.
+
+\textbf{Human work.} Vedanth Ramanathan settled the answer-extraction disputes from the scorer checks. He and Shyamak Singh label first errors, and Shiva Soundappan labels the overlap set used to measure agreement. The judge's predictions stay sealed until the human labels are final. \draftnote{Team to add each member's contributions.}
+
+\textbf{AI use.} We used Claude Code and OpenAI Codex to implement the pipeline, run experiments, analyze saved outputs, and draft text. GPT and Claude models also read sampled outputs without the gold answers, and a GPT model serves as the error judge. We chose the questions and comparisons, made every human judgment, and checked AI-assisted work with unit tests, independent recalculation, and review before merging. For the rest of the project we will use AI the same way, and the team will approve every final claim. \draftnote{Team to review the AI-use statement.}
 
 \section{Compute}
-Table~\ref{tab:compute} totals the logged hardware use and estimated dollar cost. Reusing the same drafts saves GPU time and keeps the comparisons paired. With the handout's \$1{,}000 credit scenario, we would first profile the code control on validation, then fund matched code comparisons and repeat the most informative trials across seeds. With the rubric's \$450 scenario we would prioritize the code control on both suites and oracle edits on the adjudicated cohort. CPU replay stays useful in both cases because the primary analyses can be recomputed from saved outputs.
+\label{sec:compute}
+Table~\ref{tab:compute} gives the logged GPU hours, hardware, and estimated cost. With \$1{,}000 in credits we would profile the code control on validation, run the matched code comparisons, and repeat the most informative runs across seeds. With \$450 we would run the code control on both code test sets and the oracle edits on the labeled drafts. In both cases the main analyses can be recomputed on a CPU from saved outputs.
 
 \begin{table}[t]
 \centering
 \resizebox{\columnwidth}{!}{\input{tables/compute}}
-\caption{Logged GPU hours, hardware and estimated costs.}
+\caption{Logged GPU hours, hardware, and estimated cost.}
 \label{tab:compute}
 \end{table}
