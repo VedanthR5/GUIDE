@@ -1,0 +1,91 @@
+{
+  "metrics": {
+    "n": 90,
+    "a0": 0.3333333333333333,
+    "a": 0.3,
+    "fix_rate": 0.016666666666666666,
+    "break_rate": 0.13333333333333333,
+    "n_wrong": 60,
+    "n_right": 30
+  },
+  "fixes": 1,
+  "breaks": 4,
+  "mcnemar": {
+    "n01": 1,
+    "n10": 4,
+    "p": 0.375
+  },
+  "ci95": {
+    "draft_accuracy": [
+      0.24444444444444444,
+      0.43333333333333335
+    ],
+    "edit_accuracy": [
+      0.2111111111111111,
+      0.3888888888888889
+    ],
+    "delta": [
+      -0.07777777777777778,
+      0.011111111111111112
+    ],
+    "fix_rate": [
+      0.0,
+      0.05
+    ],
+    "break_rate": [
+      0.03333333333333333,
+      0.26666666666666666
+    ]
+  },
+  "extraction_failures": {
+    "draft": 2,
+    "edit": 4
+  },
+  "status_counts": {
+    "draft": {
+      "assertion_failure": 41,
+      "pass": 30,
+      "exception": 17,
+      "extraction_failed": 2
+    },
+    "edit": {
+      "assertion_failure": 39,
+      "pass": 27,
+      "exception": 20,
+      "extraction_failed": 4
+    }
+  },
+  "mean_mask_share": 0.7997362981046668,
+  "mean_forward_passes": 32.77777777777778,
+  "mean_draft_seconds": 14.05517378044444,
+  "mean_edit_seconds": 1.0775716780333267,
+  "run_name": "t3b_mbpp_validation",
+  "final": false,
+  "split": "mbpp-validation",
+  "score_suite": "base",
+  "sandbox": "macos-seatbelt-v1",
+  "extraction_version": "python-continuation-extract-v2",
+  "launch_sha256": "9cc6a73b8944d53e442f4d4567f142dbc8200c892ca344dfc7e80a9d63bbded2",
+  "shards": [
+    {
+      "shard": 0,
+      "sha256": "b20a3f27fcfc8791c5bdca0c07b35a54565fa1dfd14a65b6c3188339a86d4c90",
+      "seconds": 520.910503378,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 1,
+      "sha256": "f87b57c7da0d40af2c84da38858af6e5076099b5199b68646f8e1c91581ccb58",
+      "seconds": 510.98830985399997,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 2,
+      "sha256": "8d14c93f86b27bfc86f8906556278650da8da67b5181e994af3300bf7459b561",
+      "seconds": 546.434473825,
+      "gpu": "NVIDIA L40S"
+    }
+  ],
+  "estimated_usd": 0.855,
+  "gpu_hours": 0.4384
+}
