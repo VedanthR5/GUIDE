@@ -69,3 +69,11 @@ python scripts/t3_grade_validation.py --run-dir results/t3b_mbpp_validation --co
 ```
 
 The saved validation mask geometry, runtime and extraction behavior can now inform the remaining settings freeze. Record the final code comparison configurations and masking budgets in the decision log before scoring held-out code. The validation output is non-final. A second-person review remains pending for report use.
+
+### Frozen held-out controls
+
+The [code freeze](../../configs/t3_code_freeze.yaml) and [MBPP-validation mask receipt](../../results/t3_code_freeze/validation_masks.json) were committed before opening held-out outcomes. The five selective policies use one matched expected budget. Soft retains separate strength and touched-share records. Full SpecRef and the tail-off diagnostic keep their natural counts.
+
+The frozen [HumanEval base](../../results/t3b_humaneval_specref_test/base_summary.json) and [MBPP base](../../results/t3b_mbpp_specref_test/base_summary.json) controls show opposite net changes. Both show damage to some initially passing drafts. The [HumanEval transition audit](../../results/t3b_humaneval_specref_test/outcome_diagnostics.json) shows that most apparent HumanEval repairs started with extraction failures under the frozen parser. The base score keeps such failures in the denominator. Reference failures under the frozen MBPP harness are recorded in its canonical result.
+
+The paired test drafts and features in both result directories are the caches for subsequent comparisons. A human review is pending for each preselected ten-case packet. Grade report use under protocol rule 8. The frozen comparison policies and the tail-off diagnostic await their own runs.
