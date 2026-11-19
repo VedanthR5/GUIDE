@@ -1,4 +1,4 @@
-protocol: t3-code-v1
+protocol: t3-code-v2
 tune_on: mbpp-validation
 data:
   humaneval: {split: test, revision: 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544, n: 164}
@@ -10,7 +10,7 @@ draft:
   quant_4bit: true
   max_new_tokens: 384
   sampling: greedy
-  extraction: python-continuation-extract-v2
+  extraction: python-continuation-extract-v3
 refine:
   model: GSAI-ML/LLaDA-8B-Instruct
   revision: 08b83a6feb34df1a6011b80c3c00c7563e963b07

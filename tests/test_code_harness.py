@@ -73,6 +73,31 @@ def test_extraction_distinguishes_shapes(mbpp, output, shape):
     assert (result.source is not None) == (shape in {"body", "module", "fenced_body", "fenced_module"})
 
 
+@pytest.mark.parametrize("tail", [
+    "\n\n\ndef double_2(x):\n    \"\"\"\n    Same task again, cut off mid-docst",  # Phi-2 repeats the task to the cap
+    "\n\nA:\n\nYou can multiply by two.\ndef double(x):\n    return x * 2\n",   # forum-style answer
+    "\n\nprint(double(3))\n",
+    "\n\n# Test the function\nassert double(1) == 2\n",
+])
+def test_body_stops_at_first_top_level_line(mbpp, tail):
+    body = "    return x * 2"
+    kept, marker = trim_code_stop(body + tail)
+    assert kept.rstrip("\n") == body and marker is not None
+    assert trim_code_stop(kept) == (kept, None)
+    assert extract_completion(mbpp, body + tail).shape == "body"
+
+
+def test_body_stop_ignores_column_zero_lines_inside_strings():
+    text = '    s = """\nline at column zero\n"""\n    return s\n\ndef extra():\n    pass\n'
+    kept, marker = trim_code_stop(text)
+    assert kept == text.split("\ndef extra")[0] and marker == "top-level line"
+
+
+def test_module_continuations_keep_later_top_level_code():
+    text = "def helper(x):\n    return x\n\ndef double(x):\n    return helper(x) * 2\n"
+    assert trim_code_stop(text) == (text, None)
+
+
 def test_early_stopping_preserves_indented_strings():
     text = '    return """\n    Question: part of this string\n    """\n\nQuestion: another task'
     kept, marker = trim_code_stop(text)
@@ -179,3 +204,28 @@ def test_mbpp_pilot_boundary_keeps_the_function_before_examples(mbpp, marker):
 def test_markers_inside_multiline_python_strings_are_kept(mbpp):
     completion = '    return """\n# Test the function with a comment-looking string\n"""'
     assert extract_completion(mbpp, completion).source == mbpp.prefix + completion
+
+
+class _CharTokenizer:
+    """One token per character, enough to test token-boundary cuts."""
+
+    def decode(self, ids, **_):
+        return "".join(map(chr, ids))
+
+
+def _cached(text):
+    return {"id": "fixture", "draft": text, "token_ids": [ord(c) for c in text],
+            "token_spans": [[i, i + 1] for i in range(len(text))], "line_spans": [],
+            "entropy_norm": [0.5] * len(text), "logprob": [-1.0] * len(text), "top2_gap": [0.1] * len(text)}
+
+
+def test_cut_cached_draft_keeps_the_body_and_its_features():
+    from guide.code_draft import cut_cached_draft
+
+    body = "    return x * 2"
+    row = cut_cached_draft(_cached(body + "\n\n\ndef double_2(x):\n    \"\"\"\n    cut off"), _CharTokenizer())
+    assert row["draft"].rstrip("\n") == body and trim_code_stop(row["draft"]) == (row["draft"], None)
+    assert len(row["token_ids"]) == len(row["entropy_norm"]) == len(row["token_spans"]) == len(row["draft"])
+    assert row["stop_reason"] == "code_stop" and row["cut_from_tokens"] > len(row["token_ids"])
+    unchanged = cut_cached_draft(_cached(body + "\n"), _CharTokenizer())
+    assert unchanged["draft"] == body + "\n" and unchanged["cut_from_tokens"] == len(unchanged["token_ids"])

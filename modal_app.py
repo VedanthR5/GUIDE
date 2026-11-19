@@ -503,3 +503,155 @@ def t3_heldout_control(benchmark: str):
                            run_name=f"{run_name}_{i}")
     if failures:
         raise RuntimeError("\n".join(failures))
+
+
+@app.function(
+    gpu="L40S", cpu=2, memory=8192, timeout=_T3_VALIDATION_SECONDS,
+    startup_timeout=_T3_VALIDATION_STARTUP_SECONDS, retries=0,
+    max_containers=2, scaledown_window=2, volumes={"/vol": volume},
+    secrets=[modal.Secret.from_name("huggingface")],
+    env={"HF_HUB_DISABLE_XET": "1"},
+)
+def run_t3_refine_shard(cfg: dict, drafts: list[dict], index: int) -> dict:
+    """Refine already cut cached drafts with LLaDA. Phi-2 is not loaded."""
+    import json
+    import sys
+
+    import torch
+    from huggingface_hub import snapshot_download
+    from transformers import AutoModel, AutoTokenizer
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.code_validation import refine_rows
+    from guide.refine import MODEL_ID
+
+    started = time.monotonic()
+    destination = Path("/vol/results") / cfg["run_name"] / f"shard_{index}.json"
+    if destination.exists():
+        raise FileExistsError(f"Refusing to overwrite {destination}")
+    snapshot = Path(snapshot_download(MODEL_ID, revision=cfg["assets"]["llada"]))
+    if snapshot.name != cfg["assets"]["llada"]:
+        raise ValueError("LLaDA snapshot differs from the pinned revision")
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+    refiner = AutoModel.from_pretrained(snapshot, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="auto")
+    refiner.eval()
+    edits = refine_rows(refiner, tokenizer, drafts, cfg["mask"], cfg["refine"]["steps"])
+    report = {"run_name": cfg["run_name"], "shard": index, "seconds": time.monotonic() - started,
+              "gpu": torch.cuda.get_device_name(), "phi2_revision": cfg["assets"]["phi2"],
+              "llada_revision": snapshot.name, "source_sha": cfg["_git_sha"], "drafts": drafts, "edits": edits}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("x") as f:
+        json.dump(report, f)
+    volume.commit()
+    return report
+
+
+@app.local_entrypoint()
+def t3_heldout_cut_control(benchmark: str):
+    """Rerun only SpecRef refinement on the cached held-out code drafts, cut by the v3 code stop."""
+    import hashlib
+    import json
+    import shutil
+    import subprocess
+    import sys
+
+    import yaml
+    from transformers import AutoTokenizer
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from guide import compute_log
+    from guide.code_data import CODE_REVISIONS, CODE_SPLIT_SIZES, load_code_problems
+    from guide.code_draft import cut_cached_draft
+    from guide.code_prompt import EXTRACTION_VERSION, code_prompt
+    from guide.pipeline import git_sha
+
+    def sha(path):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+    freeze_path = Path("configs/t3_code_freeze.yaml")
+    receipt_path = Path("results/t3_code_freeze/validation_masks.json")
+    for path in (freeze_path, receipt_path, Path("docs/decisions.md"), Path("src/guide/code_prompt.py")):
+        if subprocess.check_output(["git", "show", f"HEAD:{path}"]) != path.read_bytes():
+            raise ValueError(f"Commit {path} before launching")
+    freeze = yaml.safe_load(freeze_path.read_text())
+    if (freeze["draft"]["extraction"] != EXTRACTION_VERSION or benchmark not in {"humaneval", "mbpp"}
+            or "extraction v3" not in Path("docs/decisions.md").read_text()):
+        raise ValueError("The committed freeze must name extraction v3 and its decision entry")
+    n = CODE_SPLIT_SIZES[benchmark, "test"]
+    if freeze["data"][benchmark] != {"split": "test", "revision": CODE_REVISIONS[benchmark], "n": n}:
+        raise ValueError("Benchmark revision or cohort changed after freeze")
+
+    source = ROOT / "results" / f"t3b_{benchmark}_specref_test"
+    old = json.loads((source / "base_summary.json").read_text())
+    drafts = {}
+    for evidence in old["shards"]:
+        path = source / f"shard_{evidence['shard']}.json"
+        if sha(path) != evidence["sha256"]:
+            raise ValueError(f"{path} differs from its graded v2 receipt")
+        raw = json.loads(path.read_text())
+        if raw["phi2_revision"] != freeze["draft"]["revision"]:
+            raise ValueError("Cached drafts use a different Phi-2 revision")
+        drafts.update({row["id"]: row for row in raw["drafts"]})
+    problems = sorted(load_code_problems(benchmark, "test", settings_frozen=True), key=lambda p: p.id)
+    if sorted(drafts) != [p.id for p in problems] or any(drafts[p.id]["prompt"] != code_prompt(p) for p in problems):
+        raise ValueError("Cached drafts do not cover the frozen cohort and prompts")
+    phi = AutoTokenizer.from_pretrained(freeze["draft"]["model"], revision=freeze["draft"]["revision"],
+                                        local_files_only=True)
+    rows = [cut_cached_draft(drafts[p.id], phi) for p in problems]
+
+    workers = 2
+    rate = compute_log.price_per_hour("modal", "L40S")
+    nominal_seconds = _T3_VALIDATION_SECONDS + _T3_VALIDATION_STARTUP_SECONDS + 2
+    reserve = workers * nominal_seconds * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    spent = compute_log.spent_this_month("modal")
+    ceiling = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    if rate <= 0 or spent + reserve > ceiling:
+        raise RuntimeError(f"The {benchmark} refinement shards exceed the unreserved monthly GPU budget")
+    run_name = f"t3b_{benchmark}_specref_cut_test"
+    out = ROOT / "results" / run_name
+    launcher_sha = git_sha()
+    if len(launcher_sha) != 7:
+        raise ValueError("Commit the launcher before launching")
+    out.mkdir(parents=True, exist_ok=False)
+    for name in ("canonical.json", "spot_check_selection.json"):
+        shutil.copyfile(source / name, out / name)
+    prompts = [{"id": p.id, "prompt": code_prompt(p)} for p in problems]
+    cfg = {"assets": {"phi2": freeze["draft"]["revision"], "llada": freeze["refine"]["revision"]},
+           "draft": freeze["draft"], "refine": freeze["refine"], "mask": freeze["policies"]["specref"]["mask"],
+           "run_name": run_name, "_git_sha": launcher_sha, "validation": {"shards": workers}}
+    launch = {"config": cfg, "benchmark": benchmark, "split": "test", "dataset_revision": CODE_REVISIONS[benchmark],
+              "freeze_config_sha256": sha(freeze_path), "mask_receipt_sha256": sha(receipt_path),
+              "ids": [p.id for p in problems], "monthly_logged_usd": spent, "combined_reserve_usd": reserve,
+              "prompts_sha256": hashlib.sha256(json.dumps(prompts).encode()).hexdigest(),
+              "source_run": source.name, "source_shards_sha256": {e["shard"]: e["sha256"] for e in old["shards"]},
+              "drafts_cut": sum(r["cut_from_tokens"] != len(r["token_ids"]) for r in rows),
+              "draft_tokens": {"before": sum(r["cut_from_tokens"] for r in rows),
+                               "after": sum(len(r["token_ids"]) for r in rows)}}
+    with (out / "launch.json").open("x") as f:
+        json.dump(launch, f, indent=2)
+        f.write("\n")
+    print(f"{benchmark}: {launch['drafts_cut']} of {n} cached drafts cut, tokens {launch['draft_tokens']}. "
+          f"USD {spent:.2f} logged, USD {reserve:.2f} reserved.", flush=True)
+
+    calls = []
+    with (out / "calls.jsonl").open("x") as f:
+        for i in range(workers):
+            call = run_t3_refine_shard.spawn(cfg, rows[i::workers], i)
+            calls.append((i, call, time.monotonic()))
+            f.write(json.dumps({"shard": i, "function_call": call.object_id}) + "\n")
+            f.flush()
+    failures = []
+    for i, call, start in calls:
+        try:
+            report = call.get()
+            seconds = report["seconds"]
+            notes = "Refine-only SpecRef on cut cached code drafts (extraction v3), measured worker runtime"
+            with (out / f"shard_{i}.json").open("x") as f:
+                json.dump(report, f)
+        except Exception as exc:
+            seconds = min(nominal_seconds, time.monotonic() - start)
+            notes = "Interrupted refine-only code shard, bounded client elapsed estimate"
+            failures.append(f"shard {i}: {exc}")
+        compute_log.append("modal", "L40S", "refine", str(freeze_path), seconds, notes=notes, run_name=f"{run_name}_{i}")
+    if failures:
+        raise RuntimeError("\n".join(failures))
