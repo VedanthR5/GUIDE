@@ -388,3 +388,118 @@ def t3_code_validation(config: str):
         compute_log.append("modal", "L40S", "draft_refine", config, seconds, notes=notes, run_name=f"{run_name}_{i}")
     if failures:
         raise RuntimeError("\n".join(failures))
+
+
+@app.local_entrypoint()
+def t3_heldout_control(benchmark: str):
+    """Launch the frozen full SpecRef control on one held-out code benchmark."""
+    import hashlib
+    import json
+    import platform
+    import subprocess
+    import sys
+    from dataclasses import asdict
+
+    import yaml
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from guide import compute_log
+    from guide.code_data import CODE_REVISIONS, CODE_SPLIT_SIZES, load_code_problems
+    from guide.code_execution import SANDBOX_VERSION, evaluate_code
+    from guide.code_prompt import EXTRACTION_VERSION, PROMPT_VERSION, code_prompt
+    from guide.pipeline import git_sha
+
+    freeze_path = Path("configs/t3_code_freeze.yaml")
+    receipt_path = Path("results/t3_code_freeze/validation_masks.json")
+    for path in (freeze_path, receipt_path, Path("docs/decisions.md")):
+        if subprocess.check_output(["git", "show", f"HEAD:{path}"]) != path.read_bytes():
+            raise ValueError(f"Commit the freeze input {path} before opening the held-out data")
+    freeze_bytes = freeze_path.read_bytes()
+    freeze = yaml.safe_load(freeze_bytes)
+    receipt = json.loads(receipt_path.read_text())
+    freeze_sha = hashlib.sha256(freeze_bytes).hexdigest()
+    if (
+        receipt["freeze_config_sha256"] != freeze_sha
+        or receipt["split"] != "mbpp-validation"
+        or "T3 code settings freeze before held-out evaluation" not in Path("docs/decisions.md").read_text()
+        or freeze["tune_on"] != "mbpp-validation"
+        or freeze["draft"]["prompt"] != PROMPT_VERSION
+        or freeze["draft"]["extraction"] != EXTRACTION_VERSION
+        or freeze["evaluation"]["base"] != SANDBOX_VERSION
+        or freeze["evaluation"]["worker_python"] != platform.python_version()
+    ):
+        raise ValueError("The committed T3 settings must match the current runner and Python version")
+    if benchmark not in {"humaneval", "mbpp"}:
+        raise ValueError("Choose humaneval or mbpp")
+    cohort = freeze["data"][benchmark]
+    n = CODE_SPLIT_SIZES[benchmark, "test"]
+    if cohort != {"split": "test", "revision": CODE_REVISIONS[benchmark], "n": n}:
+        raise ValueError("Benchmark revision or cohort changed after freeze")
+    policy = receipt["policies"]["specref"]
+    if policy["mask"] != freeze["policies"]["specref"]["mask"] or policy["seeds"] != [0]:
+        raise ValueError("This launcher accepts only the frozen SpecRef control")
+
+    workers = 5 if benchmark == "humaneval" else 12
+    rate = compute_log.price_per_hour("modal", "L40S")
+    nominal_seconds = _T3_VALIDATION_SECONDS + _T3_VALIDATION_STARTUP_SECONDS + 2
+    reserve = workers * nominal_seconds * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    spent = compute_log.spent_this_month("modal")
+    ceiling = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    if rate <= 0 or spent + reserve > ceiling:
+        raise RuntimeError(f"The {benchmark} shards exceed the unreserved monthly GPU budget")
+    run_name = f"t3b_{benchmark}_specref_test"
+    out = ROOT / "results" / run_name
+    if out.exists():
+        raise FileExistsError(f"Run destination already exists: {out}")
+    launcher_sha = git_sha()
+    if len(launcher_sha) != 7:
+        raise ValueError("Commit the launcher before opening the held-out data")
+
+    problems = sorted(load_code_problems(benchmark, "test", settings_frozen=True), key=lambda p: p.id)
+    canonical = []
+    for p in problems:
+        outcome = evaluate_code(p, p.canonical, timeout_seconds=freeze["evaluation"]["per_test_timeout_seconds"])
+        canonical.append({"id": p.id, "correct": outcome.correct, **asdict(outcome)})
+    out.mkdir(parents=True, exist_ok=False)
+    with (out / "canonical.json").open("x") as f:
+        json.dump({"n": n, "correct": sum(row["correct"] for row in canonical), "rows": canonical}, f, indent=2)
+        f.write("\n")
+    prompts = [{"id": p.id, "prompt": code_prompt(p)} for p in problems]
+    cfg = {"assets": {"phi2": freeze["draft"]["revision"], "llada": freeze["refine"]["revision"]},
+           "draft": freeze["draft"], "refine": freeze["refine"], "mask": policy["mask"],
+           "run_name": run_name, "_git_sha": launcher_sha, "validation": {"shards": workers}}
+    launch = {"config": cfg, "benchmark": benchmark, "split": "test", "dataset_revision": cohort["revision"],
+              "freeze_config_sha256": freeze_sha,
+              "mask_receipt_sha256": hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
+              "ids": [p["id"] for p in prompts], "monthly_logged_usd": spent, "combined_reserve_usd": reserve,
+              "prompts_sha256": hashlib.sha256(json.dumps(prompts).encode()).hexdigest()}
+    with (out / "launch.json").open("x") as f:
+        json.dump(launch, f, indent=2)
+        f.write("\n")
+
+    print(f"{benchmark}, {n} test drafts. Canonical passed {sum(r['correct'] for r in canonical)}/{n}. "
+          f"USD {spent:.2f} logged and USD {reserve:.2f} reserved.", flush=True)
+    fn = run_t3_validation_shard.with_options(max_containers=workers)
+    calls = []
+    with (out / "calls.jsonl").open("x") as f:
+        for i in range(workers):
+            start = time.monotonic()
+            call = fn.spawn(cfg, prompts[i::workers], i)
+            calls.append((i, call, start))
+            f.write(json.dumps({"shard": i, "function_call": call.object_id}) + "\n")
+            f.flush()
+    failures = []
+    for i, call, start in calls:
+        try:
+            result = call.get()
+            seconds = result["seconds"]
+            notes = "Frozen paired code test control, measured worker runtime"
+            print(result["volume_result"], flush=True)
+        except Exception as exc:
+            seconds = min(nominal_seconds, time.monotonic() - start)
+            notes = "Interrupted code control shard, bounded client elapsed estimate"
+            failures.append(f"shard {i}: {exc}")
+        compute_log.append("modal", "L40S", "draft_refine", str(freeze_path), seconds, notes=notes,
+                           run_name=f"{run_name}_{i}")
+    if failures:
+        raise RuntimeError("\n".join(failures))
