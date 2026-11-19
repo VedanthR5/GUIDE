@@ -1,0 +1,13 @@
+stage: refine
+run_name: t3b_mbpp_validation
+rq: RQ4
+final: false
+tune_on: validation
+data: {dataset: mbpp, split: validation, limit: 90}
+draft: {prompt: python-continuation-v1, quant_4bit: true, max_new_tokens: 384}
+assets:
+  phi2: 810d367871c1d460086d9f82db8696f2e0a0fcd0
+  llada: 08b83a6feb34df1a6011b80c3c00c7563e963b07
+mask: {name: topk, k: 0.6, specref_expand: true, math_chars: strict, window: 2, position_cutoff: 150}
+refine: {steps: 64, seeds: [0], temperature: 0.0}
+validation: {shards: 3}

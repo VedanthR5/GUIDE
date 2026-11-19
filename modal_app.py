@@ -256,3 +256,135 @@ def _run_t3_prompt_pilot_local(config: str):
     destination.write_text(raw, encoding="utf-8")
     (out / "pilot_metadata.json").write_text(json.dumps(files, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {destination} ({compute['gpu_hours']} GPU-h, ~${compute['usd_estimate']})", flush=True)
+
+
+_T3_VALIDATION_SECONDS = 1080
+_T3_VALIDATION_STARTUP_SECONDS = 120
+_T3_VALIDATION_WORKERS = 3
+
+
+@app.function(
+    gpu="L40S", cpu=2, memory=8192, timeout=_T3_VALIDATION_SECONDS,
+    startup_timeout=_T3_VALIDATION_STARTUP_SECONDS, retries=0,
+    max_containers=_T3_VALIDATION_WORKERS, scaledown_window=2, volumes={"/vol": volume},
+    secrets=[modal.Secret.from_name("huggingface")],
+    env={"HF_HUB_DISABLE_XET": "1"},
+)
+def run_t3_validation_shard(cfg: dict, prompts: list[dict], index: int) -> dict:
+    import gc
+    import json
+    import sys
+
+    import torch
+    from huggingface_hub import snapshot_download
+    from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.code_validation import draft_rows, refine_rows
+    from guide.refine import MODEL_ID
+
+    started = time.monotonic()
+    destination = Path("/vol/results") / cfg["run_name"] / f"shard_{index}.json"
+    if destination.exists():
+        raise FileExistsError(f"Refusing to overwrite {destination}")
+    phi_snapshot = Path("/vol/t1_assets/hub/models--microsoft--phi-2/snapshots") / cfg["assets"]["phi2"]
+    phi_tokenizer = AutoTokenizer.from_pretrained(phi_snapshot, local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        phi_snapshot, local_files_only=True, device_map="auto", torch_dtype=torch.float16,
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16),
+    )
+    model.eval()
+    drafts = draft_rows(model, phi_tokenizer, prompts, cfg["draft"]["max_new_tokens"])
+    del model
+    gc.collect()
+    torch.cuda.empty_cache()
+    snapshot = Path(snapshot_download(MODEL_ID, revision=cfg["assets"]["llada"]))
+    if snapshot.name != cfg["assets"]["llada"]:
+        raise ValueError("LLaDA snapshot differs from the pinned revision")
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+    refiner = AutoModel.from_pretrained(snapshot, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="auto")
+    refiner.eval()
+    edits = refine_rows(refiner, tokenizer, drafts, cfg["mask"], cfg["refine"]["steps"])
+    report = {"run_name": cfg["run_name"], "shard": index, "seconds": time.monotonic() - started,
+              "gpu": torch.cuda.get_device_name(), "phi2_revision": phi_snapshot.name, "llada_revision": snapshot.name,
+              "source_sha": cfg["_git_sha"], "drafts": drafts, "edits": edits}
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("x") as f:
+        json.dump(report, f)
+    volume.commit()
+    return {"seconds": report["seconds"], "volume_result": str(destination)}
+
+
+@app.local_entrypoint()
+def t3_code_validation(config: str):
+    import hashlib
+    import json
+    import sys
+
+    import yaml
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from guide import compute_log
+    from guide.code_data import CODE_REVISIONS, load_code_problems
+    from guide.code_prompt import PROMPT_VERSION, code_prompt
+    from guide.pipeline import git_sha
+
+    config_path = Path(config)
+    cfg = yaml.safe_load(config_path.read_text())
+    run_name = cfg["run_name"]
+    if (not run_name.startswith("t3b_mbpp_validation") or not run_name.replace("_", "").isalnum() or cfg["final"]
+            or cfg["data"] != {"dataset": "mbpp", "split": "validation", "limit": 90}
+            or cfg["tune_on"] != "validation" or cfg["draft"]["prompt"] != PROMPT_VERSION
+            or cfg["draft"]["max_new_tokens"] != 384 or cfg["draft"]["quant_4bit"] is not True
+            or cfg["refine"] != {"steps": 64, "seeds": [0], "temperature": 0.0}
+            or cfg["mask"] != {"name": "topk", "k": 0.6, "specref_expand": True, "math_chars": "strict",
+                              "window": 2, "position_cutoff": 150}
+            or cfg["validation"]["shards"] != _T3_VALIDATION_WORKERS):
+        raise ValueError("This entry point only runs the MBPP validation SpecRef control")
+    cfg["_git_sha"] = git_sha()
+    if len(cfg["_git_sha"]) != 7:
+        raise ValueError("Commit the validation source before launch")
+    rate = compute_log.price_per_hour("modal", "L40S")
+    reserve = _T3_VALIDATION_WORKERS * (_T3_VALIDATION_SECONDS + _T3_VALIDATION_STARTUP_SECONDS + 2) * (
+        rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    spent = compute_log.spent_this_month("modal")
+    ceiling = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    if rate <= 0 or spent + reserve > ceiling:
+        raise RuntimeError("Validation shards exceed the unreserved monthly GPU budget")
+    out = ROOT / "results" / run_name
+    problems = sorted(load_code_problems("mbpp", "validation"), key=lambda problem: problem.id)
+    prompts = [{"id": problem.id, "prompt": code_prompt(problem)} for problem in problems]
+    if len(prompts) != cfg["data"]["limit"]:
+        raise ValueError("Unexpected MBPP validation cohort")
+    out.mkdir(parents=True, exist_ok=False)
+    preflight = {"config": cfg, "mbpp_revision": CODE_REVISIONS["mbpp"], "monthly_logged_usd": spent,
+                 "budget_usd": ceiling, "combined_reserve_usd": reserve, "ids": [p["id"] for p in prompts],
+                 "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+                 "prompts_sha256": hashlib.sha256(json.dumps(prompts).encode()).hexdigest()}
+    with (out / "launch.json").open("x") as f:
+        json.dump(preflight, f, indent=2)
+        f.write("\n")
+    print(f"MBPP validation only, {len(prompts)} drafts, USD {spent:.2f} logged, USD {reserve:.2f} reserved.", flush=True)
+    calls = []
+    starts = []
+    with (out / "calls.jsonl").open("x") as f:
+        for i in range(_T3_VALIDATION_WORKERS):
+            starts.append(time.monotonic())
+            call = run_t3_validation_shard.spawn(cfg, prompts[i::_T3_VALIDATION_WORKERS], i)
+            calls.append(call)
+            f.write(json.dumps({"shard": i, "function_call": call.object_id}) + "\n")
+            f.flush()
+    failures = []
+    for i, (call, start) in enumerate(zip(calls, starts, strict=True)):
+        try:
+            receipt = call.get()
+            notes = "MBPP validation Phi-2 plus SpecRef, measured worker runtime"
+            seconds = receipt["seconds"]
+            print(receipt["volume_result"], flush=True)
+        except Exception as exc:
+            notes = "Interrupted MBPP validation shard, upper estimate from elapsed client time"
+            seconds = time.monotonic() - start
+            failures.append(f"shard {i}: {exc}")
+        compute_log.append("modal", "L40S", "draft_refine", config, seconds, notes=notes, run_name=f"{run_name}_{i}")
+    if failures:
+        raise RuntimeError("\n".join(failures))
