@@ -1,5 +1,5 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
-RQ: RQ2, RQ3, RQ7    Status: in progress. 18 of the 28 dev configs have run and been verified (see the run records below). The second-person spot-check of 5 edits per arena is pending.
+RQ: RQ2, RQ3, RQ7    Status: in progress. 18 of the 28 dev configs have run and been verified (see the run records below). The spot-check of 5 edits per arena is done (`results/t2_dev_spot_check.csv`, Vedanth Ramanathan, 2026-11-18).
 Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
 Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
 
@@ -89,8 +89,10 @@ every run so far. The code has no revision key, so `configs/base.yaml` is unchan
 `results/mask_shares_test_t1_frozen_v2_cap384.json`. `tables.py` now reads the tagged test file, so the test
 column of `mask_shares.tex` fills. Its full SpecRef share equals the S = 64 test run's mean masked share.
 
+**Spot-check, done.** Vedanth Ramanathan checked 5 edits per arena with `masked_view` on 2026-11-18
+(`results/t2_dev_spot_check.csv`, 10 calls across 9 RQ2 runs). The decomposition runs aren't in this sample.
+
 **Still to do.**
-- A second person spot-checks 5 edits per arena with `masked_view`.
 - 10 configs have not run: `m_sel_{topk,graded}_15_dev`, `m_sel_{thresh,soft}_30_dev`,
   `m_nm_{thresh,random,soft}_50_dev`, `decomp_specref_punct_dev`, and the two `exact_*` runs.
 
