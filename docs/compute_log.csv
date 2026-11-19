@@ -46,3 +46,6 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-19,VedanthR5,modal,L40S,refine,configs/m_nm_thresh_50_dev.yaml,m_nm_thresh_50_dev,327.9,0.0911,0.1776,
 2026-11-19,VedanthR5,modal,L40S,refine,configs/m_sel_soft_30_dev.yaml,m_sel_soft_30_dev,328.9,0.0914,0.1781,
 2026-11-19,VedanthR5,modal,L40S,refine,configs/m_nm_soft_50_dev.yaml,m_nm_soft_50_dev,330.0,0.0917,0.1788,
+2026-11-19,vedanthramanthan,modal,L40S,refine,configs/t2_confirm400_fixed_only_dev.yaml,t2_confirm400_fixed_only_dev,1065.9,0.2961,0.5774,
+2026-11-19,vedanthramanthan,modal,L40S,refine,configs/t2_confirm400_count_entropy_dev.yaml,t2_confirm400_count_entropy_dev,1075.1,0.2986,0.5823,
+2026-11-19,vedanthramanthan,modal,L40S,draft,configs/t3a_mbpp_prompt_pilot.yaml,t3a_mbpp_prompt_pilot,335.3,0.0932,0.1816,"MBPP validation only; raw Phi-2 completions; generation only, locally sandboxed grading."
