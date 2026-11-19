@@ -1,0 +1,17 @@
+{
+  "selection_seed": 10423,
+  "n": 10,
+  "policy": "uniform over pinned launched IDs before viewing draft or edit outcomes",
+  "ids": [
+    "Mbpp/198",
+    "Mbpp/226",
+    "Mbpp/228",
+    "Mbpp/279",
+    "Mbpp/343",
+    "Mbpp/375",
+    "Mbpp/452",
+    "Mbpp/60",
+    "Mbpp/71",
+    "Mbpp/92"
+  ]
+}

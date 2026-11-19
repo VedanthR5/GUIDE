@@ -1,0 +1,102 @@
+{
+  "metrics": {
+    "n": 164,
+    "a0": 0.12195121951219512,
+    "a": 0.21951219512195122,
+    "fix_rate": 0.1736111111111111,
+    "break_rate": 0.45,
+    "n_wrong": 144,
+    "n_right": 20
+  },
+  "fixes": 25,
+  "breaks": 9,
+  "mcnemar": {
+    "n01": 25,
+    "n10": 9,
+    "p": 0.00904118549078703
+  },
+  "ci95": {
+    "draft_accuracy": [
+      0.07317073170731707,
+      0.17073170731707318
+    ],
+    "edit_accuracy": [
+      0.15853658536585366,
+      0.2865853658536585
+    ],
+    "delta": [
+      0.03048780487804878,
+      0.16463414634146342
+    ],
+    "fix_rate": [
+      0.1111111111111111,
+      0.2361111111111111
+    ],
+    "break_rate": [
+      0.25,
+      0.65
+    ]
+  },
+  "extraction_failures": {
+    "draft": 108,
+    "edit": 53
+  },
+  "status_counts": {
+    "draft": {
+      "pass": 20,
+      "assertion_failure": 31,
+      "extraction_failed": 108,
+      "exception": 5
+    },
+    "edit": {
+      "pass": 36,
+      "extraction_failed": 53,
+      "assertion_failure": 45,
+      "exception": 29,
+      "timeout": 1
+    }
+  },
+  "mean_mask_share": 0.9112618033628167,
+  "mean_forward_passes": 62.103658536585364,
+  "mean_draft_seconds": 11.044504475493902,
+  "mean_edit_seconds": 3.636471072719512,
+  "benchmark": "humaneval",
+  "split": "test",
+  "score_suite": "base",
+  "launch_sha256": "5da16521c04855238f51948dc8b991c92fbb2213fc13c9ce51eccb997691c3d8",
+  "canonical_sha256": "cccd58741cdcc8d7f4d190c97837d1538bab9f22649f24d2859ff298ceb3ff9d",
+  "canonical_passed": 164,
+  "shards": [
+    {
+      "shard": 0,
+      "sha256": "56eea5a3a1e852312b64e6131f0f2f5e15b4efbbc22dd0b014cf98a8d3343eed",
+      "seconds": 440.80995503500003,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 1,
+      "sha256": "fbb92e79816362564b29c05caed9cffd1f9403fa33f10a5d8fe7ec916ad3a576",
+      "seconds": 649.379748585,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 2,
+      "sha256": "5016cf9c979744f193c5ae72314429b3ae04305625b2043267237e6c1f598b25",
+      "seconds": 631.111053528,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 3,
+      "sha256": "5210c6e7e5b91718fe6329c91d5100faabf1153400108c70c2ffb19f60106427",
+      "seconds": 463.30735445,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 4,
+      "sha256": "ed61fde70668d173a221f99d73e0fdd677c470adae2361afd480139a48c2c910",
+      "seconds": 634.087358503,
+      "gpu": "NVIDIA L40S"
+    }
+  ],
+  "human_spot_check": "pending"
+}

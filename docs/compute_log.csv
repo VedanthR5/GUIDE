@@ -52,3 +52,8 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3b_mbpp_validation.yaml,t3b_mbpp_validation_0,520.9,0.1447,0.2822,"MBPP validation Phi-2 plus SpecRef, measured worker runtime"
 2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3b_mbpp_validation.yaml,t3b_mbpp_validation_1,511.0,0.1419,0.2768,"MBPP validation Phi-2 plus SpecRef, measured worker runtime"
 2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3b_mbpp_validation.yaml,t3b_mbpp_validation_2,546.4,0.1518,0.296,"MBPP validation Phi-2 plus SpecRef, measured worker runtime"
+2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3_code_freeze.yaml,t3b_humaneval_specref_test_0,440.8,0.1224,0.2388,"Frozen paired code test control, measured worker runtime"
+2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3_code_freeze.yaml,t3b_humaneval_specref_test_1,649.4,0.1804,0.3517,"Frozen paired code test control, measured worker runtime"
+2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3_code_freeze.yaml,t3b_humaneval_specref_test_2,631.1,0.1753,0.3419,"Frozen paired code test control, measured worker runtime"
+2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3_code_freeze.yaml,t3b_humaneval_specref_test_3,463.3,0.1287,0.251,"Frozen paired code test control, measured worker runtime"
+2026-11-19,vedanthramanthan,modal,L40S,draft_refine,configs/t3_code_freeze.yaml,t3b_humaneval_specref_test_4,634.1,0.1761,0.3435,"Frozen paired code test control, measured worker runtime"
