@@ -38,3 +38,9 @@ For the first offline gate calculation, use the existing full SpecRef edits on t
 The [CPU gate analysis](../../results/rq9_checker_gate_dev/gate.json) records each decision and paired outcome. Reproduce it with `python scripts/t7_checker_gate.py --cache <frozen-cache-directory>`. Human error-location annotations are still pending.
 
 The [pilot token map](../../results/rq9_oracle_prep/pilot_alignment.json) joins the frozen T5 reviewer packet to the exact LLaDA tokenizer revision without reading labels. Each line retains half-open character and token ranges and an explicit list of tokens crossing the visible boundary. An empty token range requires a separate alignment decision. Replay with `python scripts/t7_alignment.py --packet <T5 pilot.jsonl> --drafts <frozen drafts.jsonl> --out results/rq9_oracle_prep/pilot_alignment.json`. This is machine alignment. The ten-example manual check remains open.
+
+### Oracle preflight handoff
+
+After the T5 decisions have been adjudicated, run
+`python scripts/t7_oracle_preflight.py --packet <pilot.jsonl> --drafts <frozen drafts.jsonl> --labels <adjudicated.jsonl> --alignment-review <review.json> --out <new plan.json>`.
+The alignment review records the actual reviewer, date, SHA-256 of the frozen token map and unique approved pilot IDs in `reviewer`, `reviewed_at`, `alignment_sha256` and `approved_problem_ids`. Keep the review and its trace with the returned human work. The command replays alignment, selects initially wrong drafts with a localized error, and writes first-error masks and their exact-count controls. It adds the larger contrast where the reader verified a dependency judgment, including a checked absence of downstream dependents. Use the plan for a GPU cost estimate. No inference entry point is called by this command.
