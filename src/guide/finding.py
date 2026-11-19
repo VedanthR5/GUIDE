@@ -11,7 +11,7 @@ ERROR_TYPES = {"arithmetic", "wrong_operation", "misread_question", "other"}
 LABEL_STATUSES = {"localized", "no_error", "unlocalizable", "extraction_only"}
 
 
-def _line_id(index: int) -> str:
+def line_id(index: int) -> str:
     return f"L{index + 1:03d}"
 
 
@@ -37,7 +37,7 @@ def blind_draft(row: dict) -> dict:
         "draft_sha256": _text_hash(text),
         "question": row["question"],
         "lines": [
-            {"line_id": _line_id(i), "start": start, "end": min(end, len(prefix)),
+            {"line_id": line_id(i), "start": start, "end": min(end, len(prefix)),
              "text": text[start:min(end, len(prefix))]}
             for i, (start, end) in enumerate(spans) if start < len(prefix)
         ],
@@ -61,13 +61,13 @@ def audit_draft(row: dict) -> dict:
         "extracted_answer": str(extracted) if extracted is not None else None,
         "extract_method": method,
         "score_trim_marker": marker,
-        "flagged_line_ids": [_line_id(i) for i in report.flagged_lines],
-        "scoring_prefix_flagged_line_ids": [_line_id(i) for i in prefix_report.flagged_lines],
-        "dependent_line_ids": [_line_id(i) for i in report.dependent_lines],
+        "flagged_line_ids": [line_id(i) for i in report.flagged_lines],
+        "scoring_prefix_flagged_line_ids": [line_id(i) for i in prefix_report.flagged_lines],
+        "dependent_line_ids": [line_id(i) for i in report.dependent_lines],
         "line_status_counts": dict(sorted(status.items())),
         "equation_counts": {"ok": eq_ok[True], "wrong": eq_ok[False], "unparsed": eq_ok[None]},
         "wrong_equations": [
-            {"line_id": _line_id(line.index), "text": eq.text,
+            {"line_id": line_id(line.index), "text": eq.text,
              "stated": str(eq.stated), "computed": str(eq.computed)}
             for line in report.lines for eq in line.equations if eq.ok is False
         ],

@@ -18,6 +18,7 @@ from guide import answers, checker  # noqa: E402
 from guide.data import problem_ids  # noqa: E402
 from guide.finding import audit_draft, blind_draft, judge_request, verify_reading  # noqa: E402
 from guide.pipeline import ids_sha256  # noqa: E402
+from guide.router_data import line_features  # noqa: E402
 
 T1 = ROOT / "results/t1_dev_draft_v3"
 PILOT_MANIFEST = ROOT / "results/decomp_specref_dev/manifest.json"
@@ -144,11 +145,15 @@ def run(cache, audit_output, packet_output):
     drafts = indexed(read_rows(cache), expected, "Cache")
     readings = indexed(read_rows(readings_path), expected, "T1 v3 readings")
     audits, blind = {}, {}
+    feature_lines = feature_drafts_with_missing_lines = 0
     for pid, row in drafts.items():
         audit = audit_draft(row)
         verify_reading(audit, readings[pid])
         audits[pid] = audit
         blind[pid] = blind_draft(row)
+        feature_count = len(line_features(row))
+        feature_lines += feature_count
+        feature_drafts_with_missing_lines += feature_count != len(blind[pid]["lines"])
 
     sample = review_selection(audits, pilot_ids)
     audit_output.mkdir(parents=True, exist_ok=True)
@@ -219,6 +224,16 @@ def run(cache, audit_output, packet_output):
         "judge_status": "input_prepared",
     }
     write_json(audit_output / "summary.json", summary)
+    write_json(audit_output / "router_feature_check.json", {
+        "stage": "feature_contract_check",
+        "split": "dev",
+        "used_for_fitting": False,
+        "frozen_dev_cache_sha256": cache_hash,
+        "n_drafts": len(drafts),
+        "n_lines_with_token_features": feature_lines,
+        "n_drafts_with_missing_line_features": feature_drafts_with_missing_lines,
+        "hidden_states_checked": False,
+    })
 
 
 if __name__ == "__main__":

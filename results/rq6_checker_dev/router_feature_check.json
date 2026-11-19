@@ -1,0 +1,10 @@
+{
+  "stage": "feature_contract_check",
+  "split": "dev",
+  "used_for_fitting": false,
+  "frozen_dev_cache_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "n_drafts": 500,
+  "n_lines_with_token_features": 5221,
+  "n_drafts_with_missing_line_features": 0,
+  "hidden_states_checked": false
+}

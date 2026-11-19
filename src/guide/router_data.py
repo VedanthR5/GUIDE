@@ -1,0 +1,88 @@
+"""Prepare aligned Phi-2 features and protocol-qualified router training labels."""
+
+from __future__ import annotations
+
+from collections.abc import Set
+from functools import lru_cache
+from math import isfinite
+from statistics import fmean
+
+from . import answers, checker
+from .data import problem_ids
+from .finding import blind_draft, line_id
+
+
+def line_features(row: dict) -> list[dict]:
+    """Aggregate stored Phi-2 token features without using outcomes or gold."""
+    draft = blind_draft(row)
+    text = row["draft"]
+    spans = row["token_spans"]
+    entropy, logprob, gap = (row[name] for name in ("entropy_norm", "logprob", "top2_gap"))
+    n = len(row["token_ids"])
+    if len(spans) != n or any(len(values) != n for values in (entropy, logprob, gap)):
+        raise ValueError(f"Misaligned token features for {row['id']}")
+    if any(not 0 <= start <= end <= len(text) for start, end in spans):
+        raise ValueError(f"Invalid token span for {row['id']}")
+    if any(not isfinite(value) for values in (entropy, logprob, gap) for value in values):
+        raise ValueError(f"Non-finite token feature for {row['id']}")
+
+    flags = {line_id(i) for i in checker.check(text, row["question"]).flagged_lines}
+    lines = draft["lines"]
+    features = []
+    for i, line in enumerate(lines):
+        start, end = line["start"], line["end"]
+        positions = [j for j, (a, b) in enumerate(spans) if a < end and b > start]
+        if not positions:
+            continue
+        features.append({
+            "id": draft["id"],
+            "draft_sha256": draft["draft_sha256"],
+            "line_id": line["line_id"],
+            "line_index": i,
+            "tokens": len(positions),
+            "numeric_tokens": sum(
+                any(char.isdecimal() for char in text[max(spans[j][0], start):min(spans[j][1], end)])
+                for j in positions
+            ),
+            "relative_position": i / max(1, len(lines) - 1),
+            "entropy_mean": fmean(entropy[j] for j in positions),
+            "entropy_max": max(entropy[j] for j in positions),
+            "logprob_min": min(logprob[j] for j in positions),
+            "top2_gap_min": min(gap[j] for j in positions),
+            "checker_flag": line["line_id"] in flags,
+        })
+    return features
+
+
+@lru_cache(maxsize=1)
+def _train_ids() -> frozenset[str]:
+    return frozenset(problem_ids("train"))
+
+
+def qualified_training_labels(row: dict, verified_positive_lines: Set[str]) -> dict[str, tuple[int, float]]:
+    """Return label and loss weight on train only.
+
+    The caller provides checker flags verified as arithmetic errors for this draft.
+    Checker passes in v3-wrong drafts and dependency signatures stay unlabeled.
+    """
+    if row["id"] not in _train_ids():
+        raise ValueError("Router training labels may only come from the frozen GSM8K train split")
+    text, _ = answers.trim_for_scoring(row["draft"])
+    report = checker.check(text, row["question"])
+    flags = {line_id(i) for i in report.flagged_lines}
+    if not verified_positive_lines <= flags:
+        raise ValueError("A verified checker positive must use a flagged line ID in this draft")
+    extracted, _ = answers.extract_with_method(row["draft"])
+    correct = extracted is not None and extracted == answers.normalize_number(row["gold"])
+    labels = {}
+    for line in report.lines:
+        if line.dependent_values:
+            continue
+        lid = line_id(line.index)
+        if lid in verified_positive_lines:
+            labels[lid] = (1, 1.0)
+        elif correct and line.equations and all(eq.ok is True for eq in line.equations):
+            labels[lid] = (0, 1.0)
+        elif correct and line.status == "no_equation" and "=" not in line.text:
+            labels[lid] = (0, 0.5)
+    return labels
