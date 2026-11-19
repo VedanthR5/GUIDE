@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-19 (T3 MBPP Plus entry-point alignment)
+
+The pinned full MBPP test cohort and MBPP Plus release share task IDs. Several shared IDs have differing callable names in the two published releases. The frozen adapter requires the same task ID and entry point. Apply that requirement symmetrically before scoring either MBPP Plus arm, list excluded name mismatches and the resulting denominator, and keep every task in the full MBPP base denominator. This clarification used only dataset metadata and precedes inspection of MBPP model outcomes. HumanEval and the frozen draft, extraction, mask and test settings retain their prior versions.
+
 ## 2026-11-19 (T3 code settings freeze before held-out evaluation)
 
 Freeze the code settings in [t3_code_freeze.yaml](../configs/t3_code_freeze.yaml) and the resolved masks in the [MBPP validation calibration receipt](../results/t3_code_freeze/validation_masks.json). The receipt hashes the exact cohort and source shards from the completed [paired MBPP validation control](../results/t3b_mbpp_validation/paired_summary.json). No held-out code outcomes were loaded or used to choose settings. Reproduce the calibration with python scripts/t3_freeze_code.py before test scoring.

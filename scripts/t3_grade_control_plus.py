@@ -86,12 +86,18 @@ def main():
     launch, problems, drafts, edits, _ = verified_inputs(args.run_dir)
     benchmark = launch["benchmark"]
     tasks = load_evalplus_tasks(benchmark, settings_frozen=True)
+    mismatched = [{"id": p.id, "base_entry_point": p.entry_point, "plus_entry_point": tasks[p.id]["entry_point"]}
+                  for p in problems if p.id in tasks and p.entry_point != tasks[p.id]["entry_point"]]
+    incompatible = {row["id"] for row in mismatched}
+    comparable_tasks = {ident: task for ident, task in tasks.items() if ident not in incompatible}
     with tempfile.TemporaryDirectory(prefix="guide-t3-plus-") as temp:
         folder = Path(temp)
         metadata = {}
         for arm, samples, key in (("draft", drafts, "draft"), ("edit", edits, "edit")):
             solutions = {p.id: extract_completion(p, samples[p.id][key]).source for p in problems}
-            metadata[arm] = write_evalplus_bundle(folder / arm, problems, tasks, solutions)
+            metadata[arm] = write_evalplus_bundle(folder / arm, problems, comparable_tasks, solutions)
+            metadata[arm].update(release_count=len(tasks), entry_point_mismatches=mismatched,
+                                 id_overlap_count=metadata[arm]["overlap_count"] + len(mismatched))
         if metadata["draft"] != metadata["edit"] or digest(folder / "draft/cases.jsonl") != digest(folder / "edit/cases.jsonl"):
             raise ValueError("EvalPlus test inputs differ across the two arms")
         results = score(benchmark, metadata, folder)
