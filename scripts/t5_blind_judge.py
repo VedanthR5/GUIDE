@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / "data/labels/rq6"
 RECEIPT = ROOT / "results/rq6_judge_pilot_dev/receipt.json"
-MODEL = "gpt-6.2-sol"
+MODEL = "gpt-6.1-terra"
 EFFORT = "medium"
 PROMPT = INPUT / "judge_prompt.txt"
 SCHEMA = INPUT / "judge_output.schema.json"
@@ -48,7 +48,7 @@ def session_commands(directory, destination):
         "codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
         "-C", str(directory), "-s", "read-only", "-m", MODEL,
         "--disable", "shell_tool", "--disable", "hooks", "--disable", "multi_agent",
-        "--disable", "memories", "-c", 'web_search="disabled"',
+        "--disable", "memories", "--disable", "apps", "-c", 'web_search="disabled"',
         "-c", f'model_reasoning_effort="{EFFORT}"', "--output-schema", str(SCHEMA),
         "--json", "-o", str(destination), "-",
     ]
@@ -59,9 +59,12 @@ def predict(row, private):
     if set(request) != {"question", "lines"} or any(set(x) != {"line_id", "text"} for x in request["lines"]):
         raise ValueError("unexpected judge input fields")
     out = private / f"{ident}.json"
+    lineage = {"id": ident, "draft_sha256": row["draft_sha256"], "prompt_sha256": digest(PROMPT),
+               "schema_sha256": digest(SCHEMA), "request_sha256": hashlib.sha256(json.dumps(request).encode()).hexdigest(),
+               "model_requested": MODEL, "reasoning_effort": EFFORT}
     if out.exists():
         saved = json.loads(out.read_text())
-        if saved["draft_sha256"] != row["draft_sha256"] or saved["prompt_sha256"] != digest(PROMPT):
+        if any(saved.get(k) != value for k, value in lineage.items()):
             raise ValueError("cached prediction source mismatch")
         check_answer(saved["prediction"], request)
         return saved
@@ -79,8 +82,7 @@ def predict(row, private):
             raise RuntimeError(f"judge session used tools or did not finish on {ident}: {items}")
         answer = json.loads(destination.read_text())
         check_answer(answer, request)
-    saved = {"id": ident, "draft_sha256": row["draft_sha256"], "prompt_sha256": digest(PROMPT),
-             "model_requested": MODEL, "reasoning_effort": EFFORT, "event_item_types": items, "prediction": answer}
+    saved = {**lineage, "event_item_types": items, "prediction": answer}
     with out.open("x") as f:
         f.write(json.dumps(saved, ensure_ascii=False) + "\n")
     return saved
