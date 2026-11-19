@@ -1,0 +1,84 @@
+{
+  "metrics": {
+    "n": 164,
+    "a0": 0.4573170731707317,
+    "a": 0.4146341463414634,
+    "fix_rate": 0.033707865168539325,
+    "break_rate": 0.13333333333333333,
+    "n_wrong": 89,
+    "n_right": 75
+  },
+  "fixes": 3,
+  "breaks": 10,
+  "mcnemar": {
+    "n01": 3,
+    "n10": 10,
+    "p": 0.09228515625
+  },
+  "ci95": {
+    "draft_accuracy": [
+      0.3780487804878049,
+      0.5304878048780488
+    ],
+    "edit_accuracy": [
+      0.3353658536585366,
+      0.4879573170731699
+    ],
+    "delta": [
+      -0.08536585365853659,
+      0.0
+    ],
+    "fix_rate": [
+      0.0,
+      0.07865168539325842
+    ],
+    "break_rate": [
+      0.05333333333333334,
+      0.21366666666666487
+    ]
+  },
+  "extraction_failures": {
+    "draft": 3,
+    "edit": 9
+  },
+  "status_counts": {
+    "draft": {
+      "pass": 75,
+      "assertion_failure": 69,
+      "exception": 17,
+      "extraction_failed": 3
+    },
+    "edit": {
+      "pass": 68,
+      "extraction_failed": 9,
+      "assertion_failure": 62,
+      "exception": 24,
+      "timeout": 1
+    }
+  },
+  "mean_mask_share": 0.7900159559906087,
+  "mean_forward_passes": 35.19512195121951,
+  "mean_draft_seconds": 11.044504475493902,
+  "mean_edit_seconds": 1.5170531881219513,
+  "benchmark": "humaneval",
+  "split": "test",
+  "score_suite": "base",
+  "launch_sha256": "ff82c4bcdd50d092580b100e2490b66c4a41c6f2d1441c47fd3f24474d9b4c81",
+  "canonical_sha256": "cccd58741cdcc8d7f4d190c97837d1538bab9f22649f24d2859ff298ceb3ff9d",
+  "canonical_passed": 164,
+  "shards": [
+    {
+      "shard": 0,
+      "sha256": "87c540705f414ed34b62407adf231bcb427548c8928a50914b6ef13d4281cf96",
+      "seconds": 217.32206833499998,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 1,
+      "sha256": "87e0d9a2deff10f0b00d99593bf8e81e4cd3179158a7a3845d80e6a82f61efa0",
+      "seconds": 211.526602847,
+      "gpu": "NVIDIA L40S"
+    }
+  ],
+  "human_spot_check": "pending"
+}

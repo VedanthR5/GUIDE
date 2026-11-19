@@ -69,3 +69,37 @@ python scripts/t3_grade_validation.py --run-dir results/t3b_mbpp_validation --co
 ```
 
 The saved validation mask geometry, runtime and extraction behavior can now inform the remaining settings freeze. Record the final code comparison configurations and masking budgets in the decision log before scoring held-out code. The validation output is non-final. A second-person review remains pending for report use.
+
+### Held-out SpecRef control (extraction v3, current)
+
+SpecRef lowers the pass rate on every held-out code suite. On HumanEval our Phi-2 drafts pass 75 of 164 (45.7%), close to the paper's 44.51%, and SpecRef lowers that to 68 of 164. On MBPP it breaks 38 passing programs and fixes 6. These are the results to report. The v2 results below them came from a parser bug.
+
+| Suite | Draft pass | SpecRef pass | Fixes among wrong | Breaks among right | Paired change [95% interval] | Exact p |
+|---|---:|---:|---:|---:|---:|---:|
+| HumanEval base | 75/164 (45.7%) | 68/164 (41.5%) | 3/89 | 10/75 | -4.3 pp [-8.5, 0.0] | 0.09 |
+| HumanEval Plus | 65/164 (39.6%) | 60/164 (36.6%) | 3/99 | 8/65 | -3.0 pp [-6.7, +0.6] | 0.23 |
+| MBPP base | 174/500 (34.8%) | 142/500 (28.4%) | 6/326 | 38/174 | -6.4 pp [-9.0, -4.0] | <0.001 |
+| MBPP Plus | 83/221 (37.6%) | 73/221 (33.0%) | 6/138 | 16/83 | -4.5 pp [-8.6, -0.5] | 0.05 |
+
+The MBPP drop is clear. The HumanEval drops point the same way, but 164 problems with only 13 changed outcomes cannot rule out no change. Extraction failures are now rare: 3 of 164 HumanEval drafts and 8 of 500 MBPP drafts. Every fix started as a draft that parsed and failed its tests, so these are logic repairs, not parse rescues.
+
+How it was run. `docs/decisions.md` (2026-11-19, extraction v3) records why and how the code stop changed after held-out outcomes were read. The cached Phi-2 test drafts were cut on a token boundary, keeping their features, and only LLaDA SpecRef refinement was rerun at S = 64 with the frozen SpecRef mask (`modal run modal_app.py::t3_heldout_cut_control --benchmark <humaneval|mbpp>`). Grading used the same base harness and EvalPlus sandbox as v2. Results are in [HumanEval](../../results/t3b_humaneval_specref_cut_test) and [MBPP](../../results/t3b_mbpp_specref_cut_test): `base_summary.json`, `plus_summary.json`, `outcome_diagnostics.json`, `failure_status_counts.json`, and an unfilled `spot_check_packet.json` for the same ten preselected IDs per benchmark. Refinement took 0.29 L40S GPU-hours ($0.57). The two Plus gradings cost at most $0.19 in CPU sandboxes. Regrade with:
+
+```sh
+PYTHONPATH=src:scripts python scripts/t3_grade_control.py --run-dir results/t3b_<benchmark>_specref_cut_test
+PYTHONPATH=src:scripts python scripts/t3_control_audit.py --run-dir results/t3b_<benchmark>_specref_cut_test
+PYTHONPATH=src:scripts python scripts/t3_grade_control_plus.py --run-dir results/t3b_<benchmark>_specref_cut_test \
+  [--shard-size 24 --outer-memory-mib 8192 --checkpoint <dir>]   # MBPP needs the batched form
+```
+
+MBPP Plus covers 221 tasks: the 224 MBPP+ v0.2.0 tasks that are also MBPP test IDs, minus 3 whose function names differ between releases (`Mbpp/160`, `Mbpp/166`, `Mbpp/167`). Plus summaries store statuses and failing-test counts, not failing inputs.
+
+The cut drafts and their features are the caches for T3-C. The MBPP validation mask receipt was calibrated on v2 validation drafts, so T3-C budgets must be recalibrated under v3 before T3-C runs. On validation, v3 changes only 2 of 90 drafts ([check](../../results/t3_code_freeze/extraction_v3_validation.json)). The ten-case human spot-checks are pending (protocol rule 8). T3-C and the tail-off diagnostic wait for the team.
+
+### Superseded: v2 controls (parser bug)
+
+Kept as the record of what went wrong. Do not report these numbers. They replay at commit a0a26da.
+
+Under extraction v2, 108 of 164 HumanEval drafts failed extraction. Phi-2 often wrote a correct function and then kept inventing new functions or forum-style answers until the 384-token cap cut one off mid-docstring, so the whole text failed to parse. That made the HumanEval draft pass rate 12.2% (20 of 164) and turned most of SpecRef's apparent HumanEval gain (+9.8 points, 23 of 25 fixes from extraction failures) into an artifact of SpecRef producing parseable text. MBPP was much less affected (36 of 500 drafts), and its v2 results (172 to 143 of 500 on base, 82 to 72 of 221 on Plus) match v3 closely. Results are in [HumanEval v2](../../results/t3b_humaneval_specref_test) and [MBPP v2](../../results/t3b_mbpp_specref_test), with `failure_status_counts.json` giving extraction failures per arm.
+
+The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported the sandbox had already shut down (unchunked, then seven batches at 4 GiB). A third checkpointed 3 of 10 batches before its client stopped, and the final run reused those 3 after checking their input hashes. All Plus sandbox sessions are logged as CPU-only rows in the compute log.

@@ -1,0 +1,63 @@
+{
+  "split": "mbpp-validation",
+  "n": 90,
+  "extraction_old": "python-continuation-extract-v2",
+  "extraction_new": "python-continuation-extract-v3",
+  "shards_sha256": {
+    "shard_0.json": "b20a3f27fcfc8791c5bdca0c07b35a54565fa1dfd14a65b6c3188339a86d4c90",
+    "shard_1.json": "f87b57c7da0d40af2c84da38858af6e5076099b5199b68646f8e1c91581ccb58",
+    "shard_2.json": "8d14c93f86b27bfc86f8906556278650da8da67b5181e994af3300bf7459b561"
+  },
+  "outcomes_v2_sha256": "996d815e18a6dc36ce9d89b373f916f63684bd4b8c46c6d8216a50761d32eecb",
+  "drafts_text_changed_by_v3_stop": 2,
+  "v2": {
+    "draft": {
+      "pass": 30,
+      "status": {
+        "assertion_failure": 41,
+        "pass": 30,
+        "exception": 17,
+        "extraction_failed": 2
+      }
+    },
+    "edit": {
+      "pass": 27,
+      "status": {
+        "assertion_failure": 39,
+        "pass": 27,
+        "exception": 20,
+        "extraction_failed": 4
+      }
+    }
+  },
+  "v3": {
+    "draft": {
+      "pass": 30,
+      "status": {
+        "assertion_failure": 43,
+        "pass": 30,
+        "exception": 17
+      }
+    },
+    "edit": {
+      "pass": 27,
+      "status": {
+        "assertion_failure": 39,
+        "pass": 27,
+        "exception": 20,
+        "extraction_failed": 4
+      }
+    }
+  },
+  "v2_to_v3": {
+    "draft": {
+      "fail_to_pass": 0,
+      "pass_to_fail": 0
+    },
+    "edit": {
+      "fail_to_pass": 0,
+      "pass_to_fail": 0
+    }
+  },
+  "note": "Edits were refined from the v2-stopped drafts, so the edit rows only show the extraction effect."
+}

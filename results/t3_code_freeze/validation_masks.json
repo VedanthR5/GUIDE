@@ -1,0 +1,107 @@
+{
+  "split": "mbpp-validation",
+  "n": 90,
+  "empty_drafts": 0,
+  "freeze_config_sha256": "48261d9aa792408c7ee5763a4d1807a43e2a4abfe5a5f91ff80072072b141941",
+  "validation_launch_sha256": "9cc6a73b8944d53e442f4d4567f142dbc8200c892ca344dfc7e80a9d63bbded2",
+  "validation_shards_sha256": {
+    "shard_0.json": "b20a3f27fcfc8791c5bdca0c07b35a54565fa1dfd14a65b6c3188339a86d4c90",
+    "shard_1.json": "f87b57c7da0d40af2c84da38858af6e5076099b5199b68646f8e1c91581ccb58",
+    "shard_2.json": "8d14c93f86b27bfc86f8906556278650da8da67b5181e994af3300bf7459b561"
+  },
+  "policies": {
+    "specref": {
+      "mask": {
+        "name": "topk",
+        "k": 0.6,
+        "specref_expand": true,
+        "math_chars": "strict",
+        "window": 2,
+        "position_cutoff": 150
+      },
+      "seeds": [
+        0
+      ],
+      "validation_mean_share": 0.7997362981046668
+    },
+    "specref_tail_off": {
+      "mask": {
+        "name": "topk",
+        "k": 0.6,
+        "specref_expand": true,
+        "math_chars": "strict",
+        "window": 2,
+        "position_cutoff": null
+      },
+      "seeds": [
+        0
+      ],
+      "validation_mean_share": 0.7912175504902131
+    },
+    "topk": {
+      "mask": {
+        "name": "topk",
+        "k": 0.300781,
+        "specref_expand": false
+      },
+      "seeds": [
+        0
+      ],
+      "validation_expected_share_nonempty": 0.2996811885009013
+    },
+    "thresh": {
+      "mask": {
+        "name": "thresh",
+        "tau": 0.060547,
+        "specref_expand": false
+      },
+      "seeds": [
+        0
+      ],
+      "validation_expected_share_nonempty": 0.30037868598409007
+    },
+    "graded": {
+      "mask": {
+        "name": "graded",
+        "tau_lo": -0.010742,
+        "w": 0.2,
+        "specref_expand": false
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "validation_expected_share_nonempty": 0.2995817064370584
+    },
+    "soft": {
+      "mask": {
+        "name": "soft",
+        "tau_lo": -0.010742,
+        "w": 0.2,
+        "specref_expand": false
+      },
+      "seeds": [
+        0
+      ],
+      "validation_expected_share_nonempty": 0.2995817064370584,
+      "validation_touched_share_nonempty": 1.0
+    },
+    "random": {
+      "mask": {
+        "name": "random",
+        "frac": 0.300781,
+        "specref_expand": false
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "validation_expected_share_nonempty": 0.2996811885009013
+    }
+  },
+  "arena": "selective",
+  "target": 0.3,
+  "math_window_mean_share": 0.44568647461123495
+}

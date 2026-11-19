@@ -10,10 +10,12 @@ from dataclasses import dataclass
 from .code_data import FUNCTIONS, CodeProblem
 
 PROMPT_VERSION = "python-continuation-v1"
-EXTRACTION_VERSION = "python-continuation-extract-v2"
+EXTRACTION_VERSION = "python-continuation-extract-v3"
 CODE_STOP_MARKERS = ("# Test the function", "# Write a function",
                      "Question:", "Exercise:", "Follow-up:", "Instruct:", "<|endoftext|>")
 _STOP = re.compile(r"(?m)^(" + "|".join(map(re.escape, CODE_STOP_MARKERS)) + r")")
+TOP_LEVEL_STOP = "top-level line"
+_TOP_LEVEL = re.compile(r"(?m)^\S")
 _FENCE = re.compile(r"^```(?:python|py)?[ \t]*\n(.*?)(?:^\s*```[ \t]*$|\Z)", re.M | re.S | re.I)
 MAX_COMPLETION_CHARS = 32_768
 
@@ -30,8 +32,13 @@ def code_prompt(problem: CodeProblem) -> str:
 
 
 def trim_code_stop(text: str) -> tuple[str, str | None]:
-    """Stop at the first explicit new-task marker at the start of a line."""
+    """Stop at the first explicit new-task marker at the start of a line. If the continuation is an
+    indented function body, also end it at its first top-level line, the usual code-benchmark stop at a
+    new `def`, `class`, `if`, `print` or comment. Lines inside multiline strings never stop the text."""
     matches = list(_STOP.finditer(text))
+    offset = len(text) - len(text.lstrip("\n"))
+    if text[offset:offset + 1] in (" ", "\t"):
+        matches = sorted(matches + list(_TOP_LEVEL.finditer(text, offset)), key=lambda m: m.start())
     if not matches:
         return text, None
 
@@ -47,7 +54,8 @@ def trim_code_stop(text: str) -> tuple[str, str | None]:
         start = match.start()
         line = text.count("\n", 0, start) + 1
         if line not in string_lines:
-            return text[: start - int(start > 0 and text[start - 1] == "\n")], match[0]
+            marker = match[0] if match.re is _STOP else TOP_LEVEL_STOP
+            return text[: start - int(start > 0 and text[start - 1] == "\n")], marker
     return text, None
 
 

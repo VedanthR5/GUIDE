@@ -1,0 +1,17 @@
+{
+  "selection_seed": 10423,
+  "n": 10,
+  "policy": "uniform over pinned launched IDs before viewing draft or edit outcomes",
+  "ids": [
+    "HumanEval/146",
+    "HumanEval/160",
+    "HumanEval/161",
+    "HumanEval/37",
+    "HumanEval/4",
+    "HumanEval/48",
+    "HumanEval/68",
+    "HumanEval/7",
+    "HumanEval/71",
+    "HumanEval/88"
+  ]
+}
