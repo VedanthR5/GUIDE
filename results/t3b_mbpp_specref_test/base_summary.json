@@ -1,0 +1,144 @@
+{
+  "metrics": {
+    "n": 500,
+    "a0": 0.344,
+    "a": 0.286,
+    "fix_rate": 0.027439024390243903,
+    "break_rate": 0.22093023255813954,
+    "n_wrong": 328,
+    "n_right": 172
+  },
+  "fixes": 9,
+  "breaks": 38,
+  "mcnemar": {
+    "n01": 9,
+    "n10": 38,
+    "p": 2.4904030624384177e-05
+  },
+  "ci95": {
+    "draft_accuracy": [
+      0.304,
+      0.384
+    ],
+    "edit_accuracy": [
+      0.246,
+      0.324
+    ],
+    "delta": [
+      -0.084,
+      -0.032
+    ],
+    "fix_rate": [
+      0.009146341463414634,
+      0.04573170731707317
+    ],
+    "break_rate": [
+      0.16279069767441862,
+      0.28488372093023256
+    ]
+  },
+  "extraction_failures": {
+    "draft": 36,
+    "edit": 31
+  },
+  "status_counts": {
+    "draft": {
+      "assertion_failure": 201,
+      "pass": 172,
+      "exception": 90,
+      "extraction_failed": 36,
+      "timeout": 1
+    },
+    "edit": {
+      "assertion_failure": 220,
+      "pass": 143,
+      "exception": 106,
+      "extraction_failed": 31
+    }
+  },
+  "mean_mask_share": 0.816260534361173,
+  "mean_forward_passes": 31.144,
+  "mean_draft_seconds": 11.649923816728,
+  "mean_edit_seconds": 1.046887790655998,
+  "benchmark": "mbpp",
+  "split": "test",
+  "score_suite": "base",
+  "launch_sha256": "1e2f1f2441fccf45c236e0b4416c22010524c2caaf28a1710c527a1a00496ff0",
+  "canonical_sha256": "44b04f1b29cc261c43930be38d04bcaeb07af98095959dad1f09ecb870ebe81b",
+  "canonical_passed": 496,
+  "shards": [
+    {
+      "shard": 0,
+      "sha256": "1d348cc7a2a6285fbfc90ee2e827b9109700cbe7ad5a59bf9fd64a4aa82fe235",
+      "seconds": 677.367441667,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 1,
+      "sha256": "059f89f3ae870249966616934584649f01625273de74449e36c8776a2dee6ef2",
+      "seconds": 427.998298769,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 2,
+      "sha256": "8f3a80551c915eca31085f36eea5660cd1a1ec032ecdf74cf08de17871ac10a6",
+      "seconds": 476.286743333,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 3,
+      "sha256": "b2b1bb1371fcd83af023db911574909aadd114e6e440640f4e57edc124adbd79",
+      "seconds": 702.3837446140001,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 4,
+      "sha256": "f76ec6100c4608024e068dd5e0527f3f43b0b74f35f2ef2f872462afc45c2790",
+      "seconds": 720.366640394,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 5,
+      "sha256": "e066f9c7a9753f3b1b6a69b38d4bafb25f46646d726a61858c3e0f2f23391644",
+      "seconds": 475.531050048,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 6,
+      "sha256": "42752ca8dc4541ad0aba66c8d5b31f2b4acb24b36778d8df87810db94407a3b6",
+      "seconds": 720.821733281,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 7,
+      "sha256": "ad51f4632cc5c7e4a019d1deb1523da99e1af34a9fe4dbc9903685a3320b6b6a",
+      "seconds": 716.826742672,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 8,
+      "sha256": "de7d579277c833af7092064b568dfcb8f5e1a3906a6e005100582c5aebad7324",
+      "seconds": 699.8325708240001,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 9,
+      "sha256": "79acbf8e1aa28fe4ae2d4b259ef2622f6a8c9f0398be5f4aedbbee3702ad5f06",
+      "seconds": 687.986433969,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 10,
+      "sha256": "97cf11b5fc91eaf764655eca94961034a03717a316caab7f578d871c07792c37",
+      "seconds": 378.01133296800003,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 11,
+      "sha256": "22e1cbaeb22e36d0038878fffbde1afd55da86bf8672efa1f7e76bb2fe15f894",
+      "seconds": 406.43137708099994,
+      "gpu": "NVIDIA L40S"
+    }
+  ],
+  "human_spot_check": "pending"
+}
