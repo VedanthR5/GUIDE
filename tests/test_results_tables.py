@@ -561,3 +561,46 @@ def test_decomposition_distinguishes_fixed_rule_components_on_dev(tmp_path):
     assert "Tail only & 0.62 & 53.0" in tex
     assert "Math window only" not in tables.decomposition(rows, "test")
     assert "Tail only" not in tables.decomposition(rows, "test")
+
+
+def test_placement_confirmation_reads_the_summary(tmp_path):
+    import json
+
+    from guide.tables import placement_confirmation
+    assert "--" in placement_confirmation(tmp_path)
+    arm = {"n": 199, "fixed_events": 52, "entropy_events": 26, "difference_points": 13.07,
+           "paired_bootstrap_ci95_points": [6.53, 19.6], "exact_mcnemar_p": 0.000156}
+    s = {"n": 400, "pilot_n_excluded": 100, "refine_steps": 64, "scorer_version": "gsm8k-v3",
+         "preregistration_commit": "54a38c5abc", "primary_fixed_minus_entropy_fix_rate": arm,
+         "secondary_fixed_minus_entropy_break_rate": dict(arm, n=201, fixed_events=15, entropy_events=5,
+                                                          exact_mcnemar_p=0.0129),
+         "secondary_fixed_minus_entropy_accuracy": dict(arm, n=400, exact_mcnemar_p=0.0519)}
+    (tmp_path / "t2_confirm400_summary.json").write_text(json.dumps(s))
+    t = placement_confirmation(tmp_path)
+    assert "52/199 (26.1)" in t and "26/199 (13.1)" in t and "15/201 (7.5)" in t
+    assert "+13.1" in t and "$<$0.001" in t and "0.013" in t and "0.052" in t
+
+
+def test_code_control_reads_base_and_plus_and_leaves_missing_planned(tmp_path):
+    import json
+
+    from guide.tables import code_control
+    d = tmp_path / "t3b_mbpp_validation"
+    d.mkdir()
+    (d / "paired_summary.json").write_text(json.dumps({
+        "metrics": {"n": 90, "a0": 1 / 3, "a": 0.3, "n_wrong": 60, "n_right": 30},
+        "mcnemar": {"n01": 1, "n10": 4, "p": 0.375}, "mean_mask_share": 0.7997}))
+    h = tmp_path / "t3b_humaneval_specref_cut_test"
+    h.mkdir()
+    (h / "base_summary.json").write_text(json.dumps({
+        "metrics": {"n": 164, "a0": 75 / 164, "a": 68 / 164, "n_wrong": 89, "n_right": 75},
+        "mcnemar": {"n01": 3, "n10": 10, "p": 0.0923}, "mean_mask_share": 0.79}))
+    (h / "plus_summary.json").write_text(json.dumps({
+        "metrics": {"n": 164, "a0": 65 / 164, "a": 60 / 164, "n_wrong": 99, "n_right": 65},
+        "mcnemar": {"n01": 3, "n10": 8, "p": 0.2266}}))
+    t = code_control(tmp_path)
+    assert "MBPP validation & 90 & 0.80 & 33.3 & 30.0 & 1/60 & 4/30 & 0.38" in t
+    assert "HumanEval & 164 & 0.79 & 45.7 & 41.5 & 3/89 & 10/75 & 0.092" in t
+    # Plus reuses the base run's hidden share, since it grades the same edits.
+    assert "HumanEval+ & 164 & 0.79 & 39.6 & 36.6 & 3/99 & 8/65 & 0.23" in t
+    assert "MBPP test & -- & -- & -- & -- & -- & -- & --" in t

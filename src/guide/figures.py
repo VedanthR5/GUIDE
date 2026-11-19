@@ -21,6 +21,7 @@ from .tables import MASK_RULES, MASK_SHARES, NONMATH_SHARES, pick  # noqa: E402
 
 # Fixed categorical order, one slot per rule. Validated palette (light surface).
 RULE_COLOR = {"topk": "#2a78d6", "graded": "#eb6834", "thresh": "#1baf7a", "soft": "#eda100", "random": "#e87ba4"}
+RULE_DODGE = {"topk": -0.02, "thresh": -0.01, "graded": 0.0, "soft": 0.01, "random": 0.02}  # x offset so rules at one budget don't overlap
 RULE_MARKER = {"topk": "o", "graded": "s", "thresh": "^", "soft": "D", "random": "v"}
 FIX_COLOR, BREAK_COLOR = "#2a78d6", "#eb6834"
 INK, INK_2, INK_3, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e4e3df"
@@ -112,7 +113,8 @@ def _specref_point(rows: list[dict], split: str) -> dict | None:
 def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: float | None = None) -> Path:
     """RQ2: fix rate F and break rate B against the masked share, one line per rule, one column per arena.
 
-    Each point sits at the run's realized share, with its 95% interval. Faint vertical lines mark the
+    Each point sits at the run's realized share, nudged left or right by rule so points at one budget don't
+    overlap, with its 95% interval. Faint vertical lines mark the
     planned budgets. Full SpecRef is drawn as a star where its realized share falls on that axis. Its run
     doesn't record a share of the non-math tokens, so the caller passes it (SpecRef's share of the tokens
     the fixed rules leave visible, from scripts/mask_shares.py on the same problems).
@@ -135,7 +137,7 @@ def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: f
                                  if r["rule"] == rule and r[key] is not None)
                     if not pts:
                         continue
-                    xs, ys = [p[0] for p in pts], [100 * p[1] for p in pts]
+                    xs, ys = [p[0] + RULE_DODGE[rule] for p in pts], [100 * p[1] for p in pts]
                     err = [[100 * (p[1] - p[2]) if p[2] is not None else 0 for p in pts],
                            [100 * (p[3] - p[1]) if p[3] is not None else 0 for p in pts]]
                     ax.errorbar(xs, ys, yerr=err, color=RULE_COLOR[rule], marker=RULE_MARKER[rule], markersize=4,

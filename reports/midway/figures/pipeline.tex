@@ -1,18 +1,22 @@
-% Overview figure: how one problem moves through the pipeline. Hand-drawn TikZ, adapted from the
-% proposal's Figure 1. It holds no numbers. Include it with \input{figures/pipeline} inside a figure.
+% Overview figure: how one problem moves through the pipeline, and where each of the three questions sits.
+% Hand-drawn TikZ. It holds no numbers. Include it with \input{figures/pipeline} inside a figure.
 \resizebox{\columnwidth}{!}{%
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.15cm, text width=2.55cm, inner sep=2pt},
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.55cm, text width=2.95cm, inner sep=2pt},
+  tag/.style={font=\scriptsize\bfseries, text=black!60, inner sep=1pt},
   arr/.style={-{Stealth[length=2mm]}, thick}]
-\node[box] (x) {\textbf{1. Problem}\\GSM8K test (1,319)\\or dev (500)};
-\node[box, right=0.45cm of x] (d) {\textbf{2. Draft}\\Phi-2 writes an answer\\and scores each token\\{\color{black!55}\ttfamily\scriptsize draft.py}};
-\node[box, right=0.45cm of d] (m) {\textbf{3. Mask}\\\textsc{TopK}, \textsc{Thresh},\\\textsc{Graded}, \textsc{Soft},\\or \textsc{Random}\\{\color{black!55}\ttfamily\scriptsize mask.py}};
-\node[box, below=0.45cm of m] (r) {\textbf{4. Refill}\\LLaDA fills the masks\\in $S$ steps\\{\color{black!55}\ttfamily\scriptsize refine.py}};
-\node[box, left=0.45cm of r] (e) {\textbf{5. Score}\\accuracy, fixes,\\breaks, and cost\\{\color{black!55}\ttfamily\scriptsize evaluate.py}};
-\node[box, left=0.45cm of e, draw=black!40, text=black!60] (s) {\textbf{Later: Select}\\keep one edit\\or the original draft};
+\node[box] (x) {\textbf{1. Problem}\\GSM8K word problem, or MBPP or HumanEval function};
+\node[box, right=0.4cm of x] (d) {\textbf{2. Draft}\\Phi-2 writes once and scores each token by entropy\\{\color{black!55}\ttfamily\scriptsize draft.py}};
+\node[box, right=0.4cm of d] (l) {\textbf{3. Locate}\\entropy, arithmetic checker, LLM judge, or router\\{\color{black!55}\ttfamily\scriptsize checker.py}};
+\node[box, below=0.45cm of l] (m) {\textbf{4. Mask}\\TopK, Thresh, Graded, Soft, or Random, plus fixed rules\\{\color{black!55}\ttfamily\scriptsize mask.py}};
+\node[box, left=0.4cm of m] (r) {\textbf{5. Refill}\\LLaDA fills the hidden tokens in $S$ steps\\{\color{black!55}\ttfamily\scriptsize refine.py}};
+\node[box, left=0.4cm of r] (e) {\textbf{6. Score}\\answer or unit tests, fixes and breaks per draft\\{\color{black!55}\ttfamily\scriptsize evaluate.py}};
+\node[tag, above=0pt of x.north east, anchor=south east] {Q3};
+\node[tag, above=0pt of l.north east, anchor=south east] {Q2};
+\node[tag, below=0pt of m.south east, anchor=north east] {Q1};
 \draw[arr] (x) -- (d);
-\draw[arr] (d) -- (m);
+\draw[arr] (d) -- (l);
+\draw[arr] (l) -- (m);
 \draw[arr] (m) -- (r);
 \draw[arr] (r) -- (e);
-\draw[arr, black!40, dashed] (e) -- (s);
 \end{tikzpicture}}

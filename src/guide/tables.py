@@ -399,3 +399,96 @@ def rq2_paired(rows: list[dict], split: str) -> str:
         "\\hline",
         "\\end{tabular}",
     ]) + "\n"
+
+
+def _p(v: float | None) -> str:
+    if v is None:
+        return MISSING
+    return "$<$0.001" if v < 0.001 else f"{v:.2g}"
+
+
+def _count(events: int | None, n: int | None) -> str:
+    if events is None or not n:
+        return MISSING
+    return f"{events}/{n} ({100 * events / n:.1f})"
+
+
+def _ci_points(d: dict | None) -> str:
+    if not d:
+        return MISSING
+    lo, hi = d["paired_bootstrap_ci95_points"]
+    return (f"{signed_points(d['difference_points'] / 100)} "
+            f"{{\\scriptsize [{signed_points(lo / 100)}, {signed_points(hi / 100)}]}}")
+
+
+def placement_confirmation(results_dir: Path) -> str:
+    """RQ3 confirmation: fixed rules vs entropy at the same hidden count on every draft, 400 held-out dev drafts.
+
+    Reads the preregistered summary results/t2_confirm400_summary.json (docs/tasks/T2-confirm-400.md). Those runs
+    are final: false by design and feed the report only through this summary.
+    """
+    f = results_dir / "t2_confirm400_summary.json"
+    s = json.loads(f.read_text()) if f.exists() else None
+    rows = [("Wrong drafts fixed ($F$)", "primary_fixed_minus_entropy_fix_rate"),
+            ("Correct drafts broken ($B$)", "secondary_fixed_minus_entropy_break_rate"),
+            ("Final accuracy ($A$)", "secondary_fixed_minus_entropy_accuracy")]
+    body = []
+    for label, key in rows:
+        d = s.get(key) if s else None
+        body.append(f"{label} & {_count(d and d['fixed_events'], d and d['n'])} & "
+                    f"{_count(d and d['entropy_events'], d and d['n'])} & {_ci_points(d)} & "
+                    f"{_p(d and d['exact_mcnemar_p'])} \\\\")
+    note = (f"n = {s['n']} dev drafts outside the {s['pilot_n_excluded']}-draft pilot, S = {s['refine_steps']}, "
+            f"scorer {s['scorer_version']}, preregistered at {s['preregistration_commit'][:7]}." if s else "Not run yet.")
+    return header("results/t2_confirm400_summary.json", None, note) + "\n".join([
+        "\\begin{tabular}{lcccc}",
+        "\\hline",
+        "Outcome & Fixed rules & Entropy, same count & Difference & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+# (label, run directory, summary file). Held-out rows use extraction v3 (`*_specref_cut_test`, decisions.md
+# 2026-11-19), which supersedes the v2 `*_specref_test` runs. Plus rows grade the same edits with EvalPlus tests.
+CODE_ROWS = [
+    ("MBPP validation", "t3b_mbpp_validation", "paired_summary.json"),
+    ("MBPP test", "t3b_mbpp_specref_cut_test", "base_summary.json"),
+    ("MBPP+ test", "t3b_mbpp_specref_cut_test", "plus_summary.json"),
+    ("HumanEval", "t3b_humaneval_specref_cut_test", "base_summary.json"),
+    ("HumanEval+", "t3b_humaneval_specref_cut_test", "plus_summary.json"),
+]
+
+
+def code_control(results_dir: Path) -> str:
+    """RQ4: SpecRef on code, paired per problem, one row per suite. Missing runs stay planned."""
+    body, used = [], []
+    for label, run, name in CODE_ROWS:
+        f = results_dir / run / name
+        s = json.loads(f.read_text()) if f.exists() else None
+        if s:
+            m = s["metrics"]
+            used.append(f"{run}/{name}")
+            fixes, breaks = s["mcnemar"]["n01"], s["mcnemar"]["n10"]
+            # Plus grades the same edits as base, so the hidden share comes from the run's base summary.
+            share = s.get("mean_mask_share")
+            base = results_dir / run / "base_summary.json"
+            if share is None and base.exists():
+                share = json.loads(base.read_text()).get("mean_mask_share")
+            rho = MISSING if share is None else f"{share:.2f}"
+            body.append(f"{label} & {m['n']} & {rho} & {pct(m['a0'])} & {pct(m['a'])} & "
+                        f"{fixes}/{m['n_wrong']} & {breaks}/{m['n_right']} & {_p(s['mcnemar']['p'])} \\\\")
+        else:
+            body.append(f"{label} & " + " & ".join([MISSING] * 7) + " \\\\")
+    return header("results/<code run>/{paired,base,plus}_summary.json", used,
+                  "rho is the mean share of tokens hidden. Pass rates are percentages.") + "\n".join([
+        "\\begin{tabular}{lccccccc}",
+        "\\hline",
+        "Problems & $n$ & $\\rho$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
