@@ -1,0 +1,40 @@
+{
+  "benchmark": "mbpp",
+  "config": "full",
+  "split": "validation",
+  "suite": "base",
+  "final": false,
+  "revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "sandbox": "macos-seatbelt-v1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.15",
+  "test_timeout_seconds": 1.0,
+  "prompt": "python-continuation-v1",
+  "candidate_stop_markers": [
+    "Question:",
+    "Exercise:",
+    "Follow-up:",
+    "Instruct:",
+    "<|endoftext|>"
+  ],
+  "code_sha256": {
+    "code_data.py": "91fd82968efcb1dd3fc696872349d230af8b575a6773009f1f0b97178f4cf52d",
+    "code_execution.py": "a4c36cd96a0f6db5112fcdca7df886262802dd5946137289af123b5704dfa5d2",
+    "code_prompt.py": "828da943ea14156860a204889092eb8a3c33cb91c248bcc2e41fc9ac4d8c7f83",
+    "_code_worker.py": "b7e39bc49efdea443cbff0da466656ea86b5c2690e5027f8234e71cade94e77e"
+  },
+  "checked": 90,
+  "passed": 90,
+  "canonical_status": {
+    "pass": 90
+  },
+  "canonical_test_status": {
+    "pass": 270
+  },
+  "completion_count": 24,
+  "completion_shapes": {
+    "body": 4,
+    "syntax_error": 20
+  },
+  "completions_sha256": "5de9fdedd07bd4c821af6be18c418f95f481d90e6c74816ab72b27b454381aa8"
+}

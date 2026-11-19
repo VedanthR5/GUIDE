@@ -166,3 +166,16 @@ def test_missing_expected_result_fails_closed(mbpp, tmp_path, monkeypatch):
     outcome = evaluate_code(mbpp, mbpp.canonical)
     assert not outcome.correct
     assert [test.status for test in outcome.tests] == ["not_run"] * 3
+
+
+@pytest.mark.parametrize("marker", ["# Test the function with some examples", "# Write a function to find a new number"])
+def test_mbpp_pilot_boundary_keeps_the_function_before_examples(mbpp, marker):
+    text = f"    return x * 2\n\n{marker}\nprint(double(2))\n```"
+    extracted = extract_completion(mbpp, text)
+    assert extracted.shape == "body"
+    assert "print(double(2))" not in extracted.source
+
+
+def test_markers_inside_multiline_python_strings_are_kept(mbpp):
+    completion = '    return """\n# Test the function with a comment-looking string\n"""'
+    assert extract_completion(mbpp, completion).source == mbpp.prefix + completion

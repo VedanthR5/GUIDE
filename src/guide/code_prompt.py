@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 import ast
+import io
 import re
+import tokenize
 from dataclasses import dataclass
 
 from .code_data import FUNCTIONS, CodeProblem
 
 PROMPT_VERSION = "python-continuation-v1"
-CODE_STOP_MARKERS = ("Question:", "Exercise:", "Follow-up:", "Instruct:", "<|endoftext|>")
+EXTRACTION_VERSION = "python-continuation-extract-v2"
+CODE_STOP_MARKERS = ("# Test the function", "# Write a function",
+                     "Question:", "Exercise:", "Follow-up:", "Instruct:", "<|endoftext|>")
 _STOP = re.compile(r"(?m)^(" + "|".join(map(re.escape, CODE_STOP_MARKERS)) + r")")
 _FENCE = re.compile(r"^```(?:python|py)?[ \t]*\n(.*?)(?:^\s*```[ \t]*$|\Z)", re.M | re.S | re.I)
 MAX_COMPLETION_CHARS = 32_768
@@ -27,11 +31,24 @@ def code_prompt(problem: CodeProblem) -> str:
 
 def trim_code_stop(text: str) -> tuple[str, str | None]:
     """Stop at the first explicit new-task marker at the start of a line."""
-    match = _STOP.search(text)
-    if match is None:
+    matches = list(_STOP.finditer(text))
+    if not matches:
         return text, None
-    start = match.start()
-    return text[: start - int(start > 0 and text[start - 1] == "\n")], match[0]
+
+    string_lines = set()
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(text).readline):
+            if token.type == tokenize.STRING and token.start[0] < token.end[0]:
+                string_lines.update(range(token.start[0] + 1, token.end[0] + 1))
+    except (tokenize.TokenError, IndentationError):
+        # A capped or fenced continuation can have an incomplete tail.
+        pass
+    for match in matches:
+        start = match.start()
+        line = text.count("\n", 0, start) + 1
+        if line not in string_lines:
+            return text[: start - int(start > 0 and text[start - 1] == "\n")], match[0]
+    return text, None
 
 
 def _contains_entry(source: str, entry_point: str) -> bool | None:

@@ -1,0 +1,11 @@
+stage: draft
+run_name: t3a_mbpp_prompt_pilot
+rq: RQ1
+score: entropy
+target_share: null
+final: false
+tune_on: validation
+data: {dataset: mbpp, split: validation, limit: 24, subset_seed: 10423}
+draft: {prompt: python-continuation-v1, quant_4bit: true, max_new_tokens: 384}
+assets: {model: microsoft/phi-2, revision: 810d367871c1d460086d9f82db8696f2e0a0fcd0}
+pilot: {reserved_usd: 7.80}
