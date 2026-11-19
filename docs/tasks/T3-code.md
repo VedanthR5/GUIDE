@@ -1,9 +1,9 @@
 # T3-code  Refinement tension on code: SpecRef control, then the five rules (RQ1 code half, RQ4)
-RQ: RQ1, RQ4, RQ2 (code)    Status: todo    Core (`decisions.md`, 2026-11-19)
+RQ: RQ1, RQ4, RQ2 (code)    Status: in progress    Core (`decisions.md`, 2026-11-19)
 Depends on: nothing for T3-A. T3-B needs T3-A. T3-C needs T3-B and the GSM8K Thresh and Soft runs (T2).
 Why: SpecRef's paper reports HumanEval falling from 44.51% to 25.61%. That collapse motivates GUIDE, but the paper gives no per-problem outcomes, so our own SpecRef run on our own frozen code drafts is the control every masking rule is compared against (F and B are paired per problem). Matching the paper's number isn't the goal. If SpecRef doesn't break code in our setup, report that. It changes the code part of objective 2.
 
-What exists: `src/guide/data.py` names the datasets (`openai/openai_humaneval`, `google-research-datasets/mbpp` `full`), and `src/guide/checker.py` has Python repair. There's no code loader, prompt, extraction, or test runner yet. Check EvalPlus's current install, data format, and sandboxing guidance in its official docs (github.com/evalplus/evalplus) before building on it, and cite what you used.
+T3-A adds versioned code loaders, a candidate Phi-2 prompt, deterministic extraction and a local sandboxed runner. `src/guide/checker.py` contains the existing arithmetic repair.
 
 ## T3-A  Harness (CPU)
 
@@ -17,6 +17,16 @@ What exists: `src/guide/data.py` names the datasets (`openai/openai_humaneval`, 
    - Extraction handles the completion shapes seen on MBPP validation.
 
 Acceptance: MBPP-validation canonical pass rate 100% (or each exception explained), the known-bad cases fail for the right reason, and runner settings are recorded in `decisions.md`. Held-out benchmark canonical checks occur after the settings freeze in T3-B.
+
+### T3-A validation and runner settings
+
+`scripts/t3_harness_validation.py --out results/t3_harness_validation` reruns the official MBPP full validation canonical checks on a macOS host with Python and the Hugging Face `datasets` dependency. The [canonical summary](../../results/t3_harness_validation/canonical_summary.json) and [per-problem outcomes](../../results/t3_harness_validation/validation_outcomes.jsonl) record the pinned source revision and every base assertion outcome. HumanEval's `check(candidate)` path has controlled fixtures and enters the benchmark after the settings freeze. [MBPP dataset card](https://huggingface.co/datasets/google-research-datasets/mbpp), [HumanEval dataset card](https://huggingface.co/datasets/openai/openai_humaneval).
+
+The local runner uses macOS Seatbelt in deny-by-default mode. One fresh interpreter runs each submission. The parent enforces a one-second wall deadline for setup, submission initialization and each assertion or test. A timeout kills that worker, and any remaining MBPP tests receive `not_run`. HumanEval's assert expressions get their own outcomes inside the official `check` function. The worker also has no network, no subprocess creation, a read-only runtime, a minimal environment, and a 60-second problem wall limit. The parent samples resident memory during execution with a 512 MiB ceiling. On other platforms the runner fails closed. Tests and submission share a sandboxed interpreter, so the result protocol assumes benchmark outputs are ordinary code completions. See the installed Apple manual with `man sandbox-exec`.
+
+The primary rows use HumanEval base and MBPP full's standard `test_list`. MBPP's separate challenge assertions are available on the loaded problem. The EvalPlus adapter pins HumanEval+ v0.1.10 and MBPP+ v0.2.0. It prepares an offline bundle for EvalPlus 0.3.1 with the same base candidate code, case IDs and distinct denominators. MBPP+ has 378 tasks across its release. Its held-out comparison uses the intersection with the 500 official MBPP test IDs. Run that scorer after the freeze in a verified network-disabled container with the bundle's dataset override, so EvalPlus applies its original task-specific oracles. [EvalPlus installation and sandbox guidance](https://github.com/evalplus/evalplus/tree/v0.3.1), [release versions](https://github.com/evalplus/evalplus/tree/v0.3.1/evalplus/data).
+
+The validation-only Phi-2 pilot uses `configs/t3a_mbpp_prompt_pilot.yaml`. Its prompt is the Python function signature and task description with no test inputs, reference implementation or expected outputs. The pilot saves uncropped continuation text to evaluate stopping and extraction before the freeze. [Phi-2 code format](https://huggingface.co/microsoft/phi-2#code-format).
 
 ## T3-B  Frozen drafts and the SpecRef control (GPU)
 
