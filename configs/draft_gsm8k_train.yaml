@@ -1,0 +1,8 @@
+stage: draft
+run_name: t5_gsm8k_train_draft_pilot
+rq: RQ6
+score: router
+target_share: null
+final: false
+data: {split: train, limit: 200, subset_seed: 10423, cache_tag: t5_frozen_v3_cap384_pilot}
+draft: {prompt: current, max_new_tokens: 384}

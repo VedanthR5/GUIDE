@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {"enum": ["localized", "no_error", "unlocalizable"]},
+    "first_wrong_line_id": {"type": ["string", "null"], "pattern": "^L[0-9]{3,}$"},
+    "error_type": {"enum": ["arithmetic", "wrong_operation", "misread_question", "other", null]},
+    "rationale": {"type": "string", "minLength": 1}
+  },
+  "required": ["status", "first_wrong_line_id", "error_type", "rationale"],
+  "additionalProperties": false
+}

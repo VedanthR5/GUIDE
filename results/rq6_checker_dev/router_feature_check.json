@@ -1,0 +1,16 @@
+{
+  "stage": "feature_contract_check",
+  "split": "dev",
+  "used_for_fitting": false,
+  "frozen_dev_cache_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "n_drafts": 500,
+  "n_lines_with_token_features": 5221,
+  "n_drafts_with_missing_line_features": 0,
+  "hidden_states_checked": true,
+  "frozen_dev_hidden_sha256": "eee86ad692b2bdb00cab0356a077b3c3a57b6e40af56daf87e7c7633d2b0b1e8",
+  "t1_merge_manifest_sha256": "2ea2f56950bc04850e705266e7d2edb972ad8b055162c0ae85e924d201b2bcfd",
+  "n_lines_with_hidden_states": 5221,
+  "n_drafts_with_hidden_states": 500,
+  "hidden_width": 2560,
+  "hidden_dtype": "float16"
+}
