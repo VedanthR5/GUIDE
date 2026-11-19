@@ -1,0 +1,11 @@
+{
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "llada_snapshots_in_container_cache": [
+    "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+  ],
+  "captured_at": "2026-11-19T07:57:09.021460+00:00",
+  "app": "ap-jY2jN1CEbh47p91R0FFV66",
+  "container": "ta-01M7SCWM5939J46ENM199VCNJR",
+  "how": "Read refs/main and snapshots in the running container Hugging Face cache.",
+  "run_git_sha": "e682a41"
+}

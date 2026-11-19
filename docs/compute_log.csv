@@ -42,3 +42,7 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-18,vedanthramanthan,modal,L40S,refine,configs/decomp_count_random_dev.yaml,decomp_count_random_dev,1175.4,0.3265,0.6367,
 2026-11-18,vedanthramanthan,modal,L40S,refine,configs/decomp_tail_only_dev.yaml,decomp_tail_only_dev,208.9,0.058,0.1131,
 2026-11-18,vedanthramanthan,modal,L40S,refine,configs/decomp_math_only_dev.yaml,decomp_math_only_dev,312.0,0.0867,0.169,
+2026-11-19,VedanthR5,modal,L40S,refine,configs/m_sel_thresh_30_dev.yaml,m_sel_thresh_30_dev,272.0,0.0755,0.1473,
+2026-11-19,VedanthR5,modal,L40S,refine,configs/m_nm_thresh_50_dev.yaml,m_nm_thresh_50_dev,327.9,0.0911,0.1776,
+2026-11-19,VedanthR5,modal,L40S,refine,configs/m_sel_soft_30_dev.yaml,m_sel_soft_30_dev,328.9,0.0914,0.1781,
+2026-11-19,VedanthR5,modal,L40S,refine,configs/m_nm_soft_50_dev.yaml,m_nm_soft_50_dev,330.0,0.0917,0.1788,

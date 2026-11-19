@@ -66,7 +66,7 @@ def ci(values) -> list[float]:
     return list(bootstrap_ci(np.asarray(values, dtype=float)))
 
 
-def verify_run(name: str, *, write: bool = True) -> tuple[dict, dict]:
+def verify_run(name: str, *, write: bool = True, mask_replay: dict | None = None) -> tuple[dict, dict]:
     """Recompute every outcome and metric of one run from its per-problem file and the frozen cache."""
     cfg = load_config(ROOT / "configs" / f"{name}.yaml")
     cfg["paths"] = {"cache": str(ROOT / "cache"), "results": str(RESULTS)}
@@ -91,6 +91,9 @@ def verify_run(name: str, *, write: bool = True) -> tuple[dict, dict]:
 
     rule = man["config"]["mask"]
     free_arena = rule.get("choose_from", "all") == "non_math"  # all math hidden: the target is the free share
+    soft = rule["name"] == "soft"
+    if soft:
+        assert mask_replay is not None, "Soft verification needs a weighted CPU mask replay"
     free_shares, count_checks = [], 0
     before, after, shares, passes_ok, marker_hits = [], [], [], 0, {m: [] for m in EXTRA_SCORING_MARKERS}
     for p in pp:
@@ -114,14 +117,21 @@ def verify_run(name: str, *, write: bool = True) -> tuple[dict, dict]:
         assert (p["extracted_answer"], p["edited"]) == (p["seed_edits"][0]["extracted_answer"], p["seed_edits"][0]["edited"])
         counts = p["counts"] if isinstance(p["counts"], list) else [p["counts"]]
         assert len(counts) == len(seeds)
-        share = float(np.mean([c["hidden"] / c["tokens"] if c["tokens"] else 0.0 for c in counts]))
-        assert abs(share - p["masked_share"]) < 1e-12 and abs(p["touched_share"] - p["masked_share"]) < 1e-12, p["id"]
+        touched = float(np.mean([c["hidden"] / c["tokens"] if c["tokens"] else 0.0 for c in counts]))
+        assert abs(touched - p["touched_share"]) < 1e-12, p["id"]
+        replay = mask_replay[p["id"]] if mask_replay is not None else None
+        if replay is not None:
+            assert all(p[k] == replay[k] for k in ("counts", "masked_view")), p["id"]
+        share = replay["masked_share"] if soft else touched
+        assert abs(share - p["masked_share"]) < 1e-12, p["id"]
         expected_passes = float(np.mean([min(steps, c["hidden"]) for c in counts]))
         passes_ok += int(abs(expected_passes - p["forward_passes"]) < 1e-12)
         if free_arena:  # the fixed rules hide their tokens, and the rule picks only among the rest
             assert all(c["candidates"] == c["tokens"] - c["fixed_rules"] and c["hidden"] == c["picked"] + c["fixed_rules"]
                        for c in counts), p["id"]
             fs = [c["picked"] / c["candidates"] for c in counts if c["candidates"]]
+            if soft and fs:
+                fs = [replay["free_masked_share"]]
             assert (p["free_masked_share"] is None) if not fs else abs(float(np.mean(fs)) - p["free_masked_share"]) < 1e-12, p["id"]
             if fs:
                 free_shares.append(float(np.mean(fs)))
@@ -148,6 +158,7 @@ def verify_run(name: str, *, write: bool = True) -> tuple[dict, dict]:
     secs = [p["seconds"] for p in pp]
     passes = [p["forward_passes"] for p in pp]
     assert abs(np.mean(shares) - metrics["masked_share"]) < 1e-12
+    assert abs(np.mean([p["touched_share"] for p in pp]) - metrics["touched_share"]) < 1e-12
     assert abs(np.mean(secs) - metrics["seconds_per_problem"]) < 1e-9
     assert abs(np.mean(passes) - metrics["forward_passes_mean"]) < 1e-12
     with (run / "outcomes.csv").open() as f:

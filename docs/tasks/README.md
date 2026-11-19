@@ -21,7 +21,7 @@ Scope follows `docs/research_questions.md` and `decisions.md` (2026-11-19). Core
 |---|---|---|---|---|
 | 0 Plumbing | [T0-smoke](T0-smoke.md), [T0b-stop-and-score](T0b-stop-and-score.md) | everything | Core | done |
 | 1 Baselines | [T1-baselines](T1-baselines.md) | RQ1 (GSM8K half) | Core | done |
-| 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | in progress: Thresh and Soft next, then paused |
+| 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | GSM8K paused after Thresh and Soft. Human spot-check pending |
 | 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core | todo |
 | 4 Selection | T4-selection (not written) | RQ5 | Stretch | not started |
 | 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | todo |
