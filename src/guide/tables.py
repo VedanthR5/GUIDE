@@ -181,11 +181,25 @@ def _sel(r: dict) -> bool:
     return r["choose_from"] == "all"
 
 
-DECOMP_ROWS = [
+def _fixed_only(r: dict, math: bool, cutoff: int | None) -> bool:
+    return (_sel(r) and r["rule"] == "none" and r["specref_expand"]
+            and r["math_expand"] == math and r["position_cutoff"] == cutoff
+            and (not math or (r["math_chars"] == "strict" and r["window"] == 2)))
+
+
+DECOMP_BASELINES = [
     ("SpecRef (TopK 60\\% + fixed rules)",
      lambda r: _sel(r) and r["rule"] == "topk" and r["specref_expand"] and r["math_chars"] == "strict"),
     ("Fixed rules only",
-     lambda r: _sel(r) and r["rule"] == "none" and r["specref_expand"]),
+     lambda r: _fixed_only(r, True, 150)),
+]
+
+DEV_COMPONENTS = [
+    ("Math window only", lambda r: _fixed_only(r, True, None)),
+    ("Tail only", lambda r: _fixed_only(r, False, 150)),
+]
+
+DECOMP_CONTROLS = [
     ("TopK 60\\% only",
      lambda r: _sel(r) and r["rule"] == "topk" and not r["specref_expand"]),
     ("Entropy, fixed rules' count",
@@ -196,6 +210,9 @@ DECOMP_ROWS = [
      and "pick=random" in r["rule_params"] and not r["specref_expand"]),
     ("SpecRef, math chars incl.\\ . \\$ \\%",
      lambda r: _sel(r) and r["rule"] == "topk" and r["specref_expand"] and r["math_chars"] == "with_punct"),
+]
+
+EXACT_COUNT_ROWS = [
     ("Selective TopK, SpecRef's total count",
      lambda r: _sel(r) and r["rule"] == "fixed_count" and "count_from=specref " in r["rule_params"] + " "
      and "pick=entropy" in r["rule_params"] and not r["specref_expand"]),
@@ -209,7 +226,8 @@ def decomposition(rows: list[dict], split: str) -> str:
     """RQ3: which part of SpecRef's mask brings the fixes and which brings the breaks."""
     final = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split and r["target_share"] is None]
     used, body = [], []
-    for label, pred in DECOMP_ROWS:
+    components = DEV_COMPONENTS if split == "dev" else []
+    for label, pred in DECOMP_BASELINES + components + DECOMP_CONTROLS + EXACT_COUNT_ROWS:
         r = pick(final, f"'{label}' (RQ3, {split})", pred)
         if r:
             used.append(r)
@@ -363,9 +381,9 @@ def rq2_paired(rows: list[dict], split: str) -> str:
         budget = f"$\\rho = {target:.2f}$" if arena == "all" else f"$\\rho_{{\\mathrm{{free}}}} = {target:.2f}$"
         body.append(f"{arena_label} & {budget} & {RULE_LABEL[rule]} $-$ TopK & " + " & ".join(cells) + " \\\\")
     rq3 = [r for r in rows if r["final"] and r["rq"] == "RQ3" and r["split"] == split and r["target_share"] is None]
-    spec = pick(rq3, f"full SpecRef on {split}", DECOMP_ROWS[0][1])
-    for label, pred, arena_label in [("Selective TopK, same total count $-$ SpecRef", DECOMP_ROWS[6][1], "Exact count"),
-                                     ("Graded extra $-$ SpecRef (TopK extra)", DECOMP_ROWS[7][1], "Exact count")]:
+    spec = pick(rq3, f"full SpecRef on {split}", DECOMP_BASELINES[0][1])
+    for label, pred, arena_label in [("Selective TopK, same total count $-$ SpecRef", EXACT_COUNT_ROWS[0][1], "Exact count"),
+                                     ("Graded extra $-$ SpecRef (TopK extra)", EXACT_COUNT_ROWS[1][1], "Exact count")]:
         a = pick(rq3, f"{label} on {split}", pred)
         cells = _paired_cells(a, spec) if a and spec else [MISSING] * 4
         used += [x for x in (a, spec) if x and x not in used]

@@ -66,7 +66,7 @@ def ci(values) -> list[float]:
     return list(bootstrap_ci(np.asarray(values, dtype=float)))
 
 
-def verify_run(name: str) -> tuple[dict, dict]:
+def verify_run(name: str, *, write: bool = True) -> tuple[dict, dict]:
     """Recompute every outcome and metric of one run from its per-problem file and the frozen cache."""
     cfg = load_config(ROOT / "configs" / f"{name}.yaml")
     cfg["paths"] = {"cache": str(ROOT / "cache"), "results": str(RESULTS)}
@@ -192,7 +192,8 @@ def verify_run(name: str) -> tuple[dict, dict]:
         "scoring_marker_hits_on_edits": marker_hits,
         **extra,
     }
-    write_json(run / "verification.json", result)
+    if write:
+        write_json(run / "verification.json", result)
     return result, {"pp": pp, "drafts": drafts}
 
 

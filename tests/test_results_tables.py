@@ -540,3 +540,24 @@ def test_signed_points_never_prints_negative_zero():
     assert signed_points(0.0004) == "0.0"
     assert signed_points(0.0384) == "+3.8"
     assert signed_points(-0.0128) == "-1.3"
+
+
+def test_decomposition_distinguishes_fixed_rule_components_on_dev(tmp_path):
+    for name, switch, acc in [
+        ("both", {}, 0.51),
+        ("window", {"position_cutoff": None}, 0.52),
+        ("suffix", {"math_expand": False}, 0.53),
+    ]:
+        folder = make_run(tmp_path, name, split="dev", rq="RQ3", rule="none", a=acc)
+        path = folder / "manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["config"]["mask"].update(switch)
+        path.write_text(json.dumps(manifest))
+
+    rows = load_runs(tmp_path / "results")
+    tex = tables.decomposition(rows, "dev")
+    assert "Fixed rules only & 0.62 & 51.0" in tex
+    assert "Math window only & 0.62 & 52.0" in tex
+    assert "Tail only & 0.62 & 53.0" in tex
+    assert "Math window only" not in tables.decomposition(rows, "test")
+    assert "Tail only" not in tables.decomposition(rows, "test")
