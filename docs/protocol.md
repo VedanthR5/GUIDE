@@ -7,8 +7,8 @@ These rules keep the results trustworthy. Changing anything here needs a dated e
 | Dataset | Source | Split use |
 |---|---|---|
 | GSM8K | `openai/gsm8k` (main) | **train** 6,973 problems (router, latent editor, practice mistakes), **dev** 500 held-out train problems (all tuning), **test** 1,319 (final numbers only) |
-| HumanEval(+) | `openai/openai_humaneval`, EvalPlus | test only, 164 tasks |
-| MBPP(+) | `google-research-datasets/mbpp`, EvalPlus | test only, 500 tasks |
+| HumanEval(+) | `openai/openai_humaneval`, EvalPlus | test only, 164 tasks. Untouched until code settings are frozen (rule 9) |
+| MBPP(+) | `google-research-datasets/mbpp` (`full`), EvalPlus | **validation** 90 tasks (code calibration and prompt checks only), **test** 500 tasks (final numbers only). Amended 2026-11-19 (`decisions.md`) |
 | MATH-500 | `HuggingFaceH4/MATH-500` | test only, optional |
 | ProcessBench (GSM8K part) | Zheng et al. 2025 | evaluation of finding mistakes only |
 
@@ -28,6 +28,8 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 6. **Every number comes from a file.** Tables and figures are generated from `results/` by scripts. Nobody types a result into the paper.
 7. **Log compute.** Every GPU job appends to `docs/compute_log.csv` (automatic in `scripts/run.py` and `modal_app.py`).
 8. **Human verification.** Before a number goes into a report, a second person reruns or spot-checks it and notes it in the PR.
+9. **Code test sets.** For code, the prompt, completion format, token cap, test harness, masking budgets, and the configs to compare are fixed using MBPP validation only, and recorded in `decisions.md` before any HumanEval or MBPP test outcome is read. After test outcomes are read, no method or threshold is chosen from them. A later change means a new decisions entry, and the earlier test numbers stay reported.
+10. **Generated code runs only in a sandbox,** with a time limit per test and no network access.
 
 ## Labels for finding mistakes
 
