@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 import tempfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import suppress
 from pathlib import Path
 
 import modal
@@ -53,6 +55,93 @@ def score(benchmark, bundles, folder):
     return results
 
 
+def score_chunked(benchmark, folder, size, outer_memory, checkpoint):
+    """Split only the evaluator work. Keep every frozen case and candidate byte."""
+    chunks = folder / "chunks"
+    chunks.mkdir()
+    cases = (folder / "draft/cases.jsonl").read_text().splitlines(keepends=True)
+    samples = {
+        arm: {json.loads(line)["task_id"]: line
+              for line in (folder / arm / "samples.jsonl").read_text().splitlines(keepends=True)}
+        for arm in ("draft", "edit")
+    }
+    count = (len(cases) + size - 1) // size
+    for index in range(count):
+        rows = cases[index * size:(index + 1) * size]
+        batch = chunks / str(index)
+        batch.mkdir()
+        (batch / "cases.jsonl").write_text("".join(rows))
+        ids = [json.loads(line)["task_id"] for line in rows]
+        for arm in samples:
+            (batch / f"{arm}.jsonl").write_text("".join(samples[arm][ident] for ident in ids))
+
+    image = (
+        modal.Image.debian_slim(python_version="3.11")
+        .pip_install(f"evalplus=={EVALPLUS_PACKAGE_VERSION}", "datasets==3.1.0",
+                     "transformers==4.46.3", "numpy==2.0.2")
+        .add_local_dir(chunks, "/inputs", copy=True)
+    )
+    app = modal.App(f"guide-t3-{benchmark}-plus-shards")
+
+    checkpoint.mkdir(parents=True, exist_ok=True)
+
+    def batch_score(index):
+        prefix = f"/inputs/{index}"
+        paths = chunks / str(index)
+        inputs = {p.name: digest(p) for p in paths.iterdir()}
+        previous = checkpoint / f"batch_{index}.json"
+        if previous.exists():
+            existing = json.loads(previous.read_text())
+            if existing["inputs"] != inputs:
+                raise ValueError(f"Existing batch {index} has different frozen inputs")
+            return existing["scores"]
+        sandbox = modal.Sandbox.create(
+            app=app, image=image, runtime="gvisor", block_network=True,
+            timeout=1320, cpu=(1, 2), memory=(1024, outer_memory), env={
+                "HUMANEVAL_OVERRIDE_PATH": f"{prefix}/cases.jsonl",
+                "MBPP_OVERRIDE_PATH": f"{prefix}/cases.jsonl",
+                "HF_HUB_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1",
+                "EVALPLUS_MAX_MEMORY_BYTES": str(4 * 1024**3),
+            },
+        )
+        try:
+            out = {}
+            for arm in samples:
+                name = f"{prefix}/{arm}"
+                run_in_sandbox(sandbox, "python", "-m", "evalplus.evaluate", "--dataset", benchmark,
+                               "--samples", f"{name}.jsonl", "--parallel", "1", "--test-details")
+                raw = run_in_sandbox(sandbox, "cat", f"{name}_eval_results.json", timeout=20)
+                out[arm] = json.loads(raw)["eval"]
+            save(previous, {"inputs": inputs, "scores": out})
+            print(f"EvalPlus batch {index + 1}/{count} completed.", flush=True)
+            return out
+        finally:
+            with suppress(modal.exception.NotFoundError):
+                sandbox.terminate()
+
+    results = {arm: {} for arm in samples}
+    failures = []
+    with app.run(), ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {pool.submit(batch_score, index): index for index in range(count)}
+        for future in as_completed(futures):
+            try:
+                out = future.result()
+            except Exception as exc:
+                failures.append(f"batch {futures[future]}: {exc!r}")
+                print(failures[-1], flush=True)
+                continue
+            for arm, rows in out.items():
+                if results[arm].keys() & rows.keys():
+                    raise ValueError("Duplicate EvalPlus task across buckets")
+                results[arm].update(rows)
+    if failures:
+        raise RuntimeError("EvalPlus incomplete: " + "; ".join(failures))
+    for arm in samples:
+        if results[arm].keys() != samples[arm].keys():
+            raise ValueError(f"EvalPlus batch output omitted {arm} tasks")
+    return results
+
+
 def summarize(results, arm_metadata):
     ids = sorted(results["draft"])
     if set(ids) != results["edit"].keys() or len(ids) != arm_metadata["overlap_count"]:
@@ -79,7 +168,15 @@ def summarize(results, arm_metadata):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--shard-size", type=int, help="Split evaluator execution into independent task batches")
+    parser.add_argument("--outer-memory-mib", type=int, default=4096,
+                        help="Outer sandbox memory envelope for chunked runs, with the evaluator cap fixed at 4 GiB")
+    parser.add_argument("--checkpoint", type=Path, help="Write and reuse validated completed EvalPlus batches")
     args = parser.parse_args()
+    if args.shard_size is not None and args.shard_size <= 0:
+        parser.error("--shard-size must be positive")
+    if args.shard_size and (args.checkpoint is None or args.outer_memory_mib < 4096):
+        parser.error("A chunked run requires a checkpoint directory and at least 4096 MiB outer memory")
     out = args.run_dir / "plus_summary.json"
     if out.exists():
         raise FileExistsError(f"Plus outcomes already exist at {out}")
@@ -100,8 +197,13 @@ def main():
                                  id_overlap_count=metadata[arm]["overlap_count"] + len(mismatched))
         if metadata["draft"] != metadata["edit"] or digest(folder / "draft/cases.jsonl") != digest(folder / "edit/cases.jsonl"):
             raise ValueError("EvalPlus test inputs differ across the two arms")
-        results = score(benchmark, metadata, folder)
+        if args.shard_size:
+            results = score_chunked(benchmark, folder, args.shard_size, args.outer_memory_mib, args.checkpoint)
+        else:
+            results = score(benchmark, metadata, folder)
         result = summarize(results, metadata["draft"])
+        result["evaluation_shard_size"] = args.shard_size
+        result["outer_memory_mib"] = args.outer_memory_mib
         result["plus_cases_sha256"] = digest(folder / "draft/cases.jsonl")
         result["samples_sha256"] = {arm: digest(folder / arm / "samples.jsonl") for arm in metadata}
     save(out, result)
