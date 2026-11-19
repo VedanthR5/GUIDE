@@ -15,6 +15,8 @@ from guide.code_data import CODE_REVISIONS, load_code_problems
 from guide.code_execution import SANDBOX_VERSION
 from guide.code_pairs import evaluate_code_pairs
 from guide.code_prompt import EXTRACTION_VERSION, code_prompt, trim_code_stop
+from guide.draft import MODEL_ID as PHI2_ID
+from guide.draft import _token_spans
 from guide.evaluate import bootstrap_ci
 from guide.pipeline import _make_mask
 from guide.refine import MODEL_ID, tokenize_draft
@@ -24,7 +26,7 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_shards(run_dir, cfg, problems, tokenizer):
+def read_shards(run_dir, cfg, problems, tokenizer, phi_tokenizer):
     draft_rows, edit_rows = {}, {}
     evidence = []
     for shard in range(cfg["validation"]["shards"]):
@@ -41,8 +43,11 @@ def read_shards(run_dir, cfg, problems, tokenizer):
             if d["prompt"] != code_prompt(problem) or trim_code_stop(d["draft"])[0] != d["draft"]:
                 raise ValueError(f"Draft uses an unexpected code prompt or stop boundary on {d['id']}")
             ids = d["token_ids"]
-            n_features = [len(d[key]) for key in ("token_spans", "entropy_norm", "logprob", "top2_gap")]
-            if any(length != len(ids) for length in n_features) or not np.isfinite(d["entropy_norm"]).all():
+            decoded, spans = _token_spans(phi_tokenizer, ids)
+            if decoded != d["draft"] or list(map(list, spans)) != d["token_spans"]:
+                raise ValueError(f"Retained Phi-2 IDs and spans do not reproduce the draft on {d['id']}")
+            features = [d[key] for key in ("entropy_norm", "logprob", "top2_gap")]
+            if any(len(values) != len(ids) or not np.isfinite(values).all() for values in features):
                 raise ValueError(f"Invalid token-aligned features on {d['id']}")
             _, _, offsets = tokenize_draft(tokenizer, d["prompt"], d["draft"])
             texts = [d["draft"][a:b] for a, b in offsets]
@@ -94,7 +99,8 @@ def main():
         raise ValueError("Pinned MBPP cohort differs from launch")
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=cfg["assets"]["llada"],
                                              local_files_only=True, trust_remote_code=True)
-    drafts, edits, shards = read_shards(args.run_dir, cfg, problems, tokenizer)
+    phi_tokenizer = AutoTokenizer.from_pretrained(PHI2_ID, revision=cfg["assets"]["phi2"], local_files_only=True)
+    drafts, edits, shards = read_shards(args.run_dir, cfg, problems, tokenizer, phi_tokenizer)
     result = evaluate_code_pairs(problems, {k: d["draft"] for k, d in drafts.items()},
                                  {k: e["edit"] for k, e in edits.items()})
     per_problem = add_summary(result, drafts, edits)

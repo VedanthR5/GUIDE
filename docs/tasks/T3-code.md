@@ -30,7 +30,7 @@ The validation-only Phi-2 pilot uses `configs/t3a_mbpp_prompt_pilot.yaml`. The p
 
 The first extraction pass recovered 4 of 24 function bodies. The revised pass recovered all 24. Stop at the first column-zero `# Test the function` or `# Write a function` boundary, keeping those strings when they occur inside multiline Python strings. The first marker matched 22 outputs, the second matched one, and one reached the 384-token cap. The median retained continuation was 36 tokens. Seven of the 24 extracted functions passed the base assertions. These examples defined the stopping change. The 384-token cap stays a candidate for the freeze because one sampled continuation used the entire cap. [Initial extraction](../../results/t3a_mbpp_prompt_pilot/initial_extraction/canonical_summary.json), [pilot replay](../../results/t3a_mbpp_prompt_pilot/pilot_evaluation/canonical_summary.json).
 
-For another validation-only launch use `modal run modal_app.py --t3-prompt-pilot --config configs/t3a_mbpp_prompt_pilot.yaml` in a clean output directory. Replay the captured text with `python scripts/t3_harness_validation.py --out <out> --completions results/t3a_mbpp_prompt_pilot/raw_completions.jsonl --phi2-tokenizer-revision 810d367871c1d460086d9f82db8696f2e0a0fcd0`. T3-B still needs the generation stop wired into the frozen code draft and feature path. Calibrate and record the code settings under protocol rule 9 before loading either held-out benchmark.
+For another validation-only launch use `modal run modal_app.py --t3-prompt-pilot --config configs/t3a_mbpp_prompt_pilot.yaml` in a clean output directory. Replay the captured text with `python scripts/t3_harness_validation.py --out <out> --completions results/t3a_mbpp_prompt_pilot/raw_completions.jsonl --phi2-tokenizer-revision 810d367871c1d460086d9f82db8696f2e0a0fcd0`. The T3-B validation control below now uses that stop-aware draft feature path. The full protocol rule 9 freeze still precedes either held-out benchmark.
 
 ## T3-B  Frozen drafts and the SpecRef control (GPU)
 
@@ -58,4 +58,14 @@ Feeds: Table: code A, F, and B (RQ4). The code row of the replication table (RQ1
 
 The recorded MBPP validation continuations now replay through the code token-retention path before teacher-forced readback. The [fixed-mask geometry](../../results/t3b_mbpp_validation_preflight/fixed_mask_geometry.json) measures the strict math window and tail on the retained text and the pinned LLaDA tokenizer. It measures the fixed portion of SpecRef only. The pilot saved text, so this check re-encodes the text and makes no claim about the original Phi-2 token IDs.
 
-The next execution is one MBPP-validation draft and entropy cache with the existing Phi-2 revision, the candidate prompt and 384-token cap. Retain only text before the first validated boundary when extracting features. Run the original SpecRef configuration on those same validation drafts with greedy S = 64, document whole-mask shares and runtime, and lock the settings and exact comparison configurations in the decision log before any held-out data is scored. The paired base grader in `guide.code_pairs` uses one extraction and execution path for draft and edit. Plus continues through the pinned offline evaluator. No held-out outputs were used for this preflight.
+### Paired MBPP validation control
+
+The single validation control compares Phi-2 drafts with greedy SpecRef on the same MBPP full validation problems. The [paired summary](../../results/t3b_mbpp_validation/paired_summary.json) records pass counts, fixes, breaks and paired uncertainty. The [per-problem outcomes](../../results/t3b_mbpp_validation/paired_outcomes.json) retain extraction and execution statuses for both arms. The control showed fewer fixes than breaks on validation. The interval for the net change includes zero.
+
+The launch settings, model revisions, raw features, edits, masks and passes are saved alongside the outcomes. Recompute with:
+
+```sh
+python scripts/t3_grade_validation.py --run-dir results/t3b_mbpp_validation --config configs/t3b_mbpp_validation.yaml
+```
+
+The saved validation mask geometry, runtime and extraction behavior can now inform the remaining settings freeze. Record the final code comparison configurations and masking budgets in the decision log before scoring held-out code. The validation output is non-final. A second-person review remains pending for report use.
