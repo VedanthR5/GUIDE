@@ -589,7 +589,7 @@ def test_code_control_fills_validation_and_leaves_test_planned(tmp_path):
     d.mkdir()
     (d / "paired_summary.json").write_text(json.dumps({
         "metrics": {"n": 90, "a0": 1 / 3, "a": 0.3, "n_wrong": 60, "n_right": 30},
-        "fixes": 1, "breaks": 4, "mcnemar": {"p": 0.375}}))
+        "fixes": 1, "breaks": 4, "mcnemar": {"p": 0.375}, "mean_mask_share": 0.7997}))
     t = code_control(tmp_path)
-    assert "MBPP validation & 90 & 33.3 & 30.0 & 1/60 & 4/30 & 0.38" in t
-    assert "HumanEval & -- & -- & -- & -- & -- & --" in t
+    assert "MBPP validation & 90 & 0.80 & 33.3 & 30.0 & 1/60 & 4/30 & 0.38" in t
+    assert "HumanEval & -- & -- & -- & -- & -- & -- & --" in t

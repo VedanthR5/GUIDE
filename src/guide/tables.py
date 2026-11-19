@@ -465,15 +465,17 @@ def code_control(results_dir: Path) -> str:
         if s:
             m = s["metrics"]
             used.append(run)
-            body.append(f"{label} & {m['n']} & {pct(m['a0'])} & {pct(m['a'])} & "
+            share = s.get("mean_mask_share")
+            rho = MISSING if share is None else f"{share:.2f}"
+            body.append(f"{label} & {m['n']} & {rho} & {pct(m['a0'])} & {pct(m['a'])} & "
                         f"{s['fixes']}/{m['n_wrong']} & {s['breaks']}/{m['n_right']} & {_p(s['mcnemar']['p'])} \\\\")
         else:
-            body.append(f"{label} & {MISSING} & {MISSING} & {MISSING} & {MISSING} & {MISSING} & {MISSING} \\\\")
+            body.append(f"{label} & " + " & ".join([MISSING] * 7) + " \\\\")
     return header("results/<code run>/paired_summary.json", used,
-                  "Pass rates are percentages. Test rows wait until settings are fixed on validation.") + "\n".join([
-        "\\begin{tabular}{lcccccc}",
+                  "rho is the mean share of tokens hidden. Pass rates are percentages. Test rows wait until settings are fixed on validation.") + "\n".join([
+        "\\begin{tabular}{lccccccc}",
         "\\hline",
-        "Problems & $n$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",
+        "Problems & $n$ & $\\rho$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",
         "\\hline",
         *body,
         "\\hline",

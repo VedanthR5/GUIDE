@@ -101,7 +101,7 @@ Table~\ref{tab:decomp} isolates placement on the pilot. The fixed rules alone hi
 \label{sec:why}
 We can tell whether each final answer is right, but not where Phi-2's reasoning first went wrong. Three explanations fit Q1. In finding, the fixed rules cover the actual mistake more often than entropy does. In fixing, they expose enough of the surrounding calculation for LLaDA to repair the mistake and the steps that depend on it. In reconstruction, LLaDA writes a better solution from a large hidden region, whether or not it contains the mistake.
 
-Human labels of the first wrong step separate these explanations (Table~\ref{tab:planned}). For each Q1 mask, we count how often it covers the labeled error and how often covered and missed errors end up fixed. Fixes on drafts whose error the mask missed point to reconstruction. Oracle edits then give LLaDA the location directly. Hiding only the first wrong line tests finding, and adding the later lines that depend on it tests fixing. Each is paired with entropy at the same count on the same draft, and if neither wins, the location adds nothing. The checker has run on all 500 development drafts, the judge has labeled 64 pilot cases, the router's line features are ready, and two team members are labeling first errors now.
+Human labels of the first wrong step separate these explanations (Table~\ref{tab:planned}). For each Q1 mask, we count how often it covers the labeled error and how often covered and missed errors end up fixed. Fixes on drafts whose error the mask missed point to reconstruction. Oracle edits then give LLaDA the location directly. Hiding only the first wrong line tests finding, and adding the later lines that depend on it tests fixing. Each is paired with entropy at the same count on the same draft, and if neither wins, the location adds nothing. The checker has run on all 500 development drafts, the judge has labeled 64 pilot cases, the router's line features are ready, the overlap reader has finished, and the primary labels are underway.
 
 \begin{table}[t]
 \centering
@@ -121,12 +121,12 @@ Oracle edits & $F$ and verified repairs against entropy at the same count \\
 
 \subsection{Q3: Does the same tradeoff appear in code?}
 \label{sec:code}
-Table~\ref{tab:code} gives SpecRef on the 90 MBPP validation problems, which set our code prompt and budgets. The edit fixes 1 of 60 failing programs and breaks 4 of 30 passing ones, the same direction as the paper's HumanEval result. Ninety problems cannot separate this from no change. The MBPP and HumanEval test rows follow once the code settings are fixed on validation, and each masking rule from Q1 then runs on the same programs. \draftnote{Rewrite after PR \#29's corrected code results.}
+Table~\ref{tab:code} gives SpecRef on the 90 MBPP validation problems, which set our code prompt and budgets. SpecRef hides 80\% of each program on average, so LLaDA rewrites most of it. The edit fixes 1 of 60 failing programs and breaks 4 of 30 passing ones, the same direction as the paper's HumanEval result. Ninety problems cannot separate this from no change. The test rows follow, and each Q1 rule then runs on the same programs. \draftnote{Rewrite after PR \#29's corrected code results.}
 
 \begin{table}[t]
 \centering
 \resizebox{\columnwidth}{!}{\input{tables/code_control}}
-\caption{SpecRef at 64 steps on code, paired per problem. Pass rates are percentages. Fixed and broken count drafts that go from fail to pass and from pass to fail. Empty rows are planned.}
+\caption{SpecRef at 64 steps on code, paired per problem. $\rho$ is the mean share of tokens hidden. Pass rates are percentages. Fixed and broken count drafts that go from fail to pass and from pass to fail. Empty rows are planned.}
 \label{tab:code}
 \end{table}
 
