@@ -1,5 +1,5 @@
 # T5-finding  Finding mistakes: checker, human labels, LLM judge, router (RQ6)
-RQ: RQ6              Status: todo    Core (`decisions.md`, 2026-11-19)
+RQ: RQ6              Status: checker census complete, human review pending    Core (`decisions.md`, 2026-11-19)
 Depends on: T1 dev drafts (frozen cache `t1_frozen_v2_cap384`). Train drafts are needed for the router only (config to add: `draft_gsm8k_train.yaml`).
 Why it matters now: on the shared dev 100, entropy at the fixed rules' count fixed 3 of 48 wrong drafts, and the fixed rules fixed 15 (PR #15). Finding the mistake looks like the bottleneck. This card measures how well each finder locates real errors, and whether masking by it improves F and B.
 
@@ -28,3 +28,11 @@ Acceptance checks:
 
 Outputs: `data/labels/*.jsonl`, `results/rq6_*/`
 Feeds: Table: finding mistakes (catch rate and false alarms). T7 (finding vs fixing) needs step 2's labels.
+
+## Checker census and annotation handoff
+
+On the frozen 500 dev drafts, the checker flagged 62 of 247 v3-wrong drafts (25.1%) and 14 of 253 v3-correct drafts (5.5%). These describe answer-score cohorts. Arithmetic and reasoning-error catch rates need human-verified locations. The [audit](../../results/rq6_checker_dev/README.md) records the breakdown, source hashes, parser examples and a 20-case checker review packet. Step 1's human review is pending.
+
+Start the [blind annotation](../../data/labels/rq6/README.md) with all 48 scorer-wrong drafts in the shared pilot, mixed with 16 scorer-correct controls. The expansion brings the scorer-wrong count to 100. The supplement brings the count of unflagged scorer-wrong candidates to 100, for 111 scorer-wrong candidates and 36 controls overall. The second reader has 30 preselected overlapping cases. Selection used the answer scores and checker flags, and the packets carry only the question and numbered draft. Compare score strata separately from confirmed error types. The expansion emphasizes checker misses and has different selection than the shared pilot. Keep that sampling distinction in summaries.
+
+The GPT-family judge prompt, pilot input, response schema and 20-case review assignment are frozen with the packets. Predictions, human review and gold agreement are subsequent steps. The router uses training-split inputs and protocol-qualified labels. Dev supplies threshold and calibration checks, with the natural-error judgments held out from fitting.

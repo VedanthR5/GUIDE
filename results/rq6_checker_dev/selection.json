@@ -1,0 +1,1078 @@
+{
+  "seed": 10423,
+  "judge_order_seed": 10424,
+  "packets": {
+    "pilot": [
+      {
+        "id": "gsm8k-dev-3049",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7108",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L026"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5165",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6755",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4067",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-54",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3468",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5339",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5736",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2736",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-254",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4212",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2586",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5629",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L010",
+          "L012"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-332",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L004"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-117",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-547",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-479",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3837",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1887",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-3233",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L005"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5507",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2945",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1179",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2702",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4322",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1969",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2954",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4607",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-165",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3347",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6854",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5486",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4155",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1858",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6715",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-786",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5207",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6875",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-520",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1779",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1085",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-278",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5508",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-2680",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5115",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-4493",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2101",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3465",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L006"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-6706",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-417",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5931",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L020"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-501",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4903",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3798",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5013",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3504",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L010"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5589",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6111",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4240",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L012"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-4573",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6826",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5880",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-218",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      }
+    ],
+    "expansion": [
+      {
+        "id": "gsm8k-dev-6968",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7098",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6903",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4516",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3028",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5345",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1310",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2494",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7156",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1473",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1370",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-669",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-224",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2176",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5292",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3946",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-789",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4547",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3503",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3997",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5681",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1740",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3857",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7460",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6364",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3882",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6719",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6634",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4566",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1538",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5603",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2286",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-463",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-986",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4168",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7377",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5939",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2078",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6417",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6907",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4959",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-104",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6544",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6175",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6233",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2524",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5105",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5184",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7213",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6214",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6480",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2181",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6235",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1381",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5612",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3065",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2114",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6346",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5095",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6690",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5412",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1572",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-395",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6135",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-522",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6956",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6980",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4175",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      }
+    ],
+    "miss_supplement": [
+      {
+        "id": "gsm8k-dev-3884",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3979",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-551",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4473",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1498",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5366",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3025",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-474",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7281",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-1848",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6595",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6769",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7448",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3109",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3676",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      }
+    ],
+    "second_reader": [
+      {
+        "id": "gsm8k-dev-986",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5292",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5931",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L020"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-332",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L004"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-1473",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7108",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L026"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-1740",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4903",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6875",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5508",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-2181",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3049",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2286",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-789",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4322",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6634",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2954",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-7098",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-2176",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4067",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5184",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-117",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-5603",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-417",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3837",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3504",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L010"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-54",
+        "draft_correct": true,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-4175",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-3028",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      },
+      {
+        "id": "gsm8k-dev-6544",
+        "draft_correct": false,
+        "flagged_line_ids": []
+      }
+    ],
+    "checker_qa": [
+      {
+        "id": "gsm8k-dev-4394",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L004"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-1073",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5287",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L006"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-3835",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L006",
+          "L010",
+          "L014",
+          "L018"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5534",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L006"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-1887",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-289",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L009"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-4485",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L001"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-6858",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L006"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-6256",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L011"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5006",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5378",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L006",
+          "L013"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-329",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L010"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-5979",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L013"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-3669",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L008"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-1756",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L006"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-318",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L004"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-167",
+        "draft_correct": false,
+        "flagged_line_ids": [
+          "L015"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-7415",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L007"
+        ]
+      },
+      {
+        "id": "gsm8k-dev-4749",
+        "draft_correct": true,
+        "flagged_line_ids": [
+          "L004"
+        ]
+      }
+    ]
+  }
+}

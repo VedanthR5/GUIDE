@@ -1,0 +1,172 @@
+{
+  "rq": "RQ6",
+  "stage": "checker_audit",
+  "score": "checker",
+  "final": false,
+  "split": "dev",
+  "scorer_version": "gsm8k-v3",
+  "source_sha256": {
+    "frozen_dev_cache": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+    "t1_manifest": "feca54de89644986f9c7bc98aca79bca1276ae1aacd24f1cacd6200c3f1feeeb",
+    "t1_v3_readings": "f467217682040c92faa4886ae86bd7c697c398dd60c633c19c3b5f0892b8a5d6",
+    "shared_pilot_manifest": "930aceb0909be726ea219ec364ce5c5d5ae904eddc2aa0abdf2196d33417cf45",
+    "answers_source": "722cf7f85a9374478e72a45ca808ffaf77081a5de2e13aa7ed53f697237a24f8",
+    "checker_source": "35234842e0dd5bf8a34054473634652ae4ab03d3a4b1351ed32d7dcc455bdc74"
+  },
+  "ids_sha256": {
+    "all_dev": "d7178a2b29f2",
+    "shared_pilot": "4730146c89b7"
+  },
+  "groups": {
+    "all_dev": {
+      "scorer_wrong": {
+        "n": 247,
+        "drafts_with_flag": 62,
+        "flag_rate": 0.25101214574898784,
+        "drafts_with_multiple_flagged_lines": 12,
+        "drafts_with_dependent_lines": 46,
+        "drafts_with_recomputed_equation": 141,
+        "drafts_without_extracted_answer": 23,
+        "drafts_with_scoring_stop": 3,
+        "draft_flags_changed_by_scoring_stop": 0,
+        "line_status_counts": {
+          "no_equation": 2435,
+          "ok": 323,
+          "dependent": 73,
+          "wrong": 78,
+          "unparsed": 4
+        },
+        "equation_counts": {
+          "ok": 346,
+          "wrong": 85,
+          "unparsed": 5
+        },
+        "extraction_method_counts": {
+          "conclusion": 138,
+          "none": 23,
+          "last_number": 82,
+          "phrase": 4
+        }
+      },
+      "scorer_correct": {
+        "n": 253,
+        "drafts_with_flag": 14,
+        "flag_rate": 0.05533596837944664,
+        "drafts_with_multiple_flagged_lines": 1,
+        "drafts_with_dependent_lines": 3,
+        "drafts_with_recomputed_equation": 181,
+        "drafts_without_extracted_answer": 0,
+        "drafts_with_scoring_stop": 1,
+        "draft_flags_changed_by_scoring_stop": 0,
+        "line_status_counts": {
+          "no_equation": 1883,
+          "ok": 445,
+          "wrong": 15,
+          "unparsed": 2,
+          "dependent": 5
+        },
+        "equation_counts": {
+          "ok": 451,
+          "wrong": 15,
+          "unparsed": 5
+        },
+        "extraction_method_counts": {
+          "conclusion": 200,
+          "last_number": 52,
+          "phrase": 1
+        }
+      }
+    },
+    "shared_pilot": {
+      "scorer_wrong": {
+        "n": 48,
+        "drafts_with_flag": 11,
+        "flag_rate": 0.22916666666666666,
+        "drafts_with_multiple_flagged_lines": 1,
+        "drafts_with_dependent_lines": 8,
+        "drafts_with_recomputed_equation": 23,
+        "drafts_without_extracted_answer": 4,
+        "drafts_with_scoring_stop": 0,
+        "draft_flags_changed_by_scoring_stop": 0,
+        "line_status_counts": {
+          "no_equation": 516,
+          "ok": 61,
+          "wrong": 12,
+          "dependent": 11
+        },
+        "equation_counts": {
+          "ok": 61,
+          "wrong": 14,
+          "unparsed": 1
+        },
+        "extraction_method_counts": {
+          "last_number": 19,
+          "none": 4,
+          "conclusion": 24,
+          "phrase": 1
+        }
+      },
+      "scorer_correct": {
+        "n": 52,
+        "drafts_with_flag": 3,
+        "flag_rate": 0.057692307692307696,
+        "drafts_with_multiple_flagged_lines": 0,
+        "drafts_with_dependent_lines": 1,
+        "drafts_with_recomputed_equation": 34,
+        "drafts_without_extracted_answer": 0,
+        "drafts_with_scoring_stop": 0,
+        "draft_flags_changed_by_scoring_stop": 0,
+        "line_status_counts": {
+          "no_equation": 386,
+          "ok": 91,
+          "wrong": 3,
+          "dependent": 1,
+          "unparsed": 1
+        },
+        "equation_counts": {
+          "ok": 96,
+          "wrong": 3,
+          "unparsed": 4
+        },
+        "extraction_method_counts": {
+          "conclusion": 38,
+          "last_number": 14
+        }
+      }
+    }
+  },
+  "packet_counts": {
+    "pilot": {
+      "total": 64,
+      "scorer_wrong": 48,
+      "scorer_correct": 16,
+      "checker_missed_scorer_wrong": 37
+    },
+    "expansion": {
+      "total": 68,
+      "scorer_wrong": 52,
+      "scorer_correct": 16,
+      "checker_missed_scorer_wrong": 52
+    },
+    "miss_supplement": {
+      "total": 15,
+      "scorer_wrong": 11,
+      "scorer_correct": 4,
+      "checker_missed_scorer_wrong": 11
+    },
+    "second_reader": {
+      "total": 30,
+      "scorer_wrong": 22,
+      "scorer_correct": 8,
+      "checker_missed_scorer_wrong": 17
+    },
+    "checker_qa": {
+      "total": 20,
+      "scorer_wrong": 10,
+      "scorer_correct": 10,
+      "checker_missed_scorer_wrong": 0
+    }
+  },
+  "human_review_status": "pending",
+  "judge_status": "input_prepared"
+}
