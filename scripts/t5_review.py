@@ -32,9 +32,17 @@ def submit(packet_path, response_path, reviewer):
                 raise ValueError(f"Malformed CSV row for {pid}")
             for key in ("first_wrong_line_id", "error_type"):
                 row[key] = row[key].strip() or None
-            for key in ("dependent_line_ids", "other_error_line_ids"):
-                row[key] = row[key].split()
             row["status"] = row["status"].strip()
+            dependent = row["dependent_line_ids"].strip()
+            row["dependencies_reviewed"] = None
+            if row["status"] == "localized":
+                if not dependent:
+                    raise ValueError(f"{pid}: enter dependency IDs, NONE, or ?")
+                row["dependencies_reviewed"] = dependent != "?"
+            row["dependent_line_ids"] = (
+                [] if row["status"] == "localized" and dependent in {"NONE", "?"} else dependent.split()
+            )
+            row["other_error_line_ids"] = row["other_error_line_ids"].split()
             try:
                 validate_line_decision(packets[pid], row)
             except ValueError as error:

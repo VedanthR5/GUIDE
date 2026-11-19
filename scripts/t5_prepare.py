@@ -11,6 +11,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
@@ -18,7 +20,7 @@ from guide import answers, checker  # noqa: E402
 from guide.data import problem_ids  # noqa: E402
 from guide.finding import audit_draft, blind_draft, judge_request, verify_reading  # noqa: E402
 from guide.pipeline import ids_sha256  # noqa: E402
-from guide.router_data import line_features  # noqa: E402
+from guide.router_data import hidden_for_features, line_features  # noqa: E402
 
 T1 = ROOT / "results/t1_dev_draft_v3"
 PILOT_MANIFEST = ROOT / "results/decomp_specref_dev/manifest.json"
@@ -126,7 +128,7 @@ def write_packet(output, name, records):
         writer.writerows({key: row[key] for key in ("id", "draft_sha256")} for row in records)
 
 
-def run(cache, audit_output, packet_output):
+def run(cache, audit_output, packet_output, hidden=None):
     manifest_path = T1 / "manifest.json"
     readings_path = T1 / "draft_readings.jsonl"
     manifest = json.loads(manifest_path.read_text())
@@ -146,6 +148,7 @@ def run(cache, audit_output, packet_output):
     readings = indexed(read_rows(readings_path), expected, "T1 v3 readings")
     audits, blind = {}, {}
     feature_lines = feature_drafts_with_missing_lines = 0
+    hidden_summary = check_hidden_states(hidden, drafts) if hidden else {}
     for pid, row in drafts.items():
         audit = audit_draft(row)
         verify_reading(audit, readings[pid])
@@ -232,8 +235,37 @@ def run(cache, audit_output, packet_output):
         "n_drafts": len(drafts),
         "n_lines_with_token_features": feature_lines,
         "n_drafts_with_missing_line_features": feature_drafts_with_missing_lines,
-        "hidden_states_checked": False,
+        "hidden_states_checked": bool(hidden_summary),
+        **hidden_summary,
     })
+
+
+def check_hidden_states(path, drafts):
+    merge_path = ROOT / "results/t1_dev_draft_v2/merge_manifest.json"
+    merge = json.loads(merge_path.read_text())
+    digest = sha256(path)
+    if digest != merge["hidden_sha256"]:
+        raise ValueError("The dev hidden-state archive differs from the committed T1 merge")
+    with np.load(path, allow_pickle=False) as arrays:
+        if len(arrays.files) != len(drafts) or set(arrays.files) != drafts.keys():
+            raise ValueError("Hidden-state IDs differ from the frozen dev cache")
+        count = 0
+        shapes = set()
+        for pid, row in drafts.items():
+            aligned = hidden_for_features(row, line_features(row), arrays[pid])
+            count += aligned.shape[0]
+            shapes.add((aligned.shape[1], str(aligned.dtype)))
+    if len(shapes) != 1:
+        raise ValueError("Different feature widths or dtypes in the frozen dev archive")
+    width, dtype = shapes.pop()
+    return {
+        "frozen_dev_hidden_sha256": digest,
+        "t1_merge_manifest_sha256": sha256(merge_path),
+        "n_lines_with_hidden_states": count,
+        "n_drafts_with_hidden_states": len(drafts),
+        "hidden_width": width,
+        "hidden_dtype": dtype,
+    }
 
 
 if __name__ == "__main__":
@@ -241,5 +273,6 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=Path, required=True, help="frozen T1 dev drafts.jsonl")
     parser.add_argument("--audit-output", type=Path, default=ROOT / "results/rq6_checker_dev")
     parser.add_argument("--packet-output", type=Path, default=ROOT / "data/labels/rq6")
+    parser.add_argument("--hidden", type=Path, help="optional verified T1 dev line_hidden.npz")
     args = parser.parse_args()
-    run(args.cache, args.audit_output, args.packet_output)
+    run(args.cache, args.audit_output, args.packet_output, args.hidden)

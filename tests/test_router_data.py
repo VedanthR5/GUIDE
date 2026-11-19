@@ -52,3 +52,22 @@ def test_training_labels_only_weight_supported_correct_draft_lines():
 def test_training_labels_leave_checker_dependencies_unlabeled():
     draft = _train_draft("2 + 3 = 4.\n4 + 2 = 6.\nThe answer is 6.", "6")
     assert qualified_training_labels(draft, {"L001"}) == {"L001": (1, 1.0)}
+
+
+def test_hidden_states_follow_frozen_line_indices():
+    import numpy as np
+
+    from guide.router_data import hidden_for_features
+
+    row = {
+        "id": "gsm8k-dev-1",
+        "draft": "One line.\nTwo lines.",
+        "line_spans": [[0, 9], [10, 20]],
+    }
+    features = [{"line_id": "L002", "line_index": 1}]
+    hidden = np.array([[1.0, 2.0], [3.0, 4.0]], dtype=np.float16)
+    assert hidden_for_features(row, features, hidden).tolist() == [[3.0, 4.0]]
+    with pytest.raises(ValueError, match="line count"):
+        hidden_for_features(row, features, hidden[:1])
+    with pytest.raises(ValueError, match="line identity"):
+        hidden_for_features(row, [{"line_id": "L001", "line_index": 1}], hidden)

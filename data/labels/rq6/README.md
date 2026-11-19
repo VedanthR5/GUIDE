@@ -26,7 +26,7 @@ For a localized error, fill in `first_wrong_line_id` and one `error_type`:
 - `misread_question` if a line changes a given quantity, fact or constraint.
 - `other` for another substantive error, including a standalone incorrect conclusion.
 
-In `dependent_line_ids`, list later lines that repeat or rely on the first error. In `other_error_line_ids`, list later lines with independent mistakes you can support from the printed work. Use spaces between IDs, for example `L006 L009`. Leave all four location and type cells blank for other statuses. Check rounding in context and ignore formatting such as standalone list numbers. When a line expresses a wrong relationship before computing it, use the earlier line. Explain ambiguous cases in the rationale.
+In `dependent_line_ids`, list later lines that repeat or rely on the first error. Enter `NONE` if you checked for dependencies and found none, or `?` if you cannot tell. In `other_error_line_ids`, list later lines with independent mistakes you can support from the printed work. Use spaces between IDs, for example `L006 L009`. Leave all four location and type cells blank for other statuses. Check rounding in context and ignore formatting such as standalone list numbers. When a line expresses a wrong relationship before computing it, use the earlier line. Explain ambiguous cases in the rationale.
 
 One line can contain multiple equations. The line ID identifies the whole displayed line. IDs, text and original draft character offsets are frozen in the JSONL file accompanying each packet. Offsets are zero-based and half-open.
 
@@ -47,7 +47,7 @@ python scripts/t5_review.py agreement \
 
 Keep the independent responses. Report status agreement across the full overlap and first-line agreement among the cases both people localize. After comparing, adjudicate disagreements with a documented human decision. An `extraction_only` record is assigned at adjudication when the independently read correct answer differs from the frozen scorer's output and the reviewer found no substantive step error. Keep inconclusive cases marked `unlocalizable`.
 
-The intake files have `verification: "human_independent"` and the actual reviewer identity. A resolved gold row for RQ6 and RQ9 uses `verification: "human_adjudicated"` and records the adjudicator and its rationale. Join on `id` and `draft_sha256`. Use `first_wrong_line_id` plus its packet `start` and `end` to recover the exact draft span. Carry the dependency and other-error lists along as separate annotations.
+The intake files have `verification: "human_independent"` and the actual reviewer identity. A resolved gold row for RQ6 and RQ9 uses `verification: "human_adjudicated"` and records the adjudicator and its rationale. Join on `id` and `draft_sha256`. Use `first_wrong_line_id` plus its packet `start` and `end` to recover the exact draft span. Carry the dependency and other-error lists along as separate annotations. `dependencies_reviewed` is true for localized rows with explicit IDs or `NONE`, false for `?` and null when there is no localized error. Use the dependency list only when this decision is true.
 
 ## LLM judge setup
 

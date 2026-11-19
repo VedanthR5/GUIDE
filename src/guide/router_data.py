@@ -7,6 +7,8 @@ from functools import lru_cache
 from math import isfinite
 from statistics import fmean
 
+import numpy as np
+
 from . import answers, checker
 from .data import problem_ids
 from .finding import blind_draft, line_id
@@ -52,6 +54,23 @@ def line_features(row: dict) -> list[dict]:
             "checker_flag": line["line_id"] in flags,
         })
     return features
+
+
+def hidden_for_features(row: dict, features: list[dict], hidden: np.ndarray) -> np.ndarray:
+    """Join cached hidden states to line feature rows by the original draft index."""
+    spans = row["line_spans"]
+    if hidden.ndim != 2 or hidden.shape[0] != len(spans) or not hidden.shape[1]:
+        raise ValueError(f"Hidden-state line count or shape disagrees for {row['id']}")
+    if not np.issubdtype(hidden.dtype, np.floating) or not np.isfinite(hidden).all():
+        raise ValueError(f"Invalid hidden-state values for {row['id']}")
+    prefix, _ = answers.trim_for_scoring(row["draft"])
+    indices = []
+    for feature in features:
+        i = feature["line_index"]
+        if not 0 <= i < len(spans) or feature["line_id"] != line_id(i) or spans[i][1] > len(prefix):
+            raise ValueError(f"Hidden-state line identity or display boundary disagrees for {row['id']}")
+        indices.append(i)
+    return hidden[np.asarray(indices, dtype=np.intp)]
 
 
 @lru_cache(maxsize=1)
