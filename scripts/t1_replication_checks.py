@@ -23,7 +23,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from guide import budgets, tables  # noqa: E402
-from guide.answers import SCORER_VERSION, SCORING_STOP_STRINGS, STOP_STRINGS, extract_with_method, normalize_number  # noqa: E402
+from guide.answers import (  # noqa: E402
+    SCORER_VERSION,
+    SCORING_STOP_STRINGS,
+    STOP_STRINGS,
+    extract_with_method,
+    normalize_number,
+)
 from guide.config import load_config  # noqa: E402
 from guide.evaluate import bootstrap_ci, check_eq1, fix_break, mcnemar_exact  # noqa: E402
 from guide.pipeline import cache_dir, ids_sha256, run_ids  # noqa: E402

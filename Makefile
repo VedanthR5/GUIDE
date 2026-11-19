@@ -3,7 +3,7 @@
 OVERLEAF_PROJECT ?= 6afc8add2959938fe3b107be
 export OVERLEAF_PROJECT
 
-.PHONY: test lint check-configs calibrate index tables report-data overleaf-pull overleaf-push
+.PHONY: test lint check-configs calibrate index tables figures report-data overleaf-pull overleaf-push
 test:
 	python -m pytest -q
 lint:
@@ -19,7 +19,10 @@ index:
 # Rebuild reports/midway/tables/*.tex from final runs. Commit and push: the sync copies them to Overleaf.
 tables:
 	python scripts/make_tables.py
-report-data: index tables
+# Redraw reports/midway/figures/*.pdf from final runs (skeleton axes where runs are missing).
+figures:
+	python scripts/make_figures.py
+report-data: index tables figures
 # Bring Overleaf edits into reports/midway and commit (Overleaf is not changed).
 overleaf-pull:
 	bash scripts/overleaf_sync.sh pull

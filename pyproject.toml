@@ -6,7 +6,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "pyyaml>=6"]
 
 [project.optional-dependencies]
-dev = ["scipy>=1.7", "pytest>=7", "ruff>=0.5", "tomli>=2; python_version < '3.11'"]
+dev = ["scipy>=1.7", "matplotlib>=3.7", "pytest>=7", "ruff>=0.5", "tomli>=2; python_version < '3.11'"]
 gpu = ["torch>=2.2", "transformers>=4.44,<4.50", "accelerate>=0.33", "bitsandbytes>=0.43", "datasets>=2.20", "pandas", "wandb>=0.17"]
 modal = ["modal>=0.64"]
 track = ["wandb>=0.17"]

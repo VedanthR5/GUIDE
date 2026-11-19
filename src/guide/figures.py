@@ -1,0 +1,168 @@
+"""Report figures drawn from results/ (scripts/make_figures.py writes them to reports/<report>/figures/).
+
+Each function takes the rows from results_index.load_runs and writes one PDF. A figure with no
+matching runs is still drawn with its axes, planned budgets, and legend, so it works as a skeleton
+plot until the runs land. Only runs with `final: true` are used, the same rule as the tables.
+
+Colors follow a fixed categorical order (one hue per masking rule, never reassigned), and every
+series also has its own marker shape, so no reading depends on color alone.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from .results_index import load_outcomes  # noqa: E402
+from .tables import MASK_RULES, MASK_SHARES, NONMATH_SHARES, pick  # noqa: E402
+
+# Fixed categorical order, one slot per rule. Validated palette (light surface).
+RULE_COLOR = {"topk": "#2a78d6", "graded": "#eb6834", "thresh": "#1baf7a", "soft": "#eda100", "random": "#e87ba4"}
+RULE_MARKER = {"topk": "o", "graded": "s", "thresh": "^", "soft": "D", "random": "v"}
+FIX_COLOR, BREAK_COLOR = "#2a78d6", "#eb6834"
+INK, INK_2, INK_3, GRID = "#0b0b0b", "#52514e", "#8a8984", "#e4e3df"
+
+COLUMN_IN, PAGE_IN = 3.25, 6.75  # course template: one column and full text width, in inches
+
+STYLE = {
+    "font.family": "serif", "font.serif": ["Times New Roman", "Times", "Nimbus Roman", "DejaVu Serif"],
+    "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
+    "legend.fontsize": 7, "axes.edgecolor": INK_3, "axes.labelcolor": INK, "xtick.color": INK_2,
+    "ytick.color": INK_2, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
+    "xtick.major.width": 0.6, "ytick.major.width": 0.6, "pdf.fonttype": 42,
+}
+
+
+def _save(fig, path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # No creation date, so rerunning on the same results gives the same file.
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.02, metadata={"CreationDate": None})
+    plt.close(fig)
+    return path
+
+
+def _counts(row: dict) -> tuple[float, float, int, int]:
+    """Fixed and broken drafts (seed-averaged) and the number of wrong and right drafts, from outcomes.csv."""
+    outcomes = load_outcomes(row)
+    if outcomes is None:
+        n = row["n"]
+        wrong, right = round(n * (1 - row["a0"])), round(n * row["a0"])
+        return row["fix_rate"] * wrong, row["break_rate"] * right, wrong, right
+    pairs = list(outcomes.values())
+    fixed = sum(a for b, a in pairs if b == 0)
+    broken = sum(1 - a for b, a in pairs if b == 1)
+    return fixed, broken, sum(b == 0 for b, _ in pairs), sum(b == 1 for b, _ in pairs)
+
+
+def fix_break_test(rows: list[dict], path: Path) -> Path:
+    """RQ1: drafts SpecRef fixed (right of zero) and broke (left of zero) on GSM8K test, at S = 64 and S = 8."""
+    final = [r for r in rows if r["final"] and r["split"] == "test" and r["rule"] == "topk"
+             and r["specref_expand"] and r["math_chars"] == "strict" and r["choose_from"] == "all"]
+    runs = [(f"SpecRef, $S = {s}$", pick(final, f"SpecRef S = {s} on test", lambda r, s=s: r["steps"] == s))
+            for s in (64, 8)]
+    with plt.rc_context(STYLE):
+        fig, ax = plt.subplots(figsize=(COLUMN_IN, 1.35))
+        span, labels = 1.0, []
+        for y, (label, r) in enumerate(runs):
+            if r is None:
+                ax.text(0, y, "planned", ha="center", va="center", color=INK_3, fontsize=7)
+                labels.append(label)
+                continue
+            fixed, broken, _, _ = _counts(r)
+            span = max(span, fixed, broken)
+            labels.append(f"{label}\nnet {fixed - broken:+.0f}")
+            ax.barh(y, fixed, height=0.5, color=FIX_COLOR, edgecolor="white", linewidth=1)
+            ax.barh(y, -broken, height=0.5, color=BREAK_COLOR, edgecolor="white", linewidth=1)
+            ax.text(fixed, y, f" {fixed:.0f}", va="center", ha="left", color=INK, fontsize=7)
+            ax.text(-broken, y, f"{broken:.0f} ", va="center", ha="right", color=INK, fontsize=7)
+        ax.set_yticks(range(len(runs)), labels)
+        ax.set_ylim(len(runs) - 0.5, -0.5)
+        ax.set_xlim(-span * 1.25, span * 1.25)
+        ax.axvline(0, color=INK_3, linewidth=0.6)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{abs(v):.0f}"))
+        ax.set_xlabel("Correct drafts broken  |  wrong drafts fixed")
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.legend(handles=[matplotlib.patches.Patch(color=FIX_COLOR, label="fixed"),
+                           matplotlib.patches.Patch(color=BREAK_COLOR, label="broken")],
+                  loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, frameon=False, handlelength=1)
+        return _save(fig, path)
+
+
+ARENAS = [
+    ("Selective math ($\\rho$ over all tokens)", lambda r: not r["specref_expand"] and r["choose_from"] == "all",
+     "masked_share", [s for s, _ in MASK_SHARES if s != "specref"], "Masked share $\\rho$"),
+    ("All math hidden ($\\rho_{\\mathrm{free}}$ over non-math tokens)",
+     lambda r: r["specref_expand"] and r["choose_from"] == "non_math",
+     "free_masked_share", [s for s, _ in NONMATH_SHARES if s != "specref"], "Share of non-math tokens hidden"),
+]
+
+
+def _specref_point(rows: list[dict], split: str) -> dict | None:
+    return pick([r for r in rows if r["final"] and r["split"] == split and r["rq"] == "RQ3"
+                 and r["target_share"] is None],
+                f"full SpecRef on {split}",
+                lambda r: r["choose_from"] == "all" and r["rule"] == "topk" and r["specref_expand"]
+                and r["math_chars"] == "strict")
+
+
+def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: float | None = None) -> Path:
+    """RQ2: fix rate F and break rate B against the masked share, one line per rule, one column per arena.
+
+    Each point sits at the run's realized share, with its 95% interval. Faint vertical lines mark the
+    planned budgets. Full SpecRef is drawn as a star where its realized share falls on that axis. Its run
+    doesn't record a share of the non-math tokens, so the caller passes it (SpecRef's share of the tokens
+    the fixed rules leave visible, from scripts/mask_shares.py on the same problems).
+    """
+    final = [r for r in rows if r["final"] and r["split"] == split and r["score"] == "entropy"
+             and r["target_share"] is not None and r["rule"] in RULE_COLOR]
+    spec = _specref_point(rows, split)
+    metrics = [("fix_rate", "f_lo", "f_hi", "Fix rate $F$ (%)"), ("break_rate", "b_lo", "b_hi", "Break rate $B$ (%)")]
+    with plt.rc_context(STYLE):
+        fig, axes = plt.subplots(2, 2, figsize=(PAGE_IN, 3.3), sharex="col")
+        for col, (title, in_arena, share_key, planned, xlabel) in enumerate(ARENAS):
+            arena = [r for r in final if in_arena(r) and r[share_key] is not None]
+            for row_i, (key, lo, hi, ylabel) in enumerate(metrics):
+                ax = axes[row_i][col]
+                for s in planned:
+                    ax.axvline(s, color=GRID, linewidth=0.8, zorder=0)
+                plotted = False
+                for label, rule in MASK_RULES:
+                    pts = sorted((r[share_key], r[key], r[lo], r[hi]) for r in arena
+                                 if r["rule"] == rule and r[key] is not None)
+                    if not pts:
+                        continue
+                    xs, ys = [p[0] for p in pts], [100 * p[1] for p in pts]
+                    err = [[100 * (p[1] - p[2]) if p[2] is not None else 0 for p in pts],
+                           [100 * (p[3] - p[1]) if p[3] is not None else 0 for p in pts]]
+                    ax.errorbar(xs, ys, yerr=err, color=RULE_COLOR[rule], marker=RULE_MARKER[rule], markersize=4,
+                                linewidth=1.2, elinewidth=0.6, capsize=0, markeredgecolor="white",
+                                markeredgewidth=0.6, label=label)
+                    plotted = True
+                spec_x = None if spec is None else (spec["masked_share"] if col == 0 else specref_free_share)
+                if spec is not None and spec_x is not None and spec[key] is not None:
+                    ax.plot([spec_x], [100 * spec[key]], marker="*", markersize=8, color=INK, linestyle="none",
+                            markeredgecolor="white", markeredgewidth=0.5, label="Full SpecRef")
+                    plotted = True
+                ax.set_xlim(0, 1)
+                ax.set_ylim(0, None if plotted else 50)
+                ax.set_ylabel(ylabel)
+                ax.grid(axis="y", color=GRID, linewidth=0.5)
+                ax.set_axisbelow(True)
+                if row_i == 0:
+                    ax.set_title(title, color=INK)
+                else:
+                    ax.set_xlabel(xlabel)
+                if not plotted:
+                    ax.text(0.5, 0.5, "planned", transform=ax.transAxes, ha="center", va="center",
+                            color=INK_3, fontsize=7)
+        handles = [matplotlib.lines.Line2D([], [], color=RULE_COLOR[rule], marker=RULE_MARKER[rule], markersize=4,
+                                           linewidth=1.2, label=label) for label, rule in MASK_RULES]
+        handles.append(matplotlib.lines.Line2D([], [], color=INK, marker="*", markersize=8, linestyle="none",
+                                               label="Full SpecRef"))
+        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False)
+        fig.tight_layout(h_pad=0.6, w_pad=1.5)
+        return _save(fig, path)
