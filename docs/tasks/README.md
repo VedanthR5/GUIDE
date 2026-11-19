@@ -24,8 +24,8 @@ Scope follows `docs/research_questions.md` and `decisions.md` (2026-11-19). Core
 | 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | exploratory runs complete. One 400-draft confirmation authorized |
 | 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core | validation harness in progress |
 | 4 Selection | T4-selection (not written) | RQ5 | Stretch | not started |
-| 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | checker coverage and annotation preparation in progress |
+| 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | checker census complete and blind packets ready. Independent readings pending |
 | 6 Masking by score source | T6-score-masking (not written) | RQ10 grid | Stretch (finder-guided masking is in T5) | not started |
-| 7 Finding vs fixing | [T7-finding-fixing](T7-finding-fixing.md) | RQ9 | Core | design in progress, inference awaits verified T5 labels |
+| 7 Finding vs fixing | [T7-finding-fixing](T7-finding-fixing.md) | RQ9 | Core | oracle design and offline checker gate ready. Oracle inference awaits verified T5 labels |
 | 8 Latent editor | T8-latent-editor (not written) | RQ8 | Stretch | not started |
 | 9 Reports | [T9-midway-report](T9-midway-report.md) | all | Core | todo |

@@ -125,7 +125,7 @@ Per `decisions.md` (2026-11-19), GSM8K ablations are paused once these finish:
 
   No Soft result is called a matched-budget win without those numbers next to it.
 - **Lower priority, not scheduled:** `m_sel_{topk,graded}_15_dev`, `m_nm_random_50_dev`, `decomp_specref_punct_dev`, and the two `exact_*` runs.
-- **After the midway:** a held-out confirmation on the 400 dev problems outside the shared 100, with its hypotheses written in `decisions.md` before it runs:
+- **Earlier proposal, superseded by the dated confirmation decision above.** The prior proposal listed these three hypotheses. Only the first was selected for the confirmation on the 400 development problems:
   - the fixed rules fix more wrong drafts than entropy at the same count
   - TopK at ρ_free = 0.50 matches full SpecRef's accuracy with fewer breaks
   - wrong drafts run longer than correct ones
