@@ -152,7 +152,10 @@ def summarize(results, arm_metadata):
         row = {"id": ident}
         for arm in ("draft", "edit"):
             (item,) = results[arm][ident]
-            row[arm] = {k: item[k] for k in ("base_status", "plus_status", "base_fail_tests", "plus_fail_tests")}
+            # Keep statuses and failing-test counts. The failing inputs themselves are reproducible from the
+            # pinned EvalPlus release (plus_cases_sha256) and made one HumanEval+ file 1.7M lines long.
+            row[arm] = {k: item[k] for k in ("base_status", "plus_status")}
+            row[arm].update({f"{k}_count": len(item[k] or []) for k in ("base_fail_tests", "plus_fail_tests")})
         before.append(all(row["draft"][key] == "pass" for key in ("base_status", "plus_status")))
         after.append(all(row["edit"][key] == "pass" for key in ("base_status", "plus_status")))
         rows.append(row)
