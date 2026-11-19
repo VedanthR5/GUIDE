@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-19 (T3 code settings freeze before held-out evaluation)
+
+Freeze the code settings in [t3_code_freeze.yaml](../configs/t3_code_freeze.yaml) and the resolved masks in the [MBPP validation calibration receipt](../results/t3_code_freeze/validation_masks.json). The receipt hashes the exact cohort and source shards from the completed [paired MBPP validation control](../results/t3b_mbpp_validation/paired_summary.json). No held-out code outcomes were loaded or used to choose settings. Reproduce the calibration with python scripts/t3_freeze_code.py before test scoring.
+
+Use the release-pinned HumanEval and full MBPP test cohorts, the frozen Phi-2 and LLaDA revisions, greedy 4-bit Phi-2 with a 384-token continuation cap, the original HumanEval prefix or the validated MBPP description and signature, and the v2 completion extraction and stop rules. Run LLaDA greedily with 64 steps. Score base with the recorded Seatbelt limits under Python 3.12.15 and Plus with the pinned offline EvalPlus sandbox. Use the same drafts, test IDs and executable extraction across arms. Keep extraction failures in the denominator. Record any reference failures and failure categories under the frozen harness. Report test suite denominators separately and do not tune from held-out outcomes.
+
+Run the original full SpecRef control first on each benchmark. Keep its tail-off contrast as a diagnostic. Freeze one 30% mean budget in the selective arena for TopK, Thresh, Graded, Soft and Random. The choice follows the middle selective budget in GSM8K and avoids applying the fixed math window as a budget floor on code, where operators are common. Use widths and seeds from the config. The five masks are calibrated on the same nonempty MBPP validation drafts, with Graded and Random matched in expectation. Report Soft's blend and touched shares separately. Report test realized shares as observed. The full SpecRef and tail-off controls retain their natural counts. Use paired task bootstrap intervals and exact tests for binary paired comparisons. Average stochastic seeds by task and use predesignated seed zero for their exact test.
+
+The budgeted first execution is the paired full SpecRef control. Policy comparisons reuse the same cached held-out drafts. Preserve every result and record any changes as a new dated decision.
+
 ## 2026-11-19 (Confirmation and parallel research, approved by Vedanth)
 
 The exploratory T2 masking phase is complete. Vedanth authorized one paired confirmation before the midway, in parallel with T3 and T5. It uses the exact 400-problem complement of the shared 100 in the frozen 500-problem GSM8K dev pool. The first 100 informed the hypothesis. Reserve the new paired refinement outcomes for the prespecified comparison.

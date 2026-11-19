@@ -1,0 +1,37 @@
+protocol: t3-code-v1
+tune_on: mbpp-validation
+data:
+  humaneval: {split: test, revision: 7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544, n: 164}
+  mbpp: {split: test, revision: 4bb6404fdc6cacfda99d4ac4205087b89d32030c, n: 500}
+draft:
+  model: microsoft/phi-2
+  revision: 810d367871c1d460086d9f82db8696f2e0a0fcd0
+  prompt: python-continuation-v1
+  quant_4bit: true
+  max_new_tokens: 384
+  sampling: greedy
+  extraction: python-continuation-extract-v2
+refine:
+  model: GSAI-ML/LLaDA-8B-Instruct
+  revision: 08b83a6feb34df1a6011b80c3c00c7563e963b07
+  steps: 64
+  temperature: 0.0
+evaluation:
+  base: macos-seatbelt-v1
+  worker_python: 3.12.15
+  per_test_timeout_seconds: 1.0
+  plus: {package: "0.3.1", humaneval_release: v0.1.10, mbpp_release: v0.2.0, network: blocked}
+comparison:
+  arena: selective
+  target_share: 0.30
+  graded_soft_width: 0.2
+  validation_share_tolerance: 0.01
+  calibration_receipt: results/t3_code_freeze/validation_masks.json
+policies:
+  specref: {mask: {name: topk, k: 0.6, specref_expand: true, math_chars: strict, window: 2, position_cutoff: 150}, seeds: [0]}
+  specref_tail_off: {mask: {name: topk, k: 0.6, specref_expand: true, math_chars: strict, window: 2, position_cutoff: null}, seeds: [0]}
+  topk: {mask: {name: topk, k: auto, specref_expand: false}, seeds: [0]}
+  thresh: {mask: {name: thresh, tau: auto, specref_expand: false}, seeds: [0]}
+  graded: {mask: {name: graded, tau_lo: auto, w: 0.2, specref_expand: false}, seeds: [0, 1, 2]}
+  soft: {mask: {name: soft, tau_lo: auto, w: 0.2, specref_expand: false}, seeds: [0]}
+  random: {mask: {name: random, frac: auto, specref_expand: false}, seeds: [0, 1, 2]}
