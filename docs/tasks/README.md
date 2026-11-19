@@ -21,11 +21,11 @@ Scope follows `docs/research_questions.md` and `decisions.md` (2026-11-19). Core
 |---|---|---|---|---|
 | 0 Plumbing | [T0-smoke](T0-smoke.md), [T0b-stop-and-score](T0b-stop-and-score.md) | everything | Core | done |
 | 1 Baselines | [T1-baselines](T1-baselines.md) | RQ1 (GSM8K half) | Core | done |
-| 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | GSM8K paused after Thresh and Soft. Human spot-check pending |
-| 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core | todo |
+| 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | exploratory runs complete. One 400-draft confirmation authorized |
+| 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core | validation harness in progress |
 | 4 Selection | T4-selection (not written) | RQ5 | Stretch | not started |
-| 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | todo |
+| 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | checker coverage and annotation preparation in progress |
 | 6 Masking by score source | T6-score-masking (not written) | RQ10 grid | Stretch (finder-guided masking is in T5) | not started |
-| 7 Finding vs fixing | [T7-finding-fixing](T7-finding-fixing.md) | RQ9 | Core | todo (needs T5 labels) |
+| 7 Finding vs fixing | [T7-finding-fixing](T7-finding-fixing.md) | RQ9 | Core | design in progress, inference awaits verified T5 labels |
 | 8 Latent editor | T8-latent-editor (not written) | RQ8 | Stretch | not started |
 | 9 Reports | [T9-midway-report](T9-midway-report.md) | all | Core | todo |

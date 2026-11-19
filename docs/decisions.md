@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-19 (Confirmation and parallel research, approved by Vedanth)
+
+The exploratory T2 masking phase is complete. Vedanth authorized one paired confirmation before the midway, in parallel with T3 and T5. It uses the exact 400-problem complement of the shared 100 in the frozen 500-problem GSM8K dev pool. The first 100 informed the hypothesis. Reserve the new paired refinement outcomes for the prespecified comparison.
+
+**Hypothesis.** On initially wrong drafts, the fixed math window and position-150 tail together repair more final answers than choosing the same number of tokens by entropy on each draft. Report the paired difference in fix rate as primary, with final accuracy, breaks on initially correct drafts, paired wins and losses, token coverage, actual passes and runtime as secondary outcomes. The committed experiment-specific analysis plan precedes inference. Report both directions of change whatever the outcome. Reuse the frozen draft bytes, scorer, mask definitions, refiner revision and S = 64. Error-location coverage requires independent annotations. Other exploratory masking runs remain deferred.
+
+**Other core work.** T3 starts code evaluation on MBPP validation and controlled fixtures. Record all settings required by protocol rule 9 before reading held-out test correctness. T5 starts checker coverage and human annotation on frozen drafts. The separate-family judge and trained router remain core, with human labels for evaluation and separate training data for the router. T7 compares editing a verified first error, editing that error and its downstream dependencies, and count-matched entropy controls. Measure repair on both covered and missed errors. Human verification of the input error locations precedes oracle inference.
+
+**PR 18 review.** Vedanth explicitly waived its five-edit manual sample. The CSV contains blank judgments. The independent CPU checks and CI passed. Protocol rule 8 still requires a second-person rerun or spot-check before report use, or a team-approved exception. [Recorded waiver](https://github.com/VedanthR5/GUIDE/pull/18#issuecomment-7004243711).
+
 ## 2026-11-19 (Direction reset after the midway runs, needs team approval)
 
 **What happened.** By the night of Nov 18 the project had a verified GSM8K replication and a deep set of GSM8K masking ablations. Half of what the proposal promised had not started:
