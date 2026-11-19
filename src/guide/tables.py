@@ -451,28 +451,39 @@ def placement_confirmation(results_dir: Path) -> str:
     ]) + "\n"
 
 
-CODE_ROWS = [("MBPP validation", "t3b_mbpp_validation"), ("MBPP test", "t3b_mbpp_specref_cut_test"),
-             ("HumanEval", "t3b_humaneval_specref_cut_test")]
-CODE_SUMMARIES = ("paired_summary.json", "base_summary.json")  # validation, held-out test
+# (label, run directory, summary file). Held-out rows use extraction v3 (`*_specref_cut_test`, decisions.md
+# 2026-11-19), which supersedes the v2 `*_specref_test` runs. Plus rows grade the same edits with EvalPlus tests.
+CODE_ROWS = [
+    ("MBPP validation", "t3b_mbpp_validation", "paired_summary.json"),
+    ("MBPP test", "t3b_mbpp_specref_cut_test", "base_summary.json"),
+    ("MBPP+ test", "t3b_mbpp_specref_cut_test", "plus_summary.json"),
+    ("HumanEval", "t3b_humaneval_specref_cut_test", "base_summary.json"),
+    ("HumanEval+", "t3b_humaneval_specref_cut_test", "plus_summary.json"),
+]
 
 
 def code_control(results_dir: Path) -> str:
-    """RQ4: SpecRef on code, paired per problem. Validation rows are filled; test rows stay planned (protocol rule 9)."""
+    """RQ4: SpecRef on code, paired per problem, one row per suite. Missing runs stay planned."""
     body, used = [], []
-    for label, run in CODE_ROWS:
-        f = next((results_dir / run / n for n in CODE_SUMMARIES if (results_dir / run / n).exists()), None)
-        s = json.loads(f.read_text()) if f else None
+    for label, run, name in CODE_ROWS:
+        f = results_dir / run / name
+        s = json.loads(f.read_text()) if f.exists() else None
         if s:
             m = s["metrics"]
-            used.append(run)
+            used.append(f"{run}/{name}")
+            fixes, breaks = s["mcnemar"]["n01"], s["mcnemar"]["n10"]
+            # Plus grades the same edits as base, so the hidden share comes from the run's base summary.
             share = s.get("mean_mask_share")
+            base = results_dir / run / "base_summary.json"
+            if share is None and base.exists():
+                share = json.loads(base.read_text()).get("mean_mask_share")
             rho = MISSING if share is None else f"{share:.2f}"
             body.append(f"{label} & {m['n']} & {rho} & {pct(m['a0'])} & {pct(m['a'])} & "
-                        f"{s['fixes']}/{m['n_wrong']} & {s['breaks']}/{m['n_right']} & {_p(s['mcnemar']['p'])} \\\\")
+                        f"{fixes}/{m['n_wrong']} & {breaks}/{m['n_right']} & {_p(s['mcnemar']['p'])} \\\\")
         else:
             body.append(f"{label} & " + " & ".join([MISSING] * 7) + " \\\\")
-    return header("results/<code run>/paired_summary.json", used,
-                  "rho is the mean share of tokens hidden. Pass rates are percentages. Test rows wait until settings are fixed on validation.") + "\n".join([
+    return header("results/<code run>/{paired,base,plus}_summary.json", used,
+                  "rho is the mean share of tokens hidden. Pass rates are percentages.") + "\n".join([
         "\\begin{tabular}{lccccccc}",
         "\\hline",
         "Problems & $n$ & $\\rho$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",

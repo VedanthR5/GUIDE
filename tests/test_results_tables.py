@@ -581,7 +581,7 @@ def test_placement_confirmation_reads_the_summary(tmp_path):
     assert "+13.1" in t and "$<$0.001" in t and "0.013" in t and "0.052" in t
 
 
-def test_code_control_fills_validation_and_leaves_test_planned(tmp_path):
+def test_code_control_reads_base_and_plus_and_leaves_missing_planned(tmp_path):
     import json
 
     from guide.tables import code_control
@@ -589,7 +589,18 @@ def test_code_control_fills_validation_and_leaves_test_planned(tmp_path):
     d.mkdir()
     (d / "paired_summary.json").write_text(json.dumps({
         "metrics": {"n": 90, "a0": 1 / 3, "a": 0.3, "n_wrong": 60, "n_right": 30},
-        "fixes": 1, "breaks": 4, "mcnemar": {"p": 0.375}, "mean_mask_share": 0.7997}))
+        "mcnemar": {"n01": 1, "n10": 4, "p": 0.375}, "mean_mask_share": 0.7997}))
+    h = tmp_path / "t3b_humaneval_specref_cut_test"
+    h.mkdir()
+    (h / "base_summary.json").write_text(json.dumps({
+        "metrics": {"n": 164, "a0": 75 / 164, "a": 68 / 164, "n_wrong": 89, "n_right": 75},
+        "mcnemar": {"n01": 3, "n10": 10, "p": 0.0923}, "mean_mask_share": 0.79}))
+    (h / "plus_summary.json").write_text(json.dumps({
+        "metrics": {"n": 164, "a0": 65 / 164, "a": 60 / 164, "n_wrong": 99, "n_right": 65},
+        "mcnemar": {"n01": 3, "n10": 8, "p": 0.2266}}))
     t = code_control(tmp_path)
     assert "MBPP validation & 90 & 0.80 & 33.3 & 30.0 & 1/60 & 4/30 & 0.38" in t
-    assert "HumanEval & -- & -- & -- & -- & -- & -- & --" in t
+    assert "HumanEval & 164 & 0.79 & 45.7 & 41.5 & 3/89 & 10/75 & 0.092" in t
+    # Plus reuses the base run's hidden share, since it grades the same edits.
+    assert "HumanEval+ & 164 & 0.79 & 39.6 & 36.6 & 3/99 & 8/65 & 0.23" in t
+    assert "MBPP test & -- & -- & -- & -- & -- & -- & --" in t
