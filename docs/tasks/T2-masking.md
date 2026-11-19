@@ -1,15 +1,15 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
-RQ: RQ2, RQ3, RQ7    Status: in progress. 15 of the 26 dev configs have run and been verified (PR #13 and the 2026-11-18 section at the end). The second-person spot-check of 5 edits per arena is pending.
+RQ: RQ2, RQ3, RQ7    Status: in progress. 18 of the 28 dev configs have run and been verified (see the run records below). The second-person spot-check of 5 edits per arena is pending.
 Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
 Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
 
-Configs ready (26 configs, 46 passes over the subset):
+Configs ready (28 configs, 48 passes over the subset):
 
   | Block | Configs | Passes |
   |---|---|---|
   | Selective math (primary) | m_sel_{topk,graded}_{15,30,45}_dev, m_sel_{thresh,random,soft}_30_dev | 17 |
   | All math hidden | m_nm_{topk,graded}_{25,50,75}_dev, m_nm_{thresh,random,soft}_50_dev | 17 |
-  | Ablations | decomp_{specref,fixed_only,count_entropy,entropy_only,count_random,specref_punct}_dev | 8 |
+  | Ablations | decomp_{specref,fixed_only,math_only,tail_only,count_entropy,entropy_only,count_random,specref_punct}_dev | 10 |
   | Exact count | exact_sel_topk_specref_total_dev, exact_nm_graded_specref_extra_dev | 4 |
 
 Suggested launch order (by what each answers per GPU-hour):
@@ -32,7 +32,7 @@ Acceptance checks:
   - Runs that are compared have the same ids_sha256 and drafts_sha256 (the tables refuse to pair runs that don't)
   - Eq. 1 holds; every run is in exactly one arena; compute_log rows have run_name
   - A second person spot-checks 5 edits per arena with masked_view
-Compute estimate: the whole set is 46 passes × 100 problems ≈ 8.7 GPU-h at the paper's 6.8 s/problem (RTX 4090). GUIDE throughput on the default L40S is unmeasured. Measure in T0, then size the subset and how far down the order to go so T1 plus T2 stay under the Modal cap. Colab GPUs are a free fallback.
+Original compute estimate before the component ablations: 46 passes × 100 problems ≈ 8.7 GPU-h at the paper's 6.8 s/problem (RTX 4090). GUIDE throughput on the default L40S is unmeasured. Measure in T0, then size the subset and how far down the order to go so T1 plus T2 stay under the Modal cap. Colab GPUs are a free fallback.
 Feeds: Figure (F/B vs budget, one panel per arena), RQ2/RQ3/RQ7 rows, midway tables above
 
 
@@ -91,5 +91,21 @@ column of `mask_shares.tex` fills. Its full SpecRef share equals the S = 64 test
 
 **Still to do.**
 - A second person spot-checks 5 edits per arena with `masked_view`.
-- Nine configs have not run: `m_sel_{topk,graded}_15_dev`, `m_sel_{thresh,soft}_30_dev`,
+- 10 configs have not run: `m_sel_{topk,graded}_15_dev`, `m_sel_{thresh,soft}_30_dev`,
   `m_nm_{thresh,random,soft}_50_dev`, `decomp_specref_punct_dev`, and the two `exact_*` runs.
+
+## Math window and tail on the shared dev drafts
+
+Both parts fixed wrong drafts on the shared dev sample. The math window fixed 8 of 48, the tail fixed 9, and using them together fixed 15.
+
+The components hide different token shares. Count-matched controls for each component are a follow-up.
+The [generated decomposition table](../../reports/midway/tables/specref_decomposition_dev.tex) gives the rates.
+The [paired checks](../../results/t2_component_checks.json) give the exact McNemar tests on wrong and correct drafts separately.
+
+Both runs used the frozen cache and the same LLaDA snapshot as full SpecRef.
+The CPU preflight compared token positions with independent definitions of the math window and tail on every draft.
+Their union reproduced the saved fixed-rules mask. After download, the same check reproduced both saved masked views
+and hidden counts. The per-run checks matched the baseline IDs and drafts hash, reproduced every saved draft and edit
+outcome with the frozen scorer, and verified Eq. 1. Run `python scripts/t2_component_checks.py` to repeat the checks.
+
+[Modal math-window run](https://modal.com/apps/vedanthr5/main/ap-7HNCrRA6oWuWEFK7tgBCPQ) · [Modal tail run](https://modal.com/apps/vedanthr5/main/ap-IVQ3ouMGqqNElHCUy3pWX1)

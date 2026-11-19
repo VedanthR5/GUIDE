@@ -1,0 +1,10 @@
+{
+  "app": "ap-7HNCrRA6oWuWEFK7tgBCPQ",
+  "container": "ta-01M7RYJH71YY7DZ5QMJ90JB6ER",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "llada_snapshots_in_container_cache": [
+    "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+  ],
+  "captured_at": "2026-11-19T03:46:38.253078+00:00",
+  "how": "Read the model cache refs/main and snapshots in the running container."
+}
