@@ -1,0 +1,162 @@
+[
+  {
+    "id": "Mbpp/198",
+    "prompt": "# Write a function to find the largest triangle that can be inscribed in an ellipse.\ndef largest_triangle(a, b):\n",
+    "entry_point": "largest_triangle",
+    "test_setup": "",
+    "tests": [
+      "assert largest_triangle(4,2)==10.392304845413264",
+      "assert largest_triangle(5,7)==4.639421805988064",
+      "assert largest_triangle(9,1)==105.2220865598093"
+    ],
+    "draft": "    # Calculate the radius of the inscribed circle\n    r = (a * b) / 2\n    # Calculate the area of the largest triangle that can be inscribed in the ellipse\n    area = (3 * math.sqrt(3) * r ** 2) / 2\n    return area\n",
+    "edit": "    # Calculate the radius of the inscribed circle\n    r = (a + b) / 2\n    # Calculate the area of the largest triangle that can be inscribed in the ellipse\n    area = (1/2) * math.sqrt(3 * a * b) * r\n    return area\n",
+    "extracted_draft": "# Write a function to find the largest triangle that can be inscribed in an ellipse.\ndef largest_triangle(a, b):\n    # Calculate the radius of the inscribed circle\n    r = (a * b) / 2\n    # Calculate the area of the largest triangle that can be inscribed in the ellipse\n    area = (3 * math.sqrt(3) * r ** 2) / 2\n    return area\n",
+    "extracted_edit": "# Write a function to find the largest triangle that can be inscribed in an ellipse.\ndef largest_triangle(a, b):\n    # Calculate the radius of the inscribed circle\n    r = (a + b) / 2\n    # Calculate the area of the largest triangle that can be inscribed in the ellipse\n    area = (1/2) * math.sqrt(3 * a * b) * r\n    return area\n",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/226",
+    "prompt": "# Write a python function to remove the characters which have odd index values of a given string.\ndef odd_values_string(str):\n",
+    "entry_point": "odd_values_string",
+    "test_setup": "",
+    "tests": [
+      "assert odd_values_string('abcdef') == 'ace'",
+      "assert odd_values_string('python') == 'pto'",
+      "assert odd_values_string('data') == 'dt'"
+    ],
+    "draft": "    str = list(str)\n    for i in range(len(str)):\n        if i % 2 != 0:\n            str.remove(str[i])\n    return ''.join(str)\n",
+    "edit": "    str = list(str)\n    for i in range(len(str)):\n        if i % 2 != 0:\n            str.remove(str[i])\n    return ''.join(str)",
+    "extracted_draft": "# Write a python function to remove the characters which have odd index values of a given string.\ndef odd_values_string(str):\n    str = list(str)\n    for i in range(len(str)):\n        if i % 2 != 0:\n            str.remove(str[i])\n    return ''.join(str)\n",
+    "extracted_edit": "# Write a python function to remove the characters which have odd index values of a given string.\ndef odd_values_string(str):\n    str = list(str)\n    for i in range(len(str)):\n        if i % 2 != 0:\n            str.remove(str[i])\n    return ''.join(str)",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/228",
+    "prompt": "# Write a python function to check whether all the bits are unset in the given range or not.\ndef all_Bits_Set_In_The_Given_Range(n, l, r):\n",
+    "entry_point": "all_Bits_Set_In_The_Given_Range",
+    "test_setup": "",
+    "tests": [
+      "assert all_Bits_Set_In_The_Given_Range(4,1,2) == True",
+      "assert all_Bits_Set_In_The_Given_Range(17,2,4) == True",
+      "assert all_Bits_Set_In_The_Given_Range(39,4,6) == False"
+    ],
+    "draft": "    # Write your code here\n    return all(bin(i)[2:].zfill(32)[l:r] == '0'*(r-l))\n",
+    "edit": "    # Write your code here\n    for i in range(l,r):\n        if n & i != 0:\n            return False\n    return True",
+    "extracted_draft": "# Write a python function to check whether all the bits are unset in the given range or not.\ndef all_Bits_Set_In_The_Given_Range(n, l, r):\n    # Write your code here\n    return all(bin(i)[2:].zfill(32)[l:r] == '0'*(r-l))\n",
+    "extracted_edit": "# Write a python function to check whether all the bits are unset in the given range or not.\ndef all_Bits_Set_In_The_Given_Range(n, l, r):\n    # Write your code here\n    for i in range(l,r):\n        if n & i != 0:\n            return False\n    return True",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/279",
+    "prompt": "# Write a function to find the nth decagonal number.\ndef is_num_decagonal(n):\n",
+    "entry_point": "is_num_decagonal",
+    "test_setup": "",
+    "tests": [
+      "assert is_num_decagonal(3) == 27",
+      "assert is_num_decagonal(7) == 175",
+      "assert is_num_decagonal(10) == 370"
+    ],
+    "draft": "    return n == sum(range(1, n+1))\n",
+    "edit": "    return (3*n - 1) // 2",
+    "extracted_draft": "# Write a function to find the nth decagonal number.\ndef is_num_decagonal(n):\n    return n == sum(range(1, n+1))\n",
+    "extracted_edit": "# Write a function to find the nth decagonal number.\ndef is_num_decagonal(n):\n    return (3*n - 1) // 2",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/343",
+    "prompt": "# Write a function to calculate the number of digits and letters in a string.\ndef dig_let(s):\n",
+    "entry_point": "dig_let",
+    "test_setup": "",
+    "tests": [
+      "assert dig_let(\"python\")==(6,0)",
+      "assert dig_let(\"program\")==(7,0)",
+      "assert dig_let(\"python3.0\")==(6,2)"
+    ],
+    "draft": "    digits = 0\n    letters = 0\n    for c in s:\n        if c.isdigit():\n            digits += 1\n        elif c.isalpha():\n            letters += 1\n    return digits, letters\n",
+    "edit": "    digits = 0\n    letters = 0\n    for char in s:\n        if char.isdigit():\n            digits += 1\n        elif char.isalpha():\n            letters += 1\n    return digits, letters",
+    "extracted_draft": "# Write a function to calculate the number of digits and letters in a string.\ndef dig_let(s):\n    digits = 0\n    letters = 0\n    for c in s:\n        if c.isdigit():\n            digits += 1\n        elif c.isalpha():\n            letters += 1\n    return digits, letters\n",
+    "extracted_edit": "# Write a function to calculate the number of digits and letters in a string.\ndef dig_let(s):\n    digits = 0\n    letters = 0\n    for char in s:\n        if char.isdigit():\n            digits += 1\n        elif char.isalpha():\n            letters += 1\n    return digits, letters",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/375",
+    "prompt": "# Write a function to round the given number to the nearest multiple of a specific number.\ndef round_num(n, m):\n",
+    "entry_point": "round_num",
+    "test_setup": "",
+    "tests": [
+      "assert round_num(4722,10)==4720",
+      "assert round_num(1111,5)==1110",
+      "assert round_num(219,2)==218"
+    ],
+    "draft": "    return round(n / m) * m\n",
+    "edit": "    return round(n / m) * m",
+    "extracted_draft": "# Write a function to round the given number to the nearest multiple of a specific number.\ndef round_num(n, m):\n    return round(n / m) * m\n",
+    "extracted_edit": "# Write a function to round the given number to the nearest multiple of a specific number.\ndef round_num(n, m):\n    return round(n / m) * m",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/452",
+    "prompt": "# Write a function that gives loss amount if the given amount has loss else return none.\ndef loss_amount(actual_cost, sale_amount):\n",
+    "entry_point": "loss_amount",
+    "test_setup": "",
+    "tests": [
+      "assert loss_amount(1500,1200)==None",
+      "assert loss_amount(100,200)==100",
+      "assert loss_amount(2000,5000)==3000"
+    ],
+    "draft": "    if actual_cost > sale_amount:\n        return actual_cost - sale_amount\n    else:\n        return None\n",
+    "edit": "    if actual_cost > sale_amount:\n        return actual_cost - sale_amount\n    else:\n        return None",
+    "extracted_draft": "# Write a function that gives loss amount if the given amount has loss else return none.\ndef loss_amount(actual_cost, sale_amount):\n    if actual_cost > sale_amount:\n        return actual_cost - sale_amount\n    else:\n        return None\n",
+    "extracted_edit": "# Write a function that gives loss amount if the given amount has loss else return none.\ndef loss_amount(actual_cost, sale_amount):\n    if actual_cost > sale_amount:\n        return actual_cost - sale_amount\n    else:\n        return None",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/60",
+    "prompt": "# Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.\ndef max_len_sub(arr, n):\n",
+    "entry_point": "max_len_sub",
+    "test_setup": "",
+    "tests": [
+      "assert max_len_sub([2, 5, 6, 3, 7, 6, 5, 8], 8) == 5",
+      "assert max_len_sub([-2, -1, 5, -1, 4, 0, 3], 7) == 4",
+      "assert max_len_sub([9, 11, 13, 15, 18], 5) == 1"
+    ],
+    "draft": "    # Initialize the table with 1's\n    table = [1] * n\n    # Iterate through the array\n    for i in range(1, n):\n        # Iterate through the previous elements\n        for j in range(i):\n            # If the difference between the current and previous elements is greater than 0\n            if arr[i] - arr[j] > 0:\n                # Update the table value\n                table[i] = max(table[i], table[j] + 1)\n    # Return the maximum value in the table\n    return max(table)\n",
+    "edit": "    # Initialize the table with 1s\n    table = [1] * n\n    # Iterate through the array\n    for i in range(1, n):\n        # Iterate through all previous elements\n        for j in range(i):\n            # Check if the current element is exactly 1 more than the previous element\n            if arr[i] == arr[j] + 1:\n                # Update the table accordingly\n                table[i] = max(table[i], table[j] + 1)\n    # Return the maximum value in the table\n    return max(table)",
+    "extracted_draft": "# Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.\ndef max_len_sub(arr, n):\n    # Initialize the table with 1's\n    table = [1] * n\n    # Iterate through the array\n    for i in range(1, n):\n        # Iterate through the previous elements\n        for j in range(i):\n            # If the difference between the current and previous elements is greater than 0\n            if arr[i] - arr[j] > 0:\n                # Update the table value\n                table[i] = max(table[i], table[j] + 1)\n    # Return the maximum value in the table\n    return max(table)\n",
+    "extracted_edit": "# Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.\ndef max_len_sub(arr, n):\n    # Initialize the table with 1s\n    table = [1] * n\n    # Iterate through the array\n    for i in range(1, n):\n        # Iterate through all previous elements\n        for j in range(i):\n            # Check if the current element is exactly 1 more than the previous element\n            if arr[i] == arr[j] + 1:\n                # Update the table accordingly\n                table[i] = max(table[i], table[j] + 1)\n    # Return the maximum value in the table\n    return max(table)",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/71",
+    "prompt": "# Write a function to sort a list of elements using comb sort.\ndef comb_sort(nums):\n",
+    "entry_point": "comb_sort",
+    "test_setup": "",
+    "tests": [
+      "assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]",
+      "assert comb_sort([41, 32, 15, 19, 22]) == [15, 19, 22, 32, 41]",
+      "assert comb_sort([99, 15, 13, 47]) == [13, 15, 47, 99]"
+    ],
+    "draft": "    gap = len(nums)\n    shrink = 1.3\n    sorted = False\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted = True\n        for i in range(len(nums) - gap):\n            if nums[i] > nums[i + gap]:\n                nums[i], nums[i + gap] = nums[i + gap], nums[i]\n                sorted = False\n    return nums\n",
+    "edit": "def comb_sort(nums):\n    n = len(nums)\n    # Loop through the list until the list is sorted\n    swapped = True\n    while(swapped):\n        swapped = False\n        # Loop through the list and swap elements if out of order\n        for i in range(0,n-1):\n            if nums[i] > nums[i+1]:\n                nums[i], nums[i+1] = nums[i+1], nums[i]\n                swapped=True\n    return nums",
+    "extracted_draft": "# Write a function to sort a list of elements using comb sort.\ndef comb_sort(nums):\n    gap = len(nums)\n    shrink = 1.3\n    sorted = False\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted = True\n        for i in range(len(nums) - gap):\n            if nums[i] > nums[i + gap]:\n                nums[i], nums[i + gap] = nums[i + gap], nums[i]\n                sorted = False\n    return nums\n",
+    "extracted_edit": "def comb_sort(nums):\n    n = len(nums)\n    # Loop through the list until the list is sorted\n    swapped = True\n    while(swapped):\n        swapped = False\n        # Loop through the list and swap elements if out of order\n        for i in range(0,n-1):\n            if nums[i] > nums[i+1]:\n                nums[i], nums[i+1] = nums[i+1], nums[i]\n                swapped=True\n    return nums",
+    "human_spot_check": null
+  },
+  {
+    "id": "Mbpp/92",
+    "prompt": "# Write a function to check whether the given number is undulating or not.\ndef is_undulating(n):\n",
+    "entry_point": "is_undulating",
+    "test_setup": "",
+    "tests": [
+      "assert is_undulating(\"1212121\") == True",
+      "assert is_undulating(\"1991\") == False",
+      "assert is_undulating(\"121\") == True"
+    ],
+    "draft": "    # Write your code here\n    pass\n",
+    "edit": "    # Your code goes here\n    pass\n",
+    "extracted_draft": "# Write a function to check whether the given number is undulating or not.\ndef is_undulating(n):\n    # Write your code here\n    pass\n",
+    "extracted_edit": "# Write a function to check whether the given number is undulating or not.\ndef is_undulating(n):\n    # Your code goes here\n    pass\n",
+    "human_spot_check": null
+  }
+]
