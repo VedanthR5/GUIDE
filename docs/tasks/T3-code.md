@@ -53,3 +53,9 @@ Acceptance: settings frozen before test (protocol rule 9), every comparison pair
 
 Outputs: `cache/<benchmark>_<tag>/`, `results/code_*`, `reports/<report>/tables/code_*.tex`
 Feeds: Table: code A, F, and B (RQ4). The code row of the replication table (RQ1).
+
+### T3-B validation preflight
+
+The recorded MBPP validation continuations now replay through the code token-retention path before teacher-forced readback. The [fixed-mask geometry](../../results/t3b_mbpp_validation_preflight/fixed_mask_geometry.json) measures the strict math window and tail on the retained text and the pinned LLaDA tokenizer. It measures the fixed portion of SpecRef only. The pilot saved text, so this check re-encodes the text and makes no claim about the original Phi-2 token IDs.
+
+The next execution is one MBPP-validation draft and entropy cache with the existing Phi-2 revision, the candidate prompt and 384-token cap. Retain only text before the first validated boundary when extracting features. Run the original SpecRef configuration on those same validation drafts with greedy S = 64, document whole-mask shares and runtime, and lock the settings and exact comparison configurations in the decision log before any held-out data is scored. The paired base grader in `guide.code_pairs` uses one extraction and execution path for draft and edit. Plus continues through the pinned offline evaluator. No held-out outputs were used for this preflight.

@@ -1,0 +1,181 @@
+{
+  "split": "mbpp-validation",
+  "dataset_revision": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "raw_sha256": "5de9fdedd07bd4c821af6be18c418f95f481d90e6c74816ab72b27b454381aa8",
+  "mean_fixed_shares": {
+    "math_window": 0.44700554774944373,
+    "tail": 0.027634683882603834,
+    "union": 0.4604515313910607
+  },
+  "records": [
+    {
+      "id": "Mbpp/586",
+      "n_tokens": 11,
+      "math_window": 0,
+      "tail": 0,
+      "union": 0
+    },
+    {
+      "id": "Mbpp/577",
+      "n_tokens": 10,
+      "math_window": 0,
+      "tail": 0,
+      "union": 0
+    },
+    {
+      "id": "Mbpp/546",
+      "n_tokens": 8,
+      "math_window": 0,
+      "tail": 0,
+      "union": 0
+    },
+    {
+      "id": "Mbpp/537",
+      "n_tokens": 42,
+      "math_window": 12,
+      "tail": 0,
+      "union": 12
+    },
+    {
+      "id": "Mbpp/545",
+      "n_tokens": 112,
+      "math_window": 66,
+      "tail": 0,
+      "union": 66
+    },
+    {
+      "id": "Mbpp/560",
+      "n_tokens": 12,
+      "math_window": 9,
+      "tail": 0,
+      "union": 9
+    },
+    {
+      "id": "Mbpp/558",
+      "n_tokens": 145,
+      "math_window": 74,
+      "tail": 0,
+      "union": 74
+    },
+    {
+      "id": "Mbpp/564",
+      "n_tokens": 46,
+      "math_window": 25,
+      "tail": 0,
+      "union": 25
+    },
+    {
+      "id": "Mbpp/575",
+      "n_tokens": 311,
+      "math_window": 192,
+      "tail": 161,
+      "union": 257
+    },
+    {
+      "id": "Mbpp/576",
+      "n_tokens": 136,
+      "math_window": 12,
+      "tail": 0,
+      "union": 12
+    },
+    {
+      "id": "Mbpp/573",
+      "n_tokens": 32,
+      "math_window": 17,
+      "tail": 0,
+      "union": 17
+    },
+    {
+      "id": "Mbpp/600",
+      "n_tokens": 10,
+      "math_window": 7,
+      "tail": 0,
+      "union": 7
+    },
+    {
+      "id": "Mbpp/565",
+      "n_tokens": 6,
+      "math_window": 0,
+      "tail": 0,
+      "union": 0
+    },
+    {
+      "id": "Mbpp/515",
+      "n_tokens": 157,
+      "math_window": 80,
+      "tail": 7,
+      "union": 82
+    },
+    {
+      "id": "Mbpp/547",
+      "n_tokens": 156,
+      "math_window": 59,
+      "tail": 6,
+      "union": 65
+    },
+    {
+      "id": "Mbpp/551",
+      "n_tokens": 13,
+      "math_window": 5,
+      "tail": 0,
+      "union": 5
+    },
+    {
+      "id": "Mbpp/578",
+      "n_tokens": 9,
+      "math_window": 0,
+      "tail": 0,
+      "union": 0
+    },
+    {
+      "id": "Mbpp/570",
+      "n_tokens": 41,
+      "math_window": 22,
+      "tail": 0,
+      "union": 22
+    },
+    {
+      "id": "Mbpp/549",
+      "n_tokens": 33,
+      "math_window": 27,
+      "tail": 0,
+      "union": 27
+    },
+    {
+      "id": "Mbpp/532",
+      "n_tokens": 28,
+      "math_window": 20,
+      "tail": 0,
+      "union": 20
+    },
+    {
+      "id": "Mbpp/523",
+      "n_tokens": 34,
+      "math_window": 24,
+      "tail": 0,
+      "union": 24
+    },
+    {
+      "id": "Mbpp/535",
+      "n_tokens": 12,
+      "math_window": 11,
+      "tail": 0,
+      "union": 11
+    },
+    {
+      "id": "Mbpp/526",
+      "n_tokens": 33,
+      "math_window": 28,
+      "tail": 0,
+      "union": 28
+    },
+    {
+      "id": "Mbpp/524",
+      "n_tokens": 160,
+      "math_window": 48,
+      "tail": 10,
+      "union": 58
+    }
+  ]
+}
