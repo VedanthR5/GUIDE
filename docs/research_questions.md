@@ -1,16 +1,24 @@
 # Research questions → experiments → outputs
 
-The study is done when every row has its output artifact generated from `results/`. Task cards live in `docs/tasks/`.
+> **Current direction** (`decisions.md`, 2026-11-19). GUIDE asks whether choosing *what to hide* can keep SpecRef's repairs while breaking fewer correct answers, across math and code. Four objectives:
+> 1. **Refinement tension across domains:** GSM8K and code (RQ1, RQ4).
+> 2. **Which masking rules reduce damage:** all five rules at matched budgets (RQ2, RQ3, RQ7).
+> 3. **Finding errors:** checker, human labels, LLM judge, and router (RQ6).
+> 4. **Finding vs fixing** (RQ9).
+>
+> "Focus" never means dropping code, the router, or the judge. Before planning any work, check this table and the latest `decisions.md` entries.
 
-| RQ | Question | Task cards | Output (paper) | Status |
-|---|---|---|---|---|
-| RQ1 | Does our SpecRef replication land within 3 points of the paper (GSM8K 54.28% at S = 64)? | T0-*, T1-* | Table: replication (paper vs ours) | todo |
-| RQ2 | Does Graded lower B vs TopK at the same ρ, with F within 3 points and A no lower? (primary) Asked in both arenas: selective math and all math hidden | T2-* | Figure: F and B vs budget per rule, one panel per arena; `rq2_paired` table (Graded minus TopK, paired) | todo |
-| RQ3 | Why? Thresh, Random, fixed-count run, and which part of SpecRef's mask (entropy or the fixed rules) brings the fixes and the breaks | T1 (mask shares), T2-* | Same figure + fixed-count table + `specref_decomposition` (ablations and exact-count runs) and `mask_shares` tables | todo |
-| RQ4 | Code: smaller loss than SpecRef on HumanEval(+)/MBPP(+)? Position-150 rule off? | T3-* | Table: code F/B | todo |
-| RQ5 | Selection: K ∈ {1, 4} × filters (keep, likelihood, vote, program check, LLM judge) | T4-* | Table: selection | todo |
-| RQ6 | Finding mistakes: entropy vs checker vs router vs LLM judge vs combinations, on verified, hand-labeled, ProcessBench errors | T5-* | Table: AUROC, precision, recall | todo |
-| RQ7 | Soft vs Graded at the same ρ | T2-* | Figure: F/B vs ρ (Soft line) | todo |
-| RQ8 | Latent editor: hidden-state vs embedding editor vs LLaDA | T8-* | Table: latent editor | todo |
-| RQ9 | Finding vs fixing: do P(E⊆M), q_fix, b predict each rule's F and B? | T7-* | Figure: predicted vs observed | todo |
-| RQ10 | Masking by score source at the same ρ, with and without dependents, plus Python repair | T6-* | Table: matched-budget masking | todo |
+The study is done when every core row has its output artifact generated from `results/`. Task cards live in `docs/tasks/`. Status words: **done**, **done on dev pilot** (the shared 100 dev problems), **partial**, and **not started**.
+
+| RQ | Question | Scope | Task cards | Output (paper) | Status |
+|---|---|---|---|---|---|
+| RQ1 | Replication (proposal): SpecRef with S ∈ {8, 64}, within 3 points of the paper on GSM8K (54.28% at S = 64), and does code drop similarly? | Core | T0, T0b, T1 (GSM8K), T3 (code) | Table: replication (paper vs ours) | **partial.** GSM8K done: 54.97% at S = 64, within 3 points. S = 8 done. The code half is not started (T3). LLaDA alone and S ∈ {1, 16, 32} are stretch |
+| RQ2 | Does Graded lower B vs TopK at the same ρ, with F within 3 points and A no lower? Asked in both arenas | Core | T2 (GSM8K), T3-C (code) | Figure: F and B vs budget per rule; `rq2_paired` table | **done on dev pilot for GSM8K.** Graded did not beat TopK at any of five budgets. Code not started |
+| RQ3 | Why? Thresh, Random, the fixed-count runs, and which part of SpecRef's mask brings the fixes and the breaks | Core | T1 (mask shares), T2 | `specref_decomposition`, `mask_shares` tables | **partial.** Decomposition done on dev pilot: the fixed rules, not entropy, bring the fixes, and the math window and tail each bring about half. Thresh, the exact-count runs, and the held-out confirmation are not run |
+| RQ4 | Code: does SpecRef break code in our setup, and does any rule break less on HumanEval(+) and MBPP(+)? Position-150 rule off? | Core | T3 | Table: code A, F, and B | **not started** |
+| RQ5 | Selection: K ∈ {1, 4} × filters (keep, likelihood, vote, program check, LLM judge) | Stretch | T4 (not written) | Table: selection | not started |
+| RQ6 | Finding mistakes: entropy vs checker vs router vs LLM judge, on hand-labeled natural errors and ProcessBench | Core | T5 | Table: catch rate and false alarms | **not started.** Checker code exists and is unit-tested but has not run on real drafts. No hand labels, judge, or router yet |
+| RQ7 | Soft vs Graded and Thresh at the same ρ | Core | T2 | Figure: F/B vs ρ (Soft line) | **not started.** Configs ready |
+| RQ8 | Latent editor: hidden-state vs embedding editor vs LLaDA | Stretch | T8 (not written) | Table: latent editor | not started |
+| RQ9 | Finding vs fixing: do mask coverage P(E ⊆ M), repair once covered q_fix, and per-token breakage b predict each rule's F and B? | Core | T7 (needs T5 labels) | Figure: predicted vs observed | **not started** |
+| RQ10 | Masking by score source at the same ρ, with and without dependents, plus Python repair | Stretch (router- and checker-guided masking runs are part of RQ6) | T6 (not written) | Table: matched-budget masking | not started |

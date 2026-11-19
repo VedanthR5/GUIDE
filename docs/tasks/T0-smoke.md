@@ -1,5 +1,5 @@
 # T0-smoke  End-to-end smoke test on 8 dev problems
-RQ: all              Status: in progress
+RQ: all              Status: done. The open answer-extraction item below was resolved by T0b (`gsm8k-v2`, then `gsm8k-v3`).
 Depends on: none
 Command (any platform and any GPU that fits LLaDA-8B; see README "Colab or Modal?"; on Colab, notebooks/colab_guide.ipynb runs these):
   python scripts/run.py --config configs/smoke_draft.yaml --platform <colab|local> --gpu <GPU> [--cache ... --results ...]

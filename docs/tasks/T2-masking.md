@@ -1,5 +1,5 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
-RQ: RQ2, RQ3, RQ7    Status: in progress. 18 of the 28 dev configs have run and been verified (see the run records below). The spot-check of 5 edits per arena is done (`results/t2_dev_spot_check.csv`, Vedanth Ramanathan, 2026-11-18).
+RQ: RQ2, RQ3, RQ7    Status: in progress. 18 of the 28 dev configs have run and been verified (see the run records below). **Next and last for now: the four Thresh and Soft configs** (see "Direction, 2026-11-19" at the end). No new GSM8K configs until code exists (`decisions.md`, 2026-11-19). The spot-check of 5 edits per arena is done (`results/t2_dev_spot_check.csv`, Vedanth Ramanathan, 2026-11-18).
 Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
 Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
 
@@ -111,3 +111,21 @@ and hidden counts. The per-run checks matched the baseline IDs and drafts hash, 
 outcome with the frozen scorer, and verified Eq. 1. Run `python scripts/t2_component_checks.py` to repeat the checks.
 
 [Modal math-window run](https://modal.com/apps/vedanthr5/main/ap-7HNCrRA6oWuWEFK7tgBCPQ) · [Modal tail run](https://modal.com/apps/vedanthr5/main/ap-IVQ3ouMGqqNElHCUy3pWX1)
+
+## Direction, 2026-11-19
+
+Per `decisions.md` (2026-11-19), GSM8K ablations are paused once these finish:
+
+- **Run next:** `m_sel_thresh_30_dev`, `m_sel_soft_30_dev`, `m_nm_thresh_50_dev`, and `m_nm_soft_50_dev`. These complete the five-rule comparison at the middle budget in each arena (RQ3, RQ7).
+- **Soft audit, required.** LLaDA regenerates every position Soft touches, however weak its blend (`src/guide/refine.py`), so a Soft budget is a mean strength, not a count of hidden tokens. Each Soft run reports:
+  - mean strength
+  - `touched_share`
+  - mean forward passes
+  - the share of draft tokens actually changed in the edit
+
+  No Soft result is called a matched-budget win without those numbers next to it.
+- **Lower priority, not scheduled:** `m_sel_{topk,graded}_15_dev`, `m_nm_random_50_dev`, `decomp_specref_punct_dev`, and the two `exact_*` runs.
+- **After the midway:** a held-out confirmation on the 400 dev problems outside the shared 100, with its hypotheses written in `decisions.md` before it runs:
+  - the fixed rules fix more wrong drafts than entropy at the same count
+  - TopK at ρ_free = 0.50 matches full SpecRef's accuracy with fewer breaks
+  - wrong drafts run longer than correct ones
