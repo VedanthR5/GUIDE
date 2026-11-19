@@ -1,0 +1,13 @@
+{
+  "cohort": "frozen blind pilot",
+  "model_requested": "gpt-6.1-terra",
+  "reasoning_effort": "medium",
+  "cli": "codex-cli 0.160.1",
+  "schema_sha256": "5e02a3214a615da14b60cde2a33977fb7e340dac156f3970aabb36bdf5b7cc99",
+  "prompt_sha256": "66d730a5db257c84fd44f9cc4b5c83157e8abac7d3e5fd83a081561742570dac",
+  "requests_sha256": "8d127d6890856496e8940c7d2a1bec2cc83b53640de9c1902a688f880d6c2ca4",
+  "predictions_sha256_in_request_order": "50e22911c8b02ce2de928e3fb7b55daa18b17f2a41b64100decc1f98345b1992",
+  "validated_predictions": 64,
+  "human_review": "pending",
+  "agreement": null
+}
