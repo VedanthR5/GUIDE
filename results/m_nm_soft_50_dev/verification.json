@@ -1,0 +1,65 @@
+{
+  "run_name": "m_nm_soft_50_dev",
+  "n": 100,
+  "seeds": [
+    0
+  ],
+  "steps": 64,
+  "scorer_version": "gsm8k-v3",
+  "drafts_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "ids_sha256": "4730146c89b7",
+  "git_sha": "e682a41",
+  "per_problem_sha256": "f4683d89c98fcb0489d695048f2f532e8a34d06ace9d6054d7be96e1b4bbbd8d",
+  "requested_ids_each_once": true,
+  "v3_draft_and_edit_readings_verified": 200,
+  "metrics_recomputed": true,
+  "eq1_verified": true,
+  "eq1_rhs": 0.61,
+  "bootstrap_intervals_verified": true,
+  "mask_counts_and_passes_verified": 100,
+  "a0": 0.52,
+  "a": 0.61,
+  "fix_rate": 0.3333333333333333,
+  "break_rate": 0.1346153846153846,
+  "n_wrong": 48,
+  "n_right": 52,
+  "fixes": 16,
+  "breaks": 7,
+  "per_seed_fixes_breaks": {
+    "0": [
+      16,
+      7
+    ]
+  },
+  "masked_share": 0.8118460650244108,
+  "target_share": 0.5,
+  "share_within_tolerance": true,
+  "seconds_per_problem": 2.55756281375885,
+  "seconds_total": 255.756281375885,
+  "forward_passes_mean": 62.72,
+  "bootstrap_ci95": {
+    "seconds": [
+      2.438021173655987,
+      2.6784258061647415
+    ],
+    "forward_passes": [
+      60.8,
+      64.0
+    ],
+    "masked_share": [
+      0.7825520803784862,
+      0.8350837656343509
+    ]
+  },
+  "scoring_marker_hits_on_edits": {
+    "\nNow, let's move on to": [],
+    "<|begin_logical_puzzles|>": []
+  },
+  "share_measure": "free_masked_share (share of the tokens the fixed rules leave visible, averaged over drafts that have any)",
+  "free_masked_share": 0.49933857429172,
+  "drafts_without_free_tokens": 2,
+  "free_masked_share_ci95": [
+    0.4861504256993761,
+    0.5124184359179003
+  ]
+}

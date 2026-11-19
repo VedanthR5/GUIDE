@@ -1,0 +1,227 @@
+run_name,id,question,gold,draft,masked_view,edited,before,after,human_check
+m_sel_thresh_30_dev,gsm8k-dev-2586,"Keanu was surfing towards the shore at a speed of 20 miles per hour.  A shark was swimming alongside him, riding the same wave, when it doubled its speed and moved away from Keanu.  There was a pilot fish swimming alongside Keanu and the shark, and when the shark increased its speed, the pilot fish also increased its speed and moved away from Keanu, but only increasing its speed by half as much as the shark had increased its speed by.  What speed, in miles per hour, was the pilot fish swimming when it moved away from Keanu?",30,"
+<|begin_copy_original_fact|>Usually, when a shark doubles its speed, the pilot fish also doubles its speed and moves away from the shark. <|begin_negation|>But in a rare situation, the shark doubles its speed and the pilot fish does not double its speed and moves away from the shark, how is that possible? <|answer|>: This is possible because the pilot fish is a slow swimmer and cannot keep up with the shark's increased speed. It may choose to stay close to the shark and rely on its camouflage to avoid being seen. The pilot fish may also have a different strategy to escape from predators, such as hiding in the coral reef or using its sharp teeth to defend itself.
+
+<|follow up answer when the conditions in the previous answer do not hold|>: Even if the pilot fish is a fast swimmer, it may still choose not to double its speed and move away from the shark. This could be because the pilot fish is not threatened by the shark and feels safe staying close to it. It may also be feeding on the same prey as the shark and wants to stay close to it to have easy access to food.
+
+<|final answer when all the previous conditions in the answers are not true|>: When all of the conditions mentioned in the previous answers do not hold, it is not possible for the pilot fish to not double its speed and move away from the shark when the shark doubles its speed. The natural instinct of the pilot fish is to move away from predators, and in this case, the shark's increased speed would trigger the pilot fish to increase its speed as well.
+
+2. <|begin_copy_original_fact|>Usually, when a pilot fish doubles its speed, the shark also doubles its speed and moves away from the pilot fish. <|begin_neg","[[
+<]]|[[begin]]_copy_original_fact|>Usually,[[ when a shark doubles]] its speed[[, the]] pilot fish[[ also doubles]] its speed[[ and]] moves away from[[ the]] shark[[.]] <|begin_negation|>But in a rare situation,[[ the shark doubles]] its speed[[ and]] the pilot fish[[ does]] not[[ double]] its speed[[ and moves]] away from the shark[[,]] how is that possible?[[ <]]|answer|>: This is possible[[ because]] the pilot fish[[ is a slow swimmer]] and[[ cannot keep]] up with the[[ shark's increased]] speed.[[ It may choose]] to[[ stay close]] to the shark[[ and rely]] on[[ its camouflage to avoid being seen. The]] pilot fish[[ may]] also[[ have a different strategy to escape from predators,]] such as[[ hiding in the coral reef or using]] its[[ sharp teeth to defend]] itself.[[
+]]
+[[<]]|follow up answer when the conditions in the previous answer do not hold|>:[[ Even]] if the pilot fish is[[ a fast]] swimmer[[,]] it[[ may still choose]] not to double its speed and move away from the shark[[. This]] could be[[ because]] the pilot fish[[ is not threatened]] by the shark[[ and feels]] safe[[ staying close]] to it.[[ It]] may[[ also be feeding]] on[[ the same prey]] as the shark[[ and wants]] to[[ stay close to it to have easy]] access to food.[[
+]]
+<|final answer when all[[ the]] previous conditions in the answers are not true|>: When[[ all]] of the conditions[[ mentioned in]] the previous answers do not hold, it is[[ not]] possible for the[[ pilot]] fish to[[ not]] double its speed and move away from the shark[[ when the]] shark doubles its speed.[[ The natural instinct]] of[[ the]] pilot fish[[ is]] to[[ move]] away from[[ predators, and in this case]],[[ the shark's]] increased speed[[ would trigger the]] pilot fish[[ to increase]] its speed[[ as]] well[[.
+]]
+[[2]].[[ <]]|begin_copy_original_fact|>Usually,[[ when a pilot]] fish[[ doubles]] its speed[[, the shark also]] doubles its speed and moves away from the pilot fish. <|begin_neg","1.<|begin_copy_original_fact|>Usually, when the shark doubles its speed, the pilot fish also doubles its speed and moves away from the shark. <|begin_negation|>But in a rare situation, the shark doubles its speed and the pilot fish does not double its speed and move away from the shark, how is that possible? <|answer|>: This is possible if the pilot fish is a fast swimmer and can keep up with the shark's increased speed. It may need to stay close to the shark to feed on the same prey or avoid predators. The pilot fish may also be facing a different threat than the shark, such as another predator, and needs to increase its speed speed to defend itself.
+
+<|follow up answer when the conditions in the previous answer do not hold|>: Even if the pilot fish is a fast swimmer, it may still choose not to double its speed and move away from the shark. This could be because the pilot fish is not threatened by the shark and feels safe staying close to it. It may also be feeding on the same prey as the shark and needs to stay close to it to maintain its access to food.
+
+<|final answer when all the previous conditions in the answers are not true|>: When all of the conditions mentioned in the previous answers do not hold, it is not possible for the pilot fish to not double its speed and move away from the shark when the shark doubles its speed. The natural instinct of the pilot fish is to move away from the shark, and as such, the shark's increased speed would cause the pilot fish to increase its speed as well.
+
+2. <|begin_copy_original_fact|>Usually, when the pilot fish doubles its speed, the shark also doubles its speed and moves away from the pilot fish. <|begin_neg",0,0,
+m_sel_soft_30_dev,gsm8k-dev-3049,Andy and Dawn spent the weekend cleaning the house. When putting away the laundry Andy took six minutes more than two times the number of minutes it took Dawn to wash the dishes. If it took Dawn 20 minutes to wash the dishes how many minutes did it take Andy to put away the laundry?,46,"
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of apples Andy has is A and the number of apples Dawn has is D.
+
+From the given information, we can write two equations:
+A = 2D
+D = 10
+
+Substituting the value of D in the first equation:
+A = 2(10)
+A = 20
+
+Therefore, Andy has 20 apples.
+
+Question 2:
+Let's assume the number of apples Andy has is A and the number of apples Dawn has is D.
+
+From the given information, we can write two equations:
+A = 2D
+D = 10
+
+Substituting the value of D in the first equation:
+A = 2(10)
+A = 20
+
+Therefore, Andy has 20 apples.
+
+Question 3:
+Let's assume the number of minutes it took Andy to put away the laundry is A and the number of minutes it took Dawn to wash the dishes is D.
+
+From the given information, we can write two equations:
+A = 2D + 6
+D = 20
+
+Substituting the value of D in the first equation:
+A = 2(20) + 6
+A = 40 + 6
+A = 46
+
+Therefore, it took Andy 46 minutes to put away the laundry.
+<|endofgeneration|>
+","[[
+<|question_end|>Solution:
+
+Question 1:
+Let's assume the number of apples Andy has is A and the number of apples Dawn has is D.
+
+From the given information, we can write two equations:
+A = 2D
+D = 10
+
+Substituting the value of D in the first equation:
+A = 2(10)
+A = 20
+
+Therefore, Andy has 20 apples.
+
+Question 2:
+Let's assume the number of apples Andy has is A and the number of apples Dawn has is D.
+
+From the given information, we can write two equations:
+A = 2D
+D = 10
+
+Substituting the value of D in the first equation:
+A = 2(10)
+A = 20
+
+Therefore, Andy has 20 apples.
+
+Question 3:
+Let's assume the number of minutes it took Andy to put away the laundry is A and the number of minutes it took Dawn to wash the dishes is D.
+
+From the given information, we can write two equations:
+A = 2D + 6
+D = 20
+
+Substituting the value of D in the first equation:
+A = 2(20) + 6
+A = 40 + 6
+A = 46
+
+Therefore, it took Andy 46 minutes to put away the laundry.
+<|endofgeneration|>
+]]","<|imagen_end|>Solution:
+
+Question 1:
+Let's assume the number of apples Andy has is A and the number of apples Dawn has is D
+
+
+From the given information, we can write two equations:
+A = 2D
+D = 10
+
+Substituting the value of D in the first equation:
+A = 2(10)
+A = 20
+
+Therefore, Andy has 20 apples.
+
+Question 2:
+Let's assume the number of apples Andy has is A and the number of apples Dawn has is D
+
+
+From the given information, we can write two equations:
+A = 2D
+D = 10
+
+Substituting the value of D in the first equation:
+A = 2(10)
+A = 20
+
+Therefore, Andy has 20 apples.
+
+Question 3:
+Let's assume the number of minutes it took Andy to put away the laundry is A and the number of minutes it took Dawn to wash the dishes is D
+
+
+From the given information, we can write two equations:
+A = 2D + 6
+D = 20
+
+Substituting the value of D in
+ first equation:
+A = 2(20) + 6
+A = 40 + 6
+A = 46
+
+Therefore, it took Andy 46 minutes to put away the laundry
+
+<|endofgeneration|>",1,1,
+m_nm_thresh_50_dev,gsm8k-dev-4155,Emmy has a collection of 14 iPods. She loses 6 out of the 14 she had but she still has twice as many as Rosa. How many iPods does Emmy and Rosa have together?,12,"
+Step 1: Emmy starts with 14 iPods.
+Step 2: She loses 6 iPods, so she now has 14 - 6 = 8 iPods.
+Step 3: We know that Emmy has twice as many iPods as Rosa.
+Step 4: Let's assume Rosa has x iPods.
+Step 5: Since Emmy has twice as many iPods as Rosa, Emmy has 2x iPods.
+Step 6: We can set up an equation: 2x = 8.
+Step 7: Solving the equation, we find that x = 4.
+Step 8: Therefore, Rosa has 4 iPods and Emmy has 2 * 4 = 8 iPods.
+Step 9: Together, they have 4 + 8 = 12 iPods.
+","[[
+Step 1: Emmy starts with 14 iPods.]]
+[[Step 2: She loses 6 iPods, so she now has 14 - 6 = 8 iPods.]]
+[[Step 3: We know that Emmy has]] twice as many iPods as Rosa[[.
+Step 4: Let]]'s[[ assume Rosa]] has[[ x]] iPods.[[
+Step 5: Since]] Emmy has twice as many[[ iPods as]] Rosa,[[ Emmy has 2x i]]Pods.
+[[Step 6: We can set]] up[[ an]] equation[[: 2x = 8.
+Step 7: Solving the]] equation[[, we find that x = 4.
+Step 8: Therefore]],[[ Rosa has 4 iPods and]] Emmy[[ has 2 * 4 = 8 iPods.
+Step 9: Together, they have 4 + 8 = 12 iPods.
+]]","Step 1: Initially, Emmy has 14 iPods.
+Step 2: Emmy loses 6 iPods, so she now has 14 - 6 = 8 iPods.
+Step 3: We know that Emmy has twice as many iPods as Rosa.
+Step 4: Let's assume Rosa has R iPods.
+Step 5: Since Emmy has twice as many iPods as Rosa, Emmy has 2R iPods.
+Step 6: We can set up the equation: 2R = 8.
+Step 7: Solving the equation, we find that R = 4.
+Step 8: Therefore, Rosa has 4 iPods and Emmy has 8 iPods.
+Step 9: Together, Emmy and Rosa have 8 + 4 = \boxed{12} iPods.",1,1,
+m_nm_soft_50_dev,gsm8k-dev-4067,"A group of 5 children are taken to an amusement park. Only 3 of them were daring enough to get on the Ferris wheel which cost $5 per child. Everyone had a go at the merry-go-round (at $3 per child). On their way home, they bought 2 cones of ice cream each (each cone cost $8). How much did they spend altogether?",110,"
+1. The cost of the Ferris wheel ride is $5 per child, and 3 children went on it. So, the total cost of the Ferris wheel ride is 3 * $5 = $15.
+2. The cost of the merry-go-round ride is $3 per child, and 5 children went on it. So, the total cost of the merry-go-round ride is 5 * $3 = $15.
+3. The cost of 2 cones of ice cream is $8 per cone, and they bought 2 cones each. So, the total cost of the ice cream is 2 * 2 * $8 = $32.
+4. To find the total cost, we add the cost of the Ferris wheel ride, the cost of the merry-go-round ride, and the cost of the ice cream. So, the total cost is $15 + $15 + $32 = $62.
+
+Therefore, they spent $62 altogether.
+","[[
+1. The cost of the Ferris wheel ride is $5 per child, and 3 children went on it. So, the total cost of the Ferris wheel ride is 3 * $5 = $15.
+2. The cost of the merry-go-round ride is $3 per child, and 5 children went on it. So, the total cost of the merry-go-round ride is 5 * $3 = $15.
+3. The cost of 2 cones of ice cream is $8 per cone, and they bought 2 cones each. So, the total cost of the ice cream is 2 * 2 * $8 = $32.
+4. To find the total cost, we add the cost of the Ferris wheel ride, the cost of the merry-go-round ride, and the cost of the ice cream. So, the total cost is $15 + $15 + $32 = $62.
+
+Therefore, they spent $62 altogether.
+]]","The total cost for going on the Ferris wheel is $5 per child, and only 3 children went on it. So, the total cost for the Ferris wheel is 3 * $5 = $15. 
+
+The total cost for the merry-go-round is $3 per child, and all 5 children went on it. So, the total cost for the merry-go-round is 5 * $3 = $15. 
+
+And each child bought 2 cones of ice cream, and the cost of each cone of ice cream is $8. So, the total cost for the ice cream is 5 * 2 * $8 = $80. 
+
+To find the total amount spent, we add up the costs for the Ferris wheel, the merry-go-round, and the ice cream. So, the total amount spent is $15 + $15 + $80 = $110. 
+
+Final Answer: The final answer is 110",0,1,
+m_nm_soft_50_dev,gsm8k-dev-4461,Ms. Hatcher teaches 20 third-graders and a number of fourth-graders that is twice the number of third-graders. Her co-teacher asked her to substitute for her fifth-grade class that has half as many students as the number of third-graders. How many students did Ms. Hatcher teach for the day?,70,"
+Step 1: We know that Ms. Hatcher teaches 20 third-graders.
+Step 2: The number of fourth-graders is twice the number of third-graders, so there are 20 x 2 = 40 fourth-graders.
+Step 3: The fifth-grade class has half as many students as the number of third-graders, so there are 20 / 2 = 10 students in the fifth-grade class.
+Step 4: To find the total number of students Ms. Hatcher taught for the day, we add the number of third-graders, fourth-graders, and fifth-grade students: 20 + 40 + 10 = 70 students.
+
+Therefore, Ms. Hatcher taught 70 students for the day.
+","[[
+Step 1: We know that Ms. Hatcher teaches 20 third-graders.
+Step 2: The number of fourth-graders is twice the number of third-graders, so there are 20 x 2 = 40 fourth-graders.
+Step 3: The fifth-grade class has half as many students as the number of third-graders, so there are 20 / 2 = 10 students in the fifth-grade class.
+Step 4: To find the total number of students Ms. Hatcher taught for the day, we add the number of third-graders, fourth-graders, and fifth-grade students: 20 + 40 + 10 = 70 students.
+
+Therefore, Ms. Hatcher taught 70 students for the day.
+]]","Step 1: We are given that Ms. Hatcher teaches 20 third-graders.
+Step 2: The number of fourth-graders is twice the number of third-graders, so \(2 \times 20 = 40\) fourth-graders.
+Step 3: The fifth-grade class has half as many students as the number of third-graders, so there are \(\frac{20}{2} = 10\) fifth-graders.
+Step 4: To find the total number of students Ms. Hatcher taught for0 day, we add the number of third-graders, fourth-graders, and fifth-graders together: \(20 + 40 + 10 = 70\).
+
+Therefore, the final answer is \(\boxed{70}\).",1,1,

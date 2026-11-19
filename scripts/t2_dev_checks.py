@@ -1,6 +1,7 @@
 """CPU checks for the T2 dev runs: all-math-hidden RQ2, selective rho = 0.45, and the RQ3 decomposition.
 
     python scripts/t2_dev_checks.py
+    python scripts/t2_dev_checks.py --middle  # Thresh and Soft, including the tokenizer audit
 
 Needs the finished runs in results/ (download them from the guide-data volume) and the frozen dev cache in
 cache/. Each run gets the same checks as scripts/t1_replication_checks.py (verify_run), written to
@@ -133,4 +134,13 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--middle", action="store_true", help="verify the middle-budget Thresh and Soft batch")
+    if parser.parse_args().middle:
+        from t2_middle_checks import check_middle
+
+        check_middle()
+    else:
+        main()

@@ -1,5 +1,5 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
-RQ: RQ2, RQ3, RQ7    Status: in progress. 18 of the 28 dev configs have run and been verified (see the run records below). **Next and last for now: the four Thresh and Soft configs** (see "Direction, 2026-11-19" at the end). No new GSM8K configs until code exists (`decisions.md`, 2026-11-19). The spot-check of 5 edits per arena is done (`results/t2_dev_spot_check.csv`, Vedanth Ramanathan, 2026-11-18).
+RQ: RQ2, RQ3, RQ7    Status: **GSM8K masking paused.** 22 of 28 dev configs have verified results. The scheduled middle-budget Thresh and Soft runs are complete. The five-edit human review for these runs is pending. See the run record below and the earlier completed spot-check in `results/t2_dev_spot_check.csv`.
 Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
 Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
 
@@ -116,7 +116,7 @@ outcome with the frozen scorer, and verified Eq. 1. Run `python scripts/t2_compo
 
 Per `decisions.md` (2026-11-19), GSM8K ablations are paused once these finish:
 
-- **Run next:** `m_sel_thresh_30_dev`, `m_sel_soft_30_dev`, `m_nm_thresh_50_dev`, and `m_nm_soft_50_dev`. These complete the five-rule comparison at the middle budget in each arena (RQ3, RQ7).
+- **Scheduled in this decision (now complete):** `m_sel_thresh_30_dev`, `m_sel_soft_30_dev`, `m_nm_thresh_50_dev`, and `m_nm_soft_50_dev`. These complete the five-rule comparison at the middle budget in each arena (RQ3, RQ7).
 - **Soft audit, required.** LLaDA regenerates every position Soft touches, however weak its blend (`src/guide/refine.py`), so a Soft budget is a mean strength, not a count of hidden tokens. Each Soft run reports:
   - mean strength
   - `touched_share`
@@ -129,3 +129,18 @@ Per `decisions.md` (2026-11-19), GSM8K ablations are paused once these finish:
   - the fixed rules fix more wrong drafts than entropy at the same count
   - TopK at ρ_free = 0.50 matches full SpecRef's accuracy with fewer breaks
   - wrong drafts run longer than correct ones
+
+## Middle-budget Thresh and Soft, 2026-11-19
+
+These runs complete the scheduled GSM8K work for RQ3 and RQ7 on the shared dev subset. All five rules have run in selective math. Random in all-math-hidden remains deferred under the direction above.
+
+| Run | Frozen parameter | Predicted share | Realized share | Modal app |
+|---|---|---:|---:|---|
+| `m_sel_thresh_30_dev` | `tau = 0.036377` | 0.29 | 0.29 | [ap-jY2jN1CEbh47p91R0FFV66](https://modal.com/apps/vedanthr5/main/ap-jY2jN1CEbh47p91R0FFV66) |
+| `m_sel_soft_30_dev` | `tau_lo = -0.02832` | 0.29 | 0.29 | [ap-ZsNj3rJREnEyXd1HsoVGRR](https://modal.com/apps/vedanthr5/main/ap-ZsNj3rJREnEyXd1HsoVGRR) |
+| `m_nm_thresh_50_dev` | `tau = 0.014404` | 0.50 | 0.50 | [ap-EvpKJOo7RC8udh55Jylbwu](https://modal.com/apps/vedanthr5/main/ap-EvpKJOo7RC8udh55Jylbwu) |
+| `m_nm_soft_50_dev` | `tau_lo = -0.061523` | 0.50 | 0.50 | [ap-3O7bANFcddpHAc0RJp0A92](https://modal.com/apps/vedanthr5/main/ap-3O7bANFcddpHAc0RJp0A92) |
+
+The selective share is over all draft tokens, with empty drafts contributing zero. The all-math-hidden share is over the free tokens in drafts that have any. For Soft both columns measure blend strength. The [paired checks and token audit](../../results/t2_middle_checks.json) give the overall strength, touched share, mean forward passes, and changed-token share for Soft, TopK, and Thresh.
+
+Run `python scripts/t2_middle_checks.py --preflight` to replay the frozen parameters on CPU. Run it without the flag to reproduce the checks, paired intervals, and exact tests. Each new run folder contains its original outputs, its live revision record, and its verification. The [five-edit spot-check](../../results/t2_middle_spot_check.csv) covers all four runs. A second person fills in `human_check` before the results are used in the report.
