@@ -25,6 +25,13 @@ def main():
     save(root / "outcome_diagnostics.json", {"fixes_by_draft_status": dict(source_failures),
                                               "breaks_by_edit_status": dict(edit_failures),
                                               "canonical_failures_by_status": dict(draft_states)})
+    # Every failing draft and edit by status, so extraction failures can be separated from wrong code.
+    save(root / "failure_status_counts.json", {
+        "n": len(outcomes),
+        **{f"{arm}_failures_by_status": dict(Counter(r[arm]["status"] for r in outcomes if not r[arm]["correct"]))
+           for arm in ("draft", "edit")},
+        "extraction_failed_both_arms": sum(r["draft"]["status"] == r["edit"]["status"] == "extraction_failed"
+                                           for r in outcomes)})
     problem_by_id = {p.id: p for p in problems}
     sample = json.loads((root / "spot_check_selection.json").read_text())["ids"]
     if len(sample) != 10 or len(set(sample)) != 10 or set(sample) - problem_by_id.keys():
