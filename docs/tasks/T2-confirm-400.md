@@ -1,6 +1,6 @@
 # T2-confirm-400  Fixed-rule placement at an exact count (RQ3)
 
-Status: preregistered. Depends on the paired development pilot in [PR #15](https://github.com/VedanthR5/GUIDE/pull/15)
+Status: complete on the 400-draft confirmation. Second-person review is pending for paper use. Depends on the paired development pilot in [PR #15](https://github.com/VedanthR5/GUIDE/pull/15)
 and the direction in the [phase decision](https://github.com/VedanthR5/GUIDE/blob/ff62346/docs/decisions.md).
 The component ablations in [PR #16](https://github.com/VedanthR5/GUIDE/pull/16) motivated treating the math window and tail as a single fixed policy for this confirmation.
 
@@ -26,3 +26,17 @@ Freeze the same cache, tokenization and masking implementation as the pilot. Use
 - Verify every saved draft and edit against the frozen scorer, compare saved views and counts to the CPU masks, verify identical per-draft inputs and hidden counts, confirm Eq. 1, and record the model revision read inside each live container. Ask a second person to review sampled edits before paper use.
 
 Publish the complete confirmation result regardless of direction, including inconclusive outcomes. Keep the original 100-draft pilot as a separate analysis. The new runs have `final: false` and feed a dedicated generated summary in `results/t2_confirm400_summary.json`.
+
+## Run record
+
+Both arms finished on L40S from the [preregistration commit](https://github.com/VedanthR5/GUIDE/commit/54a38c512316cccbefffc4fd4468522e15bd622a).
+The [generated summary](../../results/t2_confirm400_summary.json) contains the paired results and five IDs for human review.
+The [per-draft mask counts](../../results/t2_confirm400_masks.csv) and [launch budget](../../results/t2_confirm400_budget.json)
+are available alongside the raw outcomes, runtime revision records and CPU verifications in the two run folders.
+
+With the frozen cache, the pinned tokenizer, and the project's development dependencies installed,
+run `python scripts/t2_confirm400_checks.py --markdown` to regenerate the result table and repeat the CPU checks.
+The remote drafts file was re-downloaded after both returns and matched its prelaunch copy byte for byte.
+
+[Fixed rules on Modal](https://modal.com/apps/vedanthr5/main/ap-HfaUm2Yv7z8HPUKztKaBvH) ·
+[Entropy on Modal](https://modal.com/apps/vedanthr5/main/ap-quiZRlxFW7KEVMpAlBe5kS)
