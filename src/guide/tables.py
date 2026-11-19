@@ -451,8 +451,8 @@ def placement_confirmation(results_dir: Path) -> str:
     ]) + "\n"
 
 
-CODE_ROWS = [("MBPP validation", "t3b_mbpp_validation"), ("MBPP test", "t3b_mbpp_specref_test"),
-             ("HumanEval", "t3b_humaneval_specref_test")]
+CODE_ROWS = [("MBPP validation", "t3b_mbpp_validation"), ("MBPP test", "t3b_mbpp_specref_cut_test"),
+             ("HumanEval", "t3b_humaneval_specref_cut_test")]
 CODE_SUMMARIES = ("paired_summary.json", "base_summary.json")  # validation, held-out test
 
 
