@@ -1,0 +1,119 @@
+{
+  "split": "dev",
+  "pilot_n_excluded": 100,
+  "n": 400,
+  "scorer_version": "gsm8k-v3",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "preregistration_commit": "54a38c512316cccbefffc4fd4468522e15bd622a",
+  "refine_steps": 64,
+  "seed": 0,
+  "primary_fixed_minus_entropy_fix_rate": {
+    "n": 199,
+    "fixed_events": 52,
+    "entropy_events": 26,
+    "fixed_only_events": 36,
+    "entropy_only_events": 10,
+    "difference_points": 13.06532663316583,
+    "paired_bootstrap_ci95_points": [
+      6.532663316582915,
+      19.597989949748744
+    ],
+    "conservative_exact_ci95_points": [
+      2.7011725607,
+      22.8643528778
+    ],
+    "exact_mcnemar_p": 0.00015641720852954677
+  },
+  "primary_hypothesis_confirmed": true,
+  "secondary_fixed_minus_entropy_accuracy": {
+    "n": 400,
+    "fixed_events": 238,
+    "entropy_events": 222,
+    "fixed_only_events": 38,
+    "entropy_only_events": 22,
+    "difference_points": 4.0,
+    "paired_bootstrap_ci95_points": [
+      0.0,
+      8.0
+    ],
+    "conservative_exact_ci95_points": [
+      -2.1417073187,
+      10.0538806493
+    ],
+    "exact_mcnemar_p": 0.051893895928921435
+  },
+  "secondary_fixed_minus_entropy_break_rate": {
+    "n": 201,
+    "fixed_events": 15,
+    "entropy_events": 5,
+    "fixed_only_events": 12,
+    "entropy_only_events": 2,
+    "difference_points": 4.975124378109453,
+    "paired_bootstrap_ci95_points": [
+      1.4925373134328357,
+      8.45771144278607
+    ],
+    "conservative_exact_ci95_points": [
+      -1.1550331227,
+      10.7647608962
+    ],
+    "exact_mcnemar_p": 0.012939453125
+  },
+  "mask_overlap": {
+    "pairs_with_exactly_equal_hidden_counts": 400,
+    "pooled_intersection": 37494,
+    "pooled_union": 70636,
+    "pooled_intersection_over_union": 0.53080582139419,
+    "mean_per_draft_intersection_over_union": 0.48563379611742974,
+    "empty_unions": 13,
+    "identical_masks": 13,
+    "actual_error_coverage": null
+  },
+  "arms": {
+    "t2_confirm400_fixed_only_dev": {
+      "a0": 0.5025,
+      "a": 0.595,
+      "fix_rate": 0.2613065326633166,
+      "break_rate": 0.07462686567164178,
+      "n_right": 201,
+      "n_wrong": 199,
+      "fixes": 52,
+      "breaks": 15,
+      "masked_share": 0.648994401828124,
+      "forward_passes_mean": 60.44,
+      "seconds_per_problem": 2.481840915083885,
+      "seconds_total": 992.7363660335541,
+      "forward_passes_total": 24176,
+      "launch_to_return_seconds": 1065.9,
+      "logged_gpu_hours": 0.2961,
+      "logged_estimated_usd": 0.5774,
+      "modal_app": "https://modal.com/apps/vedanthr5/main/ap-HfaUm2Yv7z8HPUKztKaBvH"
+    },
+    "t2_confirm400_count_entropy_dev": {
+      "a0": 0.5025,
+      "a": 0.555,
+      "fix_rate": 0.1306532663316583,
+      "break_rate": 0.024875621890547265,
+      "n_right": 201,
+      "n_wrong": 199,
+      "fixes": 26,
+      "breaks": 5,
+      "masked_share": 0.648994401828124,
+      "forward_passes_mean": 60.44,
+      "seconds_per_problem": 2.5126834124326707,
+      "seconds_total": 1005.0733649730682,
+      "forward_passes_total": 24176,
+      "launch_to_return_seconds": 1075.1,
+      "logged_gpu_hours": 0.2986,
+      "logged_estimated_usd": 0.5823,
+      "modal_app": "https://modal.com/apps/vedanthr5/main/ap-quiZRlxFW7KEVMpAlBe5kS"
+    }
+  },
+  "sample_ids_for_second_person_review": [
+    "gsm8k-dev-2124",
+    "gsm8k-dev-2865",
+    "gsm8k-dev-5117",
+    "gsm8k-dev-5695",
+    "gsm8k-dev-7281"
+  ]
+}

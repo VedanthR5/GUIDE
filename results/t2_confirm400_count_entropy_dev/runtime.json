@@ -1,0 +1,16 @@
+{
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "llada_snapshots_in_container_cache": [
+    "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+  ],
+  "weight_shards_in_snapshot": 6,
+  "mounted_drafts_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "captured_at": "2026-11-19T08:53:12.259229+00:00",
+  "app": "ap-quiZRlxFW7KEVMpAlBe5kS",
+  "container": "ta-01M7SG31K09JQWG1KE73ZNJZ0R",
+  "app_url": "https://modal.com/apps/vedanthr5/main/ap-quiZRlxFW7KEVMpAlBe5kS",
+  "gpu": "L40S",
+  "run_git_sha": "54a38c5",
+  "how": "Read the live container model ref, complete cached snapshot, and mounted drafts file.",
+  "gpu_model_observed": "NVIDIA L40S"
+}

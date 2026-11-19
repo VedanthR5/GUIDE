@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-19T08:52:02.709694+00:00",
+  "preregistration_commit": "54a38c512316cccbefffc4fd4468522e15bd622a",
+  "monthly_budget_usd": 30.0,
+  "monthly_logged_before_launch_usd": 16.2394,
+  "l40s_logged_price_per_gpu_hour_usd": 1.95,
+  "planned_arms": [
+    "t2_confirm400_fixed_only_dev",
+    "t2_confirm400_count_entropy_dev"
+  ],
+  "projection_method": "Four times launch-to-return seconds of each corresponding 100-draft L40S pilot run",
+  "projected_seconds_from_pilot": {
+    "decomp_count_entropy_dev": 1308.0,
+    "decomp_fixed_only_dev": 1406.8
+  },
+  "combined_projected_gpu_cost_usd": 1.470516666666667,
+  "reserved_seconds_per_arm": 7200,
+  "combined_gpu_reservation_usd": 7.8,
+  "projected_monthly_max_with_reservation_usd": 24.0394,
+  "live_guide_apps_at_preflight": 0,
+  "preexisting_run_destinations": 0,
+  "prelaunch_llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+}
