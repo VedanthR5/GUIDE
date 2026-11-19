@@ -48,8 +48,6 @@ def arm_masks(label, alignment, scores):
 
 
 def prepare(packet_path, drafts_path, label_path, review_path):
-    from transformers import AutoTokenizer
-
     packet, labels = rows(packet_path), rows(label_path)
     if not labels or labels.keys() - packet.keys():
         raise ValueError("Adjudicated rows must belong to the frozen pilot packet")
@@ -64,8 +62,6 @@ def prepare(packet_path, drafts_path, label_path, review_path):
 
     frozen_path = ROOT / "results/rq9_oracle_prep/pilot_alignment.json"
     aligned = json.loads(frozen_path.read_text())
-    if aligned != pilot_map(packet_path, drafts_path):
-        raise ValueError("Frozen alignment differs from token replay")
     records = keyed(aligned["records"])
     review = json.loads(review_path.read_text())
     checked = review["approved_problem_ids"]
@@ -73,6 +69,11 @@ def prepare(packet_path, drafts_path, label_path, review_path):
             or review["alignment_sha256"] != digest(frozen_path)
             or len(set(checked)) != len(checked) or len(checked) < 10 or set(checked) - records.keys()):
         raise ValueError("Supply the named manual alignment check on the frozen token map")
+    if aligned != pilot_map(packet_path, drafts_path):
+        raise ValueError("Frozen alignment differs from token replay")
+
+    from transformers import AutoTokenizer
+
     with (ROOT / "results/decomp_specref_dev/outcomes.csv").open() as f:
         before = {r["id"]: float(r["before"]) for r in csv.DictReader(f)}
     drafts = {ident: row for ident, row in rows(drafts_path).items() if ident in labels}
@@ -96,7 +97,10 @@ def prepare(packet_path, drafts_path, label_path, review_path):
         "manual_alignment_review": review_path, "alignment": frozen_path,
     }.items()}, "candidate_records": len(packet), "adjudicated_records": len(labels),
         "llada_revision": aligned["tokenizer_revision"], "scorer": "gsm8k-v3", "steps": 64,
-        "eligible": len(selected), "records": selected}
+        "eligible": len(selected),
+        "eligible_with_reviewed_dependencies": sum("expanded_entropy" in row["masks"] for row in selected),
+        "missing_adjudication_ids": sorted(packet.keys() - labels.keys()),
+        "records": selected}
 
 
 def main():
