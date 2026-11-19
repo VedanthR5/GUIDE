@@ -1,0 +1,12 @@
+{
+    "app": "ap-hdcnwRsoARFkortk4j2xcV",
+    "container": "ta-01M7RJVJ6FF5TYDAW2GATN3G4R",
+    "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+    "llada_snapshots_in_container_cache": [
+        "08b83a6feb34df1a6011b80c3c00c7563e963b07"
+    ],
+    "captured_at": "2026-11-19T00:23:31+00:00",
+    "how": "modal container exec: /root/.cache/huggingface/hub/models--GSAI-ML--LLaDA-8B-Instruct/refs/main and snapshots/ in the running container",
+    "run_git_sha": "a38eb67",
+    "run_started": "2026-11-19T00:21:13+00:00"
+}

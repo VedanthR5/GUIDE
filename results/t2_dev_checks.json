@@ -1,0 +1,1069 @@
+{
+  "scorer_version": "gsm8k-v3",
+  "label": "100-problem dev pilot",
+  "missing_runs": [],
+  "pairing_with_decomp_specref_dev": {
+    "m_nm_topk_50_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_nm_graded_50_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_nm_topk_25_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_nm_graded_25_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_nm_topk_75_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_nm_graded_75_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_sel_topk_45_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "m_sel_graded_45_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "decomp_fixed_only_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "decomp_entropy_only_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "decomp_count_entropy_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    },
+    "decomp_count_random_dev": {
+      "ids_sha256": "4730146c89b7",
+      "drafts_sha256": "db8d1aff2e65",
+      "same_ids_as_decomp_specref_dev": true,
+      "same_drafts_as_decomp_specref_dev": true
+    }
+  },
+  "shares": {
+    "m_nm_topk_50_dev": {
+      "target": 0.5,
+      "measure": "free_masked_share",
+      "realized": 0.4999081409791809,
+      "within_0.01": true,
+      "overall_masked_share": 0.8133774500873265,
+      "drafts_without_free_tokens": 2
+    },
+    "m_nm_graded_50_dev": {
+      "target": 0.5,
+      "measure": "free_masked_share",
+      "realized": 0.49865783762822535,
+      "within_0.01": true,
+      "overall_masked_share": 0.8120347275323784,
+      "drafts_without_free_tokens": 2
+    },
+    "m_nm_topk_25_dev": {
+      "target": 0.25,
+      "measure": "free_masked_share",
+      "realized": 0.25097995757717106,
+      "within_0.01": true,
+      "overall_masked_share": 0.730389374864405,
+      "drafts_without_free_tokens": 2
+    },
+    "m_nm_graded_25_dev": {
+      "target": 0.25,
+      "measure": "free_masked_share",
+      "realized": 0.24991445138411866,
+      "within_0.01": true,
+      "overall_masked_share": 0.7292466007342513,
+      "drafts_without_free_tokens": 2
+    },
+    "m_nm_topk_75_dev": {
+      "target": 0.75,
+      "measure": "free_masked_share",
+      "realized": 0.7490200424228288,
+      "within_0.01": true,
+      "overall_masked_share": 0.896435079079346,
+      "drafts_without_free_tokens": 2
+    },
+    "m_nm_graded_75_dev": {
+      "target": 0.75,
+      "measure": "free_masked_share",
+      "realized": 0.7476014708056753,
+      "within_0.01": true,
+      "overall_masked_share": 0.8955487770731385,
+      "drafts_without_free_tokens": 2
+    },
+    "m_sel_topk_45_dev": {
+      "target": 0.45,
+      "measure": "masked_share",
+      "realized": 0.44039201765634706,
+      "within_0.01": true,
+      "overall_masked_share": 0.44039201765634706,
+      "drafts_without_free_tokens": null
+    },
+    "m_sel_graded_45_dev": {
+      "target": 0.45,
+      "measure": "masked_share",
+      "realized": 0.4440475990959372,
+      "within_0.01": true,
+      "overall_masked_share": 0.4440475990959372,
+      "drafts_without_free_tokens": null
+    },
+    "decomp_fixed_only_dev": {
+      "target": null,
+      "measure": "masked_share",
+      "realized": 0.6468244539437508,
+      "within_0.01": null,
+      "overall_masked_share": 0.6468244539437508,
+      "drafts_without_free_tokens": null
+    },
+    "decomp_entropy_only_dev": {
+      "target": null,
+      "measure": "masked_share",
+      "realized": 0.5880460830610105,
+      "within_0.01": null,
+      "overall_masked_share": 0.5880460830610105,
+      "drafts_without_free_tokens": null
+    },
+    "decomp_count_entropy_dev": {
+      "target": null,
+      "measure": "masked_share",
+      "realized": 0.6468244539437508,
+      "within_0.01": null,
+      "overall_masked_share": 0.6468244539437508,
+      "drafts_without_free_tokens": null
+    },
+    "decomp_count_random_dev": {
+      "target": null,
+      "measure": "masked_share",
+      "realized": 0.6468244539437508,
+      "within_0.01": null,
+      "overall_masked_share": 0.6468244539437508,
+      "drafts_without_free_tokens": null
+    }
+  },
+  "share_tolerance": 0.01,
+  "count_checks": {
+    "fixed_only_hides_specref_fixed_rules_every_draft": true,
+    "decomp_count_entropy_dev": {
+      "draft_seed_pairs": 100,
+      "hidden_equals_fixed_rules_count_every_draft": true
+    },
+    "decomp_count_random_dev": {
+      "draft_seed_pairs": 300,
+      "hidden_equals_fixed_rules_count_every_draft": true
+    }
+  },
+  "rq2_pairs": [
+    {
+      "arena": "All math hidden",
+      "budget": "rho_free = 0.50",
+      "topk": "m_nm_topk_50_dev",
+      "graded": "m_nm_graded_50_dev",
+      "metrics": {
+        "m_nm_topk_50_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.66,
+          "a_ci95": [
+            0.57,
+            0.75
+          ],
+          "fix_rate": 0.3541666666666667,
+          "f_ci95": [
+            0.22916666666666666,
+            0.5
+          ],
+          "break_rate": 0.057692307692307696,
+          "b_ci95": [
+            0.0,
+            0.1346153846153846
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.8133774500873265,
+          "forward_passes_mean": 62.4,
+          "seconds_per_problem": 2.9299552392959596,
+          "free_masked_share": 0.4999081409791809,
+          "seeds": [
+            0
+          ],
+          "fixes": 17,
+          "breaks": 3,
+          "per_seed_fixes_breaks": {
+            "0": [
+              17,
+              3
+            ]
+          }
+        },
+        "m_nm_graded_50_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.6299999999999999,
+          "a_ci95": [
+            0.5466666666666666,
+            0.7166666666666667
+          ],
+          "fix_rate": 0.3333333333333333,
+          "f_ci95": [
+            0.22204861111111107,
+            0.4446180555555546
+          ],
+          "break_rate": 0.09615384615384616,
+          "b_ci95": [
+            0.03830128205128206,
+            0.16666666666666669
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.8120347275323784,
+          "forward_passes_mean": 62.40666666666666,
+          "seconds_per_problem": 7.553412697315216,
+          "free_masked_share": 0.49865783762822535,
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "fixes": null,
+          "breaks": null,
+          "per_seed_fixes_breaks": {
+            "0": [
+              13,
+              6
+            ],
+            "1": [
+              15,
+              5
+            ],
+            "2": [
+              20,
+              4
+            ]
+          }
+        }
+      },
+      "shares": {
+        "m_nm_topk_50_dev": {
+          "target": 0.5,
+          "measure": "free_masked_share",
+          "realized": 0.4999081409791809,
+          "within_0.01": true,
+          "overall_masked_share": 0.8133774500873265,
+          "drafts_without_free_tokens": 2
+        },
+        "m_nm_graded_50_dev": {
+          "target": 0.5,
+          "measure": "free_masked_share",
+          "realized": 0.49865783762822535,
+          "within_0.01": true,
+          "overall_masked_share": 0.8120347275323784,
+          "drafts_without_free_tokens": 2
+        }
+      },
+      "graded_minus_topk": {
+        "delta_a": {
+          "points": -3.000000000000001,
+          "ci95_points": [
+            -8.000000000000002,
+            1.9999999999999991
+          ]
+        },
+        "delta_f": {
+          "points": -2.083333333333333,
+          "ci95_points": [
+            -9.722222222222225,
+            6.249999999999998
+          ]
+        },
+        "delta_b": {
+          "points": 3.8461538461538463,
+          "ci95_points": [
+            -1.282051282051282,
+            10.256410256410257
+          ]
+        },
+        "n": 100,
+        "table_cells": [
+          "100",
+          "-3.0 {\\scriptsize [-8.0, +2.0]}",
+          "-2.1 {\\scriptsize [-9.7, +6.3]}",
+          "+3.8 {\\scriptsize [-1.3, +10.3]}"
+        ]
+      },
+      "rq2_criterion_on_point_estimates": {
+        "lowers_b": false,
+        "f_within_3_points": true,
+        "a_no_lower": false,
+        "met_on_point_estimates": false
+      },
+      "mcnemar_seed0": {
+        "label": "seed 0",
+        "comparison": "TopK (one deterministic run) vs Graded seed 0, same 100 IDs",
+        "n01_topk_wrong_graded_right": 2,
+        "n10_topk_right_graded_wrong": 9,
+        "discordant": 11,
+        "discordant_share": 0.11,
+        "p_exact": 0.0654296875
+      },
+      "discordant_by_graded_seed": {
+        "0": {
+          "discordant": 11,
+          "n01_topk_wrong_graded_right": 2,
+          "n10_topk_right_graded_wrong": 9
+        },
+        "1": {
+          "discordant": 12,
+          "n01_topk_wrong_graded_right": 4,
+          "n10_topk_right_graded_wrong": 8
+        },
+        "2": {
+          "discordant": 10,
+          "n01_topk_wrong_graded_right": 6,
+          "n10_topk_right_graded_wrong": 4
+        }
+      }
+    },
+    {
+      "arena": "All math hidden",
+      "budget": "rho_free = 0.25",
+      "topk": "m_nm_topk_25_dev",
+      "graded": "m_nm_graded_25_dev",
+      "metrics": {
+        "m_nm_topk_25_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.63,
+          "a_ci95": [
+            0.54,
+            0.72
+          ],
+          "fix_rate": 0.2916666666666667,
+          "f_ci95": [
+            0.16666666666666666,
+            0.4166666666666667
+          ],
+          "break_rate": 0.057692307692307696,
+          "b_ci95": [
+            0.0,
+            0.1346153846153846
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.730389374864405,
+          "forward_passes_mean": 62.1,
+          "seconds_per_problem": 2.5006377959251402,
+          "free_masked_share": 0.25097995757717106,
+          "seeds": [
+            0
+          ],
+          "fixes": 14,
+          "breaks": 3,
+          "per_seed_fixes_breaks": {
+            "0": [
+              14,
+              3
+            ]
+          }
+        },
+        "m_nm_graded_25_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.6166666666666666,
+          "a_ci95": [
+            0.53,
+            0.7066666666666666
+          ],
+          "fix_rate": 0.32638888888888884,
+          "f_ci95": [
+            0.20833333333333334,
+            0.4444444444444444
+          ],
+          "break_rate": 0.1153846153846154,
+          "b_ci95": [
+            0.04487179487179487,
+            0.19871794871794873
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.7292466007342513,
+          "forward_passes_mean": 62.093333333333334,
+          "seconds_per_problem": 7.664155573844909,
+          "free_masked_share": 0.24991445138411866,
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "fixes": null,
+          "breaks": null,
+          "per_seed_fixes_breaks": {
+            "0": [
+              15,
+              5
+            ],
+            "1": [
+              14,
+              7
+            ],
+            "2": [
+              18,
+              6
+            ]
+          }
+        }
+      },
+      "shares": {
+        "m_nm_topk_25_dev": {
+          "target": 0.25,
+          "measure": "free_masked_share",
+          "realized": 0.25097995757717106,
+          "within_0.01": true,
+          "overall_masked_share": 0.730389374864405,
+          "drafts_without_free_tokens": 2
+        },
+        "m_nm_graded_25_dev": {
+          "target": 0.25,
+          "measure": "free_masked_share",
+          "realized": 0.24991445138411866,
+          "within_0.01": true,
+          "overall_masked_share": 0.7292466007342513,
+          "drafts_without_free_tokens": 2
+        }
+      },
+      "graded_minus_topk": {
+        "delta_a": {
+          "points": -1.3333333333333335,
+          "ci95_points": [
+            -6.666666666666667,
+            3.666666666666666
+          ]
+        },
+        "delta_f": {
+          "points": 3.472222222222222,
+          "ci95_points": [
+            -4.166666666666668,
+            12.499999999999998
+          ]
+        },
+        "delta_b": {
+          "points": 5.76923076923077,
+          "ci95_points": [
+            0.6410256410256411,
+            12.820512820512823
+          ]
+        },
+        "n": 100,
+        "table_cells": [
+          "100",
+          "-1.3 {\\scriptsize [-6.7, +3.7]}",
+          "+3.5 {\\scriptsize [-4.2, +12.5]}",
+          "+5.8 {\\scriptsize [+0.6, +12.8]}"
+        ]
+      },
+      "rq2_criterion_on_point_estimates": {
+        "lowers_b": false,
+        "f_within_3_points": false,
+        "a_no_lower": false,
+        "met_on_point_estimates": false
+      },
+      "mcnemar_seed0": {
+        "label": "seed 0",
+        "comparison": "TopK (one deterministic run) vs Graded seed 0, same 100 IDs",
+        "n01_topk_wrong_graded_right": 3,
+        "n10_topk_right_graded_wrong": 4,
+        "discordant": 7,
+        "discordant_share": 0.07,
+        "p_exact": 1.0
+      },
+      "discordant_by_graded_seed": {
+        "0": {
+          "discordant": 7,
+          "n01_topk_wrong_graded_right": 3,
+          "n10_topk_right_graded_wrong": 4
+        },
+        "1": {
+          "discordant": 14,
+          "n01_topk_wrong_graded_right": 5,
+          "n10_topk_right_graded_wrong": 9
+        },
+        "2": {
+          "discordant": 9,
+          "n01_topk_wrong_graded_right": 5,
+          "n10_topk_right_graded_wrong": 4
+        }
+      }
+    },
+    {
+      "arena": "All math hidden",
+      "budget": "rho_free = 0.75",
+      "topk": "m_nm_topk_75_dev",
+      "graded": "m_nm_graded_75_dev",
+      "metrics": {
+        "m_nm_topk_75_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.64,
+          "a_ci95": [
+            0.55,
+            0.73
+          ],
+          "fix_rate": 0.4166666666666667,
+          "f_ci95": [
+            0.2916666666666667,
+            0.5421874999999972
+          ],
+          "break_rate": 0.15384615384615385,
+          "b_ci95": [
+            0.057692307692307696,
+            0.2692307692307692
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.896435079079346,
+          "forward_passes_mean": 62.57,
+          "seconds_per_problem": 2.5313143157958984,
+          "free_masked_share": 0.7490200424228288,
+          "seeds": [
+            0
+          ],
+          "fixes": 20,
+          "breaks": 8,
+          "per_seed_fixes_breaks": {
+            "0": [
+              20,
+              8
+            ]
+          }
+        },
+        "m_nm_graded_75_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.6466666666666666,
+          "a_ci95": [
+            0.5666666666666668,
+            0.7266666666666667
+          ],
+          "fix_rate": 0.4166666666666667,
+          "f_ci95": [
+            0.3125,
+            0.5208333333333334
+          ],
+          "break_rate": 0.14102564102564102,
+          "b_ci95": [
+            0.07051282051282051,
+            0.21810897435897353
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.8955487770731385,
+          "forward_passes_mean": 62.55,
+          "seconds_per_problem": 7.768281805515289,
+          "free_masked_share": 0.7476014708056753,
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "fixes": null,
+          "breaks": null,
+          "per_seed_fixes_breaks": {
+            "0": [
+              22,
+              6
+            ],
+            "1": [
+              20,
+              7
+            ],
+            "2": [
+              18,
+              9
+            ]
+          }
+        }
+      },
+      "shares": {
+        "m_nm_topk_75_dev": {
+          "target": 0.75,
+          "measure": "free_masked_share",
+          "realized": 0.7490200424228288,
+          "within_0.01": true,
+          "overall_masked_share": 0.896435079079346,
+          "drafts_without_free_tokens": 2
+        },
+        "m_nm_graded_75_dev": {
+          "target": 0.75,
+          "measure": "free_masked_share",
+          "realized": 0.7476014708056753,
+          "within_0.01": true,
+          "overall_masked_share": 0.8955487770731385,
+          "drafts_without_free_tokens": 2
+        }
+      },
+      "graded_minus_topk": {
+        "delta_a": {
+          "points": 0.6666666666666655,
+          "ci95_points": [
+            -6.333333333333336,
+            7.666666666666664
+          ]
+        },
+        "delta_f": {
+          "points": -1.850371707708594e-15,
+          "ci95_points": [
+            -9.722222222222225,
+            9.722222222222221
+          ]
+        },
+        "delta_b": {
+          "points": -1.282051282051281,
+          "ci95_points": [
+            -11.538461538461535,
+            8.974358974358974
+          ]
+        },
+        "n": 100,
+        "table_cells": [
+          "100",
+          "+0.7 {\\scriptsize [-6.3, +7.7]}",
+          "-0.0 {\\scriptsize [-9.7, +9.7]}",
+          "-1.3 {\\scriptsize [-11.5, +9.0]}"
+        ]
+      },
+      "rq2_criterion_on_point_estimates": {
+        "lowers_b": true,
+        "f_within_3_points": true,
+        "a_no_lower": true,
+        "met_on_point_estimates": true
+      },
+      "mcnemar_seed0": {
+        "label": "seed 0",
+        "comparison": "TopK (one deterministic run) vs Graded seed 0, same 100 IDs",
+        "n01_topk_wrong_graded_right": 11,
+        "n10_topk_right_graded_wrong": 7,
+        "discordant": 18,
+        "discordant_share": 0.18,
+        "p_exact": 0.480682373046875
+      },
+      "discordant_by_graded_seed": {
+        "0": {
+          "discordant": 18,
+          "n01_topk_wrong_graded_right": 11,
+          "n10_topk_right_graded_wrong": 7
+        },
+        "1": {
+          "discordant": 25,
+          "n01_topk_wrong_graded_right": 13,
+          "n10_topk_right_graded_wrong": 12
+        },
+        "2": {
+          "discordant": 17,
+          "n01_topk_wrong_graded_right": 7,
+          "n10_topk_right_graded_wrong": 10
+        }
+      }
+    },
+    {
+      "arena": "Selective math",
+      "budget": "rho = 0.45",
+      "topk": "m_sel_topk_45_dev",
+      "graded": "m_sel_graded_45_dev",
+      "metrics": {
+        "m_sel_topk_45_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.54,
+          "a_ci95": [
+            0.44,
+            0.64
+          ],
+          "fix_rate": 0.041666666666666664,
+          "f_ci95": [
+            0.0,
+            0.10416666666666667
+          ],
+          "break_rate": 0.0,
+          "b_ci95": [
+            0.0,
+            0.0
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.44039201765634706,
+          "forward_passes_mean": 58.42,
+          "seconds_per_problem": 2.391685037612915,
+          "free_masked_share": null,
+          "seeds": [
+            0
+          ],
+          "fixes": 2,
+          "breaks": 0,
+          "per_seed_fixes_breaks": {
+            "0": [
+              2,
+              0
+            ]
+          }
+        },
+        "m_sel_graded_45_dev": {
+          "n": 100,
+          "a0": 0.52,
+          "a": 0.5166666666666667,
+          "a_ci95": [
+            0.41991666666666666,
+            0.6166666666666666
+          ],
+          "fix_rate": 0.006944444444444444,
+          "f_ci95": [
+            0.0,
+            0.020833333333333332
+          ],
+          "break_rate": 0.012820512820512822,
+          "b_ci95": [
+            0.0,
+            0.038461538461538464
+          ],
+          "n_wrong": 48,
+          "n_right": 52,
+          "masked_share": 0.4440475990959372,
+          "forward_passes_mean": 58.33333333333333,
+          "seconds_per_problem": 7.864235513210296,
+          "free_masked_share": null,
+          "seeds": [
+            0,
+            1,
+            2
+          ],
+          "fixes": null,
+          "breaks": null,
+          "per_seed_fixes_breaks": {
+            "0": [
+              0,
+              1
+            ],
+            "1": [
+              0,
+              1
+            ],
+            "2": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "shares": {
+        "m_sel_topk_45_dev": {
+          "target": 0.45,
+          "measure": "masked_share",
+          "realized": 0.44039201765634706,
+          "within_0.01": true,
+          "overall_masked_share": 0.44039201765634706,
+          "drafts_without_free_tokens": null
+        },
+        "m_sel_graded_45_dev": {
+          "target": 0.45,
+          "measure": "masked_share",
+          "realized": 0.4440475990959372,
+          "within_0.01": true,
+          "overall_masked_share": 0.4440475990959372,
+          "drafts_without_free_tokens": null
+        }
+      },
+      "graded_minus_topk": {
+        "delta_a": {
+          "points": -2.3333333333333335,
+          "ci95_points": [
+            -5.333333333333334,
+            0.0
+          ]
+        },
+        "delta_f": {
+          "points": -3.4722222222222223,
+          "ci95_points": [
+            -9.027777777777779,
+            0.0
+          ]
+        },
+        "delta_b": {
+          "points": 1.2820512820512822,
+          "ci95_points": [
+            0.0,
+            3.8461538461538463
+          ]
+        },
+        "n": 100,
+        "table_cells": [
+          "100",
+          "-2.3 {\\scriptsize [-5.3, +0.0]}",
+          "-3.5 {\\scriptsize [-9.0, +0.0]}",
+          "+1.3 {\\scriptsize [+0.0, +3.8]}"
+        ]
+      },
+      "rq2_criterion_on_point_estimates": {
+        "lowers_b": false,
+        "f_within_3_points": false,
+        "a_no_lower": false,
+        "met_on_point_estimates": false
+      },
+      "mcnemar_seed0": {
+        "label": "seed 0",
+        "comparison": "TopK (one deterministic run) vs Graded seed 0, same 100 IDs",
+        "n01_topk_wrong_graded_right": 0,
+        "n10_topk_right_graded_wrong": 3,
+        "discordant": 3,
+        "discordant_share": 0.03,
+        "p_exact": 0.25
+      },
+      "discordant_by_graded_seed": {
+        "0": {
+          "discordant": 3,
+          "n01_topk_wrong_graded_right": 0,
+          "n10_topk_right_graded_wrong": 3
+        },
+        "1": {
+          "discordant": 3,
+          "n01_topk_wrong_graded_right": 0,
+          "n10_topk_right_graded_wrong": 3
+        },
+        "2": {
+          "discordant": 1,
+          "n01_topk_wrong_graded_right": 0,
+          "n10_topk_right_graded_wrong": 1
+        }
+      }
+    }
+  ],
+  "rq2_criterion": "Graded lowers B vs TopK with F within 3 points and A no lower (docs/research_questions.md)",
+  "power_note": "100-problem dev pilot. Proposal: if 10 to 20% of problems change outcome, 1,319 problems detect 2.4 to 3.4 points at 80% power. Scaled to 100 problems, about 9 to 12 points (decisions.md, 2026-11-17 night). A non-significant result here is not evidence of no effect.",
+  "decomposition_dev": [
+    {
+      "label": "Full SpecRef (TopK 60% + fixed rules)",
+      "run": "decomp_specref_dev",
+      "n": 100,
+      "a0": 0.52,
+      "a": 0.65,
+      "a_ci95": [
+        0.56,
+        0.74
+      ],
+      "fix_rate": 0.3958333333333333,
+      "f_ci95": [
+        0.25,
+        0.5416666666666666
+      ],
+      "break_rate": 0.11538461538461539,
+      "b_ci95": [
+        0.038461538461538464,
+        0.21153846153846154
+      ],
+      "n_wrong": 48,
+      "n_right": 52,
+      "masked_share": 0.8740535690528953,
+      "forward_passes_mean": 62.51,
+      "seconds_per_problem": 2.540506510734558,
+      "free_masked_share": null,
+      "seeds": [
+        0
+      ],
+      "fixes": 19,
+      "breaks": 6
+    },
+    {
+      "label": "Fixed rules only",
+      "run": "decomp_fixed_only_dev",
+      "n": 100,
+      "a0": 0.52,
+      "a": 0.6,
+      "a_ci95": [
+        0.51,
+        0.7
+      ],
+      "fix_rate": 0.3125,
+      "f_ci95": [
+        0.1875,
+        0.4375
+      ],
+      "break_rate": 0.1346153846153846,
+      "b_ci95": [
+        0.057692307692307696,
+        0.23076923076923078
+      ],
+      "n_wrong": 48,
+      "n_right": 52,
+      "masked_share": 0.6468244539437508,
+      "forward_passes_mean": 61.06,
+      "seconds_per_problem": 2.4891531229019166,
+      "free_masked_share": null,
+      "seeds": [
+        0
+      ],
+      "fixes": 15,
+      "breaks": 7,
+      "per_seed_fixes_breaks": {
+        "0": [
+          15,
+          7
+        ]
+      }
+    },
+    {
+      "label": "TopK 60% only",
+      "run": "decomp_entropy_only_dev",
+      "n": 100,
+      "a0": 0.52,
+      "a": 0.54,
+      "a_ci95": [
+        0.44,
+        0.64
+      ],
+      "fix_rate": 0.0625,
+      "f_ci95": [
+        0.0,
+        0.14583333333333334
+      ],
+      "break_rate": 0.019230769230769232,
+      "b_ci95": [
+        0.0,
+        0.057692307692307696
+      ],
+      "n_wrong": 48,
+      "n_right": 52,
+      "masked_share": 0.5880460830610105,
+      "forward_passes_mean": 61.55,
+      "seconds_per_problem": 2.5316312885284424,
+      "free_masked_share": null,
+      "seeds": [
+        0
+      ],
+      "fixes": 3,
+      "breaks": 1,
+      "per_seed_fixes_breaks": {
+        "0": [
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "label": "Entropy, fixed rules' count",
+      "run": "decomp_count_entropy_dev",
+      "n": 100,
+      "a0": 0.52,
+      "a": 0.52,
+      "a_ci95": [
+        0.42,
+        0.62
+      ],
+      "fix_rate": 0.0625,
+      "f_ci95": [
+        0.0,
+        0.14583333333333334
+      ],
+      "break_rate": 0.057692307692307696,
+      "b_ci95": [
+        0.0,
+        0.1346153846153846
+      ],
+      "n_wrong": 48,
+      "n_right": 52,
+      "masked_share": 0.6468244539437508,
+      "forward_passes_mean": 61.06,
+      "seconds_per_problem": 2.4742737579345704,
+      "free_masked_share": null,
+      "seeds": [
+        0
+      ],
+      "fixes": 3,
+      "breaks": 3,
+      "per_seed_fixes_breaks": {
+        "0": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "label": "Random, fixed rules' count",
+      "run": "decomp_count_random_dev",
+      "n": 100,
+      "a0": 0.52,
+      "a": 0.52,
+      "a_ci95": [
+        0.42333333333333334,
+        0.6166666666666667
+      ],
+      "fix_rate": 0.013888888888888888,
+      "f_ci95": [
+        0.0,
+        0.03472222222222222
+      ],
+      "break_rate": 0.012820512820512822,
+      "b_ci95": [
+        0.0,
+        0.032051282051282055
+      ],
+      "n_wrong": 48,
+      "n_right": 52,
+      "masked_share": 0.6468244539437508,
+      "forward_passes_mean": 61.06,
+      "seconds_per_problem": 7.5422388505935665,
+      "free_masked_share": null,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "fixes": null,
+      "breaks": null,
+      "per_seed_fixes_breaks": {
+        "0": [
+          0,
+          2
+        ],
+        "1": [
+          0,
+          0
+        ],
+        "2": [
+          2,
+          0
+        ]
+      }
+    }
+  ]
+}

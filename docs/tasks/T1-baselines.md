@@ -1,5 +1,5 @@
 # T1-baselines  Baseline results for the midway (RQ1)
-RQ: RQ1              Status: in progress. Test replication done and verified. The human spot-check of 10 test problems is pending. See the test replication section at the end.
+RQ: RQ1              Status: done. Test replication done and verified, the 10-problem human spot-check is done, and the test column of `mask_shares.tex` is filled (PR #15). See the test replication section at the end.
 Depends on: T0-smoke and T0b-stop-and-score (done, settings approved in PR10)
 ## Original dev drafting stage, 2026-11-18
 
@@ -130,13 +130,18 @@ skips drafts without tokens, while the refine runs count them as share 0. Over t
 TopK at ρ = 0.30 hides the calibrated share exactly, and over all 100 its realized share is lower.
 The difference is within the tolerance. Nothing was changed.
 
-**Spot-check (acceptance check, pending).** [`results/specref_topk_s64_test/spot_check.csv`](../../results/specref_topk_s64_test/spot_check.csv)
+**Spot-check (acceptance check, done).** [`results/specref_topk_s64_test/spot_check.csv`](../../results/specref_topk_s64_test/spot_check.csv)
 holds 10 test problems drawn with seed 10423 from the S = 64 run, with question, draft, edit, gold,
-both extracted answers, and an empty `human_check` column for a second team member.
+and both extracted answers. Vedanth Ramanathan adjudicated all 10 in its `human_check` column on 2026-11-18
+(commit `4084ef1`). Each call agrees with the run's saved label: 2 fixed, 4 stayed correct, and 4 stayed wrong.
+One extraction error does not change a label. In test 1163, v3 reads 2 from an edit that states six, and
+both the draft and the edit are wrong (gold 12). Test 966 has an empty draft and edit. It stays in the denominator
+as wrong. `scripts/t1_replication_checks.py` keeps this file and never rewrites it.
 
 **PR #12 blind checks after the human calls.** The same file records the correctness-label flips
 with each `human_confirm` call in place of the blind reviewer's reading, next to the reviewer-only
 counts. Scores are unchanged.
 
-Remaining acceptance items for this card are the human spot-check and the test column of
-`mask_shares.tex`. That column needs `scripts/mask_shares.py --split test`, which this task did not run.
+Both remaining acceptance items are now done. The human spot-check is above. PR #15 ran
+`scripts/mask_shares.py --split test --cache-tag t1_frozen_v2_cap384`, which fills the test column of
+`mask_shares.tex`. Its full SpecRef share equals the S = 64 test run's mean masked share.

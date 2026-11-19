@@ -275,14 +275,15 @@ SHARE_ROWS = [("TopK 60\\% by entropy", "topk_alone"), ("Math window ($\\pm 2$)"
               ("Share of visible tokens that SpecRef's TopK hides", "specref_share_of_free")]
 SHARE_COLS = [("dev_n100", "Dev (midway subset)"), ("dev", "Dev"), ("test", "Test")]
 DEV_MASK_CACHE_TAG = "t1_frozen_v2_cap384"
+TEST_MASK_CACHE_TAG = "t1_frozen_v2_cap384"
 
 
 def mask_shares(results_dir: Path) -> str:
     """Mean share of draft tokens each part of SpecRef's mask hides (scripts/mask_shares.py)."""
     data = {}
     for key, _ in SHARE_COLS:
-        suffix = f"_{DEV_MASK_CACHE_TAG}" if key.startswith("dev") else ""
-        f = results_dir / f"mask_shares_{key}{suffix}.json"
+        tag = DEV_MASK_CACHE_TAG if key.startswith("dev") else TEST_MASK_CACHE_TAG
+        f = results_dir / f"mask_shares_{key}_{tag}.json"
         if f.exists():
             data[key] = json.loads(f.read_text())
     body = []
@@ -307,11 +308,17 @@ def mask_shares(results_dir: Path) -> str:
     ]) + "\n"
 
 
+def signed_points(v: float) -> str:
+    """A difference in percentage points with its sign, and a plain 0.0 when it rounds to zero (never -0.0 or +0.0)."""
+    text = f"{100 * v:+.1f}"
+    return "0.0" if text in ("+0.0", "-0.0") else text
+
+
 def _delta(vals: np.ndarray) -> str:
     if len(vals) == 0:
         return MISSING
     lo, hi = bootstrap_ci(vals)
-    return f"{100 * vals.mean():+.1f} {{\\scriptsize [{100 * lo:+.1f}, {100 * hi:+.1f}]}}"
+    return f"{signed_points(vals.mean())} {{\\scriptsize [{signed_points(lo)}, {signed_points(hi)}]}}"
 
 
 def _paired_cells(a: dict, ref: dict) -> list[str]:

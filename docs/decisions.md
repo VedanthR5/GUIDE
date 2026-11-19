@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-18 (LLaDA revision record, pending team review)
+
+Every GUIDE refine run so far loaded `GSAI-ML/LLaDA-8B-Instruct` from the Hub's `main` branch with no
+pinned revision. That revision is `08b83a6feb34df1a6011b80c3c00c7563e963b07`. The evidence:
+
+- The Hub API (checked 2026-11-18) shows `main` at that commit, last changed 2025-10-21, before any GUIDE run.
+- `results/decomp_specref_dev/runtime.json` recorded it inside that run's container.
+- Each T2 dev run's container held only that snapshot. Each one is recorded in `results/<run>/runtime.json`.
+
+`src/guide/refine.py` loads the model without a revision argument, and no config key sets one, so
+`configs/base.yaml` does not pin it. Pinning it would need a code change, which this record does not make.
+The run manifests have no notes field and are not edited. The `runtime.json` files next to them hold the
+record. If `main` moves, later runs would load a different model, so check it before launching.
+
 ## 2026-11-18 (T1 scorer and replication sequence, team-approved)
 
 Freeze `gsm8k-v3` for drafts and edits. Scoring trims the six frozen generation markers plus
