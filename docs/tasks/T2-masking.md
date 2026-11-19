@@ -1,5 +1,5 @@
 # T2-masking  Masking rules at matched budgets (RQ2, RQ3, RQ7)
-RQ: RQ2, RQ3, RQ7    Status: todo
+RQ: RQ2, RQ3, RQ7    Status: in progress. 15 of the 26 dev configs have run and been verified (PR #13 and the 2026-11-18 section at the end). The second-person spot-check of 5 edits per arena is pending.
 Depends on: T1 steps 4 to 6 (dev drafts, mask shares, configs/budgets_dev.yaml)
 Midway target (decisions.md, 2026-11-17 night): three budgets per arena on one shared 100-problem dev subset (data.limit: 100, subset_seed: 0), S = 64, plus the ablations and exact-count runs, as far as GPU time allows. Don't hold a run back waiting on another run's result. Reasonable minimum for Friday if time is short: TopK vs Graded at one budget per arena (ρ = 0.30 selective, ρ_free = 0.50 all math hidden). Unfinished rows go in the report as labeled skeleton rows.
 
@@ -34,3 +34,62 @@ Acceptance checks:
   - A second person spot-checks 5 edits per arena with masked_view
 Compute estimate: the whole set is 46 passes × 100 problems ≈ 8.7 GPU-h at the paper's 6.8 s/problem (RTX 4090). GUIDE throughput on the default L40S is unmeasured. Measure in T0, then size the subset and how far down the order to go so T1 plus T2 stay under the Modal cap. Colab GPUs are a free fallback.
 Feeds: Figure (F/B vs budget, one panel per arena), RQ2/RQ3/RQ7 rows, midway tables above
+
+
+## All-math-hidden RQ2, selective 0.45, and the RQ3 decomposition, 2026-11-18
+
+Twelve refine runs on the shared 100 dev problems (cache tag `t1_frozen_v2_cap384`, S = 64) ran in parallel
+on Modal from commit `a38eb67`. They use the existing configs and the frozen parameters in `configs/budgets_dev.yaml`.
+Nothing was tuned, and nothing ran on test. PR #13 already ran `decomp_specref_dev` and the three selective
+runs at ρ = 0.30.
+
+| Run | Modal app | Seeds |
+|---|---|---:|
+| `m_nm_topk_50_dev` | `ap-dv8CrS7CjetWGEzys0s0Np` | 1 |
+| `m_nm_graded_50_dev` | `ap-hdcnwRsoARFkortk4j2xcV` | 3 |
+| `m_nm_topk_25_dev` | `ap-O7BSBKrJjlgtdHdWVBWmOk` | 1 |
+| `m_nm_graded_25_dev` | `ap-d9CYN5gQ58erDUK3au5drh` | 3 |
+| `m_nm_topk_75_dev` | `ap-IEQAKOyykpu5qzOpLWNcSy` | 1 |
+| `m_nm_graded_75_dev` | `ap-Gvt3PyIHHVlyloyCaJQdjs` | 3 |
+| `m_sel_topk_45_dev` | `ap-VdlO90ULaH7QuvUVjGbQEj` | 1 |
+| `m_sel_graded_45_dev` | `ap-eMuRXgqTVCa3sB2CeV1ttq` | 3 |
+| `decomp_fixed_only_dev` | `ap-Gm5z842NPoF2PqCVIRcwyx` | 1 |
+| `decomp_entropy_only_dev` | `ap-p9q54mI1HEKOvtkBQZW2bX` | 1 |
+| `decomp_count_entropy_dev` | `ap-05absvbCUdSGLIBY8g2Xfb` | 1 |
+| `decomp_count_random_dev` | `ap-anGYhp1TyuGeUb3BOAzgP1` | 3 |
+
+**Checks.** `python scripts/t2_dev_checks.py` applies the per-run checks of `scripts/t1_replication_checks.py`
+to each run, writes `results/<run>/verification.json`, and writes [`results/t2_dev_checks.json`](../../results/t2_dev_checks.json)
+for the cross-run checks. It confirms these points:
+
+- Every run has the same `ids_sha256` and drafts hash as `decomp_specref_dev` and the calibration.
+- Each realized share is within ±0.01 of its target. In the all-math-hidden arena that share is ρ_free, the
+  share of the tokens the fixed rules leave visible, averaged over drafts that have any.
+- Each draft and each seed's edit, re-read with v3 from the cached text, matches the saved outcome.
+- The metrics, Eq. 1, the bootstrap intervals, the masked shares, and the forward passes recompute exactly.
+- All math hidden: on every draft, the hidden tokens are the picked tokens plus the fixed rules' tokens, and the
+  free share is the picked count over the candidate count.
+- Fixed rules only hides exactly the fixed-rule tokens counted in `decomp_specref_dev` on every draft. Both
+  count runs hide exactly that count on every draft and seed.
+
+The paired Graded − TopK cells, the exact McNemar tests on Graded seed 0, and the decomposition rows are in the
+same file. The tables `rq2_paired_dev.tex`, `masking_dev.tex`, `masking_nonmath_dev.tex`, and
+`specref_decomposition_dev.tex` regenerate from these folders.
+
+**Masked share and empty drafts.** As in PR #13, the two empty drafts (dev 117 and 5013) count as share 0 in
+the selective runs and are skipped by calibration. Over the 98 nonempty drafts, TopK at ρ = 0.45 matches the
+calibrated share to the six decimals `budgets_dev.yaml` stores. In the all-math-hidden arena these two drafts
+are the only ones with no visible tokens, and they are left out of ρ_free.
+
+**LLaDA revision.** Each container loaded `08b83a6feb34df1a6011b80c3c00c7563e963b07`, the only snapshot in its
+Hugging Face cache. `results/<run>/runtime.json` records it next to each manifest, and `docs/decisions.md` records it for
+every run so far. The code has no revision key, so `configs/base.yaml` is unchanged.
+
+**Test mask shares.** `scripts/mask_shares.py --split test --cache-tag t1_frozen_v2_cap384` wrote
+`results/mask_shares_test_t1_frozen_v2_cap384.json`. `tables.py` now reads the tagged test file, so the test
+column of `mask_shares.tex` fills. Its full SpecRef share equals the S = 64 test run's mean masked share.
+
+**Still to do.**
+- A second person spot-checks 5 edits per arena with `masked_view`.
+- Nine configs have not run: `m_sel_{topk,graded}_15_dev`, `m_sel_{thresh,soft}_30_dev`,
+  `m_nm_{thresh,random,soft}_50_dev`, `decomp_specref_punct_dev`, and the two `exact_*` runs.

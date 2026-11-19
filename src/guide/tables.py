@@ -275,14 +275,15 @@ SHARE_ROWS = [("TopK 60\\% by entropy", "topk_alone"), ("Math window ($\\pm 2$)"
               ("Share of visible tokens that SpecRef's TopK hides", "specref_share_of_free")]
 SHARE_COLS = [("dev_n100", "Dev (midway subset)"), ("dev", "Dev"), ("test", "Test")]
 DEV_MASK_CACHE_TAG = "t1_frozen_v2_cap384"
+TEST_MASK_CACHE_TAG = "t1_frozen_v2_cap384"
 
 
 def mask_shares(results_dir: Path) -> str:
     """Mean share of draft tokens each part of SpecRef's mask hides (scripts/mask_shares.py)."""
     data = {}
     for key, _ in SHARE_COLS:
-        suffix = f"_{DEV_MASK_CACHE_TAG}" if key.startswith("dev") else ""
-        f = results_dir / f"mask_shares_{key}{suffix}.json"
+        tag = DEV_MASK_CACHE_TAG if key.startswith("dev") else TEST_MASK_CACHE_TAG
+        f = results_dir / f"mask_shares_{key}_{tag}.json"
         if f.exists():
             data[key] = json.loads(f.read_text())
     body = []

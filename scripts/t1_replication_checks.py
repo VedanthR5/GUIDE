@@ -89,6 +89,9 @@ def verify_run(name: str) -> tuple[dict, dict]:
     assert man["config"]["mask"] == budgets.resolve(cfg), f"{name}: mask settings differ from the config"
     assert man["config"]["refine"] == cfg["refine"] and man["config"]["data"] == cfg["data"]
 
+    rule = man["config"]["mask"]
+    free_arena = rule.get("choose_from", "all") == "non_math"  # all math hidden: the target is the free share
+    free_shares, count_checks = [], 0
     before, after, shares, passes_ok, marker_hits = [], [], [], 0, {m: [] for m in EXTRA_SCORING_MARKERS}
     for p in pp:
         d = drafts[p["id"]]
@@ -115,6 +118,19 @@ def verify_run(name: str) -> tuple[dict, dict]:
         assert abs(share - p["masked_share"]) < 1e-12 and abs(p["touched_share"] - p["masked_share"]) < 1e-12, p["id"]
         expected_passes = float(np.mean([min(steps, c["hidden"]) for c in counts]))
         passes_ok += int(abs(expected_passes - p["forward_passes"]) < 1e-12)
+        if free_arena:  # the fixed rules hide their tokens, and the rule picks only among the rest
+            assert all(c["candidates"] == c["tokens"] - c["fixed_rules"] and c["hidden"] == c["picked"] + c["fixed_rules"]
+                       for c in counts), p["id"]
+            fs = [c["picked"] / c["candidates"] for c in counts if c["candidates"]]
+            assert (p["free_masked_share"] is None) if not fs else abs(float(np.mean(fs)) - p["free_masked_share"]) < 1e-12, p["id"]
+            if fs:
+                free_shares.append(float(np.mean(fs)))
+        if rule["name"] == "fixed_count":  # every draft hides exactly its count (or every candidate, if fewer)
+            assert all(c["picked"] == c["hidden"] == min(c["count_target"], c["candidates"]) for c in counts), p["id"]
+            count_checks += 1
+        if rule["name"] == "none":  # fixed rules only
+            assert all(c["picked"] == 0 and c["hidden"] == c["fixed_rules"] for c in counts), p["id"]
+            count_checks += 1
         before.append(b)
         after.append(p["after"])
         shares.append(share)
@@ -142,6 +158,18 @@ def verify_run(name: str) -> tuple[dict, dict]:
 
     single = len(seeds) == 1
     target = cfg.get("target_share")
+    realized = float(np.mean(shares))
+    extra = {}
+    if free_arena:
+        assert abs(float(np.mean(free_shares)) - metrics["free_masked_share"]) < 1e-12
+        assert len(pp) - len(free_shares) == metrics["drafts_without_free_tokens"]
+        realized = float(np.mean(free_shares))
+        extra = {"share_measure": "free_masked_share (share of the tokens the fixed rules leave visible, "
+                                  "averaged over drafts that have any)",
+                 "free_masked_share": realized, "drafts_without_free_tokens": len(pp) - len(free_shares),
+                 "free_masked_share_ci95": ci(free_shares)}
+    if count_checks:
+        extra["per_draft_count_checks_verified"] = count_checks
     result = {
         "run_name": name, "n": len(pp), "seeds": seeds, "steps": steps, "scorer_version": SCORER_VERSION,
         "drafts_sha256": digest(drafts_file), "ids_sha256": man["ids_sha256"], "git_sha": man["git_sha"],
@@ -157,11 +185,12 @@ def verify_run(name: str) -> tuple[dict, dict]:
                                           sum(1 - p["seed_edits"][k]["correct"] for p in pp if p["before"] == 1)]
                                   for k, s in enumerate(seeds)},
         "masked_share": float(np.mean(shares)), "target_share": target,
-        "share_within_tolerance": (abs(float(np.mean(shares)) - target) <= SHARE_TOL) if target is not None else None,
+        "share_within_tolerance": (abs(realized - target) <= SHARE_TOL) if target is not None else None,
         "seconds_per_problem": float(np.mean(secs)), "seconds_total": float(np.sum(secs)),
         "forward_passes_mean": float(np.mean(passes)),
         "bootstrap_ci95": {"seconds": ci(secs), "forward_passes": ci(passes), "masked_share": ci(shares)},
         "scoring_marker_hits_on_edits": marker_hits,
+        **extra,
     }
     write_json(run / "verification.json", result)
     return result, {"pp": pp, "drafts": drafts}
@@ -197,6 +226,58 @@ def test_replication(v: dict, loaded: dict) -> dict:
             "paper_source": yaml.safe_load((ROOT / "docs/reference_results.yaml").read_text())["specref"]["source"]}
 
 
+RQ2_CRITERION = "Graded lowers B vs TopK with F within 3 points and A no lower (docs/research_questions.md)"
+POWER_NOTE = ("100-problem dev pilot. Proposal: if 10 to 20% of problems change outcome, 1,319 problems detect "
+              "2.4 to 3.4 points at 80% power. Scaled to 100 problems, about 9 to 12 points (decisions.md, "
+              "2026-11-17 night). A non-significant result here is not evidence of no effect.")
+
+
+def paired(name: str, ref_name: str, loaded: dict, rows: dict) -> dict:
+    """Run minus reference on the same problems, seed-averaged per problem: delta A, F, B in points,
+    paired 95% bootstrap, plus the cells rq2_paired_dev.tex shows for the pair."""
+    ref = {p["id"]: p for p in loaded[ref_name]["pp"]}
+    other = {p["id"]: p for p in loaded[name]["pp"]}
+    ids = sorted(ref)
+    assert sorted(other) == ids and all(other[i]["before"] == ref[i]["before"] for i in ids)
+    before = np.array([ref[i]["before"] for i in ids], dtype=float)
+    da = np.array([other[i]["after"] - ref[i]["after"] for i in ids])
+    out = {}
+    for key, vals in [("delta_a", da), ("delta_f", da[before == 0]), ("delta_b", -da[before == 1])]:
+        lo, hi = bootstrap_ci(vals)
+        out[key] = {"points": 100 * float(vals.mean()), "ci95_points": [100 * lo, 100 * hi]}
+    out["n"] = len(ids)
+    out["table_cells"] = tables._paired_cells(rows[name], rows[ref_name])  # what rq2_paired_dev.tex shows
+    return out
+
+
+def rq2_criterion(graded: dict) -> dict:
+    criterion = {"lowers_b": graded["delta_b"]["points"] < 0,
+                 "f_within_3_points": abs(graded["delta_f"]["points"]) <= 3.0,
+                 "a_no_lower": graded["delta_a"]["points"] >= 0}
+    criterion["met_on_point_estimates"] = all(criterion.values())
+    return criterion
+
+
+def seed0_mcnemar(topk_name: str, graded_name: str, v: dict, loaded: dict) -> tuple[dict, dict]:
+    """Exact McNemar on 0/1 outcomes: TopK (one deterministic run) vs Graded seed 0, and discordant counts per seed."""
+    topk = {p["id"]: p for p in loaded[topk_name]["pp"]}
+    graded_pp = {p["id"]: p for p in loaded[graded_name]["pp"]}
+    ids = sorted(topk)
+    topk01 = np.array([topk[i]["seed_edits"][0]["correct"] for i in ids])
+    per_seed = {}
+    for k, seed in enumerate(v[graded_name]["seeds"]):
+        g = np.array([graded_pp[i]["seed_edits"][k]["correct"] for i in ids])
+        assert graded_pp[ids[0]]["seed_edits"][k]["seed"] == seed
+        per_seed[str(seed)] = {"discordant": int((g != topk01).sum()), "n01_topk_wrong_graded_right": int(((topk01 == 0) & (g == 1)).sum()),
+                               "n10_topk_right_graded_wrong": int(((topk01 == 1) & (g == 0)).sum())}
+    g0 = np.array([graded_pp[i]["seed_edits"][0]["correct"] for i in ids])
+    mc = mcnemar_exact(topk01, g0)
+    return ({"label": "seed 0", "comparison": f"TopK (one deterministic run) vs Graded seed 0, same {len(ids)} IDs",
+             "n01_topk_wrong_graded_right": mc["n01"], "n10_topk_right_graded_wrong": mc["n10"],
+             "discordant": mc["n01"] + mc["n10"], "discordant_share": (mc["n01"] + mc["n10"]) / len(ids),
+             "p_exact": mc["p"]}, per_seed)
+
+
 def rq2_pilot(v: dict, loaded: dict) -> dict:
     budgets_meta = yaml.safe_load((ROOT / "configs/budgets_dev.yaml").read_text())["meta"]
     baseline = json.loads((RESULTS / "decomp_specref_dev/manifest.json").read_text())
@@ -205,54 +286,18 @@ def rq2_pilot(v: dict, loaded: dict) -> dict:
         assert v[name]["drafts_sha256"].startswith(baseline["drafts_sha256"]), name
         assert v[name]["drafts_sha256"].startswith(budgets_meta["drafts_sha256"]), name
     rows = {r["run_name"]: r for r in load_runs(RESULTS, ROOT / "docs/compute_log.csv")}
-    topk = {p["id"]: p for p in loaded["m_sel_topk_30_dev"]["pp"]}
-
-    def paired(name: str) -> dict:
-        other = {p["id"]: p for p in loaded[name]["pp"]}
-        ids = sorted(topk)
-        assert sorted(other) == ids and all(other[i]["before"] == topk[i]["before"] for i in ids)
-        before = np.array([topk[i]["before"] for i in ids], dtype=float)
-        da = np.array([other[i]["after"] - topk[i]["after"] for i in ids])
-        out = {}
-        for key, vals in [("delta_a", da), ("delta_f", da[before == 0]), ("delta_b", -da[before == 1])]:
-            lo, hi = bootstrap_ci(vals)
-            out[key] = {"points": 100 * float(vals.mean()), "ci95_points": [100 * lo, 100 * hi]}
-        out["n"] = len(ids)
-        out["table_cells"] = tables._paired_cells(rows[name], rows["m_sel_topk_30_dev"])  # what rq2_paired_dev.tex shows
-        return out
-
-    graded = paired("m_sel_graded_30_dev")
-    criterion = {"lowers_b": graded["delta_b"]["points"] < 0,
-                 "f_within_3_points": abs(graded["delta_f"]["points"]) <= 3.0,
-                 "a_no_lower": graded["delta_a"]["points"] >= 0}
-    criterion["met_on_point_estimates"] = all(criterion.values())
-
-    graded_pp = {p["id"]: p for p in loaded["m_sel_graded_30_dev"]["pp"]}
-    ids = sorted(topk)
-    topk01 = np.array([topk[i]["seed_edits"][0]["correct"] for i in ids])
-    per_seed = {}
-    for k, seed in enumerate(v["m_sel_graded_30_dev"]["seeds"]):
-        g = np.array([graded_pp[i]["seed_edits"][k]["correct"] for i in ids])
-        assert graded_pp[ids[0]]["seed_edits"][k]["seed"] == seed
-        per_seed[str(seed)] = {"discordant": int((g != topk01).sum()), "n01_topk_wrong_graded_right": int(((topk01 == 0) & (g == 1)).sum()),
-                               "n10_topk_right_graded_wrong": int(((topk01 == 1) & (g == 0)).sum())}
-    g0 = np.array([graded_pp[i]["seed_edits"][0]["correct"] for i in ids])
-    mc = mcnemar_exact(topk01, g0)
+    graded = paired("m_sel_graded_30_dev", "m_sel_topk_30_dev", loaded, rows)
+    mc, per_seed = seed0_mcnemar("m_sel_topk_30_dev", "m_sel_graded_30_dev", v, loaded)
     return {
         "shares": {n: {"masked_share": v[n]["masked_share"], "target": v[n]["target_share"],
                        "within_0.01": v[n]["share_within_tolerance"]} for n in DEV_RUNS},
         "metrics": {n: {k: v[n][k] for k in ("a0", "a", "fix_rate", "break_rate", "n_wrong", "n_right")} for n in DEV_RUNS},
-        "graded_minus_topk": graded, "random_minus_topk": paired("m_sel_random_30_dev"),
-        "rq2_criterion": "Graded lowers B vs TopK with F within 3 points and A no lower (docs/research_questions.md)",
-        "rq2_criterion_on_point_estimates": criterion,
-        "mcnemar_seed0": {"label": "seed 0", "comparison": "TopK (one deterministic run) vs Graded seed 0, same 100 IDs",
-                          "n01_topk_wrong_graded_right": mc["n01"], "n10_topk_right_graded_wrong": mc["n10"],
-                          "discordant": mc["n01"] + mc["n10"], "discordant_share": (mc["n01"] + mc["n10"]) / len(ids),
-                          "p_exact": mc["p"]},
+        "graded_minus_topk": graded, "random_minus_topk": paired("m_sel_random_30_dev", "m_sel_topk_30_dev", loaded, rows),
+        "rq2_criterion": RQ2_CRITERION,
+        "rq2_criterion_on_point_estimates": rq2_criterion(graded),
+        "mcnemar_seed0": mc,
         "discordant_by_graded_seed": per_seed,
-        "power_note": "100-problem dev pilot. Proposal: if 10 to 20% of problems change outcome, 1,319 problems detect "
-                      "2.4 to 3.4 points at 80% power. Scaled to 100 problems, about 9 to 12 points (decisions.md, "
-                      "2026-11-17 night). A non-significant result here is not evidence of no effect.",
+        "power_note": POWER_NOTE,
     }
 
 
@@ -319,7 +364,12 @@ def spot_check(loaded: dict) -> dict:
     drafts = loaded["specref_topk_s64_test"]["drafts"]
     picks = sorted(np.random.default_rng(SPOT_SEED).choice(len(pp), size=SPOT_N, replace=False).tolist())
     path = RESULTS / "specref_topk_s64_test/spot_check.csv"
-    fields = ["id", "question", "draft", "edit", "gold", "draft_extracted_answer", "edit_extracted_answer", "human_check"]
+    if path.exists():  # never rewrite it: the human_check column holds a person's adjudications
+        with path.open() as f:
+            kept = [r["id"] for r in csv.DictReader(f)]
+        assert kept == [pp[k]["id"] for k in picks], f"{path} holds different problems than seed {SPOT_SEED} picks"
+        return {"file": str(path.relative_to(ROOT)), "seed": SPOT_SEED, "n": SPOT_N, "ids": kept}
+    fields =["id", "question", "draft", "edit", "gold", "draft_extracted_answer", "edit_extracted_answer", "human_check"]
     with path.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()

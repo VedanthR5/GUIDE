@@ -209,6 +209,9 @@ def test_mask_shares_table_reads_measurements(tmp_path):
                                                  "specref_with_punct": 0.93}.items()}}))
     tex = tables.mask_shares(tmp_path)
     assert "Fixed rules (math window + tail) & -- & 72.0 & -- \\\\" in tex and "n = 500" in tex
+    (tmp_path / "mask_shares_test_t1_frozen_v2_cap384.json").write_text(json.dumps({
+        "n": 1319, "drafts_sha256": "def", "shares": {"fixed_rules": {"mean": 0.65}}}))
+    assert "Fixed rules (math window + tail) & -- & 72.0 & 65.0 \\\\" in tables.mask_shares(tmp_path)
 
 
 def test_non_math_arena_chooses_only_among_visible_tokens():
