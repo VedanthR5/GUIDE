@@ -531,3 +531,12 @@ def test_smoke_metrics_with_empty_group_are_valid_json(tmp_path, monkeypatch, co
     raw = (pipeline.run_refine(cfg) / "metrics.json").read_text()
     assert "NaN" not in raw
     assert json.loads(raw)[undefined_rate] is None
+
+
+def test_signed_points_never_prints_negative_zero():
+    from guide.tables import signed_points
+    assert signed_points(-1.9e-17) == "0.0"
+    assert signed_points(0.0) == "0.0"
+    assert signed_points(0.0004) == "0.0"
+    assert signed_points(0.0384) == "+3.8"
+    assert signed_points(-0.0128) == "-1.3"

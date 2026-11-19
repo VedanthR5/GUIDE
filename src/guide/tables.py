@@ -308,11 +308,17 @@ def mask_shares(results_dir: Path) -> str:
     ]) + "\n"
 
 
+def signed_points(v: float) -> str:
+    """A difference in percentage points with its sign, and a plain 0.0 when it rounds to zero (never -0.0 or +0.0)."""
+    text = f"{100 * v:+.1f}"
+    return "0.0" if text in ("+0.0", "-0.0") else text
+
+
 def _delta(vals: np.ndarray) -> str:
     if len(vals) == 0:
         return MISSING
     lo, hi = bootstrap_ci(vals)
-    return f"{100 * vals.mean():+.1f} {{\\scriptsize [{100 * lo:+.1f}, {100 * hi:+.1f}]}}"
+    return f"{signed_points(vals.mean())} {{\\scriptsize [{signed_points(lo)}, {signed_points(hi)}]}}"
 
 
 def _paired_cells(a: dict, ref: dict) -> list[str]:
