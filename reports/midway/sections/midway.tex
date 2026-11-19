@@ -1,5 +1,5 @@
 \begin{abstract}
-Speculative Refinement (SpecRef) lets a diffusion model rewrite part of an autoregressive draft. It raises accuracy on grade-school math and lowers it on code. We replicate its GSM8K result and count, for every draft, whether the edit fixes a wrong answer or breaks a right one. At a matched budget, ranking tokens by uncertainty in other ways does not lower the break rate. Where tokens are hidden matters more: at the same count per draft, SpecRef's fixed rules repair twice as many wrong drafts as entropy and break more correct ones. We now test why those edits work, using human labels of the first error, and whether the same tradeoff holds on code.
+Speculative Refinement (SpecRef) lets a diffusion model rewrite part of an autoregressive draft. It raises accuracy on grade-school math and lowers it on code. We replicate its GSM8K result and count, for every draft, whether the edit fixes a wrong answer or breaks a right one. At a matched budget, ranking tokens by uncertainty in other ways does not lower the break rate. Where tokens are hidden matters more: at the same count per draft, SpecRef's fixed rules repair twice as many wrong drafts as entropy and break more correct ones. We now test why those edits work, using human labels of the first error, and whether the same tradeoff holds on code. If finding the error is what matters, a router trained on Phi-2's hidden states to flag the first wrong line should let LLaDA rewrite less and break fewer correct drafts, and that router is the final step of the project.
 \end{abstract}
 
 \section{Introduction}
@@ -12,7 +12,9 @@ We replicate SpecRef on the full GSM8K test set within one point of the paper (S
 
 \textbf{Q2. Why do those edits work?} The fixed rules may find the mistake more often, give LLaDA enough context to fix it, or let LLaDA reconstruct a better solution whether or not they cover it. Human labels of the first wrong step separate these explanations (Section~\ref{sec:why}).
 
-\textbf{Q3. Does the same tradeoff appear in code?} We run SpecRef on MBPP and HumanEval with paired fixes and breaks, so every later masking rule is compared with it on the same programs (Section~\ref{sec:code}).
+\textbf{Q3. Does the same tradeoff appear in code?} SpecRef on MBPP and HumanEval is the control for every later rule on code (Section~\ref{sec:code}).
+
+The answers point to the router. If the fixed rules work because they cover the mistake, a finder that locates it directly should repair as much while hiding less. We compare four finders, and the best one chooses the hidden tokens at a matched budget.
 
 \begin{figure}[t]
 \centering
@@ -52,8 +54,6 @@ SpecRef chooses tokens by entropy. In reasoning traces most tokens have low entr
 
 \textbf{Finding the first error.} The arithmetic checker recomputes each equation in a draft. The judge, a model from a different family than Phi-2 and LLaDA, marks the first wrong line without seeing the correct answer. The router is a logistic regression on each line's Phi-2 hidden states, entropy, and token probabilities, trained on separate training drafts. Two team members label the first wrong line in Phi-2's own wrong drafts, and a third labels an overlapping set to measure agreement. Evaluation uses only these natural errors.
 
-\textbf{Oracle edits.} Given a labeled first error, we hide that line alone, then that line and the later lines that depend on it. Each oracle mask is paired with an entropy mask of the same size on the same draft.
-
 \section{Experiments}
 \label{sec:experiments}
 
@@ -70,12 +70,12 @@ Table~\ref{tab:replication} gives the GSM8K test results. Our draft accuracy mat
 
 \subsection{Q1: Where should the editor rewrite?}
 \label{sec:where}
-Figure~\ref{fig:budget} compares the five rules at matched budgets on the 100-problem pilot. With numbers visible, no rule fixes more than 3 of the 48 wrong drafts, so editing at these budgets barely changes answers. With all math hidden, every rule fixes about a third of wrong drafts. At the middle budget, every rule breaks at least as many correct drafts as TopK. Graded, our proposed rule, breaks fewer correct drafts than TopK at only one of the five budgets we ran. Which uncertain tokens a rule picks matters less than the fixed rules underneath.
+Figure~\ref{fig:budget} compares the five rules at matched budgets on the 100-problem pilot. With numbers visible, no rule fixes more than 3 of the 48 wrong drafts, so editing at these budgets barely changes answers. With all math hidden, every rule fixes about a third of wrong drafts. At the middle budget, every rule breaks at least as many correct drafts as TopK. Graded, our proposed rule, breaks fewer correct drafts than TopK at only one of the five budgets we ran.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.72\textwidth]{figures/fb_vs_budget_dev}
-\caption{Fix rate $F$ and break rate $B$ against the share of tokens hidden on the 100-problem pilot. Left: every token is a candidate. Right: the fixed rules always apply, and the x-axis is the share of the remaining tokens hidden. Points are offset by rule, bars are 95\% intervals, the star is full SpecRef, and gray lines mark planned budgets.}
+\includegraphics[width=0.66\textwidth]{figures/fb_vs_budget_dev}
+\caption{Fix rate $F$ and break rate $B$ against the share of tokens hidden on the 100-problem pilot. Left: every token is a candidate. Right: the fixed rules always apply, and the x-axis is the share of the remaining tokens hidden. Bars are 95\% intervals, and the star is full SpecRef.}
 \label{fig:budget}
 \end{figure*}
 
@@ -101,7 +101,7 @@ Table~\ref{tab:decomp} isolates placement on the pilot. The fixed rules alone hi
 \label{sec:why}
 We can tell whether each final answer is right, but not where Phi-2's reasoning first went wrong. Three explanations fit Q1. In finding, the fixed rules cover the actual mistake more often than entropy does. In fixing, they expose enough of the surrounding calculation for LLaDA to repair the mistake and the steps that depend on it. In reconstruction, LLaDA writes a better solution from a large hidden region, whether or not it contains the mistake.
 
-Human labels of the first wrong step separate these explanations (Table~\ref{tab:planned}). For each Q1 mask, we count how often it covers the labeled error and how often covered and missed errors end up fixed. Fixes on drafts whose error the mask missed point to reconstruction. The oracle edits then give LLaDA the location directly. Hiding only the first wrong line tests finding, and adding the dependent lines tests fixing. If neither beats entropy at the same count, the location adds nothing. The checker has run on all 500 development drafts, the judge has labeled 64 pilot cases, and two team members are labeling first errors now.
+Human labels of the first wrong step separate these explanations (Table~\ref{tab:planned}). For each Q1 mask, we count how often it covers the labeled error and how often covered and missed errors end up fixed. Fixes on drafts whose error the mask missed point to reconstruction. Oracle edits then give LLaDA the location directly. Hiding only the first wrong line tests finding, and adding the later lines that depend on it tests fixing. Each is paired with entropy at the same count on the same draft, and if neither wins, the location adds nothing. The checker has run on all 500 development drafts, the judge has labeled 64 pilot cases, the router's line features are ready, and two team members are labeling first errors now.
 
 \begin{table}[t]
 \centering
@@ -126,13 +126,13 @@ Table~\ref{tab:code} gives SpecRef on the 90 MBPP validation problems, which set
 \begin{table}[t]
 \centering
 \resizebox{\columnwidth}{!}{\input{tables/code_control}}
-\caption{SpecRef at 64 steps on code, paired per problem. Pass rates are percentages of problems passing every test. Fixed counts failing drafts that pass after editing, broken counts passing drafts that fail, and $p$ is an exact McNemar test. Empty rows are planned.}
+\caption{SpecRef at 64 steps on code, paired per problem. Pass rates are percentages. Fixed and broken count drafts that go from fail to pass and from pass to fail. Empty rows are planned.}
 \label{tab:code}
 \end{table}
 
 \section{Plan, human work, and AI use}
 \label{sec:plan}
-\textbf{Plan.} By November 25 we fix the code settings on MBPP validation. By the second liaison meeting (November 28 to December 1) we finish the SpecRef code control and the finder comparison against reviewed human labels. Once the human labels and their token alignment are checked, the oracle edits measure what LLaDA repairs at known error locations. \draftnote{Team to confirm milestone dates and owners of the code and oracle runs.}
+\textbf{Plan.} By November 25 we fix the code settings on MBPP validation. By the second liaison meeting (November 28 to December 1) we finish the SpecRef code control and the finder comparison against reviewed human labels. By the poster (December 2) we train the router, run the five rules on code, and report the first oracle edits. \draftnote{Team to confirm milestone dates and owners of the code and oracle runs.}
 
 \textbf{Responding to proposal feedback.} The graders asked for three or four core questions, tests on natural errors, human review of the LLM judge, early compute profiling, and a fuller AI-use statement. The study now centers on Q1 to Q3. Human labels of natural errors are the test set, and router training leaves checker-passing lines in wrong drafts unlabeled, since a correct equation can still be the wrong step. People review the judge's labels before they count. Every GPU job logs its time and cost, and scripts build every table and plot here from saved outputs. Development problems set every parameter, and held-out problems confirm the main finding under a plan registered in advance.
 
@@ -142,7 +142,7 @@ Table~\ref{tab:code} gives SpecRef on the 90 MBPP validation problems, which set
 
 \section{Compute}
 \label{sec:compute}
-Table~\ref{tab:compute} gives the logged GPU hours, hardware, and estimated cost. With \$1{,}000 in credits we would profile the code control on validation, run the matched code comparisons, and repeat the most informative runs across seeds. With \$450 we would run the code control on both code test sets and the oracle edits on the labeled drafts. In both cases the main analyses can be recomputed on a CPU from saved outputs.
+Table~\ref{tab:compute} gives the logged GPU hours, hardware, and estimated cost. With \$1{,}000 in credits we would profile the code control on validation, run the matched code comparisons, and repeat the most informative runs across seeds. With \$450 we would run the code control on both code test sets and the oracle edits on the labeled drafts.
 
 \begin{table}[t]
 \centering

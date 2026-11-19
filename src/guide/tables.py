@@ -451,15 +451,17 @@ def placement_confirmation(results_dir: Path) -> str:
     ]) + "\n"
 
 
-CODE_ROWS = [("MBPP validation", "t3b_mbpp_validation"), ("MBPP test", None), ("HumanEval", None)]
+CODE_ROWS = [("MBPP validation", "t3b_mbpp_validation"), ("MBPP test", "t3b_mbpp_specref_test"),
+             ("HumanEval", "t3b_humaneval_specref_test")]
+CODE_SUMMARIES = ("paired_summary.json", "base_summary.json")  # validation, held-out test
 
 
 def code_control(results_dir: Path) -> str:
     """RQ4: SpecRef on code, paired per problem. Validation rows are filled; test rows stay planned (protocol rule 9)."""
     body, used = [], []
     for label, run in CODE_ROWS:
-        f = results_dir / run / "paired_summary.json" if run else None
-        s = json.loads(f.read_text()) if f and f.exists() else None
+        f = next((results_dir / run / n for n in CODE_SUMMARIES if (results_dir / run / n).exists()), None)
+        s = json.loads(f.read_text()) if f else None
         if s:
             m = s["metrics"]
             used.append(run)
