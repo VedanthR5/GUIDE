@@ -12,6 +12,12 @@ The exploratory T2 masking phase is complete. Vedanth authorized one paired conf
 
 **PR 18 review.** Vedanth explicitly waived its five-edit manual sample. The CSV contains blank judgments. The independent CPU checks and CI passed. Protocol rule 8 still requires a second-person rerun or spot-check before report use, or a team-approved exception. [Recorded waiver](https://github.com/VedanthR5/GUIDE/pull/18#issuecomment-7004243711).
 
+## 2026-11-19 (T3-A validation settings)
+
+For T3-A, the base harness uses one isolated macOS Seatbelt worker per problem. The trusted parent enforces a one-second per-test wall limit, a sixty-second whole-problem limit and a 512 MiB resident-memory bound. Generated code has no network access. The validation run uses Python 3.12.15, the pinned MBPP full validation split, and its standard base assertions. The HumanEval entry point is exercised with controlled fixtures. The [validation receipt](https://github.com/VedanthR5/GUIDE/blob/feature/t3-code-harness/results/t3_harness_validation/canonical_summary.json) records the canonical checks and source hashes.
+
+The Phi-2 pilot used task comments and a function signature for MBPP, greedy 4-bit generation, and a 384-token cap. Frozen raw validation continuations support replay of stopping and extraction. Two column-zero comment markers, `# Test the function` and `# Write a function`, delimit examples or a new task in the pilot. Keep the cap and these candidate extraction boundaries for validation. Code masking budgets, the comparison configs and the complete code scoring workflow still require the rule 9 freeze before anyone reads held-out benchmark outcomes. The EvalPlus scorer uses its own released cases and denominators.
+
 ## 2026-11-19 (Direction reset after the midway runs, needs team approval)
 
 **What happened.** By the night of Nov 18 the project had a verified GSM8K replication and a deep set of GSM8K masking ablations. Half of what the proposal promised had not started:
