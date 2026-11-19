@@ -1,0 +1,15 @@
+{
+  "n": 164,
+  "draft_failures_by_status": {
+    "assertion_failure": 69,
+    "exception": 17,
+    "extraction_failed": 3
+  },
+  "edit_failures_by_status": {
+    "extraction_failed": 9,
+    "assertion_failure": 62,
+    "exception": 24,
+    "timeout": 1
+  },
+  "extraction_failed_both_arms": 2
+}
