@@ -633,3 +633,16 @@ def test_compute_projection_multiplies_measured_unit_costs(tmp_path):
     # 2 runs x 50 problems x 0.01 h = 1.0 h, $1.95 GPU + 2 x $0.20 grading = $2.35
     assert "E & 2 $\\times$ 50 & 1.0 & 2 \\\\" in t
     assert "\\textit{T} & & \\textit{1.0} & \\textit{2}" in t
+
+
+def test_compute_projection_applies_scale(tmp_path):
+    from guide.tables import compute_projection
+    log = tmp_path / "log.csv"
+    log.write_text("date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes\n"
+                   "d,u,modal,L40S,refine,c,unit_a_0,0,1.0,1.95,\n")
+    plan = {"units": {"u": {"run_prefixes": ["unit_a_"], "problems": 100}},
+            "tiers": [{"name": "T", "experiments": [{"label": "E", "unit": "u", "scale": 2, "runs": 1, "problems": 100}]}]}
+    assert "E & 1 $\\times$ 100 & 2.0 & 4" in compute_projection(log, plan, {"modal": {"L40S": 1.95}})
+    plan["tiers"][0]["experiments"][0] = {"label": "F", "unit": "u", "runs": 1, "problems": 100,
+                                          "extra": [{"unit": "u", "runs": 1, "problems": 50}]}
+    assert "F & 1 $\\times$ 100 & 1.5 & 3" in compute_projection(log, plan, {"modal": {"L40S": 1.95}})

@@ -544,7 +544,10 @@ def compute_projection(compute_log: Path, plan: dict, prices: dict) -> str:
     for tier in plan["tiers"]:
         rows_t, tier_h, tier_usd = [], 0.0, 0.0
         for e in tier["experiments"]:
-            hours = e["runs"] * e["problems"] * units[e["unit"]]
+            # scale: cost multiplier relative to the measured unit, e.g. 2 for S = 128 against S = 64 refinement.
+            # extra: further (unit, runs, problems) parts of the same experiment, e.g. drafting before refinement.
+            hours = e["runs"] * e["problems"] * units[e["unit"]] * e.get("scale", 1)
+            hours += sum(x["runs"] * x["problems"] * units[x["unit"]] for x in e.get("extra", []))
             usd = hours * rate + e["runs"] * units[e["grading"]] if e.get("grading") else hours * rate
             tier_h, tier_usd = tier_h + hours, tier_usd + usd
             rows_t.append(f"\\quad {e['label']} & {e['runs']} $\\times$ {e['problems']:,} & {hours:.1f} & {usd:.0f} \\\\")

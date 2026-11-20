@@ -26,7 +26,8 @@ tiers:
       # Graded and Random x 3 budgets x 3 seeds
       - {label: "Five rules on code", unit: code_refine, grading: code_grade, runs: 28, problems: 664}
       - {label: "Router training drafts", unit: gsm8k_draft, runs: 1, problems: 6973}
-      # router and checker scores x 3 budgets, on dev (500) and test (1,319)
+      # router and checker scores x 3 budgets, on dev (500) and test (1,319). Fitting the router itself is a
+      # CPU logistic regression (src/guide/router.py) and needs no GPU.
       - {label: "Router- and checker-guided masks", unit: gsm8k_refine, runs: 6, problems: 1819}
       # first wrong line, line + dependents, and an entropy control at each count
       - {label: "Oracle edits", unit: gsm8k_refine, runs: 4, problems: 111}
@@ -37,3 +38,10 @@ tiers:
       - {label: "Same, on the other 400 dev", unit: gsm8k_refine, runs: 54, problems: 400}
       - {label: "Code at two more budgets", unit: code_refine, grading: code_grade, runs: 18, problems: 664}
       - {label: "Sampled SpecRef on GSM8K test", unit: gsm8k_refine, runs: 3, problems: 1319}
+      # Refinement time is linear in forward passes (results/index.csv: 0.290 s for 7.7 passes at S = 8,
+      # 2.567 s for 61.7 passes at S = 64), so S = 128 costs about twice S = 64.
+      # SpecRef on GSM8K test (1,319) plus both 400-problem placement arms (800).
+      - {label: "$S = 128$ for SpecRef and placement", unit: gsm8k_refine, scale: 2, runs: 1, problems: 2119}
+      # SpecRef, fixed rules, and count-matched entropy, after Phi-2 drafts at the same 384-token cap.
+      - {label: "MATH-500 drafts and placement", unit: gsm8k_refine, runs: 3, problems: 500,
+         extra: [{unit: gsm8k_draft, runs: 1, problems: 500}]}
