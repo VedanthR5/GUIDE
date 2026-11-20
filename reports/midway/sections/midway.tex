@@ -1,5 +1,5 @@
 \begin{abstract}
-Speculative Refinement (SpecRef) lets a diffusion language model rewrite part of an autoregressive draft, and was reported to help on grade-school math and hurt on code. We replicate its GSM8K result and measure, for every draft, whether the edit fixes a wrong answer or breaks a right one. At a matched budget, ranking tokens by uncertainty in other ways does not lower the break rate. Placement matters more: at an identical token count per draft, SpecRef's fixed rules repair twice as many wrong drafts as the highest-entropy tokens and break more correct ones. On code, SpecRef lowers the pass rate on all four test suites by breaking more working programs than it repairs, and the decline is clear on MBPP. We now use human labels of the first error to test why edits work, and train a router on Phi-2's hidden states to flag the first wrong line, so that LLaDA can rewrite less and break fewer correct drafts.
+Speculative Refinement (SpecRef) lets a diffusion language model rewrite part of an autoregressive draft, and was reported to help on grade-school math and hurt on code. We replicate its GSM8K result and measure, for every draft, whether the edit fixes a wrong answer or breaks a right one. At a matched budget, ranking tokens by uncertainty in other ways does not lower the break rate. Placement has the larger effect: at an identical token count per draft, SpecRef's fixed rules repair twice as many wrong drafts as the highest-entropy tokens and break more correct ones. On code, SpecRef lowers the pass rate on all four test suites by breaking more working programs than it repairs, and the decline is clear on MBPP. We now use human labels of the first error to test why edits work, and train a router on Phi-2's hidden states to flag the first wrong line, so that LLaDA can rewrite less and break fewer correct drafts.
 \end{abstract}
 
 \section{Introduction}
@@ -14,7 +14,7 @@ We replicate SpecRef on the full GSM8K test set within one point of the paper (S
 
 \textbf{Q3. Does the same tradeoff appear in code?} On MBPP and HumanEval, SpecRef breaks more working programs than it repairs (Section~\ref{sec:code}).
 
-The answers point to a learned router: if the fixed rules work by covering the mistake, a finder that locates it directly should repair as much while hiding less.
+If the fixed rules work by covering the mistake, a finder that locates it directly should repair as much while hiding less, and we train a router on Phi-2's hidden states to be that finder.
 
 \begin{figure}[t]
 \centering
@@ -36,11 +36,11 @@ We report $A$, $F$, and $B$ with paired bootstrap intervals over problems, and e
 
 \section{Related work}
 \label{sec:related}
-\textbf{Diffusion refinement.} LLaDA generates text by unmasking tokens over several steps \citep{nie2025llada}, remasking lets a diffusion model revise tokens it has already committed \citep{wang2025remasking}, and Latent Refinement Decoding feeds the model blends of predicted-token and mask embeddings \citep{zhu2025latent}, the idea behind our Soft rule. SpecRef applies diffusion refinement to a draft from a different, autoregressive model \citep{gupta2026specref}. GUIDE studies the step SpecRef sets by rule: which draft tokens to expose.
+LLaDA generates text by unmasking tokens over several steps \citep{nie2025llada}. Remasking lets a diffusion model revise tokens it has already committed \citep{wang2025remasking}, and Latent Refinement Decoding feeds the model blends of predicted-token and mask embeddings \citep{zhu2025latent}, the idea behind our Soft rule. SpecRef applies diffusion refinement to a draft from a different, autoregressive model \citep{gupta2026specref}. GUIDE studies the step SpecRef sets by rule: which draft tokens to expose.
 
-\textbf{Uncertainty and repair.} SpecRef ranks tokens by entropy, but in reasoning traces most tokens have low entropy, and the high-entropy minority mark decisions about the direction of the reasoning \citep{wang2025entropy}. Entropy may therefore miss arithmetic slips. Language models that revise their own reasoning often change right answers to wrong ones \citep{huang2024selfcorrect}, which is why we report fixes and breaks separately.
+SpecRef ranks tokens by entropy, but in reasoning traces most tokens have low entropy, and the few high-entropy tokens are where the reasoning chooses a direction \citep{wang2025entropy}. Entropy may therefore miss arithmetic slips. Language models that revise their own reasoning often change right answers to wrong ones \citep{huang2024selfcorrect}, which is why we report fixes and breaks separately.
 
-\textbf{Error localization.} ProcessBench defines the task of marking the first wrong step in a math solution \citep{zheng2025processbench}, and a model's hidden states detect its own errors better than its output probabilities \citep{orgad2025intrinsic}. We therefore compare an arithmetic checker, an LLM judge, and a hidden-state router against human labels of the first wrong step.
+ProcessBench defines the task of marking the first wrong step in a math solution \citep{zheng2025processbench}, and a model's hidden states detect its own errors better than its output probabilities \citep{orgad2025intrinsic}. We therefore compare an arithmetic checker, an LLM judge, and a hidden-state router against human labels of the first wrong step.
 
 \section{Approach}
 \label{sec:approach}
@@ -55,7 +55,7 @@ where $e_i$ is the draft token's embedding, and LLaDA regenerates every position
 
 \textbf{Placement at an exact count.} To separate where tokens are hidden from how many, we hide exactly as many highest-entropy tokens as the fixed rules hide in each draft. The math window and the tail also run alone.
 
-\textbf{Finding the first error.} The arithmetic checker recomputes each equation. The judge, from a different model family than Phi-2 and LLaDA, marks the first wrong line without the correct answer. The router is a logistic regression on each line's Phi-2 hidden states, entropy, and token probabilities, trained on separate training drafts.
+\textbf{Finding the first error.} The arithmetic checker recomputes each equation. The judge, from a different model family than Phi-2 and LLaDA, marks the first wrong line without the correct answer. The router is a logistic regression on each line's Phi-2 hidden states, entropy, token probabilities, and structure, trained on separate training drafts.
 
 \section{Experiments}
 \label{sec:experiments}
@@ -82,7 +82,7 @@ Figure~\ref{fig:budget} compares the five rules at matched budgets on the 100-pr
 \label{fig:budget}
 \end{figure*}
 
-Table~\ref{tab:decomp} isolates placement. The fixed rules alone hide 65\% of a draft and fix 31\% of wrong drafts, against 6\% for the same number of highest-entropy tokens and about 1\% for random ones. The math window and the tail each fix about half as many drafts as the two together. On the 400 held-out problems (Table~\ref{tab:confirm}), at an identical count on every draft, the fixed rules fix 52 of 199 wrong drafts against 26 for entropy, a gain of 13.1 points, and break three times as many correct drafts. The net accuracy gain of four points has an interval that reaches zero. Where the editor rewrites determines what it repairs, and wider rewriting puts correct work at risk, which motivates locating the error first.
+Table~\ref{tab:decomp} isolates placement. The fixed rules alone hide 65\% of a draft and fix 31\% of wrong drafts, against 6\% for the same number of highest-entropy tokens and about 1\% for random ones. The math window and the tail each fix about half as many drafts as the two together. On the 400 held-out problems (Table~\ref{tab:confirm}), at an identical count on every draft, the fixed rules fix 52 of 199 wrong drafts against 26 for entropy, a gain of 13.1 points, and break three times as many correct drafts. The net accuracy gain of four points has an interval that reaches zero. Where the editor rewrites determines what it repairs, and wider rewriting puts correct work at risk, so the next step is to find the error before editing.
 
 \begin{table}[t]
 \centering
@@ -158,8 +158,8 @@ On code (Table~\ref{tab:code}), SpecRef lowers the pass rate on all four test su
 
 \textbf{Human work.} Vedanth Ramanathan led the research direction and experiment design, wrote and oversaw most of the pipeline, directed the masking comparisons, and reviewed results. Shiva Soundappan ran experiments and Modal infrastructure, completed the overlap labels that measure labeler agreement, and reviews the LLM-judge workflow. Shyamak Singh built Modal experiment and training infrastructure, labels first errors, audits the judge workflow, and leads the hidden-state router and error-localization experiments.
 
-\textbf{AI use.} Claude Code and OpenAI Codex assisted with implementation, experiment runs, analysis, literature search, and writing. GPT and Claude models read sampled outputs blind to the answers, and a GPT model serves as the error judge. The team made the research decisions and interpreted every result. We checked AI-assisted work with unit tests, independent recalculation of reported numbers, and human inspection of sampled outputs, and we will use the same supervised workflow for the remaining research.
+\textbf{AI use.} Claude Code and OpenAI Codex assisted with implementation, experiment runs, analysis, literature search, and writing. GPT and Claude models read sampled outputs blind to the answers, and a GPT model is the error judge. The team made the research decisions and interpreted every result. We checked AI-assisted work with unit tests, independent recalculation of reported numbers, and human inspection of sampled outputs, and we will use the same supervised workflow for the remaining research.
 
 \section{Compute}
 \label{sec:compute}
-Table~\ref{tab:compute} gives the logged compute: 12.50 L40S GPU-hours and \$24.93 in total. Cached drafts and 2.57 seconds of refinement per GSM8K problem keep costs low, and the lower half projects the remaining work. With \$450 we would finish the core comparisons for about \$61, and the router itself trains on CPU. With \$1{,}000 we would add every rule on the full GSM8K test set and the other 400 development problems, more code budgets and seeds, an $S = 128$ check of the step-count effect in Table~\ref{tab:replication}, and a MATH-500 transfer test, for about \$164 more. Leftover credit funds reruns.
+Table~\ref{tab:compute} gives the logged compute: 12.50 L40S GPU-hours and \$24.93 in total. Cached drafts and 2.57 seconds of refinement per GSM8K problem keep costs low. The lower half projects the remaining work. With \$450 we would finish the core comparisons for about \$61, and the router itself trains on CPU. With \$1{,}000 we would add every rule on the full GSM8K test set and the other 400 development problems, more code budgets and seeds, an $S = 128$ check of the step-count effect in Table~\ref{tab:replication}, and a MATH-500 transfer test, for about \$164 more. Leftover credit funds reruns.
