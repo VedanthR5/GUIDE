@@ -1,0 +1,39 @@
+# Planned experiments for the midway compute thought experiment (reports/midway/tables/compute_projection.tex).
+# Unit costs are measured: each unit sums the logged L40S hours (or sandbox dollars) of the named runs in
+# docs/compute_log.csv and divides by the problems (or runs) they covered. Logged worker time includes model loading.
+# Totals are forecasts, not spending.
+
+units:
+  gsm8k_draft:      # Phi-2 drafts with hidden states, all 1,319 GSM8K test problems in 8 shards
+    run_prefixes: [t1_test_draft_shard]
+    problems: 1319
+  gsm8k_refine:     # LLaDA refinement at S = 64, two 400-problem confirmation arms
+    run_prefixes: [t2_confirm400_fixed_only_dev, t2_confirm400_count_entropy_dev]
+    problems: 800
+  code_refine:      # LLaDA refinement at S = 64 on cached code drafts, HumanEval + MBPP test (164 + 500)
+    run_prefixes: [t3b_humaneval_specref_cut_test_, t3b_mbpp_specref_cut_test_]
+    problems: 664
+  code_grade:       # EvalPlus grading in CPU sandboxes, dollars per refinement run over both suites
+    run_prefixes: [t3b_humaneval_specref_cut_test_plus, t3b_mbpp_specref_cut_test_plus]
+    gpu: cpu-sandbox
+    per: run
+    runs: 1
+
+tiers:
+  - name: "\\$450: core comparisons"
+    experiments:
+      # TopK, Thresh, Soft x 3 budgets (deterministic, one run each) + SpecRef without the tail,
+      # Graded and Random x 3 budgets x 3 seeds
+      - {label: "Five rules on code", unit: code_refine, grading: code_grade, runs: 28, problems: 664}
+      - {label: "Router training drafts", unit: gsm8k_draft, runs: 1, problems: 6973}
+      # router and checker scores x 3 budgets, on dev (500) and test (1,319)
+      - {label: "Router- and checker-guided masks", unit: gsm8k_refine, runs: 6, problems: 1819}
+      # first wrong line, line + dependents, and an entropy control at each count
+      - {label: "Oracle edits", unit: gsm8k_refine, runs: 4, problems: 111}
+  - name: "\\$1,000: adds breadth and replication"
+    experiments:
+      # 5 rules x 3 budgets x 2 settings, three seeds for Graded and Random
+      - {label: "Five rules on GSM8K test", unit: gsm8k_refine, runs: 54, problems: 1319}
+      - {label: "Same, on the other 400 dev", unit: gsm8k_refine, runs: 54, problems: 400}
+      - {label: "Code at two more budgets", unit: code_refine, grading: code_grade, runs: 18, problems: 664}
+      - {label: "Sampled SpecRef on GSM8K test", unit: gsm8k_refine, runs: 3, problems: 1319}

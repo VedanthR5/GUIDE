@@ -604,3 +604,32 @@ def test_code_control_reads_base_and_plus_and_leaves_missing_planned(tmp_path):
     # Plus reuses the base run's hidden share, since it grades the same edits.
     assert "HumanEval+ & 164 & 0.79 & 39.6 & 36.6 & 3/99 & 8/65 & 0.23" in t
     assert "MBPP test & -- & -- & -- & -- & -- & -- & --" in t
+
+
+def test_soft_touched_reports_strength_and_touched_share(tmp_path):
+    import json
+
+    from guide.tables import soft_touched
+    arena = {"topk": {"run": "a", "audit": {"mean_strength": 0.295, "touched_share": 0.295}},
+             "soft": {"run": "b", "audit": {"mean_strength": 0.295, "touched_share": 0.98}}}
+    (tmp_path / "t2_middle_checks.json").write_text(json.dumps({"arenas": {"Selective math": arena}}))
+    t = soft_touched(tmp_path)
+    assert "TopK" not in t.split("\\hline", 2)[2]
+    assert "Selective & Soft & " in t and "& 0.98" in t
+    assert "All math hidden & Soft & -- & --" in t
+
+
+def test_compute_projection_multiplies_measured_unit_costs(tmp_path):
+    from guide.tables import compute_projection
+    log = tmp_path / "log.csv"
+    log.write_text("date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes\n"
+                   "d,u,modal,L40S,refine,c,unit_a_0,0,1.0,1.95,\n"
+                   "d,u,modal,cpu-sandbox,grade,c,grade_a,0,0,0.20,\n")
+    plan = {"units": {"u": {"run_prefixes": ["unit_a_"], "problems": 100},
+                      "g": {"run_prefixes": ["grade_a"], "gpu": "cpu-sandbox", "per": "run", "runs": 1}},
+            "tiers": [{"name": "T", "experiments": [
+                {"label": "E", "unit": "u", "grading": "g", "runs": 2, "problems": 50}]}]}
+    t = compute_projection(log, plan, {"modal": {"L40S": 1.95}})
+    # 2 runs x 50 problems x 0.01 h = 1.0 h, $1.95 GPU + 2 x $0.20 grading = $2.35
+    assert "E & 2 $\\times$ 50 & 1.0 & 2 \\\\" in t
+    assert "\\textit{T} & & \\textit{1.0} & \\textit{2}" in t

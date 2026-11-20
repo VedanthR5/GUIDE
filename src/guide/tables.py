@@ -156,9 +156,13 @@ def compute(compute_log: Path, prices: dict | None = None) -> str:
     body, eq_total, eq_known = [], 0.0, True
     for (p, gpu), (j, h, usd) in sorted(groups.items()):
         rate = modal_rates.get(gpu)
-        eq_known &= rate is not None
-        eq_total += h * rate if rate is not None else 0.0
-        eq = f"{h * rate:.2f}" if rate is not None else MISSING
+        if p == "modal":  # Modal jobs (GPU or CPU sandbox) were already priced at Modal's rates
+            eq_value = usd
+        else:
+            eq_value = h * rate if rate is not None else None
+        eq_known &= eq_value is not None
+        eq_total += eq_value or 0.0
+        eq = f"{eq_value:.2f}" if eq_value is not None else MISSING
         body.append(f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} & {eq} \\\\")
     tj, th, tu = (sum(g[i] for g in groups.values()) for i in range(3))
     eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
@@ -487,6 +491,71 @@ def code_control(results_dir: Path) -> str:
         "\\begin{tabular}{lccccccc}",
         "\\hline",
         "Problems & $n$ & $\\rho$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def soft_touched(results_dir: Path) -> str:
+    """RQ7: matched budget versus touched share at the middle budget (results/t2_middle_checks.json).
+    Hard rules touch exactly the tokens they hide. Soft spends the same mean strength over more tokens."""
+    f = results_dir / "t2_middle_checks.json"
+    d = json.loads(f.read_text()) if f.exists() else {}
+    body, used = [], []
+    for arena, label in (("Selective math", "Selective"), ("All math hidden", "All math hidden")):
+        for rule, name in (("soft", "Soft"),):
+            x = d.get("arenas", {}).get(arena, {}).get(rule)
+            a = (x or {}).get("audit")
+            if a:
+                used.append(x["run"])
+                body.append(f"{label} & {name} & {a['mean_strength']:.2f} & {a['touched_share']:.2f} \\\\")
+            else:
+                body.append(f"{label} & {name} & {MISSING} & {MISSING} \\\\")
+    return header("results/t2_middle_checks.json", used,
+                  "Mean intervention is the hidden share for TopK and the mean blend strength for Soft.") + "\n".join([
+        "\\begin{tabular}{llcc}",
+        "\\hline",
+        "Setting & Rule & Strength & Touched \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def compute_projection(compute_log: Path, plan: dict, prices: dict) -> str:
+    """Projected GPU hours and cost for planned experiments, from measured per-problem costs in the compute
+    log (configs/compute_projection.yaml names the source runs). Forecasts, not spending."""
+    rows = list(csv.DictReader(compute_log.open())) if compute_log.exists() else []
+    rate = float(prices["modal"]["L40S"])
+    units = {}
+    for name, u in plan["units"].items():
+        hits = [r for r in rows if any(r["run_name"].startswith(p) for p in u["run_prefixes"])
+                and r["gpu"] == u.get("gpu", "L40S")]
+        if not hits:
+            raise TableError(f"compute projection: no log rows for unit {name}")
+        if u.get("per") == "run":
+            units[name] = sum(float(r["usd_estimate"] or 0) for r in hits) / u["runs"]
+        else:
+            units[name] = sum(float(r["gpu_hours"] or 0) for r in hits) / u["problems"]
+    body, used = [], sorted({p for u in plan["units"].values() for p in u["run_prefixes"]})
+    for tier in plan["tiers"]:
+        rows_t, tier_h, tier_usd = [], 0.0, 0.0
+        for e in tier["experiments"]:
+            hours = e["runs"] * e["problems"] * units[e["unit"]]
+            usd = hours * rate + e["runs"] * units[e["grading"]] if e.get("grading") else hours * rate
+            tier_h, tier_usd = tier_h + hours, tier_usd + usd
+            rows_t.append(f"\\quad {e['label']} & {e['runs']} $\\times$ {e['problems']:,} & {hours:.1f} & {usd:.0f} \\\\")
+        # The tier header carries the tier total.
+        body.append(f"\\textit{{{tier['name']}}} & & \\textit{{{tier_h:.1f}}} & \\textit{{{tier_usd:.0f}}} \\\\")
+        body.extend(rows_t)
+    return header("docs/compute_log.csv and configs/compute_projection.yaml", used,
+                  "Projections: runs x problems x measured L40S hours per problem, priced at configs/compute_prices.yaml.") + "\n".join([
+        "\\begin{tabular}{lrrr}",
+        "\\hline",
+        "Planned experiment & Runs $\\times$ problems & GPU h & USD \\\\",
         "\\hline",
         *body,
         "\\hline",
