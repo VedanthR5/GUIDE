@@ -25,7 +25,7 @@ If fixed rules work by covering the mistake and its dependents, a direct finder 
 
 \begin{table*}[t]
 \centering
-\input{tables/replication}
+\resizebox{0.8\textwidth}{!}{\input{tables/replication}}
 \caption{SpecRef on the 1,319 GSM8K test problems ($\rho$: hidden share, $S$: diffusion steps, $A_0$: draft accuracy, $A$: edited accuracy), with 95\% bootstrap intervals and L40S runtime on cached drafts.}
 \label{tab:replication}
 \end{table*}
@@ -51,7 +51,7 @@ ProcessBench defines marking the first wrong step in math \citep{zheng2025proces
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.55\textwidth]{figures/fb_vs_budget_dev}
+\includegraphics[width=0.7\textwidth]{figures/fb_vs_budget_dev}
 \caption{Fix rate $F$ and break rate $B$ vs.\ budget on the 100-problem pilot in selective math ($\rho$, left) and all math hidden ($\rho_{\mathrm{free}}$, right), with 95\% intervals and SpecRef (star).}
 \label{fig:budget}
 \end{figure*}
@@ -62,7 +62,6 @@ ProcessBench defines marking the first wrong step in math \citep{zheng2025proces
 
 \begin{table}[t]
 \centering
-\small
 \input{tables/soft_touched}
 \caption{Soft at each setting's focal budget. Mean blend strength matches hard rules, but regenerating every $p_i > 0$ site touches almost every token.}
 \label{tab:soft}
@@ -81,6 +80,7 @@ Because LLaDA treats every position with $p_i > 0$ as uncommitted and regenerate
 
 \begin{table}[t]
 \centering
+\setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/specref_decomposition_dev}}
 \caption{Parts of SpecRef's mask on the pilot. Fixed rules are the math window ($\pm 2$ tokens) and tail. Count rows match fixed rules' count, and empty rows are planned.}
 \label{tab:decomp}
@@ -88,6 +88,7 @@ Because LLaDA treats every position with $p_i > 0$ as uncommitted and regenerate
 
 \begin{table}[t]
 \centering
+\setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/placement_confirmation}}
 \caption{Fixed rules vs.\ count-matched highest-entropy tokens on 400 held-out dev problems (95\% paired CIs, exact McNemar $p$).}
 \label{tab:confirm}
@@ -127,6 +128,7 @@ Router-guided vs.\ TopK, same $\rho$ & $F$, $B$, $A$ \\
 
 \begin{table}[t]
 \centering
+\setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/code_control}}
 \caption{SpecRef on code, paired per problem (+ rows use EvalPlus). Fixed and broken count flips.}
 \label{tab:code}
@@ -140,6 +142,7 @@ Human labels of the first wrong line and its dependent lines test these mechanis
 
 \begin{table}[t]
 \centering
+\setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/compute}}
 
 \vspace{4pt}
@@ -162,4 +165,5 @@ To test whether indiscriminate masking also hurts code, we ran SpecRef across fo
 
 \section{Compute}
 \label{sec:compute}
-Table~\ref{tab:compute} (top) logs 12.50 L40S GPU-hours (\$24.93 total at \$1.95/hour), kept low by cached drafts and 2.57 s/problem refinement. The lower half projects remaining work from measured runtimes. With \$450, core comparisons finish for about \$61 (28.6 GPU-hours, as the router trains on CPU), covering code rules, training drafts, guided masks, and oracle edits. With \$1{,}000, we add full GSM8K test and 400-dev sweeps, extra code budgets and seeds, an $S = 128$ check of Table~\ref{tab:replication}, and MATH-500 transfer for about \$164 more, leaving reserve credits for variance checks.
+Table~\ref{tab:compute} (top) logs 12.50 L40S GPU-hours (\$24.93 total at \$1.95/hour), kept low by cached drafts and 2.57 s/problem refinement. The lower half projects remaining work from measured runtimes. With \$450, core comparisons finish for about \$61 (28.6 GPU-hours, as the router trains on CPU), covering code rules, training drafts, guided masks, and oracle edits. With a \$1{,}000 budget (an additional 82.3 L40S hours, \$164), we would scale every masking rule from the 100-problem pilot to the remaining 400 development problems and the full 1,319-problem GSM8K test set (\$134), sweep two additional masking budgets and multi-sample seeds on code (\$20), test whether $S = 128$ diffusion steps further reduces breaks over $S = 64$ (\$6), and evaluate out-of-distribution math transfer on MATH-500 (\$4), with the remaining credit reserved for multi-seed variance checks.
+
