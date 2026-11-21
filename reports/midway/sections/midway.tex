@@ -4,13 +4,13 @@ Speculative Refinement (SpecRef) lets a diffusion language model rewrite part of
 
 \section{Introduction}
 \label{sec:intro}
-SpecRef has Phi-2 write a draft and LLaDA-8B-Instruct, a masked diffusion model, refill a selected set of its tokens \citep{gupta2026specref,nie2025llada}. On GSM8K it raises accuracy from 47.38\% to 54.28\%, and on HumanEval it lowers accuracy from 44.51\% to 25.61\%. An editor can repair a mistake or damage correct work, and accuracy alone mixes the two. The fix rate $F$ is the share of wrong drafts that the edit makes right, and the break rate $B$ is the share of right drafts that it makes wrong.
+SpecRef has Phi-2 write a draft and LLaDA-8B-Instruct, a masked diffusion model, refill a selected set of its tokens \citep{gupta2026specref,nie2025llada}. On GSM8K it raises accuracy from 47.38\% to 54.28\%, and on HumanEval it lowers accuracy from 44.51\% to 25.61\%. An editor can repair a mistake or damage correct work, and accuracy alone mixes the two. The fix rate $F$ is the share of wrong drafts the edit corrects, and the break rate $B$ is the share of correct drafts it breaks.
 
 We replicate SpecRef on the full GSM8K test set within one point of the paper (Section~\ref{sec:baseline}). None of the uncertainty-based masking rules in our proposal reduced breaks, which focused the study on three questions (Figure~\ref{fig:pipeline}).
 
 \textbf{Q1. Where should the editor rewrite?} At an equal count per draft, SpecRef's fixed positions around numbers and at the draft's end repair twice as many wrong drafts as the most uncertain tokens (Section~\ref{sec:where}).
 
-\textbf{Q2. Why do those edits work?} Human labels of the first wrong step test three mechanisms: finding, fixing, and reconstruction (Section~\ref{sec:why}).
+\textbf{Q2. Why do those edits work?} Human first-error labels test finding, fixing, and reconstruction (Section~\ref{sec:why}).
 
 \textbf{Q3. Does the same tradeoff appear in code?} On MBPP and HumanEval, SpecRef breaks more working programs than it repairs (Section~\ref{sec:code}).
 
@@ -19,7 +19,7 @@ If the fixed rules work by covering the mistake, a finder that locates it direct
 \begin{figure}[t]
 \centering
 \input{figures/pipeline}
-\caption{How one problem moves through GUIDE. Every method edits the same Phi-2 draft. Gray text names each step's code file, and Q1 to Q3 mark where each question sits.}
+\caption{How one problem moves through GUIDE. All methods edit one Phi-2 draft. Gray text names each step's code file, and  Q1 to Q3 mark the questions.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -78,7 +78,7 @@ Figure~\ref{fig:budget} compares the five rules at matched budgets on the 100-pr
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/fb_vs_budget_dev}
-\caption{Fix rate $F$ and break rate $B$ against the budget $\rho$ on the 100-problem pilot. Left: every token is a candidate. Right: the fixed rules always apply, and the x-axis is $\rho_{\mathrm{free}}$. Bars are 95\% intervals, and the star is full SpecRef.}
+\caption{Fix rate $F$ and break rate $B$ against budget $\rho$ on the 100-problem pilot. Left: every token is a candidate. Right: fixed rules always apply, and the x-axis is $\rho_{\mathrm{free}}$. Bars are 95\% intervals, and the star is SpecRef.}
 \label{fig:budget}
 \end{figure*}
 
@@ -156,9 +156,9 @@ On code (Table~\ref{tab:code}), SpecRef lowers the pass rate on all four test su
 \label{sec:plan}
 \textbf{Plan.} By November 25, Vedanth Ramanathan and Shyamak Singh finish the primary first-error labels, and Shiva Soundappan recalibrates the code budgets on MBPP validation. By the second liaison meeting (November 28 to December 1), Vedanth reports labeler agreement, and Shiva and Shyamak score the checker and judge. By the poster (December 2), Shiva runs the selective rules and SpecRef without the tail on code, Shyamak trains and scores the router, and Vedanth reports the oracle edits. Router-guided masking follows for the final report (December 10).
 
-\textbf{Human work.} Vedanth Ramanathan led the research direction and experiment design, wrote and oversaw most of the pipeline, directed the masking comparisons, and reviewed results. Shiva Soundappan ran experiments and Modal infrastructure, completed the overlap labels that measure labeler agreement, and reviews the LLM-judge workflow. Shyamak Singh built Modal experiment and training infrastructure, labels first errors, audits the judge workflow, and leads the hidden-state router and error-localization experiments.
+\textbf{Human work.} Vedanth Ramanathan led the research direction and experiment design, wrote and oversaw most of the pipeline, directed the masking comparisons, and reviewed results. Shiva Soundappan ran experiments and Modal infrastructure, completed the overlap labels that measure labeler agreement, and reviewed the LLM-judge workflow. Shyamak Singh built Modal experiment and training infrastructure, labeled first errors, audited the judge workflow, and led the hidden-state router and error-localization experiments.
 
-\textbf{AI use.} Claude Code and OpenAI Codex assisted with implementation, experiment runs, analysis, literature search, and writing. GPT and Claude models read sampled outputs blind to the answers, and a GPT model is the error judge. The team made the research decisions, implemented the design, and interpreted every result. We checked AI-assisted work with unit tests, independent recalculation of reported numbers, and human inspection of sampled outputs, and we will use the same supervised workflow for the remaining research.
+\textbf{AI use.} Claude Code and Codex assisted with implementation, experiment runs, analysis, literature search, and writing. Models read sampled outputs blind to the answers, and a GPT model is the error judge. The team made the research decisions, implemented the design, and interpreted every result. We checked AI-assisted work with unit tests, independent recalculation of reported numbers, and human inspection of sampled outputs, and we will use the same supervised workflow for the remaining research.
 
 \section{Compute}
 \label{sec:compute}

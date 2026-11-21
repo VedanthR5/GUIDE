@@ -1,5 +1,11 @@
 \documentclass[twocolumn,11pt]{article}
 \usepackage{10x23project}
+% Tighter float and subsection spacing
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2ex \@plus -.3ex \@minus -.2ex}{1ex \@plus .1ex}{\normalfont\large\bfseries}}
+\makeatother
 \usepackage{xcolor}
 \usepackage{array}
 \hypersetup{hidelinks}
@@ -14,7 +20,7 @@
 \title{GUIDE: Graded Uncertainty for Iterative Diffusion Editing of Language Model Drafts}
 \author{\small Vedanth Ramanathan (vramanat) \& Shiva Soundappan (ssoundap) \& Shyamak Singh (shyamaks)\\
 \small 10-x23 Generative AI Course Project}
-\date{\today}
+\date{November 20, 2026}
 \maketitle
 
 \linenumbers
