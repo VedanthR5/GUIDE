@@ -1,4 +1,4 @@
-# T3-code  Refinement tension on code: SpecRef control, then the five rules (RQ1 code half, RQ4)
+# T3-code  Refinement tension on code: SpecRef, masking rules and syntax-aware masking (RQ1 code half, RQ4)
 RQ: RQ1, RQ4, RQ2 (code)    Status: in progress    Core (`decisions.md`, 2026-11-19)
 Depends on: nothing for T3-A. T3-B needs T3-A. T3-C needs T3-B and the GSM8K Thresh and Soft runs (T2).
 Why: SpecRef's paper reports HumanEval falling from 44.51% to 25.61%. That collapse motivates GUIDE, but the paper gives no per-problem outcomes, so our own SpecRef run on our own frozen code drafts is the control every masking rule is compared against (F and B are paired per problem). Matching the paper's number isn't the goal. If SpecRef doesn't break code in our setup, report that. It changes the code part of objective 2.
@@ -103,3 +103,62 @@ Kept as the record of what went wrong. Do not report these numbers. They replay 
 Under extraction v2, 108 of 164 HumanEval drafts failed extraction. Phi-2 often wrote a correct function and then kept inventing new functions or forum-style answers until the 384-token cap cut one off mid-docstring, so the whole text failed to parse. That made the HumanEval draft pass rate 12.2% (20 of 164) and turned most of SpecRef's apparent HumanEval gain (+9.8 points, 23 of 25 fixes from extraction failures) into an artifact of SpecRef producing parseable text. MBPP was much less affected (36 of 500 drafts), and its v2 results (172 to 143 of 500 on base, 82 to 72 of 221 on Plus) match v3 closely. Results are in [HumanEval v2](../../results/t3b_humaneval_specref_test) and [MBPP v2](../../results/t3b_mbpp_specref_test), with `failure_status_counts.json` giving extraction failures per arm.
 
 The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported the sandbox had already shut down (unchunked, then seven batches at 4 GiB). A third checkpointed 3 of 10 batches before its client stopped, and the final run reused those 3 after checking their input hashes. All Plus sandbox sessions are logged as CPU-only rows in the compute log.
+
+## T3-D  Syntax-aware masking on code
+
+RQ: RQ4, RQ2 (code). Status: todo. Focused follow-up, subject to team review.
+Depends on: T3-B extraction v3 controls and frozen drafts. Reuse T3-C controls when their masks match. Do not delay T3-C, T5 or T7.
+
+### Question
+
+Does cutting across Python statements contribute to SpecRef's high break rate?
+
+SpecRef hides about 80% of MBPP code. It fixes 6 of 326 failing drafts and breaks 38 of 174 passing drafts ([T3 control](#held-out-specref-control-extraction-v3-current)). Its math window can split expressions and its position-150 rule can cut through a statement or block. The midway reviewer asked whether code structure explains some of the damage.
+
+We expect masking complete code units to break fewer working programs at the same token count. It may also improve logic repairs. At an 80% budget, too little code may remain visible for either policy to work well.
+
+### Comparisons
+
+Use the same cached Phi-2 drafts, extraction v3, pinned LLaDA revision, greedy S = 64 and base/Plus harnesses as T3-B. Do not redraft or change the prompt, cap or scorer.
+
+| Target count per draft | Existing reference | New mask |
+|---|---|---|
+| Full SpecRef count | Full SpecRef | Syntax-aware |
+| T3-C selective TopK count (30% target) | TopK | Syntax-aware |
+
+For each syntax-aware mask, compare against token-level TopK at its **actual** hidden count, even at the high budget. This controls for edit size and avoids attributing differences from SpecRef's extra math and tail rules to syntax alone. Reuse an existing edit only when the draft, mask, refiner settings and seed match exactly. Full SpecRef keeps its natural mask. If the counts differ, describe that comparison as descriptive rather than exact-count.
+
+### Mask construction
+
+1. Parse the executable draft with Python's AST. Include the frozen prompt prefix when parsing a continuation and translate spans back to the editable draft. Never mask prompt tokens.
+2. Use non-overlapping complete statements inside function bodies. Recurse into compound statements while keeping their headers, function signatures and leading indentation visible. Keep multiline statements together. Map spans onto LLaDA tokens using the frozen tokenizer. Exclude tokens crossing protected boundaries and handle UTF-8 byte versus character offsets correctly.
+3. Score each unit by mean transferred Phi-2 entropy. Choose complete units to get as close as possible to the target without exceeding it. Maximize the covered token count, then summed entropy, with stable source-order ties. Do not fill gaps with isolated tokens. Record the target, actual count, gap and eligible token count. The high budget may be unreachable with protected structure.
+4. If parsing fails, use a fixed line-level fallback on the retained draft. Keep indentation visible and group multiline spans when tokenization permits. Use an empty mask if there is no safe unit. Keep these cases in the overall denominator and report them separately. Fallback results are not evidence for AST masking.
+
+Check the policy on all 90 MBPP validation tasks. Measure budget gaps and fallback frequency. If the full SpecRef count is impractical, use the exact-actual-count entropy control for the placement question and retain full SpecRef as a descriptive reference. Freeze choices before new held-out comparisons.
+
+### Measurements
+
+- Primary: paired break-rate difference against exact-count entropy among initially passing drafts.
+- Secondary: fix rate among failing drafts, pass@1, actual masked share, forward passes, runtime and cost. Report counts, paired 95% bootstrap intervals and exact McNemar tests.
+- Record parse and compile success before and after editing, extraction failures separately and test failures on code that still parses. Count breaks that introduce invalid syntax and breaks that leave valid but incorrect code.
+- Report initially parseable and unparseable cohorts, fallback frequency, empty masks and budget gaps. Do not drop failures.
+
+Fewer breaks at equal counts would support syntax-aware placement as a policy. This comparison does not isolate statement grouping from the protection of indentation and headers. If both policies struggle at high budgets but improve at 30%, edit size may matter more. If code still parses but fails tests, syntax preservation alone is insufficient.
+
+### Execution and checks
+
+Start with CPU mask construction and MBPP validation. Before new inference, commit the policy, fallback, validation budget findings, configs, primary endpoint and compute estimate. Use the normal YAML and logged launcher once implemented. No new command exists yet.
+
+This study was motivated by code test results already seen. Record it as a post-hoc follow-up, retain all earlier results and make no choices using new held-out outcomes. Team review is required before the held-out comparison.
+
+Acceptance:
+- Test spans and protected tokens on nested blocks, multiline statements, Unicode, malformed drafts and empty masks.
+- Verify frozen draft hashes, IDs, refiner settings and harness across arms. Assert equal actual counts for each exact-count entropy pair.
+- Save reproducible per-problem results, paired comparisons and failure categories. Have a second person spot-check results before paper use (protocol rule 8).
+- Log compute and keep T3-C, T5 and T7 moving.
+
+Compute estimate: T3-B v3 refinement took 0.29 L40S GPU-hours for both test benchmarks. Measure validation runtime first and estimate the new cost from distinct masks and observed passes. Check the remaining monthly budget. Start with MBPP and extend to HumanEval under the frozen plan only if time and compute permit.
+
+Outputs: dedicated `results/t3d_*/` directories with manifests, masks, budget gaps, outcomes and paired summaries.
+Feeds: a short code placement table for RQ4 with fix/break rates and newly invalid code. No new research question is needed.

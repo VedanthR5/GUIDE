@@ -22,8 +22,7 @@ Scope follows `docs/research_questions.md` and `decisions.md` (2026-11-19). Core
 | 0 Plumbing | [T0-smoke](T0-smoke.md), [T0b-stop-and-score](T0b-stop-and-score.md) | everything | Core | done |
 | 1 Baselines | [T1-baselines](T1-baselines.md) | RQ1 (GSM8K half) | Core | done |
 | 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | exploratory runs complete. Paired confirmation complete on the remaining development drafts ([PR 21](https://github.com/VedanthR5/GUIDE/pull/21)) |
-| 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core | T3-B extraction v3 controls complete, human spot-checks and T3-C pending |
-| 3 Code | [T3-D-syntax-aware](T3-D-syntax-aware.md) | RQ4, RQ2 (code placement) | Focused follow-up | todo, validation first. Does not block core work |
+| 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core, with focused follow-up | T3-B extraction v3 controls complete. Human spot-checks and T3-C pending. [T3-D](T3-code.md#t3-d--syntax-aware-masking-on-code) is a validation-first follow-up that does not block core work |
 | 4 Selection | T4-selection (not written) | RQ5 | Stretch | not started |
 | 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | checker census complete and judge predictions sealed ([PR 22](https://github.com/VedanthR5/GUIDE/pull/22)). Human readings and router fit pending |
 | 6 Masking by score source | T6-score-masking (not written) | RQ10 grid | Stretch (finder-guided masking is in T5) | not started |

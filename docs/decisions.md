@@ -4,7 +4,7 @@ Newest first. Each entry: date, decision, why. Protocol changes must be recorded
 
 ## 2026-11-24 (Syntax-aware code masking follow-up)
 
-Vedanth requested a focused T3-D card after the midway question about code structure. Full SpecRef hides about 80% of MBPP code, breaks 38 working programs and fixes 6 failing ones. Test complete statement masks targeting the full SpecRef count and the existing 30% selective budget, with entropy controls at the actual count. Keep frozen extraction v3 drafts, model settings and test harness. Check the new policy on MBPP validation and freeze settings before new held-out comparisons. Keep unparseable drafts through a documented fallback. This is a post-hoc follow-up to the observed code controls. See [T3-D](tasks/T3-D-syntax-aware.md).
+Vedanth requested a focused T3-D follow-up within the T3 card after the midway question about code structure. Full SpecRef hides about 80% of MBPP code, breaks 38 working programs and fixes 6 failing ones. Test complete statement masks targeting the full SpecRef count and the existing 30% selective budget, with entropy controls at the actual count. Keep frozen extraction v3 drafts, model settings and test harness. Check the new policy on MBPP validation and freeze settings before new held-out comparisons. Keep unparseable drafts through a documented fallback. This is a post-hoc follow-up to the observed code controls. See [T3-D](tasks/T3-code.md#t3-d--syntax-aware-masking-on-code).
 
 No protocol change or new research question. T3-C, T5 and T7 remain priorities. The card does not authorize GPU launches before validation preflight, a budget check and team review.
 
