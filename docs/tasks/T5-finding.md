@@ -1,5 +1,5 @@
 # T5-finding  Finding mistakes: checker, human labels, LLM judge, router (RQ6)
-RQ: RQ6              Status: checker census and blind judge pilot complete, human review pending    Core (`decisions.md`, 2026-11-19)
+RQ: RQ6              Status: human reference frozen, checker, entropy and judge compared on it, train pilot drafted, router and masking runs waiting on human reviews and approvals    Core (`decisions.md`, 2026-11-19)
 Depends on: T1 dev drafts (frozen cache `t1_frozen_v2_cap384`). Train drafts are needed for the router only ([pilot config](../../configs/draft_gsm8k_train.yaml)).
 Why it matters now: on the shared dev 100, entropy at the fixed rules' count fixed 3 of 48 wrong drafts, and the fixed rules fixed 15 (PR #15). Finding the mistake looks like the bottleneck. This card measures how well each finder locates real errors, and whether masking by it improves F and B.
 
@@ -36,6 +36,30 @@ On the frozen 500 dev drafts, the checker flagged 62 of 247 v3-wrong drafts (25.
 Start the [blind annotation](../../data/labels/rq6/README.md) with all 48 scorer-wrong drafts in the shared pilot, mixed with 16 scorer-correct controls. The expansion brings the scorer-wrong count to 100. The supplement brings the count of unflagged scorer-wrong candidates to 100, for 111 scorer-wrong candidates and 36 controls overall. The second reader has 30 preselected overlapping cases. Selection used the answer scores and checker flags, and the packets carry only the question and numbered draft. Compare score strata separately from confirmed error types. The expansion emphasizes checker misses and has different selection than the shared pilot. Keep that sampling distinction in summaries.
 
 The GPT-family judge prompt, pilot input, response schema and 20-case review assignment are frozen with the packets. The independent run saved 64 sealed predictions from GPT-6.1 Terra at medium reasoning. That model was available in the CLI. The [execution receipt](../../results/rq6_judge_pilot_dev/receipt.json) records the input and prediction hashes. Human review and agreement are pending.
+
+### Blind annotation intake and finder comparison
+
+The five independent returns were locked and adjudicated before any model output was opened ([PR 25](https://github.com/VedanthR5/GUIDE/pull/25)). The frozen reference and its hashes stay in the team's private intake directory. Two readers agreed on status in 27 of 30 overlap drafts and on the first wrong line in 13 of the 16 both localized.
+
+On the 79 adjudicated drafts, the judge found the first wrong line in 33 of 34 pilot errors, the checker in 5 of 43 and entropy's calibrated cutoff in 3 of 43. The checker found no wrong-operation or misread-question error, and those are 30 of the 43. See the [finder comparison](../../results/rq6_finders_dev/README.md).
+
+Acceptance checks as of 2026-11-27:
+
+| Check | Status |
+|---|---|
+| Hand-label agreement reported | Done on 30 overlap drafts |
+| Judge reviewed by a person | **Open.** 20-draft audit packet is ready |
+| No evaluation on synthetic mistakes | Holds. All evaluation uses natural drafts |
+| Finder comparisons on the same drafts | Done for checker, entropy and judge. Router pending verified labels |
+| Masking runs at matched budget within one arena | Not run. Design proposed in `decisions.md` and needs approval |
+
+Still open: steps 1 and 3's human audits, the 100-draft label target (79 adjudicated so far), ProcessBench, the protocol router and step 6. The [open reviews](../reviews/t5-audits.md) list what each person needs to do.
+
+### Train pilot and router status
+
+The 200 train drafts are generated ([receipt](../../results/rq6_router_train/generation_receipt.json)): Phi-2 revision `810d367`, T1 settings, 2,024 lines, 0.23 L40S hours. 107 drafts have a correct final answer and 93 a wrong one. The [label audit](../../results/rq6_router_train/label_audit.json) finds at most 39 arithmetic positives in 36 drafts, and 62 of the 93 wrong drafts have none. A person must verify those 39 flags before the protocol router is fitted ([packet](../../data/labels/rq6_train/arithmetic_review.md)). The [fit plan](../../results/rq6_router_train/fit_plan.json) fixes the variants, PCA rank, penalty grid and operating points in advance.
+
+A diagnostic fit on the unreviewed flags ran the whole path. It is not a result for the report. Its routers found mostly arithmetic errors and at most 4 of the 33 first errors in drafts the checker misses, at the 10% operating point. That supports the proposal in `decisions.md` to add judge labels on train drafts.
 
 ### Router data and fit
 
