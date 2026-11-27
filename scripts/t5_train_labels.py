@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -160,6 +161,27 @@ def ingest(args):
             "accepted_positives": len(records), "out_sha256": sha256(args.out)}
 
 
+def provisional(args):
+    """Diagnostic only: every reviewable flag as an unreviewed positive, clearly marked as such."""
+    _, drafts = load_cohort(args.config, args.cache_dir)
+    rows = []
+    for row in drafts:
+        digest = hashlib.sha256(row["draft"].encode("utf-8")).hexdigest()
+        for c in arithmetic_candidates(row):
+            if c["dependent"]:
+                continue
+            rows.append({
+                "id": row["id"], "draft_sha256": digest, "line_id": c["line_id"], "error_type": "arithmetic",
+                "verification": "unreviewed_checker_flag", "reviewer": "none (not reviewed by a person)",
+                "rationale": "; ".join(f"{eq['text']} recomputed {eq['computed']}" for eq in c["equations"]),
+                "equations": c["equations"],
+            })
+    with args.out.open("x", encoding="utf-8") as stream:
+        for record in rows:
+            stream.write(json.dumps(record) + "\n")
+    return {"unreviewed_positives": len(rows), "out_sha256": sha256(args.out)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "configs/draft_gsm8k_train.yaml")
@@ -178,8 +200,12 @@ def main():
     ing.add_argument("--responses", type=Path, required=True)
     ing.add_argument("--reviewer", required=True)
     ing.add_argument("--out", type=Path, required=True)
+    pro = commands.add_parser("provisional", help="diagnostic: unreviewed flags, never for the protocol router")
+    pro.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    result = {"receipt": receipt, "audit": audit, "packet": packet, "ingest": ingest}[args.command](args)
+    commands_by_name = {"receipt": receipt, "audit": audit, "packet": packet, "ingest": ingest,
+                        "provisional": provisional}
+    result = commands_by_name[args.command](args)
     if args.command in ("receipt", "audit"):
         with args.out.open("x", encoding="utf-8") as stream:
             json.dump(result, stream, indent=2)

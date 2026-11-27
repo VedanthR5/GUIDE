@@ -1,0 +1,32 @@
+{
+  "rq": "RQ6",
+  "status": "Written and committed before any router was fitted or scored",
+  "train": {
+    "config": "configs/draft_gsm8k_train.yaml",
+    "ids_sha256": "b9bf88a2767c",
+    "generation_receipt": "results/rq6_router_train/generation_receipt.json"
+  },
+  "label_sources": {
+    "protocol": "Checker flags that a named person verified as arithmetic errors (data/labels/rq6_train/arithmetic_verified.jsonl). Pending the human review in docs/reviews/t5-audits.md.",
+    "provisional": "Every reviewable checker flag, not yet reviewed by a person. A diagnostic of the pipeline and of label coverage only. Never a protocol router and never in a report table. Refit with protocol labels once the review is ingested.",
+    "judge": "Proposed in docs/decisions.md (2026-11-27). Not in effect until approved."
+  },
+  "variants": {
+    "entropy": "entropy_mean and entropy_max only (the entropy-only baseline)",
+    "tokens": "the seven token and structure features, no hidden states",
+    "tokens_checker": "tokens plus the checker flag",
+    "hidden": "tokens plus Phi-2 middle-layer line hidden states reduced by PCA",
+    "hidden_checker": "hidden plus the checker flag"
+  },
+  "pca_components": 32,
+  "pca_reason": "Fixed in advance below the number of positive lines available (at most 39), fitted on qualified train lines only",
+  "l2_grid": [0.01, 0.1, 1.0, 10.0],
+  "l2_selection": "Five folds that hold out whole train drafts (seed 10423). Weighted held-out log loss on qualified train labels. No dev data.",
+  "operating_points": "Cutoffs at 10% and 25% fire rates on the 207 scorer-correct dev calibration drafts outside every human packet (scripts/t5_compare.py calibrate). Top-1 is reported as a ranking baseline.",
+  "primary_operating_point": "0.10",
+  "evaluation": [
+    "Frozen adjudicated human reference, 79 dev drafts (scripts/t5_compare.py evaluate)",
+    "ProcessBench GSM8K split, 400 solutions"
+  ],
+  "headline": "Exact first-error detection on localized drafts at the 10% operating point, reported with clean-draft fire, flags on verified-correct lines, error type and the checker-missed stratum"
+}

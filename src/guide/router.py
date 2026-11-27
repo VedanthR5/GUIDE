@@ -118,6 +118,48 @@ def fit_router(
     return model, stats
 
 
+def cross_validate_l2(
+    drafts: Sequence[dict],
+    verified_arithmetic: Mapping[str, Set[str]],
+    grid: Sequence[float],
+    *,
+    folds: int = 5,
+    seed: int = 10423,
+    hidden: Mapping[str, np.ndarray] | None = None,
+    **fit_options,
+) -> dict:
+    """Choose the L2 penalty by weighted held-out log loss, holding out whole train drafts per fold."""
+    from math import log
+
+    order = sorted(row["id"] for row in drafts)
+    permutation = np.random.default_rng(seed).permutation(len(order))
+    fold_ids = [sorted(order[j] for j in permutation[k::folds]) for k in range(folds)]
+    by_id = {row["id"]: row for row in drafts}
+    losses = {}
+    for l2 in grid:
+        total = weight_sum = 0.0
+        for held in fold_ids:
+            held_out = set(held)
+            model, _ = fit_router(
+                [by_id[pid] for pid in order if pid not in held_out],
+                {pid: lines for pid, lines in verified_arithmetic.items() if pid not in held_out},
+                l2=l2, hidden=hidden, **fit_options,
+            )
+            for pid in held:
+                labels = qualified_training_labels(by_id[pid], verified_arithmetic.get(pid, set()))
+                if not labels:
+                    continue
+                scores = predict_router(model, by_id[pid], hidden[pid] if hidden is not None else None)
+                probability = {line["line_id"]: min(max(line["probability"], 1e-12), 1 - 1e-12) for line in scores}
+                for lid, (label, weight) in labels.items():
+                    p = probability[lid]
+                    total -= weight * (log(p) if label else log(1 - p))
+                    weight_sum += weight
+        losses[str(l2)] = total / weight_sum
+    return {"folds": folds, "seed": seed, "fold_ids": fold_ids, "loss_by_l2": losses,
+            "best_l2": min(grid, key=lambda value: losses[str(value)])}
+
+
 def predict_router(model: LineRouter, row: dict, hidden: np.ndarray | None = None) -> list[dict]:
     """Score every aligned line with the saved training transformation."""
     from scipy.special import expit

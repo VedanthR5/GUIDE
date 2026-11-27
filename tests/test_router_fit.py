@@ -55,6 +55,27 @@ def test_hidden_pca_fit_uses_the_aligned_rows():
     assert predict_router(model, positive, hidden[p])[0]["probability"] > predict_router(model, negative, hidden[n])[0]["probability"]
 
 
+def test_cross_validation_scores_every_penalty_on_held_out_drafts_only():
+    from guide.router import cross_validate_l2
+
+    ids = problem_ids("train")[:10]
+    drafts, verified = [], {}
+    for i, pid in enumerate(ids):
+        if i % 2:
+            drafts.append(_draft(pid, "2 + 3 = 4.\nSo 4.", "5", [0.8 + 0.01 * i, 0.2]))
+            verified[pid] = {"L001"}
+        else:
+            drafts.append(_draft(pid, "2 + 3 = 5.\nSo 5.", "5", [0.1 + 0.01 * i, 0.2]))
+    result = cross_validate_l2(drafts, verified, (0.01, 1.0, 100.0), folds=5, seed=3, include_checker=False)
+    assert set(result["loss_by_l2"]) == {"0.01", "1.0", "100.0"}
+    assert result["best_l2"] in (0.01, 1.0, 100.0)
+    assert result["folds"] == 5
+    assert all(sorted(fold) == sorted(set(fold)) for fold in result["fold_ids"])
+    assert sorted(pid for fold in result["fold_ids"] for pid in fold) == sorted(ids)
+    # Heavy shrinkage should not beat a moderate penalty on this separable signal.
+    assert result["loss_by_l2"]["100.0"] >= result["loss_by_l2"]["1.0"]
+
+
 def test_entropy_only_router_uses_only_the_named_token_features():
     positive_id, negative_id = problem_ids("train")[:2]
     positive = _draft(positive_id, "2 + 3 = 4.\nSo 4.", "5", [0.9, 0.2])
