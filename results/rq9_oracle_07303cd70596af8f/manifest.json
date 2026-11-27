@@ -1,0 +1,83 @@
+{
+  "packet": "b71750bbdf49aab611f642c01a2aad54ccbba9868ca24e89752e53d800c0f4c2",
+  "drafts": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "adjudications": "1e672dd49a4636e20a82fdbc200285e6da6847d61a3fc35471346a8294637d9e",
+  "manual_alignment_review": "4528ed102e6eff7f17677cd1df24fe3de291bc5a273ff45c762af4a6d35172bb",
+  "alignment": "3eace5fd0be3614394b876bda80d328b280ab7fb74d430d2c478666f578db8f2",
+  "plan_sha256": "07303cd70596af8fcdc5ef1a2bbd06e2e9edae10549cb26f906eb48ea5adb817",
+  "cost_sha256": "24de1bdf833248e4da9cb01c307acd991fed93fa634ba067f70630f493e721a9",
+  "run_name": "rq9_oracle_07303cd70596af8f",
+  "scorer": "gsm8k-v3",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "config": {
+    "stage": "t7_oracle",
+    "run_name": "rq9_oracle_07303cd70596af8f",
+    "tune_on": "dev",
+    "rq": "RQ9",
+    "score": "human_oracle",
+    "target_share": null,
+    "final": false,
+    "data": {
+      "dataset": "gsm8k",
+      "split": "dev",
+      "limit": 100,
+      "subset_seed": 0,
+      "cache_tag": "t1_frozen_v2_cap384"
+    },
+    "draft": {
+      "prompt": "current",
+      "quant_4bit": true,
+      "max_new_tokens": 384
+    },
+    "mask": {
+      "name": "reviewed_oracle",
+      "k": 0.6,
+      "specref_expand": false,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150
+    },
+    "refine": {
+      "steps": 64,
+      "seeds": [
+        0
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "cache",
+      "results": "results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    }
+  },
+  "reference_runtime": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.46.3"
+  },
+  "git_sha": "b9fefbae0075eaccc262138e61e279502818ec5c",
+  "source_sha256": {
+    "answers.py": "722cf7f85a9374478e72a45ca808ffaf77081a5de2e13aa7ed53f697237a24f8",
+    "pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8",
+    "refine.py": "630afd7b5d54bf94c53d1c23b4f426d202ef08c9a05c0c9bbd9c77039ec95df3"
+  },
+  "records_sha256": "9cc9ac9328bc660f28d12c6dcb3512c0ae11d4db7587d10ff35b6b59afedc79b",
+  "budget_check_seconds": 993,
+  "reserve_usd": 0.54,
+  "estimated_usd": 0.1894,
+  "monthly_logged_usd": 24.9282,
+  "monthly_budget_usd": 30.0,
+  "approval_sha256": "ba40e7126a3ebf92a94e9e8b4d7b7ce56c81048f75d980ac37062f0b6ac44351",
+  "remote_cache": "/vol/cache/gsm8k_dev_t1_frozen_v2_cap384/drafts.jsonl",
+  "date": "2026-11-27T22:02:22+00:00",
+  "scorer_version": "gsm8k-v3",
+  "n": 31,
+  "ids_sha256": "1204c70f9349",
+  "drafts_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3"
+}

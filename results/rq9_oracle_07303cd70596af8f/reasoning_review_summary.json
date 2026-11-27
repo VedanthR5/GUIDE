@@ -1,0 +1,65 @@
+{
+  "run_name": "rq9_oracle_07303cd70596af8f",
+  "reviewer": "Vedanth Ramanathan",
+  "design": "One human reviewer blinded to intervention. Eight plan-sampled drafts and all four arms per draft.",
+  "full_reasoning_repair_definition": "First error repaired, downstream reasoning consistent and no new material error according to the human review.",
+  "source_sha256": {
+    "review": "176146401d278a3a27a9e889fae7077ac78d6458a99aa288c8ee81b93cedaba0",
+    "packet": "66e5fdabd29b61141d6578afad6cd4d10c108ebdc3ae1255a2ef386688a11911",
+    "join": "3d5033e8f7f8cb52c7f4078d53c17ae30695e6ed861df6035fadf1dd9540d381",
+    "per_problem": "755cb4209c9d80c53533eaf9565f0d1a1d8e348b09180c3814d96655cb1abaf4"
+  },
+  "n_drafts": 8,
+  "counts": {
+    "reviewed": 32,
+    "first_error_repaired": 3,
+    "downstream_consistent": 19,
+    "new_material_error": 6,
+    "full_reasoning_repair": 2,
+    "endpoint_correct": 4,
+    "endpoint_correct_without_full_reasoning_repair": 2,
+    "full_reasoning_repair_without_correct_endpoint": 0
+  },
+  "by_arm": {
+    "first_error": {
+      "reviewed": 8,
+      "first_error_repaired": 0,
+      "downstream_consistent": 5,
+      "new_material_error": 2,
+      "full_reasoning_repair": 0,
+      "endpoint_correct": 0,
+      "endpoint_correct_without_full_reasoning_repair": 0,
+      "full_reasoning_repair_without_correct_endpoint": 0
+    },
+    "first_error_entropy": {
+      "reviewed": 8,
+      "first_error_repaired": 0,
+      "downstream_consistent": 5,
+      "new_material_error": 1,
+      "full_reasoning_repair": 0,
+      "endpoint_correct": 0,
+      "endpoint_correct_without_full_reasoning_repair": 0,
+      "full_reasoning_repair_without_correct_endpoint": 0
+    },
+    "first_error_and_dependencies": {
+      "reviewed": 8,
+      "first_error_repaired": 3,
+      "downstream_consistent": 4,
+      "new_material_error": 3,
+      "full_reasoning_repair": 2,
+      "endpoint_correct": 3,
+      "endpoint_correct_without_full_reasoning_repair": 1,
+      "full_reasoning_repair_without_correct_endpoint": 0
+    },
+    "expanded_entropy": {
+      "reviewed": 8,
+      "first_error_repaired": 0,
+      "downstream_consistent": 5,
+      "new_material_error": 0,
+      "full_reasoning_repair": 0,
+      "endpoint_correct": 1,
+      "endpoint_correct_without_full_reasoning_repair": 1,
+      "full_reasoning_repair_without_correct_endpoint": 0
+    }
+  }
+}

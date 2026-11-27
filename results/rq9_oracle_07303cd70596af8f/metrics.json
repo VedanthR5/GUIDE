@@ -1,0 +1,90 @@
+{
+  "first_error_vs_entropy": {
+    "n": 31,
+    "fixes_oracle": 0,
+    "fixes_entropy": 0,
+    "delta_fix_rate": 0.0,
+    "paired_ci95": [
+      0.0,
+      0.0
+    ],
+    "mcnemar": {
+      "n01": 0,
+      "n10": 0,
+      "p": 1.0
+    }
+  },
+  "expanded_vs_entropy": {
+    "n": 31,
+    "fixes_oracle": 11,
+    "fixes_entropy": 1,
+    "delta_fix_rate": 0.3225806451612903,
+    "paired_ci95": [
+      0.16129032258064516,
+      0.4838709677419355
+    ],
+    "mcnemar": {
+      "n01": 0,
+      "n10": 10,
+      "p": 0.001953125
+    }
+  },
+  "expanded_vs_entropy_with_added_tokens": {
+    "n": 31,
+    "fixes_oracle": 11,
+    "fixes_entropy": 1,
+    "delta_fix_rate": 0.3225806451612903,
+    "paired_ci95": [
+      0.16129032258064516,
+      0.4838709677419355
+    ],
+    "mcnemar": {
+      "n01": 0,
+      "n10": 10,
+      "p": 0.001953125
+    }
+  },
+  "incremental_dependency_effect": {
+    "n": 31,
+    "delta_fix_rate": 0.3225806451612903,
+    "paired_ci95": [
+      0.16129032258064516,
+      0.4838709677419355
+    ]
+  },
+  "arms": {
+    "first_error": {
+      "n": 31,
+      "fixes": 0,
+      "masked_share_mean": 0.13989357244515588,
+      "seconds_mean": 1.0771192261612899,
+      "forward_passes_mean": 25.580645161290324
+    },
+    "first_error_entropy": {
+      "n": 31,
+      "fixes": 0,
+      "masked_share_mean": 0.13989357244515588,
+      "seconds_mean": 1.0601799665161327,
+      "forward_passes_mean": 25.580645161290324
+    },
+    "first_error_and_dependencies": {
+      "n": 31,
+      "fixes": 11,
+      "masked_share_mean": 0.3960313780197517,
+      "seconds_mean": 2.2612037864193586,
+      "forward_passes_mean": 53.67741935483871
+    },
+    "expanded_entropy": {
+      "n": 31,
+      "fixes": 1,
+      "masked_share_mean": 0.3960313780197517,
+      "seconds_mean": 2.2639899148709683,
+      "forward_passes_mean": 53.67741935483871
+    }
+  },
+  "distinct_masks": 124,
+  "n": 31,
+  "a0": 0.0,
+  "seconds": 276.1705402,
+  "seconds_per_problem": 8.908727103225807
+}
