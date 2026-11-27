@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/Qwen/ProcessBench/resolve/main/gsm8k.json",
+  "source_sha256": "fb1c59dfd1e83e1c5a48dbe598db27e4bc0b8bc524a09445f2d4b69178f61349",
+  "license": "apache-2.0",
+  "rows": 400,
+  "erroneous": 207,
+  "correct": 193,
+  "rows_sha256": "4735a959421ba426af8611706e98955044df54080a80d94746f5ccba3ae179fc",
+  "phi2_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "line_rule": "one line per step; newlines inside a step become spaces"
+}

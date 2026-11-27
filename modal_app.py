@@ -736,3 +736,88 @@ def t7_oracle(packet: str, drafts: str, labels: str, alignment_review: str, plan
         return run_t7_oracle.with_options(timeout=timeout).spawn(launch, records)
 
     launch_job(spawn, packet, drafts, labels, alignment_review, plan, cost, budget_approval)
+
+
+_T5_PB_STARTUP_SECONDS = 120
+_T5_PB_EXECUTION_SECONDS = 1200
+_T5_PB_IDLE_SECONDS = 2
+
+
+@app.function(gpu="L40S", cpu=2, memory=8192, timeout=_T5_PB_EXECUTION_SECONDS,
+              startup_timeout=_T5_PB_STARTUP_SECONDS, retries=0, max_containers=1,
+              scaledown_window=_T5_PB_IDLE_SECONDS, env=CACHED_ASSET_ENV, volumes={"/vol": volume})
+def run_t5_teacher_forced(rows: list[dict], revision: str) -> dict:
+    """Frozen T1 Phi-2 feature pass (4-bit, offline snapshot) on given solution texts, no generation."""
+    import json
+    import sys
+
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.processbench import teacher_forced_features
+
+    started = time.monotonic()
+    prepared = json.loads(Path("/vol/t1_assets/prepared.json").read_text())
+    if prepared["revision"] != revision or prepared["model"] != "microsoft/phi-2":
+        raise ValueError("Prepared Phi-2 assets differ from the frozen T1 revision")
+    snapshot = Path("/vol/t1_assets/hub/models--microsoft--phi-2/snapshots") / revision
+    tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        snapshot, local_files_only=True, device_map="auto", torch_dtype=torch.float16,
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16),
+    )
+    model.eval()
+    loaded = time.monotonic()
+    out, hidden = [], {}
+    for row in rows:
+        features = teacher_forced_features(model, tok, row["question"], row["draft"])
+        hidden[row["id"]] = features.pop("_line_hidden")
+        out.append({**row, **features})
+    return {"rows": out, "hidden": hidden, "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__),
+            "model_load_seconds": loaded - started, "feature_seconds": time.monotonic() - loaded}
+
+
+@app.local_entrypoint()
+def t5_processbench_features(rows: str, out_dir: str):
+    """Phi-2 teacher-forced features for the prepared ProcessBench GSM8K rows (T5, RQ6)."""
+    import hashlib
+    import json
+    import sys
+
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from guide import compute_log
+
+    revision = "810d367871c1d460086d9f82db8696f2e0a0fcd0"
+    out = Path(out_dir)
+    if (out / "drafts.jsonl").exists():
+        raise FileExistsError(f"Features already exist in {out}")
+    raw = Path(rows).read_bytes()
+    items = [json.loads(line) for line in raw.splitlines()]
+    rate = compute_log.price_per_hour("modal", "L40S")
+    max_seconds = _T5_PB_STARTUP_SECONDS + _T5_PB_EXECUTION_SECONDS + _T5_PB_IDLE_SECONDS
+    upper_cost = max_seconds * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    budget = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    spent = compute_log.spent_this_month("modal")
+    if rate <= 0 or spent + upper_cost > budget:
+        raise RuntimeError(f"ProcessBench features could cost ${upper_cost:.2f}; ${spent:.2f} of ${budget:.2f} spent")
+    print(f"One L40S, {len(items)} solutions, at most {max_seconds}s (ceiling ${upper_cost:.2f}); ${spent:.2f} logged")
+    now = time.monotonic()
+    try:
+        report = run_t5_teacher_forced.remote(items, revision)
+    finally:
+        compute = compute_log.append("modal", "L40S", "teacher_forced", "configs/draft_gsm8k_train.yaml",
+                                     time.monotonic() - now, run_name="t5_processbench_gsm8k_features",
+                                     notes="T5 ProcessBench GSM8K: Phi-2 teacher-forced features on 400 given solutions")
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "drafts.jsonl").open("x") as f:
+        f.writelines(json.dumps(row) + "\n" for row in report.pop("rows"))
+    np.savez_compressed(out / "line_hidden.npz", **report.pop("hidden"))
+    receipt = {**report, "rows_sha256": hashlib.sha256(raw).hexdigest(), "phi2_revision": revision,
+               "drafts_sha256": hashlib.sha256((out / "drafts.jsonl").read_bytes()).hexdigest(),
+               "hidden_sha256": hashlib.sha256((out / "line_hidden.npz").read_bytes()).hexdigest(),
+               "compute_log": compute}
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps(receipt, indent=2))

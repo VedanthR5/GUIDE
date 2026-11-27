@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from guide.config import load_config  # noqa: E402
 from guide.pipeline import ids_sha256, run_ids  # noqa: E402
 from guide.router import LineRouter, cross_validate_l2, fit_router, predict_router  # noqa: E402
+from guide.router_data import judge_training_labels  # noqa: E402
 
 T1_MERGE = ROOT / "results/t1_dev_draft_v2/merge_manifest.json"
 T1_RUNTIME = ROOT / "results/t1_test_draft/manifest.json"
@@ -49,6 +50,26 @@ def verified_lines(label_file, drafts, allow_unreviewed=False):
             raise ValueError(f"Duplicate arithmetic review for {pid}, {lid}")
         accepted[pid].add(lid)
     return accepted
+
+
+def judge_predictions(directory, drafts):
+    """Frozen-judge train predictions, one per draft, bound to the exact draft text and prompt."""
+    frozen = {"prompt_sha256": sha256(ROOT / "data/labels/rq6/judge_prompt.txt"),
+              "schema_sha256": sha256(ROOT / "data/labels/rq6/judge_output.schema.json"),
+              "model_requested": "gpt-6.1-terra", "reasoning_effort": "medium"}
+    found, blob = {}, b""
+    for row in sorted(drafts, key=lambda r: r["id"]):
+        path = directory / f"{row['id']}.json"
+        if not path.exists():
+            raise ValueError(f"Missing judge prediction for train draft {row['id']}")
+        raw = path.read_bytes()
+        record = json.loads(raw)
+        if (record["draft_sha256"] != hashlib.sha256(row["draft"].encode()).hexdigest()
+                or any(record[key] != value for key, value in frozen.items())):
+            raise ValueError(f"Judge prediction does not match the frozen judge and draft for {row['id']}")
+        found[row["id"]] = record["prediction"]
+        blob += raw
+    return found, hashlib.sha256(blob).hexdigest()
 
 
 def train(args):
@@ -78,6 +99,11 @@ def train(args):
     label_status = "human_verified" if statuses == {"human_verified"} else "provisional_unreviewed_checker_flags"
     options = {"include_checker": args.variant.endswith("_checker"), "pca_components": args.pca_components,
                **({"token_features": ENTROPY_FEATURES} if args.variant == "entropy" else {})}
+    judge_sha = None
+    if args.judge_dir:
+        judged, judge_sha = judge_predictions(args.judge_dir, drafts)
+        options["labels_for"] = lambda row: judge_training_labels(row, judged[row["id"]], verified.get(row["id"], set()))
+        label_status = f"judge_train_labels+{label_status}"
     with np.load(args.hidden, allow_pickle=False) if args.hidden else nullcontext() as archive:
         if archive is not None and (len(archive.files) != len(ids) or set(archive.files) != ids):
             raise ValueError("Train hidden-state IDs differ from the configured cohort")
@@ -102,6 +128,7 @@ def train(args):
         "train_hidden_sha256": hidden_sha,
         "train_generation_receipt_sha256": sha256(args.generation_receipt),
         "arithmetic_labels_sha256": sha256(args.arithmetic_labels),
+        "judge_labels_sha256": judge_sha,
         "config_sha256": sha256(args.config),
         "model_revision": receipt["model_revision"],
         "fit_stats": stats,
@@ -164,6 +191,8 @@ if __name__ == "__main__":
     penalty.add_argument("--l2", type=float)
     penalty.add_argument("--l2-grid", type=float, nargs="+", help="choose by draft-grouped CV on train only")
     fit.add_argument("--pca-components", type=int, default=128)
+    fit.add_argument("--judge-dir", type=Path,
+                     help="private per-ID frozen-judge predictions on these train drafts (judge-label variant)")
     fit.add_argument("--allow-unreviewed", action="store_true",
                      help="diagnostic only: accept checker flags not yet verified by a person")
     fit.add_argument("--out", type=Path, required=True)

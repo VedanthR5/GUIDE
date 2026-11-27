@@ -1,0 +1,23 @@
+{
+  "gpu": "NVIDIA L40S",
+  "torch": "2.4.1+cu121",
+  "model_load_seconds": 5.82648694,
+  "feature_seconds": 65.70964234499999,
+  "rows_sha256": "4735a959421ba426af8611706e98955044df54080a80d94746f5ccba3ae179fc",
+  "phi2_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "drafts_sha256": "0e8e3ba870aae7585d02a8fb71de33637b549605b996f645407036454e7fd567",
+  "hidden_sha256": "2fcaefac1d38ee442e6131c5424339e04674f181146f5175b04f33f2ed5de88b",
+  "compute_log": {
+    "date": "2026-11-27",
+    "user": "VedanthR5",
+    "platform": "modal",
+    "gpu": "L40S",
+    "job": "teacher_forced",
+    "config": "configs/draft_gsm8k_train.yaml",
+    "run_name": "t5_processbench_gsm8k_features",
+    "seconds": 139.8,
+    "gpu_hours": 0.0388,
+    "usd_estimate": 0.0757,
+    "notes": "T5 ProcessBench GSM8K: Phi-2 teacher-forced features on 400 given solutions"
+  }
+}

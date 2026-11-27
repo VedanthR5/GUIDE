@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence, Set
+from collections.abc import Callable, Mapping, Sequence, Set
 from dataclasses import dataclass
 
 import numpy as np
@@ -40,6 +40,7 @@ def fit_router(
     hidden: Mapping[str, np.ndarray] | None = None,
     pca_components: int = 128,
     token_features: tuple[str, ...] = TOKEN_FEATURES,
+    labels_for: Callable[[dict], Mapping[str, tuple[int, float]]] | None = None,
 ) -> tuple[LineRouter, dict]:
     """Fit train-only scaling, optional PCA and weighted regularized logistic regression."""
     from scipy.optimize import minimize
@@ -60,7 +61,8 @@ def fit_router(
     drafts_with_positive = 0
     for row in drafts:
         pid = row["id"]
-        decisions = qualified_training_labels(row, verified_arithmetic.get(pid, set()))
+        decisions = (labels_for(row) if labels_for is not None
+                     else qualified_training_labels(row, verified_arithmetic.get(pid, set())))
         by_line = {line["line_id"]: line for line in line_features(row)}
         if decisions.keys() - by_line.keys():
             raise ValueError(f"Qualified label has no aligned Phi-2 features for {pid}")
@@ -126,6 +128,7 @@ def cross_validate_l2(
     folds: int = 5,
     seed: int = 10423,
     hidden: Mapping[str, np.ndarray] | None = None,
+    labels_for: Callable[[dict], Mapping[str, tuple[int, float]]] | None = None,
     **fit_options,
 ) -> dict:
     """Choose the L2 penalty by weighted held-out log loss, holding out whole train drafts per fold."""
@@ -143,10 +146,11 @@ def cross_validate_l2(
             model, _ = fit_router(
                 [by_id[pid] for pid in order if pid not in held_out],
                 {pid: lines for pid, lines in verified_arithmetic.items() if pid not in held_out},
-                l2=l2, hidden=hidden, **fit_options,
+                l2=l2, hidden=hidden, labels_for=labels_for, **fit_options,
             )
             for pid in held:
-                labels = qualified_training_labels(by_id[pid], verified_arithmetic.get(pid, set()))
+                labels = (labels_for(by_id[pid]) if labels_for is not None
+                          else qualified_training_labels(by_id[pid], verified_arithmetic.get(pid, set())))
                 if not labels:
                     continue
                 scores = predict_router(model, by_id[pid], hidden[pid] if hidden is not None else None)
