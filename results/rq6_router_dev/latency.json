@@ -1,0 +1,18 @@
+{
+  "drafts": 500,
+  "machine": "Darwin arm64",
+  "routers": {
+    "entropy": {
+      "seconds_total": 0.208,
+      "ms_per_draft": 0.42
+    },
+    "tokens": {
+      "seconds_total": 0.115,
+      "ms_per_draft": 0.23
+    },
+    "hidden_checker": {
+      "seconds_total": 0.14,
+      "ms_per_draft": 0.28
+    }
+  }
+}
