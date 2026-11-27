@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -47,6 +48,26 @@ def arm_masks(label, alignment, scores):
     return masks
 
 
+def alignment_review_ids(records):
+    """Take five boundary cases and five ordinary cases in stable ID order."""
+    ordered = sorted(records, key=lambda row: row["id"])
+    boundary = [row["id"] for row in ordered if any(line["boundary_crossing_tokens"] for line in row["lines"])]
+    ordinary = [row["id"] for row in ordered if row["id"] not in boundary]
+    if len(boundary) < 5 or len(ordinary) < 5:
+        raise ValueError("Frozen map lacks enough cases for the ten-case review")
+    return boundary[:5] + ordinary[:5]
+
+
+def validate_alignment_review(review, records, alignment_sha256):
+    if (not review.get("reviewer", "").strip() or not review.get("reviewed_at", "").strip()
+            or review.get("alignment_sha256") != alignment_sha256
+            or len(review.get("approved_problem_ids", [])) != 10):
+        raise ValueError("Supply the named manual alignment check on the frozen token map")
+    date.fromisoformat(review["reviewed_at"])
+    if set(review["approved_problem_ids"]) != set(alignment_review_ids(records)):
+        raise ValueError("Supply the named manual alignment check for all ten packet IDs")
+
+
 def prepare(packet_path, drafts_path, label_path, review_path):
     packet, labels = rows(packet_path), rows(label_path)
     if not labels or labels.keys() - packet.keys():
@@ -64,11 +85,7 @@ def prepare(packet_path, drafts_path, label_path, review_path):
     aligned = json.loads(frozen_path.read_text())
     records = keyed(aligned["records"])
     review = json.loads(review_path.read_text())
-    checked = review["approved_problem_ids"]
-    if (not review["reviewer"].strip() or not review["reviewed_at"].strip()
-            or review["alignment_sha256"] != digest(frozen_path)
-            or len(set(checked)) != len(checked) or len(checked) < 10 or set(checked) - records.keys()):
-        raise ValueError("Supply the named manual alignment check on the frozen token map")
+    validate_alignment_review(review, aligned["records"], digest(frozen_path))
     if aligned != pilot_map(packet_path, drafts_path):
         raise ValueError("Frozen alignment differs from token replay")
 
@@ -80,8 +97,10 @@ def prepare(packet_path, drafts_path, label_path, review_path):
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=aligned["tokenizer_revision"],
                                              local_files_only=True, trust_remote_code=True)
     selected = []
-    for ident, label in labels.items():
+    excluded = {}
+    for ident, label in sorted(labels.items()):
         if label["status"] != "localized" or before[ident] != 0:
+            excluded[ident] = label["status"] if label["status"] != "localized" else "initially_correct"
             continue
         draft = drafts[ident]
         _, ids, spans = tokenize_draft(tokenizer, draft["question"], draft["draft"])
@@ -99,6 +118,7 @@ def prepare(packet_path, drafts_path, label_path, review_path):
         "llada_revision": aligned["tokenizer_revision"], "scorer": "gsm8k-v3", "steps": 64,
         "eligible": len(selected),
         "eligible_with_reviewed_dependencies": sum("expanded_entropy" in row["masks"] for row in selected),
+        "excluded_adjudications": excluded,
         "missing_adjudication_ids": sorted(packet.keys() - labels.keys()),
         "records": selected}
 
