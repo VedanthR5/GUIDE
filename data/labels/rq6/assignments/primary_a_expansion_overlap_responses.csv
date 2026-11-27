@@ -1,8 +1,8 @@
 id,draft_sha256,status,first_wrong_line_id,error_type,dependent_line_ids,other_error_line_ids,rationale
-gsm8k-dev-2176,c7fbc76610c4b39335ccaa2491c08ec49817fa22ac8aea08910c26b6c8699131,,,,,,
-gsm8k-dev-6544,84aa6739b2a08bb067de9b860826cf64103db63b366f69276d10f1250ff7ec11,,,,,,
-gsm8k-dev-6634,220657901ba9daa9c9987df36fe0f989fd6f5754986d380589ce4263e6538125,,,,,,
-gsm8k-dev-1740,4ed4555bf7541786c0e64d589a7e8cb052d839d98de766b1155a35234b839e64,,,,,,
-gsm8k-dev-3028,c7313f3bedbd88b79dfee75f9badfa56a9bed032bd67aa910f78bd8e85b3590c,,,,,,
-gsm8k-dev-2181,96382c12e3ca24114f1e6b608d1bd5d24c429a2dbe2bf1618e75ee1152a62bf3,,,,,,
-gsm8k-dev-1473,d216739d7ad5ff16b341ed420229bbbe2f43a80b5bcdf6ed800e22b3131a931e,,,,,,
+gsm8k-dev-2176,c7fbc76610c4b39335ccaa2491c08ec49817fa22ac8aea08910c26b6c8699131,localized,L005,arithmetic,L006 L007 L008,,"Answer is 4 (under the draft's 3-person setup). Initial setup is established; L005 drops the -1 term when combining like terms, giving 4x / 3 = 5 instead of (4x - 1) / 3 = 5."
+gsm8k-dev-6544,84aa6739b2a08bb067de9b860826cf64103db63b366f69276d10f1250ff7ec11,localized,L003,wrong_operation,L004 L005,,"Correct answer is $240. Initial context is established; L003 equates the other half directly to $100 instead of adding the $20 spent on groceries ($120)."
+gsm8k-dev-6634,220657901ba9daa9c9987df36fe0f989fd6f5754986d380589ce4263e6538125,localized,L008,wrong_operation,L010 L012 L014 L016,,"Correct answer is 450 girls. Initial percentages are established; L008 sets up the wrong proportion 60/100 = x/300 instead of 60/40 = x/300."
+gsm8k-dev-1740,4ed4555bf7541786c0e64d589a7e8cb052d839d98de766b1155a35234b839e64,no_error,,,,,"Answer read: $3,450. All setup and arithmetic steps are valid."
+gsm8k-dev-3028,c7313f3bedbd88b79dfee75f9badfa56a9bed032bd67aa910f78bd8e85b3590c,localized,L008,wrong_operation,L009,,"Correct answer is 580. Tower and castle counts are established; L008 sums only the towers (200 + 300) and omits the 20 + 60 sandcastles."
+gsm8k-dev-2181,96382c12e3ca24114f1e6b608d1bd5d24c429a2dbe2bf1618e75ee1152a62bf3,localized,L002,other,NONE,,"Correct answer is $1,200. L002 mislabels the weekly rental fee ($5000 * 10% = $500) as the rental fee for 4 weeks (overridden by L004, which multiplies by 4)."
+gsm8k-dev-1473,d216739d7ad5ff16b341ed420229bbbe2f43a80b5bcdf6ed800e22b3131a931e,no_error,,,,,"Answer read: 17. All setup and algebraic steps are valid."
