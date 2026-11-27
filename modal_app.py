@@ -821,3 +821,66 @@ def t5_processbench_features(rows: str, out_dir: str):
                "compute_log": compute}
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, indent=2))
+
+
+@app.function(gpu="L40S", cpu=2, memory=8192, timeout=3600, startup_timeout=_T7_STARTUP_SECONDS,
+              retries=0, max_containers=1, scaledown_window=_T7_SCALEDOWN_SECONDS, volumes={"/vol": volume},
+              secrets=[modal.Secret.from_name("huggingface")], env={"HF_HUB_DISABLE_XET": "1"})
+def run_t5_refine(launch: dict, records: list[dict]) -> dict:
+    """Refine T5 finder-guided masks on the pinned shared dev 100, with T7's frozen-runtime checks."""
+    import hashlib
+    import json
+    import sys
+
+    import torch
+    import transformers
+    from huggingface_hub import snapshot_download
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.answers import SCORER_VERSION
+    from guide.refine import MODEL_ID
+    from guide.t5_refine import refine_arms
+
+    started = time.monotonic()
+    result = {"run_name": launch["run_name"], "plan_sha256": launch["plan_sha256"],
+              "llada_revision": launch["llada_revision"], "gpu": torch.cuda.get_device_name(),
+              "torch": str(torch.__version__), "transformers": transformers.__version__}
+    try:
+        digest = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        if digest != launch["records_sha256"] or SCORER_VERSION != launch["scorer"]:
+            raise ValueError("Plan records or scorer differ from the launch")
+        if any(result[key] != value for key, value in launch["reference_runtime"].items()):
+            raise ValueError("GPU or package version differs from the frozen T2 runtime")
+        for name, sha in launch["source_sha256"].items():
+            if hashlib.sha256((Path("/root/guide_src/guide") / name).read_bytes()).hexdigest() != sha:
+                raise ValueError(f"{name} differs from the frozen reference implementation")
+        raw = Path(launch["remote_cache"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != launch["drafts"]:
+            raise ValueError("Modal draft cache differs from the verified local cache")
+        drafts = {row["id"]: row for row in map(json.loads, raw.splitlines())}
+        snapshot = Path(snapshot_download(MODEL_ID, revision=launch["llada_revision"]))
+        tokenizer = transformers.AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+        model = transformers.AutoModel.from_pretrained(snapshot, trust_remote_code=True,
+                                                       torch_dtype=torch.bfloat16, device_map="auto")
+        model.eval()
+        result["rows"] = list(refine_arms(records, drafts, model, tokenizer, launch["config"]["refine"]))
+        result["seconds"] = time.monotonic() - started
+    except Exception as exc:
+        result.pop("rows", None)
+        result.update(error=f"{type(exc).__name__}: {exc}", seconds=time.monotonic() - started)
+    return result
+
+
+@app.local_entrypoint()
+def t5_refine(plan: str, approval: str):
+    """Launch a committed T5 refinement plan after its budget and approval checks."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from t5_refine import launch_job
+
+    def spawn(launch, records):
+        timeout = launch["budget_check_seconds"] - _T7_STARTUP_SECONDS - _T7_SCALEDOWN_SECONDS
+        return run_t5_refine.with_options(timeout=timeout).spawn(launch, records)
+
+    launch_job(spawn, plan, approval)

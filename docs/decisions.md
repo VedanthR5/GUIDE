@@ -2,9 +2,18 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
-## 2026-11-27 (Proposed, needs team approval: no separate 20-case judge audit on dev)
+## 2026-11-27 (Adopted: the three T5 proposals below, on the owner's direction)
 
-**Status.** Requested by the owner on [PR 33](https://github.com/VedanthR5/GUIDE/pull/33). Not in effect until the team approves it. Until then the T5 card's 20-case audit stays listed as not performed. The packet and all review records stay unchanged.
+**Status.** Vedanth directed the adoption of the three proposals below, in the session that continued PR 33 after PR 25 merged ("The intended direction is to adopt the three proposals in PR #33 ... Record the approved decisions explicitly", and "Proceed immediately with implementation and all unblocked experiments"). They are in effect for T5 from that instruction. The team's final approval is the review and merge of [PR 33](https://github.com/VedanthR5/GUIDE/pull/33). If the team rejects any of them there, the runs that depend on it are withdrawn.
+
+What each one changes, and what it does not:
+1. **No separate 20-case dev judge audit.** The requirement "a person reviews the judge's labels" is met by the existing blind comparison, with the limits stated in that entry. The separate audit was **not performed** and is recorded as **waived and replaced**, not as done. Its packet stays unchanged.
+2. **Judge labels for router training on train drafts.** Adopted with one change to step 5. The 20-draft audit of judge train labels no longer has to finish before fitting. It gates whether the judge-supervised routers are reported. If the auditor rejects more than 5 of the 20 audited first lines, those routers are withdrawn and not reported. The auditor sees only the train drafts and the judge's labels, never any dev result, so fitting first cannot bias the audit. This audit is a new human review on train drafts, not a repeat of any dev review. It is the only review that blocks reporting the judge-supervised router.
+3. **Finder-guided refinement that also hides what follows the error.** Adopted as written, with one more control the owner asked for: a finder-free suffix that hides the last part of every draft, at the same mean masked share as the judge's line plus tail. A suffix at the exact per-draft count is still not run, because it hides the same tokens as line plus tail. GPU launches need a committed plan, a cost reserve inside the monthly budget and an approval record that binds that plan.
+
+## 2026-11-27 (Adopted, see above: no separate 20-case judge audit on dev)
+
+**Status.** Requested by the owner on [PR 33](https://github.com/VedanthR5/GUIDE/pull/33) and adopted on the owner's direction (entry above). The T5 card lists the 20-case audit as waived and replaced, not as performed. The packet and all review records stay unchanged.
 
 **Request.** Do not schedule the separate 20-case judge audit as another review cycle. Use the human reference already collected, and the independent overlap, for the judge comparison.
 
@@ -15,29 +24,30 @@ Newest first. Each entry: date, decision, why. Protocol changes must be recorded
 
 If the team approves, report the judge comparison as "checked against blind human labels on every judged draft" and not as "audited by a person". This does not cover judge labels on train drafts, which have no human reference (see the judge-label proposal below).
 
-## 2026-11-27 (Proposed, needs team approval: finder-guided refinement also hides what follows the error)
+## 2026-11-27 (Adopted, see above: finder-guided refinement also hides what follows the error)
 
-**Status.** Proposal only. It would change T5 step 6, which now masks only the lines a finder flags. Nothing here runs until the team approves it in a PR.
+**Status.** Adopted on the owner's direction (entry above). It changes T5 step 6, which masked only the lines a finder flags.
 
-**Why.** In T7's oracle run ([PR 25](https://github.com/VedanthR5/GUIDE/pull/25) at `e470ea4`), hiding only the human-verified first wrong line repaired 0 of 31 wrong drafts. Entropy at the same token count also repaired 0. Hiding that line plus the later lines a reader marked as depending on it repaired 11 of 31, against 1 of 31 for entropy at the same count on each draft. These are final-answer outcomes. The blinded reasoning review and an independent check are still pending, so they guide this design but are not yet a reported result. If the true first line alone never helps, a finder's first line alone is unlikely to help either.
+**Why.** In T7's oracle run ([PR 25](https://github.com/VedanthR5/GUIDE/pull/25) at `e470ea4`), hiding only the human-verified first wrong line repaired 0 of 31 wrong drafts. Entropy at the same token count also repaired 0. Hiding that line plus the later lines a reader marked as depending on it repaired 11 of 31, against 1 of 31 for entropy at the same count on each draft. These are final-answer outcomes. Since this entry was written, PR 25 merged with its blinded reasoning review of 8 drafts and a second-person check of the results. The expanded mask fully repaired the reasoning in 2 of 8 reviewed drafts and introduced a new material error in 3, so a fixed final answer does not mean fixed reasoning. If the true first line alone never helps, a finder's first line alone is unlikely to help either.
 
 **CPU preview.** The [mask preview](../results/rq6_finders_dev/mask_preview.json) covers the 62 nonempty pilot drafts. Hiding everything from the judge's flagged line to the end covers the first error and every reader-marked dependent in all 31 drafts with a localized error. It hides 50% of the tokens in wrong drafts on average and leaves 12 of 16 correct-answer drafts untouched. The judge's line plus an automatic numeric trace covers every marked dependent in only 12 of 31 drafts, because the trace misses dependence written in words. Full SpecRef hides 87% of every draft.
 
 **Design.**
 - Same shared dev 100, frozen Phi-2 drafts, LLaDA revision, greedy S = 64 and `gsm8k-v3` scorer. Selective-math arena (`specref_expand: false`). Cutoffs come from the committed [label-free calibration](../results/rq6_finders_dev/calibration.json).
-- Finders: the judge, the router chosen before evaluation, and the checker. Entropy is the baseline.
+- Finders: the judge first, then the router chosen before evaluation. Entropy is the baseline. Checker-guided masking is not run: the checker finds 5 of 43 first errors, so its arms would mostly abstain and add cost without answering the question (owner direction to avoid a full sweep).
+- **Finder-free suffix** (added on adoption): hide the last ⌈f·n⌉ tokens of every draft, where f is the mean judge line-plus-tail masked share over the 100 drafts (abstentions count as 0). f uses only the judge's flags and token counts, never an outcome. This separates "deciding whether and where to edit" from "editing the end of the draft".
 - Policies for each finder. **Line plus tail** hides every token from the start of the first flagged line to the end of the draft. **Line plus trace** hides the flagged line and the lines the numeric trace links to it. A finder that flags nothing leaves the draft unchanged, and that abstention counts in F and B.
-- Control on the same draft with the same number of hidden tokens: **entropy**, the highest-entropy tokens anywhere. A same-count blind suffix is not a separate control for line plus tail, because the two hide the identical tokens. Whether the starting line matters is tested across finders instead: judge line plus tail against entropy's highest line plus tail, on the same drafts.
+- Control on the same draft with the same number of hidden tokens: **entropy**, the highest-entropy tokens anywhere. A same-count blind suffix is not a separate control for line plus tail, because the two hide the identical tokens. The three questions are separated this way. **Where to edit**: judge line plus tail against entropy at the same count on the same drafts (same drafts edited, same token count, different tokens). **Whether to edit**: judge line plus tail against the finder-free suffix at the same mean share, plus an offline gate on the saved full-SpecRef edits that keeps every draft the judge calls clean (CPU only). **How much to rewrite**: judge line plus tail against judge line plus trace. The earlier idea of an entropy-top-line-plus-tail arm is dropped, because entropy's top line fires on every draft and so mixes "where" with "whether".
 - References: the existing full SpecRef run and no edit.
-- Oracle follow-up for T7 on its 31 drafts: the human line plus tail against the completed human line plus dependents. This asks whether a precise dependency set matters or whether hiding everything after the error works as well.
+- Oracle follow-up for T7 on its 31 drafts: the human line plus tail against the completed human line plus dependents. This asks whether a precise dependency set matters or whether hiding everything after the error works as well. Deferred: it belongs to T7's open predictive analysis, and the judge arms come first within this month's budget.
 - Primary comparison: judge line plus tail against entropy at the same per-draft count. Report F, B, A, paired bootstrap intervals, exact McNemar tests, realized masked share, abstentions, forward passes, seconds per problem and GPU cost.
 - The judge has no predictions for the 36 shared-100 drafts outside the pilot packets. Running it on them uses the frozen judge settings.
 
 **Cost.** About 350 distinct masks at T7's logged rate of about 2.2 seconds each comes to roughly 13 L40S minutes, about $0.45. Plan for $1.
 
-## 2026-11-27 (Proposed, needs team approval: judge labels for router training on train drafts)
+## 2026-11-27 (Adopted with a changed audit gate, see above: judge labels for router training on train drafts)
 
-**Status.** Proposal only. Until it is approved, the router trains only on the protocol's labels.
+**Status.** Adopted on the owner's direction, with the audit gate in step 5 changed as described in the entry above. Both label sources are fitted and reported side by side.
 
 **Problem.** Under the protocol, a line is positive only where the checker finds a wrong equation and a person confirms it. In the 200-draft train pilot, at most 39 lines in 36 drafts can become positives, all of them arithmetic. 62 of the 93 drafts with a wrong final answer have no positive at all ([label audit](../results/rq6_router_train/label_audit.json)). On the frozen human reference, 31 of the 43 localized first errors are not arithmetic (19 wrong operations, 11 misread questions and 1 other), and the checker finds none of them ([finder comparison](../results/rq6_finders_dev/summary.json)). A router trained this way sees no example of the errors that dominate. Every negative also comes from a correct-answer draft, so the router can learn which drafts are wrong instead of which line is wrong.
 
