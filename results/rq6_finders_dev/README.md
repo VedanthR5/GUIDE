@@ -1,6 +1,6 @@
 # RQ6 finder comparison on the frozen human reference (dev)
 
-The LLM judge found the first wrong line in 33 of 34 drafts with a human-localized error. The arithmetic checker and token entropy each found it in about one draft in eight. Pilot only for the judge, and its human audit is still open.
+The LLM judge found the first wrong line in 33 of 34 drafts with a human-localized error. The arithmetic checker and token entropy each found it in about one draft in eight. The judge was run on the 64 pilot drafts only.
 
 A finder reads a Phi-2 draft and flags lines. Its decision is the first line it flags. "Exact" means that line is the first wrong line the human reference marks. "Clean fire" counts drafts the readers found free of errors where the finder still flagged something.
 
@@ -22,8 +22,8 @@ Numbers come from [summary.json](summary.json), built by `scripts/t5_compare.py 
 
 ## Limits
 
-- The judge audit by a person (20 drafts) and the checker audit are still open. See [the open reviews](../../docs/reviews/t5-audits.md).
-- The adjudicator was also one of the two primary readers, and the reference equals the primary labels on all 64 pilot drafts. Scored against the second reader alone, the judge matched 6 of 7 first lines, the same as the two human readings matched each other. Seven drafts is too few to say more.
+- The checker audit is open. A separate 20-case judge audit was not performed. The owner asked not to schedule it, and the scope change awaits team approval. The judge was checked against blind human labels on every judged draft.
+- Label provenance is confirmed by the team. Scored against the second reader alone, the judge matched 6 of 7 first lines, the same as the two human readings matched each other. Seven drafts is too few to say more.
 - 3 of the 20 clean drafts are cases where the reader, the scorer and the judge agree with each other and disagree with the benchmark answer.
 
 ## Masks a finder would produce

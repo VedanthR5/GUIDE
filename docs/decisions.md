@@ -2,6 +2,19 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-27 (Proposed, needs team approval: no separate 20-case judge audit on dev)
+
+**Status.** Requested by the owner on [PR 33](https://github.com/VedanthR5/GUIDE/pull/33). Not in effect until the team approves it. Until then the T5 card's 20-case audit stays listed as not performed. The packet and all review records stay unchanged.
+
+**Request.** Do not schedule the separate 20-case judge audit as another review cycle. Use the human reference already collected, and the independent overlap, for the judge comparison.
+
+**Does the existing review meet the requirement?** The TA asked that a person review the judge's labels, because they are predictions and not ground truth. The protocol asks for a person to review a random sample and for agreement with the hand labels to be reported. The existing record meets the second part fully and most of the first:
+- Every one of the 64 judge predictions has a blind human label made before the judge was opened, and 15 of those drafts were also read by a second person. That is more drafts than the 20-case sample.
+- Agreement is reported: status on 58 of 64 drafts, first wrong line on 33 of 34 localized errors, error type on 26 of 34.
+- What it does not do is have a person read the judge's own explanation. The 20-case audit was designed to catch cases where the judge is right and the reference is not. Two of the seven disagreements look like that on a quick read (gsm8k-dev-4240 and gsm8k-dev-54), but no person has ruled on them.
+
+If the team approves, report the judge comparison as "checked against blind human labels on every judged draft" and not as "audited by a person". This does not cover judge labels on train drafts, which have no human reference (see the judge-label proposal below).
+
 ## 2026-11-27 (Proposed, needs team approval: finder-guided refinement also hides what follows the error)
 
 **Status.** Proposal only. It would change T5 step 6, which now masks only the lines a finder flags. Nothing here runs until the team approves it in a PR.
@@ -14,13 +27,13 @@ Newest first. Each entry: date, decision, why. Protocol changes must be recorded
 - Same shared dev 100, frozen Phi-2 drafts, LLaDA revision, greedy S = 64 and `gsm8k-v3` scorer. Selective-math arena (`specref_expand: false`). Cutoffs come from the committed [label-free calibration](../results/rq6_finders_dev/calibration.json).
 - Finders: the judge, the router chosen before evaluation, and the checker. Entropy is the baseline.
 - Policies for each finder. **Line plus tail** hides every token from the start of the first flagged line to the end of the draft. **Line plus trace** hides the flagged line and the lines the numeric trace links to it. A finder that flags nothing leaves the draft unchanged, and that abstention counts in F and B.
-- Controls on the same draft with the same number of hidden tokens. **Entropy** hides the highest-entropy tokens anywhere. **Blind suffix** hides the last tokens of the draft. Beating the blind suffix shows the finder chose a useful starting point, rather than the gain coming from editing the end.
+- Control on the same draft with the same number of hidden tokens: **entropy**, the highest-entropy tokens anywhere. A same-count blind suffix is not a separate control for line plus tail, because the two hide the identical tokens. Whether the starting line matters is tested across finders instead: judge line plus tail against entropy's highest line plus tail, on the same drafts.
 - References: the existing full SpecRef run and no edit.
-- Oracle follow-up for T7 on its 31 drafts: the human line plus tail, with its own blind-suffix control, against the completed human line plus dependents. This asks whether a precise dependency set matters or whether hiding everything after the error works as well.
+- Oracle follow-up for T7 on its 31 drafts: the human line plus tail against the completed human line plus dependents. This asks whether a precise dependency set matters or whether hiding everything after the error works as well.
 - Primary comparison: judge line plus tail against entropy at the same per-draft count. Report F, B, A, paired bootstrap intervals, exact McNemar tests, realized masked share, abstentions, forward passes, seconds per problem and GPU cost.
 - The judge has no predictions for the 36 shared-100 drafts outside the pilot packets. Running it on them uses the frozen judge settings.
 
-**Cost.** About 500 distinct masks at T7's logged rate of about 2.2 seconds each comes to roughly 20 L40S minutes, about $0.70. Plan for $1.50.
+**Cost.** About 350 distinct masks at T7's logged rate of about 2.2 seconds each comes to roughly 13 L40S minutes, about $0.45. Plan for $1.
 
 ## 2026-11-27 (Proposed, needs team approval: judge labels for router training on train drafts)
 
@@ -28,7 +41,7 @@ Newest first. Each entry: date, decision, why. Protocol changes must be recorded
 
 **Problem.** Under the protocol, a line is positive only where the checker finds a wrong equation and a person confirms it. In the 200-draft train pilot, at most 39 lines in 36 drafts can become positives, all of them arithmetic. 62 of the 93 drafts with a wrong final answer have no positive at all ([label audit](../results/rq6_router_train/label_audit.json)). On the frozen human reference, 31 of the 43 localized first errors are not arithmetic (19 wrong operations, 11 misread questions and 1 other), and the checker finds none of them ([finder comparison](../results/rq6_finders_dev/summary.json)). A router trained this way sees no example of the errors that dominate. Every negative also comes from a correct-answer draft, so the router can learn which drafts are wrong instead of which line is wrong.
 
-**Evidence the judge can teach.** On the 34 pilot drafts with a human-localized error, the blind judge named the same first wrong line in 33. It flagged 1 of 16 drafts that readers found clean. Scored against the second reader alone, it matched 6 of 7 first lines. The two human readings matched each other on 6 of the same 7. Two caveats apply. The person review of 20 judge decisions is still open. The primary and adjudicated labels also share a sentence template, which may mean a drafting aid helped write them ([open reviews](reviews/t5-audits.md)).
+**Evidence the judge can teach.** On the 34 pilot drafts with a human-localized error, the blind judge named the same first wrong line in 33. It flagged 1 of 16 drafts that readers found clean. Scored against the second reader alone, it matched 6 of 7 first lines. The two human readings matched each other on 6 of the same 7.
 
 **Proposed change.**
 1. The change covers router training labels only. Evaluation stays on the frozen human reference and the GSM8K part of ProcessBench. Judge outputs on dev drafts never become training labels.

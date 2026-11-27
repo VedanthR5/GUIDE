@@ -48,12 +48,12 @@ Acceptance checks as of 2026-11-27:
 | Check | Status |
 |---|---|
 | Hand-label agreement reported | Done on 30 overlap drafts |
-| Judge reviewed by a person | **Open.** 20-draft audit packet is ready |
+| Judge reviewed by a person | **Not performed as a separate audit.** The owner asked not to schedule it. The judge was checked against blind human labels on all 64 judged drafts. Whether that meets the requirement needs team approval (`decisions.md`, 2026-11-27) |
 | No evaluation on synthetic mistakes | Holds. All evaluation uses natural drafts |
 | Finder comparisons on the same drafts | Done for checker, entropy and judge. Router pending verified labels |
 | Masking runs at matched budget within one arena | Not run. Design proposed in `decisions.md` and needs approval |
 
-Still open: steps 1 and 3's human audits, the 100-draft label target (79 adjudicated so far), ProcessBench, the protocol router and step 6. The [open reviews](../reviews/t5-audits.md) list what each person needs to do.
+Still open: the train arithmetic flag check, step 1's checker audit, the 100-draft label target (79 adjudicated so far), ProcessBench, the protocol router and step 6. The [open reviews](../reviews/t5-audits.md) list what each person needs to do.
 
 ### Train pilot and router status
 
