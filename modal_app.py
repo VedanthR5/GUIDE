@@ -687,7 +687,7 @@ def run_t7_oracle(launch: dict, records: list[dict]) -> dict:
         raise ValueError("Unexpected T7 run name")
     result = {"run_name": run_name, "plan_sha256": launch["plan_sha256"],
               "llada_revision": launch["llada_revision"], "gpu": torch.cuda.get_device_name(),
-              "torch": torch.__version__, "transformers": transformers.__version__}
+              "torch": str(torch.__version__), "transformers": transformers.__version__}
     out = Path("/vol/results") / run_name
     try:
         out.mkdir(parents=True, exist_ok=False)
