@@ -1,6 +1,6 @@
 # T7. Finding the first error and repairing its consequences
 
-**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded reasoning sample has one completed human review. The report's second-person results check is still open. T3 code evaluation and the T2 confirmation proceed independently.
+**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded reasoning sample has one completed human review. Vedanth confirmed that Shiva Soundappan checked the full T7 result set. The second-person check is recorded in [PR #25](https://github.com/VedanthR5/GUIDE/pull/25). T3 code evaluation and the T2 confirmation proceed independently.
 
 ## Cohort and source records
 
