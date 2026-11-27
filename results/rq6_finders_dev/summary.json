@@ -1,0 +1,4744 @@
+{
+  "rq": "RQ6",
+  "stage": "finder_comparison",
+  "split": "dev",
+  "final": false,
+  "reference": {
+    "provenance": "human_adjudicated",
+    "freeze_date": "2026-11-27",
+    "files_sha256": {
+      "pilot.jsonl": "1e672dd49a4636e20a82fdbc200285e6da6847d61a3fc35471346a8294637d9e",
+      "expansion.jsonl": "310d40db6a2f0a43332ac690afc0ac338cad52c27efd9ec382619d964167ee6a"
+    },
+    "ids_sha256": "b9e3cfa4d334",
+    "counts_by_status": {
+      "localized": 43,
+      "no_error": 20,
+      "unlocalizable": 14,
+      "extraction_only": 2
+    },
+    "reconciliation_sha256": "34072c20625c93ccf5dcd8de48764021768e24c6b6c197f265eec7b547e6b176",
+    "clean_with_benchmark_disagreement": 3
+  },
+  "frozen_dev_cache_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "calibration_sha256": "a5f3d81aa76626afbc49fb56005a85c3c383f4ea92351c2c49e401f2304cdeb8",
+  "judge": {
+    "receipt_prediction_payload_sha256": "50e22911c8b02ce2de928e3fb7b55daa18b17f2a41b64100decc1f98345b1992",
+    "n_predictions": 64
+  },
+  "router_prediction_sha256": {},
+  "decision_rule": "first flagged line in draft order; top-1 flags only the highest-scoring line",
+  "strata": {
+    "all": {
+      "n": 79,
+      "methods": {
+        "checker": {
+          "n": 79,
+          "exact_first": {
+            "numerator": 5,
+            "denominator": 43,
+            "rate": 0.11627906976744186,
+            "wilson_ci95": [
+              0.050703529948620846,
+              0.24479448890641395
+            ]
+          },
+          "catch": {
+            "numerator": 5,
+            "denominator": 43,
+            "rate": 0.11627906976744186,
+            "wilson_ci95": [
+              0.050703529948620846,
+              0.24479448890641395
+            ]
+          },
+          "at_or_before": {
+            "numerator": 5,
+            "denominator": 43,
+            "rate": 0.11627906976744186,
+            "wilson_ci95": [
+              0.050703529948620846,
+              0.24479448890641395
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 43,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 33,
+            "denominator": 43,
+            "rate": 0.7674418604651163,
+            "wilson_ci95": [
+              0.622551917005606,
+              0.8684646153075517
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 378,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.0100607162760684
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 14,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.21531701192718142
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "flagged_lines_per_draft": 0.1518987341772152
+        },
+        "entropy@0.10": {
+          "n": 79,
+          "exact_first": {
+            "numerator": 3,
+            "denominator": 43,
+            "rate": 0.06976744186046512,
+            "wilson_ci95": [
+              0.024011153791962503,
+              0.18609268553034927
+            ]
+          },
+          "catch": {
+            "numerator": 3,
+            "denominator": 43,
+            "rate": 0.06976744186046512,
+            "wilson_ci95": [
+              0.024011153791962503,
+              0.18609268553034927
+            ]
+          },
+          "at_or_before": {
+            "numerator": 9,
+            "denominator": 43,
+            "rate": 0.20930232558139536,
+            "wilson_ci95": [
+              0.11422705997811457,
+              0.35205931794236645
+            ]
+          },
+          "early": {
+            "numerator": 6,
+            "denominator": 43,
+            "rate": 0.13953488372093023,
+            "wilson_ci95": [
+              0.06555634267713947,
+              0.27263876594425684
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 33,
+            "denominator": 43,
+            "rate": 0.7674418604651163,
+            "wilson_ci95": [
+              0.622551917005606,
+              0.8684646153075517
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 20,
+            "rate": 0.05,
+            "wilson_ci95": [
+              0.008881219432873136,
+              0.23613589351256675
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 7,
+            "denominator": 378,
+            "rate": 0.018518518518518517,
+            "wilson_ci95": [
+              0.008998577739218883,
+              0.03772655645255069
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 8,
+            "denominator": 14,
+            "rate": 0.5714285714285714,
+            "wilson_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "flagged_lines_per_draft": 0.4177215189873418
+        },
+        "entropy@0.25": {
+          "n": 79,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 43,
+            "rate": 0.046511627906976744,
+            "wilson_ci95": [
+              0.012848990317319689,
+              0.15455775923863058
+            ]
+          },
+          "catch": {
+            "numerator": 3,
+            "denominator": 43,
+            "rate": 0.06976744186046512,
+            "wilson_ci95": [
+              0.024011153791962503,
+              0.18609268553034927
+            ]
+          },
+          "at_or_before": {
+            "numerator": 14,
+            "denominator": 43,
+            "rate": 0.32558139534883723,
+            "wilson_ci95": [
+              0.2049311518177982,
+              0.47484067493449045
+            ]
+          },
+          "early": {
+            "numerator": 12,
+            "denominator": 43,
+            "rate": 0.27906976744186046,
+            "wilson_ci95": [
+              0.16746451821827157,
+              0.42691312900129397
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 28,
+            "denominator": 43,
+            "rate": 0.6511627906976745,
+            "wilson_ci95": [
+              0.501715070970981,
+              0.775816012510369
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 2,
+            "denominator": 20,
+            "rate": 0.1,
+            "wilson_ci95": [
+              0.027865893984153206,
+              0.30103820641179335
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 16,
+            "denominator": 378,
+            "rate": 0.042328042328042326,
+            "wilson_ci95": [
+              0.026219595137088193,
+              0.06764550494629717
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 8,
+            "denominator": 14,
+            "rate": 0.5714285714285714,
+            "wilson_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "flagged_lines_per_draft": 0.6582278481012658
+        },
+        "entropy_top1": {
+          "n": 79,
+          "exact_first": {
+            "numerator": 6,
+            "denominator": 43,
+            "rate": 0.13953488372093023,
+            "wilson_ci95": [
+              0.06555634267713947,
+              0.27263876594425684
+            ]
+          },
+          "catch": {
+            "numerator": 6,
+            "denominator": 43,
+            "rate": 0.13953488372093023,
+            "wilson_ci95": [
+              0.06555634267713947,
+              0.27263876594425684
+            ]
+          },
+          "at_or_before": {
+            "numerator": 41,
+            "denominator": 43,
+            "rate": 0.9534883720930233,
+            "wilson_ci95": [
+              0.8454422407613695,
+              0.9871510096826803
+            ]
+          },
+          "early": {
+            "numerator": 35,
+            "denominator": 43,
+            "rate": 0.813953488372093,
+            "wilson_ci95": [
+              0.6738270676469403,
+              0.9025836441989402
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 43,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.08201257002322722
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 55,
+            "denominator": 378,
+            "rate": 0.1455026455026455,
+            "wilson_ci95": [
+              0.11352220042257063,
+              0.18461608519114983
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 12,
+            "denominator": 14,
+            "rate": 0.8571428571428571,
+            "wilson_ci95": [
+              0.600580922361363,
+              0.9599069262620787
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.34237195288961925,
+              1.0
+            ]
+          },
+          "flagged_lines_per_draft": 0.9746835443037974
+        },
+        "judge": {
+          "n": 64,
+          "exact_first": {
+            "numerator": 33,
+            "denominator": 34,
+            "rate": 0.9705882352941176,
+            "wilson_ci95": [
+              0.8508409778365519,
+              0.9947892280744034
+            ]
+          },
+          "catch": {
+            "numerator": 33,
+            "denominator": 34,
+            "rate": 0.9705882352941176,
+            "wilson_ci95": [
+              0.8508409778365519,
+              0.9947892280744034
+            ]
+          },
+          "at_or_before": {
+            "numerator": 34,
+            "denominator": 34,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8984820937803899,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 34,
+            "rate": 0.029411764705882353,
+            "wilson_ci95": [
+              0.00521077192559663,
+              0.1491590221634482
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 34,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10151790621961015
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 16,
+            "rate": 0.0625,
+            "wilson_ci95": [
+              0.01111905730833121,
+              0.2832926836802987
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 2,
+            "denominator": 282,
+            "rate": 0.0070921985815602835,
+            "wilson_ci95": [
+              0.0019470554168142373,
+              0.02548632027097928
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "flagged_lines_per_draft": 0.625
+        }
+      }
+    },
+    "pilot": {
+      "n": 64,
+      "methods": {
+        "checker": {
+          "n": 64,
+          "exact_first": {
+            "numerator": 5,
+            "denominator": 34,
+            "rate": 0.14705882352941177,
+            "wilson_ci95": [
+              0.06449346382626417,
+              0.30128388174051957
+            ]
+          },
+          "catch": {
+            "numerator": 5,
+            "denominator": 34,
+            "rate": 0.14705882352941177,
+            "wilson_ci95": [
+              0.06449346382626417,
+              0.30128388174051957
+            ]
+          },
+          "at_or_before": {
+            "numerator": 5,
+            "denominator": 34,
+            "rate": 0.14705882352941177,
+            "wilson_ci95": [
+              0.06449346382626417,
+              0.30128388174051957
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 34,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10151790621961015
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 24,
+            "denominator": 34,
+            "rate": 0.7058823529411765,
+            "wilson_ci95": [
+              0.5383077411853625,
+              0.8316554739006805
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 16,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.19361341827271994
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 282,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.01343961130920062
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 12,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2425007574992425
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "flagged_lines_per_draft": 0.1875
+        },
+        "entropy@0.10": {
+          "n": 64,
+          "exact_first": {
+            "numerator": 3,
+            "denominator": 34,
+            "rate": 0.08823529411764706,
+            "wilson_ci95": [
+              0.030465390304310128,
+              0.22960817952360413
+            ]
+          },
+          "catch": {
+            "numerator": 3,
+            "denominator": 34,
+            "rate": 0.08823529411764706,
+            "wilson_ci95": [
+              0.030465390304310128,
+              0.22960817952360413
+            ]
+          },
+          "at_or_before": {
+            "numerator": 8,
+            "denominator": 34,
+            "rate": 0.23529411764705882,
+            "wilson_ci95": [
+              0.12436838109244344,
+              0.3999646280826443
+            ]
+          },
+          "early": {
+            "numerator": 5,
+            "denominator": 34,
+            "rate": 0.14705882352941177,
+            "wilson_ci95": [
+              0.06449346382626417,
+              0.30128388174051957
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 25,
+            "denominator": 34,
+            "rate": 0.7352941176470589,
+            "wilson_ci95": [
+              0.5688253783710155,
+              0.8539897245844621
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 16,
+            "rate": 0.0625,
+            "wilson_ci95": [
+              0.01111905730833121,
+              0.2832926836802987
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 6,
+            "denominator": 282,
+            "rate": 0.02127659574468085,
+            "wilson_ci95": [
+              0.009786734390230978,
+              0.04563417005474834
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 6,
+            "denominator": 12,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.2537781703934222,
+              0.7462218296065778
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "flagged_lines_per_draft": 0.4375
+        },
+        "entropy@0.25": {
+          "n": 64,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 34,
+            "rate": 0.058823529411764705,
+            "wilson_ci95": [
+              0.016282313063842452,
+              0.1909393688946371
+            ]
+          },
+          "catch": {
+            "numerator": 3,
+            "denominator": 34,
+            "rate": 0.08823529411764706,
+            "wilson_ci95": [
+              0.030465390304310128,
+              0.22960817952360413
+            ]
+          },
+          "at_or_before": {
+            "numerator": 11,
+            "denominator": 34,
+            "rate": 0.3235294117647059,
+            "wilson_ci95": [
+              0.19131451326458573,
+              0.4915741595188061
+            ]
+          },
+          "early": {
+            "numerator": 9,
+            "denominator": 34,
+            "rate": 0.2647058823529412,
+            "wilson_ci95": [
+              0.14601027541553796,
+              0.4311746216289845
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 22,
+            "denominator": 34,
+            "rate": 0.6470588235294118,
+            "wilson_ci95": [
+              0.4791365883001342,
+              0.7851228510470394
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 2,
+            "denominator": 16,
+            "rate": 0.125,
+            "wilson_ci95": [
+              0.034976749337057134,
+              0.3602333143674828
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 12,
+            "denominator": 282,
+            "rate": 0.0425531914893617,
+            "wilson_ci95": [
+              0.02450690490811795,
+              0.07289529267264007
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 6,
+            "denominator": 12,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.2537781703934222,
+              0.7462218296065778
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "flagged_lines_per_draft": 0.6875
+        },
+        "entropy_top1": {
+          "n": 64,
+          "exact_first": {
+            "numerator": 6,
+            "denominator": 34,
+            "rate": 0.17647058823529413,
+            "wilson_ci95": [
+              0.08348855603569685,
+              0.33514067740052156
+            ]
+          },
+          "catch": {
+            "numerator": 6,
+            "denominator": 34,
+            "rate": 0.17647058823529413,
+            "wilson_ci95": [
+              0.08348855603569685,
+              0.33514067740052156
+            ]
+          },
+          "at_or_before": {
+            "numerator": 32,
+            "denominator": 34,
+            "rate": 0.9411764705882353,
+            "wilson_ci95": [
+              0.8090606311053629,
+              0.9837176869361576
+            ]
+          },
+          "early": {
+            "numerator": 26,
+            "denominator": 34,
+            "rate": 0.7647058823529411,
+            "wilson_ci95": [
+              0.6000353719173557,
+              0.8756316189075566
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 34,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10151790621961015
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 16,
+            "denominator": 16,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8063865817272802,
+              1.0
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 42,
+            "denominator": 282,
+            "rate": 0.14893617021276595,
+            "wilson_ci95": [
+              0.11211172629710484,
+              0.19519693696254667
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 10,
+            "denominator": 12,
+            "rate": 0.8333333333333334,
+            "wilson_ci95": [
+              0.5519636426153274,
+              0.9530358523851776
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.34237195288961925,
+              1.0
+            ]
+          },
+          "flagged_lines_per_draft": 0.96875
+        },
+        "judge": {
+          "n": 64,
+          "exact_first": {
+            "numerator": 33,
+            "denominator": 34,
+            "rate": 0.9705882352941176,
+            "wilson_ci95": [
+              0.8508409778365519,
+              0.9947892280744034
+            ]
+          },
+          "catch": {
+            "numerator": 33,
+            "denominator": 34,
+            "rate": 0.9705882352941176,
+            "wilson_ci95": [
+              0.8508409778365519,
+              0.9947892280744034
+            ]
+          },
+          "at_or_before": {
+            "numerator": 34,
+            "denominator": 34,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8984820937803899,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 34,
+            "rate": 0.029411764705882353,
+            "wilson_ci95": [
+              0.00521077192559663,
+              0.1491590221634482
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 34,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10151790621961015
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 16,
+            "rate": 0.0625,
+            "wilson_ci95": [
+              0.01111905730833121,
+              0.2832926836802987
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 2,
+            "denominator": 282,
+            "rate": 0.0070921985815602835,
+            "wilson_ci95": [
+              0.0019470554168142373,
+              0.02548632027097928
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "flagged_lines_per_draft": 0.625
+        }
+      }
+    },
+    "expansion": {
+      "n": 15,
+      "methods": {
+        "checker": {
+          "n": 15,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.48990002040399916
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 96,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.03847694748481595
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.0
+        },
+        "entropy@0.10": {
+          "n": 15,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 9,
+            "rate": 0.1111111111111111,
+            "wilson_ci95": [
+              0.019890371327130535,
+              0.4350062147680601
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 9,
+            "rate": 0.1111111111111111,
+            "wilson_ci95": [
+              0.019890371327130535,
+              0.4350062147680601
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 8,
+            "denominator": 9,
+            "rate": 0.8888888888888888,
+            "wilson_ci95": [
+              0.5649937852319399,
+              0.9801096286728695
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.48990002040399916
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 96,
+            "rate": 0.010416666666666666,
+            "wilson_ci95": [
+              0.001841122818436635,
+              0.056667554927112326
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.34237195288961925,
+              1.0
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.3333333333333333
+        },
+        "entropy@0.25": {
+          "n": 15,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "at_or_before": {
+            "numerator": 3,
+            "denominator": 9,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.12058159868274293,
+              0.6458026525009102
+            ]
+          },
+          "early": {
+            "numerator": 3,
+            "denominator": 9,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.12058159868274293,
+              0.6458026525009102
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 6,
+            "denominator": 9,
+            "rate": 0.6666666666666666,
+            "wilson_ci95": [
+              0.35419734749908977,
+              0.879418401317257
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 4,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.48990002040399916
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 4,
+            "denominator": 96,
+            "rate": 0.041666666666666664,
+            "wilson_ci95": [
+              0.0163204434524125,
+              0.10228342507533544
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.34237195288961925,
+              1.0
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.5333333333333333
+        },
+        "entropy_top1": {
+          "n": 15,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "at_or_before": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 4,
+            "denominator": 4,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.5100999795960008,
+              1.0
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 13,
+            "denominator": 96,
+            "rate": 0.13541666666666666,
+            "wilson_ci95": [
+              0.08087629796762788,
+              0.21801314290671706
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.34237195288961925,
+              1.0
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        },
+        "judge": {
+          "n": 0,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": null
+        }
+      }
+    },
+    "scorer_wrong": {
+      "n": 59,
+      "methods": {
+        "checker": {
+          "n": 59,
+          "exact_first": {
+            "numerator": 5,
+            "denominator": 40,
+            "rate": 0.125,
+            "wilson_ci95": [
+              0.05459419773541284,
+              0.26112420670238146
+            ]
+          },
+          "catch": {
+            "numerator": 5,
+            "denominator": 40,
+            "rate": 0.125,
+            "wilson_ci95": [
+              0.05459419773541284,
+              0.26112420670238146
+            ]
+          },
+          "at_or_before": {
+            "numerator": 5,
+            "denominator": 40,
+            "rate": 0.125,
+            "wilson_ci95": [
+              0.05459419773541284,
+              0.26112420670238146
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 40,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.08762453925039232
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 30,
+            "denominator": 40,
+            "rate": 0.75,
+            "wilson_ci95": [
+              0.598057409330299,
+              0.8581303210445048
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 220,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.017162136081943655
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 14,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.21531701192718142
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "flagged_lines_per_draft": 0.2033898305084746
+        },
+        "entropy@0.10": {
+          "n": 59,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 40,
+            "rate": 0.05,
+            "wilson_ci95": [
+              0.013820377146101098,
+              0.165041708179252
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 40,
+            "rate": 0.05,
+            "wilson_ci95": [
+              0.013820377146101098,
+              0.165041708179252
+            ]
+          },
+          "at_or_before": {
+            "numerator": 8,
+            "denominator": 40,
+            "rate": 0.2,
+            "wilson_ci95": [
+              0.10499864973166874,
+              0.34757607381856676
+            ]
+          },
+          "early": {
+            "numerator": 6,
+            "denominator": 40,
+            "rate": 0.15,
+            "wilson_ci95": [
+              0.07061091708507435,
+              0.2907262603902003
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 32,
+            "denominator": 40,
+            "rate": 0.8,
+            "wilson_ci95": [
+              0.6524239261814333,
+              0.8950013502683314
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 6,
+            "denominator": 220,
+            "rate": 0.02727272727272727,
+            "wilson_ci95": [
+              0.012557816447416242,
+              0.05821365766642139
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 8,
+            "denominator": 14,
+            "rate": 0.5714285714285714,
+            "wilson_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "flagged_lines_per_draft": 0.4745762711864407
+        },
+        "entropy@0.25": {
+          "n": 59,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 40,
+            "rate": 0.05,
+            "wilson_ci95": [
+              0.013820377146101098,
+              0.165041708179252
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 40,
+            "rate": 0.05,
+            "wilson_ci95": [
+              0.013820377146101098,
+              0.165041708179252
+            ]
+          },
+          "at_or_before": {
+            "numerator": 12,
+            "denominator": 40,
+            "rate": 0.3,
+            "wilson_ci95": [
+              0.18074670915695296,
+              0.454303106543204
+            ]
+          },
+          "early": {
+            "numerator": 10,
+            "denominator": 40,
+            "rate": 0.25,
+            "wilson_ci95": [
+              0.14186967895549518,
+              0.40194259066970106
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 28,
+            "denominator": 40,
+            "rate": 0.7,
+            "wilson_ci95": [
+              0.545696893456796,
+              0.8192532908430471
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 12,
+            "denominator": 220,
+            "rate": 0.05454545454545454,
+            "wilson_ci95": [
+              0.03147394637000675,
+              0.09290686577572485
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 8,
+            "denominator": 14,
+            "rate": 0.5714285714285714,
+            "wilson_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "flagged_lines_per_draft": 0.7457627118644068
+        },
+        "entropy_top1": {
+          "n": 59,
+          "exact_first": {
+            "numerator": 5,
+            "denominator": 40,
+            "rate": 0.125,
+            "wilson_ci95": [
+              0.05459419773541284,
+              0.26112420670238146
+            ]
+          },
+          "catch": {
+            "numerator": 5,
+            "denominator": 40,
+            "rate": 0.125,
+            "wilson_ci95": [
+              0.05459419773541284,
+              0.26112420670238146
+            ]
+          },
+          "at_or_before": {
+            "numerator": 39,
+            "denominator": 40,
+            "rate": 0.975,
+            "wilson_ci95": [
+              0.8711834051199223,
+              0.9955732825922052
+            ]
+          },
+          "early": {
+            "numerator": 34,
+            "denominator": 40,
+            "rate": 0.85,
+            "wilson_ci95": [
+              0.7092737396097997,
+              0.9293890829149256
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 40,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.08762453925039232
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.43849391955098227,
+              1.0
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 37,
+            "denominator": 220,
+            "rate": 0.16818181818181818,
+            "wilson_ci95": [
+              0.12454747050749368,
+              0.2232055834377962
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 12,
+            "denominator": 14,
+            "rate": 0.8571428571428571,
+            "wilson_ci95": [
+              0.600580922361363,
+              0.9599069262620787
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 2,
+            "denominator": 2,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.34237195288961925,
+              1.0
+            ]
+          },
+          "flagged_lines_per_draft": 0.9661016949152542
+        },
+        "judge": {
+          "n": 48,
+          "exact_first": {
+            "numerator": 30,
+            "denominator": 31,
+            "rate": 0.967741935483871,
+            "wilson_ci95": [
+              0.8380554282383037,
+              0.9942829259130554
+            ]
+          },
+          "catch": {
+            "numerator": 30,
+            "denominator": 31,
+            "rate": 0.967741935483871,
+            "wilson_ci95": [
+              0.8380554282383037,
+              0.9942829259130554
+            ]
+          },
+          "at_or_before": {
+            "numerator": 31,
+            "denominator": 31,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.889740999265246,
+              0.9999999999999999
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 31,
+            "rate": 0.03225806451612903,
+            "wilson_ci95": [
+              0.00571707408694444,
+              0.16194457176169622
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 31,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.11025900073475385
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 162,
+            "rate": 0.006172839506172839,
+            "wilson_ci95": [
+              0.00109046202853268,
+              0.034133510726192307
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "flagged_lines_per_draft": 0.75
+        }
+      }
+    },
+    "scorer_correct": {
+      "n": 20,
+      "methods": {
+        "checker": {
+          "n": 20,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.43849391955098227,
+              1.0
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 17,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.18432366037156456
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 158,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.023736789552253557
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.0
+        },
+        "entropy@0.10": {
+          "n": 20,
+          "exact_first": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 17,
+            "rate": 0.058823529411764705,
+            "wilson_ci95": [
+              0.01046013064516424,
+              0.269825452035628
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 158,
+            "rate": 0.006329113924050633,
+            "wilson_ci95": [
+              0.0011180903011854051,
+              0.034976461408634564
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.25
+        },
+        "entropy@0.25": {
+          "n": 20,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "at_or_before": {
+            "numerator": 2,
+            "denominator": 3,
+            "rate": 0.6666666666666666,
+            "wilson_ci95": [
+              0.2076549551264879,
+              0.9385096847238394
+            ]
+          },
+          "early": {
+            "numerator": 2,
+            "denominator": 3,
+            "rate": 0.6666666666666666,
+            "wilson_ci95": [
+              0.2076549551264879,
+              0.9385096847238394
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 2,
+            "denominator": 17,
+            "rate": 0.11764705882352941,
+            "wilson_ci95": [
+              0.03287908001292092,
+              0.3433684249770991
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 4,
+            "denominator": 158,
+            "rate": 0.02531645569620253,
+            "wilson_ci95": [
+              0.009887970714336322,
+              0.06327986746818287
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.4
+        },
+        "entropy_top1": {
+          "n": 20,
+          "exact_first": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "at_or_before": {
+            "numerator": 2,
+            "denominator": 3,
+            "rate": 0.6666666666666666,
+            "wilson_ci95": [
+              0.2076549551264879,
+              0.9385096847238394
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.0614903152761605,
+              0.7923450448735121
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 17,
+            "denominator": 17,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8156763396284354,
+              1.0
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 18,
+            "denominator": 158,
+            "rate": 0.11392405063291139,
+            "wilson_ci95": [
+              0.07328763748268796,
+              0.172888870905761
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        },
+        "judge": {
+          "n": 16,
+          "exact_first": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.43849391955098227,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.43849391955098227,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 3,
+            "denominator": 3,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.43849391955098227,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.5615060804490177
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 13,
+            "rate": 0.07692307692307693,
+            "wilson_ci95": [
+              0.013710066379696323,
+              0.3331453392824736
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 120,
+            "rate": 0.008333333333333333,
+            "wilson_ci95": [
+              0.001472517830674952,
+              0.045697415374322405
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.25
+        }
+      }
+    },
+    "checker_missed": {
+      "n": 68,
+      "methods": {
+        "checker": {
+          "n": 68,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 33,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10427343003561192
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 33,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10427343003561192
+            ]
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 33,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10427343003561192
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 33,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10427343003561192
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 33,
+            "denominator": 33,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8957265699643882,
+              1.0
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 20,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16113012549493322
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 331,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.011472887478736215
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 14,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.21531701192718142
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "flagged_lines_per_draft": 0.0
+        },
+        "entropy@0.10": {
+          "n": 68,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 33,
+            "rate": 0.06060606060606061,
+            "wilson_ci95": [
+              0.016780530429070947,
+              0.19606581717798194
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 33,
+            "rate": 0.06060606060606061,
+            "wilson_ci95": [
+              0.016780530429070947,
+              0.19606581717798194
+            ]
+          },
+          "at_or_before": {
+            "numerator": 7,
+            "denominator": 33,
+            "rate": 0.21212121212121213,
+            "wilson_ci95": [
+              0.1067588656643618,
+              0.3775197758712936
+            ]
+          },
+          "early": {
+            "numerator": 5,
+            "denominator": 33,
+            "rate": 0.15151515151515152,
+            "wilson_ci95": [
+              0.06650359257960956,
+              0.30920213138460484
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 25,
+            "denominator": 33,
+            "rate": 0.7575757575757576,
+            "wilson_ci95": [
+              0.5897505131450971,
+              0.8716843865335271
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 20,
+            "rate": 0.05,
+            "wilson_ci95": [
+              0.008881219432873136,
+              0.23613589351256675
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 6,
+            "denominator": 331,
+            "rate": 0.01812688821752266,
+            "wilson_ci95": [
+              0.008333419569687526,
+              0.03897730884637548
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 8,
+            "denominator": 14,
+            "rate": 0.5714285714285714,
+            "wilson_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "flagged_lines_per_draft": 0.45588235294117646
+        },
+        "entropy@0.25": {
+          "n": 68,
+          "exact_first": {
+            "numerator": 1,
+            "denominator": 33,
+            "rate": 0.030303030303030304,
+            "wilson_ci95": [
+              0.005369272089651725,
+              0.15319061673168066
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 33,
+            "rate": 0.06060606060606061,
+            "wilson_ci95": [
+              0.016780530429070947,
+              0.19606581717798194
+            ]
+          },
+          "at_or_before": {
+            "numerator": 12,
+            "denominator": 33,
+            "rate": 0.36363636363636365,
+            "wilson_ci95": [
+              0.22186966167959873,
+              0.5338412737846591
+            ]
+          },
+          "early": {
+            "numerator": 11,
+            "denominator": 33,
+            "rate": 0.3333333333333333,
+            "wilson_ci95": [
+              0.19750029467803698,
+              0.5039241820005003
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 20,
+            "denominator": 33,
+            "rate": 0.6060606060606061,
+            "wilson_ci95": [
+              0.4368314280651038,
+              0.7531711776849179
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 2,
+            "denominator": 20,
+            "rate": 0.1,
+            "wilson_ci95": [
+              0.027865893984153206,
+              0.30103820641179335
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 15,
+            "denominator": 331,
+            "rate": 0.045317220543806644,
+            "wilson_ci95": [
+              0.027652088551196996,
+              0.07341540127085619
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 8,
+            "denominator": 14,
+            "rate": 0.5714285714285714,
+            "wilson_ci95": [
+              0.3259026690286936,
+              0.7861949006959948
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "flagged_lines_per_draft": 0.7352941176470589
+        },
+        "entropy_top1": {
+          "n": 68,
+          "exact_first": {
+            "numerator": 5,
+            "denominator": 33,
+            "rate": 0.15151515151515152,
+            "wilson_ci95": [
+              0.06650359257960956,
+              0.30920213138460484
+            ]
+          },
+          "catch": {
+            "numerator": 5,
+            "denominator": 33,
+            "rate": 0.15151515151515152,
+            "wilson_ci95": [
+              0.06650359257960956,
+              0.30920213138460484
+            ]
+          },
+          "at_or_before": {
+            "numerator": 32,
+            "denominator": 33,
+            "rate": 0.9696969696969697,
+            "wilson_ci95": [
+              0.8468093832683193,
+              0.9946307279103482
+            ]
+          },
+          "early": {
+            "numerator": 27,
+            "denominator": 33,
+            "rate": 0.8181818181818182,
+            "wilson_ci95": [
+              0.656114329507048,
+              0.9138934877430174
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 33,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.10427343003561192
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 20,
+            "denominator": 20,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8388698745050667,
+              1.0
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 47,
+            "denominator": 331,
+            "rate": 0.1419939577039275,
+            "wilson_ci95": [
+              0.10848973323933822,
+              0.18371290824845785
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 12,
+            "denominator": 14,
+            "rate": 0.8571428571428571,
+            "wilson_ci95": [
+              0.600580922361363,
+              0.9599069262620787
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "flagged_lines_per_draft": 0.9705882352941176
+        },
+        "judge": {
+          "n": 53,
+          "exact_first": {
+            "numerator": 24,
+            "denominator": 24,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8620194241710247,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 24,
+            "denominator": 24,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8620194241710247,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 24,
+            "denominator": 24,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8620194241710247,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 24,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.13798057582897535
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 24,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.13798057582897535
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 1,
+            "denominator": 16,
+            "rate": 0.0625,
+            "wilson_ci95": [
+              0.01111905730833121,
+              0.2832926836802987
+            ]
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 235,
+            "rate": 0.00425531914893617,
+            "wilson_ci95": [
+              0.0007515443365310008,
+              0.023706506522280863
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "flagged_lines_per_draft": 0.5660377358490566
+        }
+      }
+    },
+    "error_type:arithmetic": {
+      "n": 12,
+      "methods": {
+        "checker": {
+          "n": 12,
+          "exact_first": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "catch": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "at_or_before": {
+            "numerator": 5,
+            "denominator": 12,
+            "rate": 0.4166666666666667,
+            "wilson_ci95": [
+              0.19325746190524656,
+              0.6804926643446272
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 12,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2425007574992425
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 7,
+            "denominator": 12,
+            "rate": 0.5833333333333334,
+            "wilson_ci95": [
+              0.3195073356553728,
+              0.8067425380947535
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 71,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.05132974174790491
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.4166666666666667
+        },
+        "entropy@0.10": {
+          "n": 12,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 12,
+            "rate": 0.16666666666666666,
+            "wilson_ci95": [
+              0.04696414761482223,
+              0.44803635738467273
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 12,
+            "rate": 0.16666666666666666,
+            "wilson_ci95": [
+              0.04696414761482223,
+              0.44803635738467273
+            ]
+          },
+          "at_or_before": {
+            "numerator": 3,
+            "denominator": 12,
+            "rate": 0.25,
+            "wilson_ci95": [
+              0.08894003962896138,
+              0.53231033912066
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 12,
+            "rate": 0.08333333333333333,
+            "wilson_ci95": [
+              0.014864709450773478,
+              0.35388592179859524
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 8,
+            "denominator": 12,
+            "rate": 0.6666666666666666,
+            "wilson_ci95": [
+              0.3906175873976139,
+              0.8618821601026385
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 71,
+            "rate": 0.014084507042253521,
+            "wilson_ci95": [
+              0.0024905391347781955,
+              0.07556230847938292
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.3333333333333333
+        },
+        "entropy@0.25": {
+          "n": 12,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 12,
+            "rate": 0.16666666666666666,
+            "wilson_ci95": [
+              0.04696414761482223,
+              0.44803635738467273
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 12,
+            "rate": 0.16666666666666666,
+            "wilson_ci95": [
+              0.04696414761482223,
+              0.44803635738467273
+            ]
+          },
+          "at_or_before": {
+            "numerator": 3,
+            "denominator": 12,
+            "rate": 0.25,
+            "wilson_ci95": [
+              0.08894003962896138,
+              0.53231033912066
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 12,
+            "rate": 0.08333333333333333,
+            "wilson_ci95": [
+              0.014864709450773478,
+              0.35388592179859524
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 8,
+            "denominator": 12,
+            "rate": 0.6666666666666666,
+            "wilson_ci95": [
+              0.3906175873976139,
+              0.8618821601026385
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 71,
+            "rate": 0.014084507042253521,
+            "wilson_ci95": [
+              0.0024905391347781955,
+              0.07556230847938292
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.3333333333333333
+        },
+        "entropy_top1": {
+          "n": 12,
+          "exact_first": {
+            "numerator": 2,
+            "denominator": 12,
+            "rate": 0.16666666666666666,
+            "wilson_ci95": [
+              0.04696414761482223,
+              0.44803635738467273
+            ]
+          },
+          "catch": {
+            "numerator": 2,
+            "denominator": 12,
+            "rate": 0.16666666666666666,
+            "wilson_ci95": [
+              0.04696414761482223,
+              0.44803635738467273
+            ]
+          },
+          "at_or_before": {
+            "numerator": 11,
+            "denominator": 12,
+            "rate": 0.9166666666666666,
+            "wilson_ci95": [
+              0.6461140782014047,
+              0.9851352905492264
+            ]
+          },
+          "early": {
+            "numerator": 9,
+            "denominator": 12,
+            "rate": 0.75,
+            "wilson_ci95": [
+              0.46768966087934005,
+              0.9110599603710386
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 12,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2425007574992425
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 9,
+            "denominator": 71,
+            "rate": 0.1267605633802817,
+            "wilson_ci95": [
+              0.0681445057945265,
+              0.22369318874968427
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        },
+        "judge": {
+          "n": 11,
+          "exact_first": {
+            "numerator": 11,
+            "denominator": 11,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7411599827511859,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 11,
+            "denominator": 11,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7411599827511859,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 11,
+            "denominator": 11,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7411599827511859,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 67,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.05422802421176257
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        }
+      }
+    },
+    "error_type:misread_question": {
+      "n": 11,
+      "methods": {
+        "checker": {
+          "n": 11,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 10,
+            "denominator": 11,
+            "rate": 0.9090909090909091,
+            "wilson_ci95": [
+              0.6226353745137962,
+              0.9837682477371741
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 40,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.08762453925039232
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.09090909090909091
+        },
+        "entropy@0.10": {
+          "n": 11,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 11,
+            "rate": 0.09090909090909091,
+            "wilson_ci95": [
+              0.01623175226282597,
+              0.3773646254862038
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 11,
+            "rate": 0.09090909090909091,
+            "wilson_ci95": [
+              0.01623175226282597,
+              0.3773646254862038
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 10,
+            "denominator": 11,
+            "rate": 0.9090909090909091,
+            "wilson_ci95": [
+              0.6226353745137962,
+              0.9837682477371741
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 40,
+            "rate": 0.025,
+            "wilson_ci95": [
+              0.0044267174077949195,
+              0.1288165948800778
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.09090909090909091
+        },
+        "entropy@0.25": {
+          "n": 11,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "at_or_before": {
+            "numerator": 6,
+            "denominator": 11,
+            "rate": 0.5454545454545454,
+            "wilson_ci95": [
+              0.28008775568998817,
+              0.7872904245601196
+            ]
+          },
+          "early": {
+            "numerator": 6,
+            "denominator": 11,
+            "rate": 0.5454545454545454,
+            "wilson_ci95": [
+              0.28008775568998817,
+              0.7872904245601196
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 5,
+            "denominator": 11,
+            "rate": 0.45454545454545453,
+            "wilson_ci95": [
+              0.21270957543988045,
+              0.7199122443100118
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 8,
+            "denominator": 40,
+            "rate": 0.2,
+            "wilson_ci95": [
+              0.10499864973166874,
+              0.34757607381856676
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.7272727272727273
+        },
+        "entropy_top1": {
+          "n": 11,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "at_or_before": {
+            "numerator": 10,
+            "denominator": 11,
+            "rate": 0.9090909090909091,
+            "wilson_ci95": [
+              0.6226353745137962,
+              0.9837682477371741
+            ]
+          },
+          "early": {
+            "numerator": 10,
+            "denominator": 11,
+            "rate": 0.9090909090909091,
+            "wilson_ci95": [
+              0.6226353745137962,
+              0.9837682477371741
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 11,
+            "rate": 0.0,
+            "wilson_ci95": [
+              2.7755575615628914e-17,
+              0.2588400172488141
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 10,
+            "denominator": 40,
+            "rate": 0.25,
+            "wilson_ci95": [
+              0.14186967895549518,
+              0.40194259066970106
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        },
+        "judge": {
+          "n": 9,
+          "exact_first": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 9,
+            "denominator": 9,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7008472464490407,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 9,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.2991527535509594
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 28,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.12064720365810762
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        }
+      }
+    },
+    "error_type:other": {
+      "n": 1,
+      "methods": {
+        "checker": {
+          "n": 1,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.0
+        },
+        "entropy@0.10": {
+          "n": 1,
+          "exact_first": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 3.0
+        },
+        "entropy@0.25": {
+          "n": 1,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 2,
+            "rate": 0.5,
+            "wilson_ci95": [
+              0.09452865480086614,
+              0.9054713451991339
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 4.0
+        },
+        "entropy_top1": {
+          "n": 1,
+          "exact_first": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        },
+        "judge": {
+          "n": 1,
+          "exact_first": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "catch": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "at_or_before": {
+            "numerator": 1,
+            "denominator": 1,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.20654329147389294,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.7934567085261071
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 2,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.6576280471103807
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        }
+      }
+    },
+    "error_type:wrong_operation": {
+      "n": 19,
+      "methods": {
+        "checker": {
+          "n": 19,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "at_or_before": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "early": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 15,
+            "denominator": 19,
+            "rate": 0.7894736842105263,
+            "wilson_ci95": [
+              0.5666528575973392,
+              0.9149246150840843
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 0,
+            "denominator": 94,
+            "rate": 0.0,
+            "wilson_ci95": [
+              3.469446951953614e-18,
+              0.03926346257624569
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.2631578947368421
+        },
+        "entropy@0.10": {
+          "n": 19,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "at_or_before": {
+            "numerator": 4,
+            "denominator": 19,
+            "rate": 0.21052631578947367,
+            "wilson_ci95": [
+              0.08507538491591576,
+              0.43334714240266087
+            ]
+          },
+          "early": {
+            "numerator": 4,
+            "denominator": 19,
+            "rate": 0.21052631578947367,
+            "wilson_ci95": [
+              0.08507538491591576,
+              0.43334714240266087
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 15,
+            "denominator": 19,
+            "rate": 0.7894736842105263,
+            "wilson_ci95": [
+              0.5666528575973392,
+              0.9149246150840843
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 4,
+            "denominator": 94,
+            "rate": 0.0425531914893617,
+            "wilson_ci95": [
+              0.016670278401570267,
+              0.10435799587031408
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.21052631578947367
+        },
+        "entropy@0.25": {
+          "n": 19,
+          "exact_first": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "catch": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "at_or_before": {
+            "numerator": 4,
+            "denominator": 19,
+            "rate": 0.21052631578947367,
+            "wilson_ci95": [
+              0.08507538491591576,
+              0.43334714240266087
+            ]
+          },
+          "early": {
+            "numerator": 4,
+            "denominator": 19,
+            "rate": 0.21052631578947367,
+            "wilson_ci95": [
+              0.08507538491591576,
+              0.43334714240266087
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 15,
+            "denominator": 19,
+            "rate": 0.7894736842105263,
+            "wilson_ci95": [
+              0.5666528575973392,
+              0.9149246150840843
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 4,
+            "denominator": 94,
+            "rate": 0.0425531914893617,
+            "wilson_ci95": [
+              0.016670278401570267,
+              0.10435799587031408
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 0.3157894736842105
+        },
+        "entropy_top1": {
+          "n": 19,
+          "exact_first": {
+            "numerator": 3,
+            "denominator": 19,
+            "rate": 0.15789473684210525,
+            "wilson_ci95": [
+              0.055203710399278266,
+              0.3756592764317668
+            ]
+          },
+          "catch": {
+            "numerator": 3,
+            "denominator": 19,
+            "rate": 0.15789473684210525,
+            "wilson_ci95": [
+              0.055203710399278266,
+              0.3756592764317668
+            ]
+          },
+          "at_or_before": {
+            "numerator": 19,
+            "denominator": 19,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.8318156346315496,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 16,
+            "denominator": 19,
+            "rate": 0.8421052631578947,
+            "wilson_ci95": [
+              0.6243407235682331,
+              0.9447962896007217
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 19,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.16818436536845052
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 16,
+            "denominator": 94,
+            "rate": 0.1702127659574468,
+            "wilson_ci95": [
+              0.10757529555085373,
+              0.25874741380794664
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        },
+        "judge": {
+          "n": 13,
+          "exact_first": {
+            "numerator": 12,
+            "denominator": 13,
+            "rate": 0.9230769230769231,
+            "wilson_ci95": [
+              0.6668546607175265,
+              0.9862899336203037
+            ]
+          },
+          "catch": {
+            "numerator": 12,
+            "denominator": 13,
+            "rate": 0.9230769230769231,
+            "wilson_ci95": [
+              0.6668546607175265,
+              0.9862899336203037
+            ]
+          },
+          "at_or_before": {
+            "numerator": 13,
+            "denominator": 13,
+            "rate": 1.0,
+            "wilson_ci95": [
+              0.7718981569447083,
+              1.0
+            ]
+          },
+          "early": {
+            "numerator": 1,
+            "denominator": 13,
+            "rate": 0.07692307692307693,
+            "wilson_ci95": [
+              0.013710066379696323,
+              0.3331453392824736
+            ]
+          },
+          "silent_on_localized": {
+            "numerator": 0,
+            "denominator": 13,
+            "rate": 0.0,
+            "wilson_ci95": [
+              0.0,
+              0.22810184305529166
+            ]
+          },
+          "clean_draft_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "verified_correct_line_flag": {
+            "numerator": 1,
+            "denominator": 52,
+            "rate": 0.019230769230769232,
+            "wilson_ci95": [
+              0.0034027204090655225,
+              0.10120746268024422
+            ]
+          },
+          "unlocalizable_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "extraction_only_fire": {
+            "numerator": 0,
+            "denominator": 0,
+            "rate": null,
+            "wilson_ci95": null
+          },
+          "flagged_lines_per_draft": 1.0
+        }
+      }
+    }
+  },
+  "second_reader_reference": {
+    "n": 30,
+    "methods": {
+      "checker": {
+        "n": 30,
+        "exact_first": {
+          "numerator": 2,
+          "denominator": 16,
+          "rate": 0.125,
+          "wilson_ci95": [
+            0.034976749337057134,
+            0.3602333143674828
+          ]
+        },
+        "catch": {
+          "numerator": 2,
+          "denominator": 16,
+          "rate": 0.125,
+          "wilson_ci95": [
+            0.034976749337057134,
+            0.3602333143674828
+          ]
+        },
+        "at_or_before": {
+          "numerator": 2,
+          "denominator": 16,
+          "rate": 0.125,
+          "wilson_ci95": [
+            0.034976749337057134,
+            0.3602333143674828
+          ]
+        },
+        "early": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "silent_on_localized": {
+          "numerator": 12,
+          "denominator": 16,
+          "rate": 0.75,
+          "wilson_ci95": [
+            0.5050123107060135,
+            0.8981809801576265
+          ]
+        },
+        "clean_draft_fire": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244156195108769
+          ]
+        },
+        "verified_correct_line_flag": {
+          "numerator": 0,
+          "denominator": 161,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.023304796847397745
+          ]
+        },
+        "unlocalizable_fire": {
+          "numerator": 1,
+          "denominator": 6,
+          "rate": 0.16666666666666666,
+          "wilson_ci95": [
+            0.03005258587173032,
+            0.563509436563646
+          ]
+        },
+        "extraction_only_fire": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson_ci95": null
+        },
+        "flagged_lines_per_draft": 0.16666666666666666
+      },
+      "entropy@0.10": {
+        "n": 30,
+        "exact_first": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "catch": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "at_or_before": {
+          "numerator": 2,
+          "denominator": 16,
+          "rate": 0.125,
+          "wilson_ci95": [
+            0.034976749337057134,
+            0.3602333143674828
+          ]
+        },
+        "early": {
+          "numerator": 2,
+          "denominator": 16,
+          "rate": 0.125,
+          "wilson_ci95": [
+            0.034976749337057134,
+            0.3602333143674828
+          ]
+        },
+        "silent_on_localized": {
+          "numerator": 14,
+          "denominator": 16,
+          "rate": 0.875,
+          "wilson_ci95": [
+            0.6397666856325173,
+            0.9650232506629428
+          ]
+        },
+        "clean_draft_fire": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244156195108769
+          ]
+        },
+        "verified_correct_line_flag": {
+          "numerator": 2,
+          "denominator": 161,
+          "rate": 0.012422360248447204,
+          "wilson_ci95": [
+            0.0034132245933606656,
+            0.04415729158702098
+          ]
+        },
+        "unlocalizable_fire": {
+          "numerator": 4,
+          "denominator": 6,
+          "rate": 0.6666666666666666,
+          "wilson_ci95": [
+            0.29998832134152864,
+            0.9032306674407831
+          ]
+        },
+        "extraction_only_fire": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson_ci95": null
+        },
+        "flagged_lines_per_draft": 0.4
+      },
+      "entropy@0.25": {
+        "n": 30,
+        "exact_first": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "catch": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "at_or_before": {
+          "numerator": 5,
+          "denominator": 16,
+          "rate": 0.3125,
+          "wilson_ci95": [
+            0.14164435051961052,
+            0.5559606813326594
+          ]
+        },
+        "early": {
+          "numerator": 5,
+          "denominator": 16,
+          "rate": 0.3125,
+          "wilson_ci95": [
+            0.14164435051961052,
+            0.5559606813326594
+          ]
+        },
+        "silent_on_localized": {
+          "numerator": 11,
+          "denominator": 16,
+          "rate": 0.6875,
+          "wilson_ci95": [
+            0.4440393186673406,
+            0.8583556494803894
+          ]
+        },
+        "clean_draft_fire": {
+          "numerator": 1,
+          "denominator": 8,
+          "rate": 0.125,
+          "wilson_ci95": [
+            0.02241690886329617,
+            0.4708948057698615
+          ]
+        },
+        "verified_correct_line_flag": {
+          "numerator": 9,
+          "denominator": 161,
+          "rate": 0.055900621118012424,
+          "wilson_ci95": [
+            0.02968466687954458,
+            0.10281586696628076
+          ]
+        },
+        "unlocalizable_fire": {
+          "numerator": 4,
+          "denominator": 6,
+          "rate": 0.6666666666666666,
+          "wilson_ci95": [
+            0.29998832134152864,
+            0.9032306674407831
+          ]
+        },
+        "extraction_only_fire": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson_ci95": null
+        },
+        "flagged_lines_per_draft": 0.8
+      },
+      "entropy_top1": {
+        "n": 30,
+        "exact_first": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "catch": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "at_or_before": {
+          "numerator": 16,
+          "denominator": 16,
+          "rate": 1.0,
+          "wilson_ci95": [
+            0.8063865817272802,
+            1.0
+          ]
+        },
+        "early": {
+          "numerator": 16,
+          "denominator": 16,
+          "rate": 1.0,
+          "wilson_ci95": [
+            0.8063865817272802,
+            1.0
+          ]
+        },
+        "silent_on_localized": {
+          "numerator": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.19361341827271994
+          ]
+        },
+        "clean_draft_fire": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0,
+          "wilson_ci95": [
+            0.6755843804891231,
+            1.0
+          ]
+        },
+        "verified_correct_line_flag": {
+          "numerator": 24,
+          "denominator": 161,
+          "rate": 0.14906832298136646,
+          "wilson_ci95": [
+            0.10226463847896122,
+            0.2122287903642434
+          ]
+        },
+        "unlocalizable_fire": {
+          "numerator": 5,
+          "denominator": 6,
+          "rate": 0.8333333333333334,
+          "wilson_ci95": [
+            0.43649056343635395,
+            0.9699474141282697
+          ]
+        },
+        "extraction_only_fire": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson_ci95": null
+        },
+        "flagged_lines_per_draft": 0.9666666666666667
+      },
+      "judge": {
+        "n": 15,
+        "exact_first": {
+          "numerator": 6,
+          "denominator": 7,
+          "rate": 0.8571428571428571,
+          "wilson_ci95": [
+            0.48686549668097007,
+            0.9743210440510253
+          ]
+        },
+        "catch": {
+          "numerator": 6,
+          "denominator": 7,
+          "rate": 0.8571428571428571,
+          "wilson_ci95": [
+            0.48686549668097007,
+            0.9743210440510253
+          ]
+        },
+        "at_or_before": {
+          "numerator": 6,
+          "denominator": 7,
+          "rate": 0.8571428571428571,
+          "wilson_ci95": [
+            0.48686549668097007,
+            0.9743210440510253
+          ]
+        },
+        "early": {
+          "numerator": 0,
+          "denominator": 7,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.35433884297520657
+          ]
+        },
+        "silent_on_localized": {
+          "numerator": 0,
+          "denominator": 7,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.35433884297520657
+          ]
+        },
+        "clean_draft_fire": {
+          "numerator": 1,
+          "denominator": 4,
+          "rate": 0.25,
+          "wilson_ci95": [
+            0.045586062644636216,
+            0.6993639475573634
+          ]
+        },
+        "verified_correct_line_flag": {
+          "numerator": 1,
+          "denominator": 69,
+          "rate": 0.014492753623188406,
+          "wilson_ci95": [
+            0.002562858644330375,
+            0.07763307335057362
+          ]
+        },
+        "unlocalizable_fire": {
+          "numerator": 2,
+          "denominator": 4,
+          "rate": 0.5,
+          "wilson_ci95": [
+            0.15003570882017148,
+            0.8499642911798285
+          ]
+        },
+        "extraction_only_fire": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson_ci95": null
+        },
+        "flagged_lines_per_draft": 0.6666666666666666
+      }
+    },
+    "reference_vs_second_reader_status": 27
+  },
+  "paired_exact_first_on_judge_drafts": [
+    {
+      "n": 34,
+      "a": "checker",
+      "b": "entropy@0.10",
+      "a_exact": 5,
+      "b_exact": 3,
+      "a_only": 4,
+      "b_only": 2,
+      "difference": 0.058823529411764705,
+      "bootstrap_ci95": [
+        -0.08823529411764706,
+        0.20588235294117646
+      ],
+      "mcnemar_p": 0.6875
+    },
+    {
+      "n": 34,
+      "a": "checker",
+      "b": "entropy@0.25",
+      "a_exact": 5,
+      "b_exact": 2,
+      "a_only": 4,
+      "b_only": 1,
+      "difference": 0.08823529411764706,
+      "bootstrap_ci95": [
+        -0.029411764705882353,
+        0.20588235294117646
+      ],
+      "mcnemar_p": 0.375
+    },
+    {
+      "n": 34,
+      "a": "checker",
+      "b": "entropy_top1",
+      "a_exact": 5,
+      "b_exact": 6,
+      "a_only": 4,
+      "b_only": 5,
+      "difference": -0.02941176470588236,
+      "bootstrap_ci95": [
+        -0.20588235294117646,
+        0.11764705882352941
+      ],
+      "mcnemar_p": 1.0
+    },
+    {
+      "n": 34,
+      "a": "checker",
+      "b": "judge",
+      "a_exact": 5,
+      "b_exact": 33,
+      "a_only": 0,
+      "b_only": 28,
+      "difference": -0.8235294117647058,
+      "bootstrap_ci95": [
+        -0.9411764705882353,
+        -0.7058823529411765
+      ],
+      "mcnemar_p": 7.450580596923828e-09
+    },
+    {
+      "n": 34,
+      "a": "entropy@0.10",
+      "b": "entropy@0.25",
+      "a_exact": 3,
+      "b_exact": 2,
+      "a_only": 1,
+      "b_only": 0,
+      "difference": 0.02941176470588236,
+      "bootstrap_ci95": [
+        0.0,
+        0.08823529411764706
+      ],
+      "mcnemar_p": 1.0
+    },
+    {
+      "n": 34,
+      "a": "entropy@0.10",
+      "b": "entropy_top1",
+      "a_exact": 3,
+      "b_exact": 6,
+      "a_only": 0,
+      "b_only": 3,
+      "difference": -0.08823529411764706,
+      "bootstrap_ci95": [
+        -0.20588235294117646,
+        0.0
+      ],
+      "mcnemar_p": 0.25
+    },
+    {
+      "n": 34,
+      "a": "entropy@0.10",
+      "b": "judge",
+      "a_exact": 3,
+      "b_exact": 33,
+      "a_only": 0,
+      "b_only": 30,
+      "difference": -0.8823529411764706,
+      "bootstrap_ci95": [
+        -0.9705882352941176,
+        -0.7647058823529411
+      ],
+      "mcnemar_p": 1.862645149230957e-09
+    },
+    {
+      "n": 34,
+      "a": "entropy@0.25",
+      "b": "entropy_top1",
+      "a_exact": 2,
+      "b_exact": 6,
+      "a_only": 0,
+      "b_only": 4,
+      "difference": -0.11764705882352942,
+      "bootstrap_ci95": [
+        -0.23529411764705882,
+        -0.029411764705882353
+      ],
+      "mcnemar_p": 0.125
+    },
+    {
+      "n": 34,
+      "a": "entropy@0.25",
+      "b": "judge",
+      "a_exact": 2,
+      "b_exact": 33,
+      "a_only": 0,
+      "b_only": 31,
+      "difference": -0.9117647058823529,
+      "bootstrap_ci95": [
+        -1.0,
+        -0.7941176470588235
+      ],
+      "mcnemar_p": 9.313225746154785e-10
+    },
+    {
+      "n": 34,
+      "a": "entropy_top1",
+      "b": "judge",
+      "a_exact": 6,
+      "b_exact": 33,
+      "a_only": 0,
+      "b_only": 27,
+      "difference": -0.7941176470588235,
+      "bootstrap_ci95": [
+        -0.9117647058823529,
+        -0.6470588235294118
+      ],
+      "mcnemar_p": 1.4901161193847656e-08
+    }
+  ],
+  "paired_exact_first_all": [
+    {
+      "n": 43,
+      "a": "checker",
+      "b": "entropy@0.10",
+      "a_exact": 5,
+      "b_exact": 3,
+      "a_only": 4,
+      "b_only": 2,
+      "difference": 0.046511627906976744,
+      "bootstrap_ci95": [
+        -0.06976744186046512,
+        0.16279069767441862
+      ],
+      "mcnemar_p": 0.6875
+    },
+    {
+      "n": 43,
+      "a": "checker",
+      "b": "entropy@0.25",
+      "a_exact": 5,
+      "b_exact": 2,
+      "a_only": 4,
+      "b_only": 1,
+      "difference": 0.06976744186046512,
+      "bootstrap_ci95": [
+        -0.023255813953488372,
+        0.18604651162790697
+      ],
+      "mcnemar_p": 0.375
+    },
+    {
+      "n": 43,
+      "a": "checker",
+      "b": "entropy_top1",
+      "a_exact": 5,
+      "b_exact": 6,
+      "a_only": 4,
+      "b_only": 5,
+      "difference": -0.023255813953488372,
+      "bootstrap_ci95": [
+        -0.16279069767441862,
+        0.11627906976744186
+      ],
+      "mcnemar_p": 1.0
+    },
+    {
+      "n": 43,
+      "a": "entropy@0.10",
+      "b": "entropy@0.25",
+      "a_exact": 3,
+      "b_exact": 2,
+      "a_only": 1,
+      "b_only": 0,
+      "difference": 0.023255813953488372,
+      "bootstrap_ci95": [
+        0.0,
+        0.06976744186046512
+      ],
+      "mcnemar_p": 1.0
+    },
+    {
+      "n": 43,
+      "a": "entropy@0.10",
+      "b": "entropy_top1",
+      "a_exact": 3,
+      "b_exact": 6,
+      "a_only": 0,
+      "b_only": 3,
+      "difference": -0.06976744186046512,
+      "bootstrap_ci95": [
+        -0.16279069767441862,
+        0.0
+      ],
+      "mcnemar_p": 0.25
+    },
+    {
+      "n": 43,
+      "a": "entropy@0.25",
+      "b": "entropy_top1",
+      "a_exact": 2,
+      "b_exact": 6,
+      "a_only": 0,
+      "b_only": 4,
+      "difference": -0.09302325581395349,
+      "bootstrap_ci95": [
+        -0.18604651162790697,
+        -0.023255813953488372
+      ],
+      "mcnemar_p": 0.125
+    }
+  ]
+}

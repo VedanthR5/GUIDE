@@ -106,7 +106,21 @@ def reference(args, packets):
             labels[row["id"]] = row
     if labels.keys() - packets.keys():
         raise ValueError("Reference rows must belong to the human packets")
-    return labels, manifest
+    # Readers judged the reasoning; the reconciliation records where a defensible draft was scored
+    # wrong only because the scorer read a different number (extraction-only), or where the reader
+    # and scorer agree but the benchmark answer differs.
+    reconciliation = json.loads(args.reconciliation.read_text())
+    if reconciliation["human_manifest_sha256"] != sha256(args.reference_manifest):
+        raise ValueError("Extraction reconciliation was made for a different frozen reference")
+    flags = {}
+    for case in reconciliation["cases"]:
+        label = labels[case["id"]]
+        if label["status"] != case["human_reasoning_status"]:
+            raise ValueError(f"Reconciliation disagrees with the reference for {case['id']}")
+        if case["classification"] == "extraction_only":
+            labels[case["id"]] = {**label, "status": "extraction_only"}
+        flags[case["id"]] = case["classification"]
+    return labels, manifest, flags
 
 
 def evaluate(args):
@@ -118,7 +132,7 @@ def evaluate(args):
     for name in ("pilot", "expansion", "miss_supplement"):
         for row in read_rows(PACKETS / f"{name}.jsonl"):
             packets[row["id"]], cohort[row["id"]] = row, name
-    labels, manifest = reference(args, packets)
+    labels, manifest, reconciled = reference(args, packets)
     routers = router_scores(args.router, drafts)
     for name, by_id in routers.items():
         if calibration["router_prediction_sha256"].get(name) != by_id["_sha256"]:
@@ -134,6 +148,8 @@ def evaluate(args):
         gold = human_reference(packet, label, "human_adjudicated")
         gold["dependent_line_ids"] = label["dependent_line_ids"] if label.get("dependencies_reviewed") else None
         audit = audit_draft(row)
+        if gold["status"] == "no_error" and not audit["draft_correct"] and pid not in reconciled:
+            raise ValueError(f"Human-clean but scorer-wrong draft {pid} lacks an extraction reconciliation")
         checker = audit["scoring_prefix_flagged_line_ids"]
         predictions = {"checker": list(checker)}
         scored = {"entropy": entropy_scores(row), **{name: by_id[pid] for name, by_id in routers.items()}}
@@ -149,7 +165,8 @@ def evaluate(args):
             predictions["judge"] = [decision["line_id"]] if decision["status"] == "localized" else []
         cases.append({
             "id": pid, "cohort": cohort[pid], "gold": gold, "lines": [line["line_id"] for line in packet["lines"]],
-            "scorer_correct": audit["draft_correct"], "checker_missed": not checker, "predictions": predictions,
+            "scorer_correct": audit["draft_correct"], "checker_missed": not checker,
+            "reconciliation": reconciled.get(pid), "predictions": predictions,
         })
 
     methods = sorted({name for case in cases for name in case["predictions"]})
@@ -164,6 +181,26 @@ def evaluate(args):
     }
     judge_cases = [c for c in cases if c["predictions"]["judge"] is not None]
     pairs = [(a, b) for a in methods for b in methods if a < b]
+
+    # Robustness: the same finder outputs scored against the second reader's independent labels.
+    second = None
+    if args.second_reader:
+        locked = manifest["locked_inputs"]["second_reader"]["sha256"]
+        if sha256(args.second_reader) != locked:
+            raise ValueError("Second-reader labels differ from the locked input in the reference manifest")
+        by_id = {c["id"]: c for c in cases}
+        alt = []
+        for row in read_rows(args.second_reader):
+            if row["id"] not in by_id:
+                continue
+            gold = human_reference(packets[row["id"]], row, "human_independent")
+            alt.append({**by_id[row["id"]], "gold": gold})
+        second = {
+            "n": len(alt),
+            "methods": {m: localization_metrics(alt, m) for m in methods},
+            "reference_vs_second_reader_status": sum(
+                by_id[c["id"]]["gold"]["status"] == c["gold"]["status"] for c in alt),
+        }
     summary = {
         "rq": "RQ6",
         "stage": "finder_comparison",
@@ -175,6 +212,9 @@ def evaluate(args):
             "ids_sha256": ids_sha256(list(labels)),
             "counts_by_status": {s: sum(c["gold"]["status"] == s for c in cases)
                                  for s in ("localized", "no_error", "unlocalizable", "extraction_only")},
+            "reconciliation_sha256": sha256(args.reconciliation),
+            "clean_with_benchmark_disagreement": sum(
+                c["reconciliation"] == "human_benchmark_disagreement" for c in cases),
         },
         "frozen_dev_cache_sha256": sha256(args.cache),
         "calibration_sha256": sha256(args.calibration),
@@ -185,6 +225,7 @@ def evaluate(args):
             name: {"n": len(group), "methods": {m: localization_metrics(group, m) for m in methods}}
             for name, group in strata.items()
         },
+        "second_reader_reference": second,
         "paired_exact_first_on_judge_drafts": [paired_exact(judge_cases, a, b) for a, b in pairs],
         "paired_exact_first_all": [paired_exact(cases, a, b) for a, b in pairs if "judge" not in (a, b)],
     }
@@ -203,6 +244,8 @@ def main():
     ev.add_argument("--calibration", type=Path, required=True)
     ev.add_argument("--reference", type=Path, nargs="+", required=True, help="frozen pilot.jsonl expansion.jsonl")
     ev.add_argument("--reference-manifest", type=Path, required=True)
+    ev.add_argument("--reconciliation", type=Path, required=True, help="frozen extraction reconciliation JSON")
+    ev.add_argument("--second-reader", type=Path, help="locked second-reader labels, for a robustness check")
     ev.add_argument("--judge-dir", type=Path, required=True, help="private per-ID judge records")
     ev.add_argument("--judge-receipt", type=Path, default=ROOT / "results/rq6_judge_pilot_dev/receipt.json")
     ev.add_argument("--router", action="append")
