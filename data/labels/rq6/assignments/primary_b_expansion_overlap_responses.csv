@@ -1,9 +1,9 @@
 id,draft_sha256,status,first_wrong_line_id,error_type,dependent_line_ids,other_error_line_ids,rationale
-gsm8k-dev-789,82598b06ffd52761c3d12c03e8939d5c8537c476cac023a2c3c4960280896853,,,,,,
-gsm8k-dev-5603,76cf781da5de20e3acf4396caeaef64ee3c761a5971c9077ed7cfe5b531edfd7,,,,,,
-gsm8k-dev-4175,01584c42b4c57d1ecbe177c5a69807bcaca45208026dd2648db25d1d8853a184,,,,,,
-gsm8k-dev-986,5c41f8755db5e7f31b81add27d8c2303953818d533e39da600f6e393b1bdcd0c,,,,,,
-gsm8k-dev-5184,32f56a551c055fe679418b2a304f871ed2cb5b65b873da7a2895d7546d82173e,,,,,,
-gsm8k-dev-7098,c6903855319e8a43257109afb7979cfc444ee8c48de168c8c0ab9dd130b1e4c5,,,,,,
-gsm8k-dev-5292,90979a3e31fd4428aabc0f99d06aaab97eba484de1712ca88af4d265f1701a12,,,,,,
-gsm8k-dev-2286,fd127e780c6172417b76f0114009c5a8ac35f04cc195da1efe251a23bd6529e8,,,,,,
+gsm8k-dev-789,82598b06ffd52761c3d12c03e8939d5c8537c476cac023a2c3c4960280896853,localized,L014,arithmetic,L015,,"Correct answer is 42 days. Initial time periods are established; L014 miscalculates 3 + 15 + 3 + 21 as 45 instead of 42."
+gsm8k-dev-5603,76cf781da5de20e3acf4396caeaef64ee3c761a5971c9077ed7cfe5b531edfd7,unlocalizable,,,,,"Draft hallucinates unrelated ticket-cost problems and loops without addressing the question."
+gsm8k-dev-4175,01584c42b4c57d1ecbe177c5a69807bcaca45208026dd2648db25d1d8853a184,localized,L002,misread_question,NONE,L006 L007 L008 L009,"Correct answer is 28 snacks. L002 misreads 'fails to drop one in six times' as 'drops once in six times'. L006-L009 independently ignore the failure rate and apply the wrong formula (30 * 9 - 3)."
+gsm8k-dev-986,5c41f8755db5e7f31b81add27d8c2303953818d533e39da600f6e393b1bdcd0c,localized,L006,wrong_operation,L007,,"Correct answer is 2 times per week. Initial totals are established; L006 subtracts monthly totals (24 - 16 = 8) without dividing by 4 weeks."
+gsm8k-dev-5184,32f56a551c055fe679418b2a304f871ed2cb5b65b873da7a2895d7546d82173e,no_error,,,,,"Answer read: 49 feet. All unit conversions and arithmetic steps are valid."
+gsm8k-dev-7098,c6903855319e8a43257109afb7979cfc444ee8c48de168c8c0ab9dd130b1e4c5,localized,L015,wrong_operation,L017 L018 L020,,"Correct answer is 40 fleas. Initial values (Olive = 5, Maud = 25, Gertrude = 10) are validated; L015 substitutes Gertrude = 10 into Maud's equation (Maud = 5 * 10 = 50) instead of using Olive = 5."
+gsm8k-dev-5292,90979a3e31fd4428aabc0f99d06aaab97eba484de1712ca88af4d265f1701a12,unlocalizable,,,,,"Draft repeats the question stem in a loop and cuts off without performing any calculations."
+gsm8k-dev-2286,fd127e780c6172417b76f0114009c5a8ac35f04cc195da1efe251a23bd6529e8,localized,L008,wrong_operation,L012 L014,,"Correct answer is 19 hours. Initial values are established; L008 adds the $50 in tips to $240 ($290) instead of subtracting $50 from $240 ($190) to find hourly wages."
