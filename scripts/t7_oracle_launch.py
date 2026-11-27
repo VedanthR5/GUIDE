@@ -111,12 +111,14 @@ def save_result(out, launch, result):
                 "masks": {arm: value["masked_tokens"] for arm, value in row["arms"].items()}} for row in rows]
     if (result["run_name"] != launch["run_name"] or result["plan_sha256"] != launch["plan_sha256"]
             or result["llada_revision"] != launch["llada_revision"] or not 0 < result["seconds"] <= launch["budget_check_seconds"]
-            or "L40S" not in result["gpu"] or not rows or records_sha256(records) != launch["records_sha256"]):
+            or "L40S" not in result["gpu"] or not rows or records_sha256(records) != launch["records_sha256"]
+            or any(row["before"] != 0 for row in rows)):
         raise ValueError("Oracle result does not match the recorded launch")
     # The normal result index sees this exploratory run only after the manifest is written.
     outputs = {
         "per_problem.jsonl": "".join(json.dumps(row, allow_nan=False) + "\n" for row in rows),
-        "metrics.json": json.dumps({**summarize_oracle(rows), "n": len(rows), "a0": 0.0,
+        "metrics.json": json.dumps({**summarize_oracle(rows), "n": len(rows),
+                                    "a0": sum(row["before"] for row in rows) / len(rows),
                                     "seconds": result["seconds"], "seconds_per_problem": result["seconds"] / len(rows)},
                                    indent=2) + "\n",
         "runtime.json": json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=2) + "\n",
