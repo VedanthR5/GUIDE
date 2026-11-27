@@ -1,8 +1,8 @@
 # T7 manual token alignment
 
-Reviewer: ____
+Reviewer: Vedanth Ramanathan
 
-Review date: ____
+Review date: 2026-11-27
 
 Frozen map SHA-256: `3eace5fd0be3614394b876bda80d328b280ab7fb74d430d2c478666f578db8f2`
 
@@ -12,11 +12,13 @@ Review the ten drafts below. For each line, check its quoted source text against
 
 The first five drafts exercise boundary crossings. The next five exercise ordinary mappings. Mark each draft pass or flag and note any ambiguous assignment. Leave flagged cases out of the approval receipt until resolved. This sheet concerns token alignment only.
 
+**Human sign-off:** Vedanth Ramanathan attested on 2026-11-27 that he independently inspected the packet, reached the same conclusions and approved all ten cases. ChatGPT transcribed his sign-off and had separately checked the displayed excerpts against the frozen map and annotation packet. This is a human-attested alignment review with AI-assisted documentation, not a new tokenizer replay or a T5 reasoning annotation. Nine cases contain reasoning text. The empty draft is a correctly represented edge case and is not eligible for an oracle mask. No unresolved alignment flags remain.
+
 ## gsm8k-dev-1858
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans and all 3 boundary-crossing tokens agree with the frozen map.
 
 ```text
 L001 chars [1,3): "1."
@@ -83,9 +85,9 @@ L015 chars [689,758): "Therefore, Jill and Bob ended up paying $200,000 for thei
 
 ## gsm8k-dev-2586
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans and all 5 boundary-crossing tokens agree with the frozen map.
 
 ```text
 L001 chars [1,430): "<|begin_copy_original_fact|>Usually, when a shark doubles its speed, the pilot fish also doubles its speed and moves away from the shark. <|begin_negation|>But in a rare situation, the shark doubles its speed and the pilot fish does not double its speed and moves away from the shark, how is that possible? <|answer|>: This is possible because the pilot fish is a slow swimmer and cannot keep up with the shark's increased speed."
@@ -128,9 +130,9 @@ L009 chars [1539,1696): "2. <|begin_copy_original_fact|>Usually, when a pilot fi
 
 ## gsm8k-dev-2680
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans and all 17 boundary-crossing tokens agree with the frozen map.
 
 ```text
 L001 chars [1,26): "<|question_end|>Solution:"
@@ -265,9 +267,9 @@ L032 chars [1071,1094): "Total time = 6 months +"
 
 ## gsm8k-dev-2945
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans and all 4 boundary-crossing tokens agree with the frozen map.
 
 ```text
 L001 chars [1,3): "1."
@@ -310,9 +312,9 @@ L009 chars [341,397): "Therefore, the match lasted approximately 33.33 minutes."
 
 ## gsm8k-dev-2954
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans and all 9 boundary-crossing tokens agree with the frozen map.
 
 ```text
 L001 chars [1,3): "1."
@@ -391,9 +393,9 @@ L018 chars [513,599): "Therefore, there are 240 spaces in section 3, and 240 + 2
 
 ## gsm8k-dev-1085
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans agree with the frozen map. No boundary crossings.
 
 ```text
 L001 chars [0,83): "- Each of Lily's 4 siblings is bringing 2 suitcases, so that's 4 x 2 = 8 suitcases."
@@ -416,18 +418,18 @@ L004 chars [162,223): "- So, the entire family is bringing 8 + 3 + 0 = 11 suitca
 
 ## gsm8k-dev-117
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Empty draft correctly maps to zero tokens and zero lines. No reasoning span is available for oracle masking.
 
 ```text
 ```
 
 ## gsm8k-dev-1179
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans agree with the frozen map. No boundary crossings.
 
 ```text
 L001 chars [1,51): "Let the total number of Rob's baseball cards be x."
@@ -462,9 +464,9 @@ L007 chars [230,268): "Therefore, Rob has 120 baseball cards."
 
 ## gsm8k-dev-165
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans agree with the frozen map. No boundary crossings.
 
 ```text
 L001 chars [1,66): "Step 1: Calculate the total distance the bus driver has to drive."
@@ -515,9 +517,9 @@ L011 chars [483,572): "Answer: It will take the bus driver approximately 4.17 ho
 
 ## gsm8k-dev-1779
 
-Decision (pass / flag): ____
+Decision (pass / flag): pass
 
-Notes: ____
+Notes: Displayed line spans agree with the frozen map. No boundary crossings.
 
 ```text
 L001 chars [1,60): "Step 1: Calculate the number of dreams Gavin had this year."
