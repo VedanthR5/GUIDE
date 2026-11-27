@@ -1,0 +1,318 @@
+{
+  "rq": "RQ6",
+  "purpose": "CPU preview of finder-guided masks before refinement; descriptive only",
+  "alignment_sha256": "3eace5fd0be3614394b876bda80d328b280ab7fb74d430d2c478666f578db8f2",
+  "cases_sha256": "1d28e4c71127ca16cc2cd91d5256e3176c96384507283dc5ef240d30ec85103c",
+  "n_drafts": 62,
+  "excluded_empty_drafts": [
+    "gsm8k-dev-117",
+    "gsm8k-dev-5013"
+  ],
+  "policies": [
+    "line",
+    "line+deps",
+    "line+tail"
+  ],
+  "results": {
+    "checker/line": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 35,
+      "abstain_correct": 16,
+      "masked_share_wrong_mean": 0.03165153655437183,
+      "masked_share_correct_mean": 0.0,
+      "covers_first_error": {
+        "numerator": 5,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.07092519905439934,
+          0.3263470272497887
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 0,
+        "denominator": 31
+      }
+    },
+    "checker/line+deps": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 35,
+      "abstain_correct": 16,
+      "masked_share_wrong_mean": 0.04910948573328813,
+      "masked_share_correct_mean": 0.0,
+      "covers_first_error": {
+        "numerator": 5,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.07092519905439934,
+          0.3263470272497887
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 4,
+        "denominator": 31
+      }
+    },
+    "checker/line+tail": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 35,
+      "abstain_correct": 16,
+      "masked_share_wrong_mean": 0.07187171690670575,
+      "masked_share_correct_mean": 0.0,
+      "covers_first_error": {
+        "numerator": 5,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.07092519905439934,
+          0.3263470272497887
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 5,
+        "denominator": 31
+      }
+    },
+    "entropy@0.10/line": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 33,
+      "abstain_correct": 13,
+      "masked_share_wrong_mean": 0.02207746372809859,
+      "masked_share_correct_mean": 0.015260260878153395,
+      "covers_first_error": {
+        "numerator": 2,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.017874407775063147,
+          0.20718988318746434
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 0,
+        "denominator": 31
+      }
+    },
+    "entropy@0.10/line+deps": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 33,
+      "abstain_correct": 13,
+      "masked_share_wrong_mean": 0.048842033369310055,
+      "masked_share_correct_mean": 0.015260260878153395,
+      "covers_first_error": {
+        "numerator": 3,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.03346403609464399,
+          0.2490028999817704
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 2,
+        "denominator": 31
+      }
+    },
+    "entropy@0.10/line+tail": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 33,
+      "abstain_correct": 13,
+      "masked_share_wrong_mean": 0.2490474810030224,
+      "masked_share_correct_mean": 0.1162792235735651,
+      "covers_first_error": {
+        "numerator": 7,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.11394991594498799,
+          0.3981276005869738
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 7,
+        "denominator": 31
+      }
+    },
+    "entropy_top1/line": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 0,
+      "abstain_correct": 0,
+      "masked_share_wrong_mean": 0.10229945175684729,
+      "masked_share_correct_mean": 0.09993107957460722,
+      "covers_first_error": {
+        "numerator": 5,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.07092519905439934,
+          0.3263470272497887
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 0,
+        "denominator": 31
+      }
+    },
+    "entropy_top1/line+deps": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 0,
+      "abstain_correct": 0,
+      "masked_share_wrong_mean": 0.17580550766344533,
+      "masked_share_correct_mean": 0.14813349198882594,
+      "covers_first_error": {
+        "numerator": 8,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.1370154373686976,
+          0.432464724277151
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 5,
+        "denominator": 31
+      }
+    },
+    "entropy_top1/line+tail": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 0,
+      "abstain_correct": 0,
+      "masked_share_wrong_mean": 0.8746541230874461,
+      "masked_share_correct_mean": 0.8013694861820777,
+      "covers_first_error": {
+        "numerator": 30,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.8380554282383037,
+          0.9942829259130554
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 30,
+        "denominator": 31
+      }
+    },
+    "judge/line": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 10,
+      "abstain_correct": 12,
+      "masked_share_wrong_mean": 0.10400549310528155,
+      "masked_share_correct_mean": 0.025732401958539083,
+      "covers_first_error": {
+        "numerator": 30,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.8380554282383037,
+          0.9942829259130554
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 0,
+        "denominator": 31
+      }
+    },
+    "judge/line+deps": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 10,
+      "abstain_correct": 12,
+      "masked_share_wrong_mean": 0.20541677690174698,
+      "masked_share_correct_mean": 0.06586907942789233,
+      "covers_first_error": {
+        "numerator": 30,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.8380554282383037,
+          0.9942829259130554
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 12,
+        "denominator": 31
+      }
+    },
+    "judge/line+tail": {
+      "n_wrong": 46,
+      "n_correct": 16,
+      "abstain_wrong": 10,
+      "abstain_correct": 12,
+      "masked_share_wrong_mean": 0.5034967246593081,
+      "masked_share_correct_mean": 0.1983246927283083,
+      "covers_first_error": {
+        "numerator": 31,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.889740999265246,
+          0.9999999999999999
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 31,
+        "denominator": 31
+      }
+    },
+    "human/line": {
+      "n_wrong": 31,
+      "n_correct": 3,
+      "abstain_wrong": 0,
+      "abstain_correct": 0,
+      "masked_share_wrong_mean": 0.13989357244515593,
+      "masked_share_correct_mean": 0.0908818612181687,
+      "covers_first_error": {
+        "numerator": 31,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.889740999265246,
+          0.9999999999999999
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 0,
+        "denominator": 31
+      }
+    },
+    "human/line+deps": {
+      "n_wrong": 31,
+      "n_correct": 3,
+      "abstain_wrong": 0,
+      "abstain_correct": 0,
+      "masked_share_wrong_mean": 0.3960313780197517,
+      "masked_share_correct_mean": 0.2529767875684142,
+      "covers_first_error": {
+        "numerator": 31,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.889740999265246,
+          0.9999999999999999
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 31,
+        "denominator": 31
+      }
+    },
+    "human/line+tail": {
+      "n_wrong": 31,
+      "n_correct": 3,
+      "abstain_wrong": 0,
+      "abstain_correct": 0,
+      "masked_share_wrong_mean": 0.5845581745744044,
+      "masked_share_correct_mean": 0.9274888689439136,
+      "covers_first_error": {
+        "numerator": 31,
+        "denominator": 31,
+        "wilson_ci95": [
+          0.889740999265246,
+          0.9999999999999999
+        ]
+      },
+      "covers_first_and_reviewed_dependents": {
+        "numerator": 31,
+        "denominator": 31
+      }
+    }
+  }
+}
