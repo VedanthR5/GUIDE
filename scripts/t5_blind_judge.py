@@ -54,7 +54,7 @@ def session_commands(directory, destination):
     ]
 
 
-def predict(row, private):
+def predict(row, private, timeout=300):
     ident, request = row["id"], row["input"]
     if set(request) != {"question", "lines"} or any(set(x) != {"line_id", "text"} for x in request["lines"]):
         raise ValueError("unexpected judge input fields")
@@ -73,7 +73,7 @@ def predict(row, private):
         destination = directory / "answer.json"
         run = subprocess.run(session_commands(directory, destination), cwd=directory,
                              input=PROMPT.read_text() + "\n" + json.dumps(request),
-                             capture_output=True, text=True, timeout=300)
+                             capture_output=True, text=True, timeout=timeout)
         if run.returncode:
             raise RuntimeError(f"judge CLI failed on {ident}: {run.stderr[-750:]} {run.stdout[-750:]}")
         events = [json.loads(line) for line in run.stdout.splitlines() if line.strip()]
@@ -93,30 +93,35 @@ def main():
     parser.add_argument("--private-dir", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--first-only", action="store_true", help="Run the first preselected request as a transport check")
+    parser.add_argument("--requests", type=Path, default=REQUESTS,
+                        help="request JSONL built by t5_judge_requests.py (default: the frozen dev pilot)")
+    parser.add_argument("--receipt", type=Path, default=RECEIPT)
+    parser.add_argument("--cohort", default="frozen blind pilot")
+    parser.add_argument("--timeout", type=int, default=300)
     args = parser.parse_args()
     args.private_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(args.private_dir, 0o700)
-    requests = [json.loads(line) for line in REQUESTS.read_text().splitlines()]
+    requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
     if len({r["id"] for r in requests}) != len(requests):
         raise ValueError("duplicate pilot ID")
     if args.first_only:
-        predict(requests[0], args.private_dir)
+        predict(requests[0], args.private_dir, args.timeout)
         print("Transport and schema check passed.")
         return
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        list(pool.map(lambda row: predict(row, args.private_dir), requests))
+        list(pool.map(lambda row: predict(row, args.private_dir, args.timeout), requests))
     predictions = b"".join((args.private_dir / (r["id"] + ".json")).read_bytes() for r in requests)
-    receipt = {"cohort": "frozen blind pilot", "model_requested": MODEL, "reasoning_effort": EFFORT,
+    receipt = {"cohort": args.cohort, "model_requested": MODEL, "reasoning_effort": EFFORT,
                "cli": subprocess.check_output(["codex", "--version"], text=True).strip(),
-               "schema_sha256": digest(SCHEMA), "prompt_sha256": digest(PROMPT), "requests_sha256": digest(REQUESTS),
+               "schema_sha256": digest(SCHEMA), "prompt_sha256": digest(PROMPT), "requests_sha256": digest(args.requests),
                "predictions_sha256_in_request_order": hashlib.sha256(predictions).hexdigest(),
                "validated_predictions": len(requests), "human_review": "pending", "agreement": None}
-    RECEIPT.parent.mkdir(exist_ok=True)
-    if RECEIPT.exists():
-        if json.loads(RECEIPT.read_text()) != receipt:
+    args.receipt.parent.mkdir(exist_ok=True)
+    if args.receipt.exists():
+        if json.loads(args.receipt.read_text()) != receipt:
             raise ValueError("existing receipt differs")
     else:
-        with RECEIPT.open("x") as f:
+        with args.receipt.open("x") as f:
             f.write(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt))
 
