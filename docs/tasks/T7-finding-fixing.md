@@ -1,6 +1,6 @@
 # T7. Finding the first error and repairing its consequences
 
-**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. Oracle inference awaits verified T5 human labels and an alignment check. T3 code evaluation and the T2 confirmation proceed independently.
+**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The human reference and manual alignment check are complete. The CPU plan and cost receipt await explicit launch approval. T3 code evaluation and the T2 confirmation proceed independently.
 
 ## Cohort and source records
 
