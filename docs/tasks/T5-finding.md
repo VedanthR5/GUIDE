@@ -1,5 +1,5 @@
 # T5-finding  Finding mistakes: checker, human labels, LLM judge, router (RQ6)
-RQ: RQ6              Status: checker census and blind judge pilot complete, blind response validation in progress    Core (`decisions.md`, 2026-11-19)
+RQ: RQ6              Status: checker census and blind judge pilot complete, independent labels locked, blind adjudication pending    Core (`decisions.md`, 2026-11-19)
 Depends on: T1 dev drafts (frozen cache `t1_frozen_v2_cap384`). Train drafts are needed for the router only ([pilot config](../../configs/draft_gsm8k_train.yaml)).
 Why it matters now: on the shared dev 100, entropy at the fixed rules' count fixed 3 of 48 wrong drafts, and the fixed rules fixed 15 (PR #15). Finding the mistake looks like the bottleneck. This card measures how well each finder locates real errors, and whether masking by it improves F and B.
 
@@ -39,7 +39,7 @@ The GPT-family judge prompt, pilot input, response schema and 20-case review ass
 
 ### Blind annotation intake
 
-The five archived returns matched their frozen packets on row count, problem ID and draft hash. Original reviewer clarifications and provenance confirmations are pending. Independent labels are still awaiting lock. The judge remains sealed. The intake report, original CSV copies and corrections are kept privately.
+The five independent returns passed validation after the human reviewers clarified the flagged rows. The team confirmed their provenance. Independent agreement is recorded privately for the predetermined overlap, with pilot and expansion reported separately. A blind human adjudication packet is ready. The judge remains sealed while the reference labels await human approval.
 
 ### Router data and fit
 
