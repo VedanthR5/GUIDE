@@ -29,7 +29,8 @@ from guide.router import LineRouter, fit_router, predict_router  # noqa: E402
 
 T1_MERGE = ROOT / "results/t1_dev_draft_v2/merge_manifest.json"
 T1_RUNTIME = ROOT / "results/t1_test_draft/manifest.json"
-VARIANTS = ("tokens", "tokens_checker", "hidden", "hidden_checker")
+VARIANTS = ("entropy", "tokens", "tokens_checker", "hidden", "hidden_checker")
+ENTROPY_FEATURES = ("entropy_mean", "entropy_max")
 
 
 def verified_lines(label_file, drafts):
@@ -78,6 +79,7 @@ def train(args):
         model, stats = fit_router(
             drafts, verified, l2=args.l2, include_checker=args.variant.endswith("_checker"),
             hidden=hidden, pca_components=args.pca_components,
+            **({"token_features": ENTROPY_FEATURES} if args.variant == "entropy" else {}),
         )
     metadata = {
         "format_version": 1,

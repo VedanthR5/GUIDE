@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Set
 from functools import lru_cache
 from math import isfinite
@@ -71,6 +72,58 @@ def hidden_for_features(row: dict, features: list[dict], hidden: np.ndarray) -> 
             raise ValueError(f"Hidden-state line identity or display boundary disagrees for {row['id']}")
         indices.append(i)
     return hidden[np.asarray(indices, dtype=np.intp)]
+
+
+REVIEW_VERDICTS = {"arithmetic_error", "not_an_error", "unsure"}
+
+
+def arithmetic_candidates(row: dict) -> list[dict]:
+    """Checker-flagged lines in the scoring prefix, with each wrong equation's stated and computed values."""
+    text, _ = answers.trim_for_scoring(row["draft"])
+    report = checker.check(text, row["question"])
+    flagged = set(report.flagged_lines)
+    return [
+        {
+            "line_id": line_id(line.index),
+            "text": line.text,
+            "equations": [{"text": eq.text, "stated": str(eq.stated), "computed": str(eq.computed)}
+                          for eq in line.equations if eq.ok is False],
+            "dependent": bool(line.dependent_values),
+        }
+        for line in report.lines if line.index in flagged
+    ]
+
+
+def arithmetic_review_records(drafts: list[dict], reviews: list[dict], *, reviewer: str) -> list[dict]:
+    """Turn one reviewer's verdicts on every non-dependent checker flag into human-verified positives."""
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        raise ValueError("Arithmetic reviews require a named reviewer")
+    hashes = {row["id"]: hashlib.sha256(row["draft"].encode("utf-8")).hexdigest() for row in drafts}
+    candidates = {
+        (row["id"], candidate["line_id"]): candidate
+        for row in drafts for candidate in arithmetic_candidates(row) if not candidate["dependent"]
+    }
+    seen, records = set(), []
+    for review in reviews:
+        key = (review["id"], review["line_id"])
+        if hashes.get(review["id"]) != review["draft_sha256"]:
+            raise ValueError(f"Review does not match the exact training draft for {key}")
+        if key not in candidates or key in seen:
+            raise ValueError(f"Review {key} is not a single review of a listed candidate")
+        if review.get("verdict") not in REVIEW_VERDICTS:
+            raise ValueError(f"Review {key} needs a verdict in {sorted(REVIEW_VERDICTS)}")
+        if not isinstance(review.get("rationale"), str) or not review["rationale"].strip():
+            raise ValueError(f"Review {key} needs a rationale")
+        seen.add(key)
+        if review["verdict"] == "arithmetic_error":
+            records.append({
+                "id": review["id"], "draft_sha256": review["draft_sha256"], "line_id": review["line_id"],
+                "error_type": "arithmetic", "verification": "human_verified", "reviewer": reviewer.strip(),
+                "rationale": review["rationale"].strip(), "equations": candidates[key]["equations"],
+            })
+    if seen != candidates.keys():
+        raise ValueError("Review every candidate before ingesting; missing rows would bias the labels")
+    return records
 
 
 @lru_cache(maxsize=1)

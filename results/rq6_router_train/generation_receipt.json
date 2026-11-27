@@ -1,0 +1,34 @@
+{
+  "rq": "RQ6",
+  "split": "train",
+  "config_sha256": "7295822d8704f42a7ecbd417b0bfc526fd942593a3a71988947312e29ba96243",
+  "n": 200,
+  "ids_sha256": "b9bf88a2767c",
+  "model_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "settings": {
+    "version": 1,
+    "model": "microsoft/phi-2",
+    "prompt": "current",
+    "template": "Question: {question}\nAnswer: Let's think step by step.\n",
+    "stops": [
+      "\nFollow-up",
+      "\nExercise",
+      "\nPh.D.-level Essay:",
+      "\nTopic:",
+      "\nComplete detailed textbook-level solutions",
+      "\nQuestion:"
+    ],
+    "max_new_tokens": 384,
+    "quant_4bit": true
+  },
+  "drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+  "hidden_sha256": "219c105c3b882291b0d2fc6e3c889e0a792d79267278c9d34fb38c574e406dbf",
+  "hidden_width": 2560,
+  "lines": 2024,
+  "modal_app": "ap-4Jgy7b1GqupKs2ldJYVm7J",
+  "stop_reasons": {
+    "stop_string": 112,
+    "eos": 71,
+    "max_tokens": 17
+  }
+}

@@ -53,3 +53,13 @@ def test_hidden_pca_fit_uses_the_aligned_rows():
     assert model.hidden_mean.tolist() == pytest.approx([10 / 3, 0])
     assert model.hidden_components.shape == (1, 2)
     assert predict_router(model, positive, hidden[p])[0]["probability"] > predict_router(model, negative, hidden[n])[0]["probability"]
+
+
+def test_entropy_only_router_uses_only_the_named_token_features():
+    positive_id, negative_id = problem_ids("train")[:2]
+    positive = _draft(positive_id, "2 + 3 = 4.\nSo 4.", "5", [0.9, 0.2])
+    negative = _draft(negative_id, "2 + 3 = 5.\nSo 5.", "5", [0.1, 0.2])
+    model, _ = fit_router([positive, negative], {positive_id: {"L001"}}, l2=0.1, include_checker=False,
+                          token_features=("entropy_mean", "entropy_max"))
+    assert model.feature_names == ("entropy_mean", "entropy_max")
+    assert model.weights.shape == (2,)

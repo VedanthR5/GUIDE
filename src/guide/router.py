@@ -39,6 +39,7 @@ def fit_router(
     include_checker: bool,
     hidden: Mapping[str, np.ndarray] | None = None,
     pca_components: int = 128,
+    token_features: tuple[str, ...] = TOKEN_FEATURES,
 ) -> tuple[LineRouter, dict]:
     """Fit train-only scaling, optional PCA and weighted regularized logistic regression."""
     from scipy.optimize import minimize
@@ -52,7 +53,9 @@ def fit_router(
     if not np.isfinite(l2) or l2 <= 0:
         raise ValueError("Router L2 penalty must be finite and positive")
 
-    names = TOKEN_FEATURES + (("checker_flag",) if include_checker else ())
+    if not set(token_features) <= set(TOKEN_FEATURES):
+        raise ValueError("Router token features must come from the frozen feature contract")
+    names = tuple(token_features) + (("checker_flag",) if include_checker else ())
     features, labels, sample_weights, hidden_rows = [], [], [], []
     drafts_with_positive = 0
     for row in drafts:
