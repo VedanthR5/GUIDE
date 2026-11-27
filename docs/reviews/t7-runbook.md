@@ -2,6 +2,10 @@
 
 Use the frozen GSM8K dev drafts, the original 100-problem T2 pilot, LLaDA at the recorded revision, greedy decoding with 64 steps and the `gsm8k-v3` scorer. Work from PR #25. Keep reviewer returns and approval receipts in the team's private intake directory.
 
+## Completed run and remaining work
+
+The approved four-arm development run and blinded reasoning review are complete. See the [T7 card](../tasks/T7-finding-fixing.md) and [committed run evidence](../../results/rq9_oracle_07303cd70596af8f/metrics.json). The launch commands below are retained for reproducibility and recovery, not a request to launch the same run again. The detailed cohort accounting, report-safe per-draft outcome export, saved-edit coverage summaries and broader predictive analysis remain to be published. Keep the run non-final until report eligibility is explicitly approved.
+
 ## Human work
 
 - Lock the independent T5 returns and adjudicate the first error and dependencies using the [T5 handoff](t5-review-handoff.md). Use the documented adjudicated JSONL schema. Keep the judge sealed until the human labels are frozen.
