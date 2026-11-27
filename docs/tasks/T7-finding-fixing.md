@@ -1,6 +1,6 @@
 # T7. Finding the first error and repairing its consequences
 
-**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded human reasoning review is pending. T3 code evaluation and the T2 confirmation proceed independently.
+**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded reasoning sample has one completed human review. The report's second-person results check is still open. T3 code evaluation and the T2 confirmation proceed independently.
 
 ## Cohort and source records
 
@@ -41,4 +41,4 @@ The [pilot token map](../../results/rq9_oracle_prep/pilot_alignment.json) joins 
 
 ### Execution handoff
 
-Use the [ten-case alignment packet](../reviews/t7-token-alignment.md) and the [execution runbook](../reviews/t7-runbook.md). The saved T2 edits can be replayed on CPU now. The approved run used those adjudications and the signed alignment review. See the [paired endpoint metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json) and the [CPU verification receipt](../../results/rq9_oracle_07303cd70596af8f/verification.json). The private blind edit sample is ready for human review.
+Use the [ten-case alignment packet](../reviews/t7-token-alignment.md) and the [execution runbook](../reviews/t7-runbook.md). The saved T2 edits can be replayed on CPU now. The approved run used those adjudications and the signed alignment review. See the [paired endpoint metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json) and the [CPU verification receipt](../../results/rq9_oracle_07303cd70596af8f/verification.json). See the [blinded reasoning review summary](../../results/rq9_oracle_07303cd70596af8f/reasoning_review_summary.json). The original review and four candidate examples are stored in private intake.
