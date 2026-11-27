@@ -1,33 +1,33 @@
 id,draft_sha256,status,first_wrong_line_id,error_type,dependent_line_ids,other_error_line_ids,rationale
-gsm8k-dev-4067,534c50f1210780a08f23602bb369e8e9f11800ec23c6905714c19b6367037bca,,,,,,
-gsm8k-dev-332,691fa9383c11cdc24298df406d0fac3950a8dfc091cdf96549c469d7af88bfc0,,,,,,
-gsm8k-dev-1085,b85ea6228391fac022e236bcc354ef79ab273a465a1fda7393a2a796709757fb,,,,,,
-gsm8k-dev-4607,dfe2cab25c5df02c9285d34ac52e29ce21e455c74dadce27bcbabc4a6022653e,,,,,,
-gsm8k-dev-1887,431ca002520184dab67a00ec0c3b7ddfe222e5c8da221005501d878a92de9b9b,,,,,,
-gsm8k-dev-2945,be0293ea167177c46528b87179c7e178beaace2d3cb4b157d294ece1ddac9cf9,,,,,,
-gsm8k-dev-5629,53881f58dbe42b6c995a146244fd2b43410033dce912a0f9e970aeb9a0edc9b4,,,,,,
-gsm8k-dev-4155,aab7c32b54b7fdb81bdf34f3083dd6edd77020c41187e8dc3cf343d9d46ba832,,,,,,
-gsm8k-dev-3233,41968914437f65462c171e73ed57b3bdc078efb83140d76a0ea14666fd104875,,,,,,
-gsm8k-dev-5486,a6f1fbdfa5d04902b10d71d03a3f3bda6442762829b8cdcc5f35d248e5fb65f3,,,,,,
-gsm8k-dev-3468,234ee39cee419545ddf039e8ca71a2c805f2f4824218b92226801fd21657b87d,,,,,,
-gsm8k-dev-6755,d583c04edbdb39fc31bd5f130ff44229cd3c492b5e7de5e92e2b67b84b94eb7a,,,,,,
-gsm8k-dev-501,b29480161aab5ae71931d1794a1cbad0ced4356fde0d7cacce72644a0014eeab,,,,,,
-gsm8k-dev-3465,4c03513619b4a0838df9412c928ea4f079bcdd44885b06204557cb1306f4422a,,,,,,
-gsm8k-dev-2736,8d76103e217a413014ea3e03a5193ca619ecef35eb60e82fab99c061df2f7a25,,,,,,
-gsm8k-dev-2702,e0225fe374d61e2a6dbf5edba8d58b914941f16d5403ebea49ee871a635413c3,,,,,,
-gsm8k-dev-2101,d0dc51c495fd2bac5e756a831e315b4f24f31c1aacda63a62f94e879f2f540a6,,,,,,
-gsm8k-dev-4493,5cf09242566f58d47ff7a7232e83988327b452ff871773e90e24344431435191,,,,,,
-gsm8k-dev-7108,d8af6814b081e5f55c06fcf3d91e2998e61fc33f5402683ed4275eec4ceeff46,,,,,,
-gsm8k-dev-278,229dfb18f432cceac3bdf1f6eb3deafd600565704c60bb7264e1c241814bcd45,,,,,,
-gsm8k-dev-3347,dca8989c5be5f7bc519da24952b2ccbd526c0e7001303201c075b381f8f038fc,,,,,,
-gsm8k-dev-6715,81cf1690bf2f3c60170500faf90819546062c9e3f3258b906eeb30d6fabb1c08,,,,,,
-gsm8k-dev-5165,395910db49a77e661bc89b41c88a0e2c0a44adb7b18288d79677d14977167dcf,,,,,,
-gsm8k-dev-165,6039c24ed0b744fa17c0905f7861e9de03726e763882305f8471894579299fbc,,,,,,
-gsm8k-dev-1179,6ee93e0c0a96e74a73302fc0960fa3b2ccb0d7f3b8316b6b839facca4ec1e4d5,,,,,,
-gsm8k-dev-5931,c2c7ec44a123cd11525a3f08a677495939f96431a6ebc2c130b7a84501c9903e,,,,,,
-gsm8k-dev-3504,d1a6b1eea2f463900ae9e3ebc2efd1701833fcc28d09ee0a3ed669365bcca343,,,,,,
-gsm8k-dev-4903,03bd3849c1b1fc38d0ab664a4c62fd76cf709107d2a8fb5e320aa6d08266eae2,,,,,,
-gsm8k-dev-2954,c661738699b3a03b8876f30645916646a18de8424bbf2b0c3f75888a4169f2ef,,,,,,
-gsm8k-dev-3049,d99bfecf4065938e57ddbbfc48360ab41f3ff0a9167ca81b008266611527b64e,,,,,,
-gsm8k-dev-5880,52a562adb00d284baabd78428af48663f60ad476a6d0f7cb993962c7e43ed269,,,,,,
-gsm8k-dev-5013,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,,,,,,
+gsm8k-dev-4067,534c50f1210780a08f23602bb369e8e9f11800ec23c6905714c19b6367037bca,localized,L009,misread_question,L012 L013,,"Correct answer is $110. L009 computes ice cream cost as 2 * 2 * $8 = $32 instead of multiplying by all 5 children (5 * 2 * $8 = $80)."
+gsm8k-dev-332,691fa9383c11cdc24298df406d0fac3950a8dfc091cdf96549c469d7af88bfc0,localized,L004,arithmetic,L005,,"Correct answer is $49,200. L004 miscalculates $60,000 - $10,800 as $48,000 instead of $49,200."
+gsm8k-dev-1085,b85ea6228391fac022e236bcc354ef79ab273a465a1fda7393a2a796709757fb,no_error,,,,,"Answer read: 11. All setup and arithmetic steps are valid."
+gsm8k-dev-4607,dfe2cab25c5df02c9285d34ac52e29ce21e455c74dadce27bcbabc4a6022653e,localized,L002,wrong_operation,L003 L006 L008 L009 L011 L012,L004,"Correct answer is 660 pages. L002 multiplies 40 by x to get pages per week even though 40 is already pages per hour. L004 independently misreads/invents 7 hours per week instead of 600 / 40 = 15 hours."
+gsm8k-dev-1887,431ca002520184dab67a00ec0c3b7ddfe222e5c8da221005501d878a92de9b9b,no_error,,,,,"Answer read: 3200. All setup and algebraic steps are valid."
+gsm8k-dev-2945,be0293ea167177c46528b87179c7e178beaace2d3cb4b157d294ece1ddac9cf9,localized,L008,arithmetic,L009,,"Correct answer is 34 minutes. L008 miscalculates 2040 / 60 as 33.33 instead of 34."
+gsm8k-dev-5629,53881f58dbe42b6c995a146244fd2b43410033dce912a0f9e970aeb9a0edc9b4,localized,L009,wrong_operation,L010 L012 L013,,"Correct answer is 50%. L009 states to add the 1/6 overlap instead of subtracting it via inclusion-exclusion (1/3 + 1/3 - 1/6 = 1/2)."
+gsm8k-dev-4155,aab7c32b54b7fdb81bdf34f3083dd6edd77020c41187e8dc3cf343d9d46ba832,no_error,,,,,"Answer read: 12. All setup and arithmetic steps are valid."
+gsm8k-dev-3233,41968914437f65462c171e73ed57b3bdc078efb83140d76a0ea14666fd104875,localized,L005,arithmetic,L006,,"Correct answer is 82%. L005 miscalculates (80% + 84% + 82%) / 3 = 246% / 3 as 82.67% instead of 82%."
+gsm8k-dev-5486,a6f1fbdfa5d04902b10d71d03a3f3bda6442762829b8cdcc5f35d248e5fb65f3,localized,L003,misread_question,L004 L005 L006,,"Correct answer is 50 females. L003 sets 2x + x = 300 instead of half of 300 (150 people attending the meeting)."
+gsm8k-dev-3468,234ee39cee419545ddf039e8ca71a2c805f2f4824218b92226801fd21657b87d,unlocalizable,,,,,"Draft hallucinates an unrelated problem about students reading and playing video games, gets stuck in a repetition loop, and cuts off without addressing the question."
+gsm8k-dev-6755,d583c04edbdb39fc31bd5f130ff44229cd3c492b5e7de5e92e2b67b84b94eb7a,localized,L002,misread_question,L003 L004 L005 L006 L007 L008 L009 L010 L011 L012 L013 L014 L015 L016 L017 L018 L019 L020 L021,,"Correct answer is 2 paintings per new gallery. L002 misreads 'same amount of pictures' as 9 (the first gallery's count) rather than an unknown equal amount across the 5 new galleries, then loops and cuts off."
+gsm8k-dev-501,b29480161aab5ae71931d1794a1cbad0ced4356fde0d7cacce72644a0014eeab,localized,L006,wrong_operation,L008 L010 L012 L014 L016 L018 L020 L022 L024 L026 L028 L030 L032 L034 L036 L038 L040 L042 L044 L046,,"Correct answer is 9 weeks. L006 adds only 1 rep per 5 days instead of 1 rep per day (5 reps per 5 days), then continues incrementing by 1 until cut off."
+gsm8k-dev-3465,4c03513619b4a0838df9412c928ea4f079bcdd44885b06204557cb1306f4422a,localized,L006,arithmetic,L007,,"Correct answer is $41. L006 miscalculates $74 - $25 - $8 as $37 instead of $41."
+gsm8k-dev-2736,8d76103e217a413014ea3e03a5193ca619ecef35eb60e82fab99c061df2f7a25,unlocalizable,,,,,"Draft hallucinates an unrelated problem about traveling 2 miles per trip and gets stuck in a repetition loop without addressing the question."
+gsm8k-dev-2702,e0225fe374d61e2a6dbf5edba8d58b914941f16d5403ebea49ee871a635413c3,no_error,,,,,"Answer read: 9. All setup and arithmetic steps are valid."
+gsm8k-dev-2101,d0dc51c495fd2bac5e756a831e315b4f24f31c1aacda63a62f94e879f2f540a6,no_error,,,,,"Answer read: 5. All setup and arithmetic steps are valid."
+gsm8k-dev-4493,5cf09242566f58d47ff7a7232e83988327b452ff871773e90e24344431435191,no_error,,,,,"Answer read: $90. All setup and arithmetic steps are valid."
+gsm8k-dev-7108,d8af6814b081e5f55c06fcf3d91e2998e61fc33f5402683ed4275eec4ceeff46,localized,L007,misread_question,L009 L026 L028,L026,"Correct answer is 30 more jumps per minute. L007 treats '30 times per minute' as '30 minutes = 1800 seconds'. L026 also has an independent arithmetic error (86,400 - 1800 = 84,600, not 78,600)."
+gsm8k-dev-278,229dfb18f432cceac3bdf1f6eb3deafd600565704c60bb7264e1c241814bcd45,localized,L004,arithmetic,L005,,"Correct answer is $333,200. L004 miscalculates 3,400 * $98 as $3,232 instead of $333,200."
+gsm8k-dev-3347,dca8989c5be5f7bc519da24952b2ccbd526c0e7001303201c075b381f8f038fc,no_error,,,,,"Answer read: $45. All setup and arithmetic steps are valid."
+gsm8k-dev-6715,81cf1690bf2f3c60170500faf90819546062c9e3f3258b906eeb30d6fabb1c08,no_error,,,,,"Answer read: 37 feet. All setup and arithmetic steps are valid."
+gsm8k-dev-5165,395910db49a77e661bc89b41c88a0e2c0a44adb7b18288d79677d14977167dcf,localized,L002,wrong_operation,L004 L005,,"Correct answer is 50 hours. L002 calculates sentences per page (20 * 10 = 200) as total sentences in the book, omitting the 50 pages."
+gsm8k-dev-165,6039c24ed0b744fa17c0905f7861e9de03726e763882305f8471894579299fbc,localized,L002,misread_question,L004 L006 L008 L010 L011,,"Correct answer is 6 hours. L002 treats the return trip as 10 miles total instead of 10 miles farther than 55 miles (65 miles)."
+gsm8k-dev-1179,6ee93e0c0a96e74a73302fc0960fa3b2ccb0d7f3b8316b6b839facca4ec1e4d5,localized,L003,misread_question,L005 L006 L007,,"Correct answer is 24 baseball cards. L003 sets Rob's doubles (1/3)x equal to Jess's 40 doubles instead of dividing by 5 first (Rob has 8 doubles)."
+gsm8k-dev-5931,c2c7ec44a123cd11525a3f08a677495939f96431a6ebc2c130b7a84501c9903e,localized,L002,wrong_operation,L004 L006 L010 L012 L016 L020 L022,L016 L018,"Correct answer is 2 hours. L002 assumes driving half the time at 28 mph covers half the distance despite a different speed on the other half. L016 has an independent arithmetic error (56 / 11 = 5.09, not 5.18) and L018 converts to minutes when hours were requested."
+gsm8k-dev-3504,d1a6b1eea2f463900ae9e3ebc2efd1701833fcc28d09ee0a3ed669365bcca343,localized,L006,wrong_operation,L010 L011,L010,"Correct answer is 1800 bricks. L006 labels all 5 courses (5 * 400 = 2000) as the 'new courses', causing double-counting in L010. L010 also independently adds 200 instead of subtracting and miscalculates 1200 + 2000 + 200 as 3200."
+gsm8k-dev-4903,03bd3849c1b1fc38d0ab664a4c62fd76cf709107d2a8fb5e320aa6d08266eae2,no_error,,,,,"Answer read: $200. All setup and arithmetic steps are valid."
+gsm8k-dev-2954,c661738699b3a03b8876f30645916646a18de8424bbf2b0c3f75888a4169f2ef,no_error,,,,,"Answer read: 440. All setup and algebraic steps are valid."
+gsm8k-dev-3049,d99bfecf4065938e57ddbbfc48360ab41f3ff0a9167ca81b008266611527b64e,localized,L003,other,L004 L005 L006 L007 L008 L009 L010 L012 L013 L014 L015 L016 L017 L018 L019,,"Draft hallucinates two unrelated apple problems starting at L003 before eventually solving the actual laundry problem correctly (46 minutes) in L020-L029."
+gsm8k-dev-5880,52a562adb00d284baabd78428af48663f60ad476a6d0f7cb993962c7e43ed269,no_error,,,,,"Answer read: 24 packs. All setup and arithmetic steps are valid."
+gsm8k-dev-5013,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,unlocalizable,,,,,"Draft is completely empty."
