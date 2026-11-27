@@ -1,0 +1,12 @@
+{
+  "fixes_by_draft_status": {
+    "extraction_failed": 23,
+    "assertion_failure": 2
+  },
+  "breaks_by_edit_status": {
+    "exception": 3,
+    "assertion_failure": 3,
+    "extraction_failed": 3
+  },
+  "canonical_failures_by_status": {}
+}

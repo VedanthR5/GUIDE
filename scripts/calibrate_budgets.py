@@ -32,7 +32,7 @@ from guide.config import load_config  # noqa: E402
 from guide.data import problem_ids  # noqa: E402
 from guide.pipeline import cache_dir, ids_sha256  # noqa: E402
 
-SKIP = {"base.yaml", "compute_prices.yaml", "budgets_dev.yaml"}
+SKIP = {"base.yaml", "compute_prices.yaml", "compute_projection.yaml", "budgets_dev.yaml"}
 
 
 def specs() -> tuple[dict[str, dict], set[tuple]]:

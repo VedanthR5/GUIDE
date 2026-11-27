@@ -1,31 +1,31 @@
 id,draft_sha256,status,first_wrong_line_id,error_type,dependent_line_ids,other_error_line_ids,rationale
-gsm8k-dev-986,5c41f8755db5e7f31b81add27d8c2303953818d533e39da600f6e393b1bdcd0c,,,,,,
-gsm8k-dev-5292,90979a3e31fd4428aabc0f99d06aaab97eba484de1712ca88af4d265f1701a12,,,,,,
-gsm8k-dev-5931,c2c7ec44a123cd11525a3f08a677495939f96431a6ebc2c130b7a84501c9903e,,,,,,
-gsm8k-dev-332,691fa9383c11cdc24298df406d0fac3950a8dfc091cdf96549c469d7af88bfc0,,,,,,
-gsm8k-dev-1473,d216739d7ad5ff16b341ed420229bbbe2f43a80b5bcdf6ed800e22b3131a931e,,,,,,
-gsm8k-dev-7108,d8af6814b081e5f55c06fcf3d91e2998e61fc33f5402683ed4275eec4ceeff46,,,,,,
-gsm8k-dev-1740,4ed4555bf7541786c0e64d589a7e8cb052d839d98de766b1155a35234b839e64,,,,,,
-gsm8k-dev-4903,03bd3849c1b1fc38d0ab664a4c62fd76cf709107d2a8fb5e320aa6d08266eae2,,,,,,
-gsm8k-dev-6875,7ec58f0ab89d71f9f43e9d758285c29772e3f083388b443bf62c2e3c1f68c0f1,,,,,,
-gsm8k-dev-5508,830a5e13f389b3e6a7c5eaabdf7c2ffe969981ffc6040e45f4de97813b14507b,,,,,,
-gsm8k-dev-2181,96382c12e3ca24114f1e6b608d1bd5d24c429a2dbe2bf1618e75ee1152a62bf3,,,,,,
-gsm8k-dev-3049,d99bfecf4065938e57ddbbfc48360ab41f3ff0a9167ca81b008266611527b64e,,,,,,
-gsm8k-dev-2286,fd127e780c6172417b76f0114009c5a8ac35f04cc195da1efe251a23bd6529e8,,,,,,
-gsm8k-dev-789,82598b06ffd52761c3d12c03e8939d5c8537c476cac023a2c3c4960280896853,,,,,,
-gsm8k-dev-4322,682748013123232cf8a4b43252cfab4b5c021a6a37676cc32fbeec090c4f9f33,,,,,,
-gsm8k-dev-6634,220657901ba9daa9c9987df36fe0f989fd6f5754986d380589ce4263e6538125,,,,,,
-gsm8k-dev-2954,c661738699b3a03b8876f30645916646a18de8424bbf2b0c3f75888a4169f2ef,,,,,,
-gsm8k-dev-7098,c6903855319e8a43257109afb7979cfc444ee8c48de168c8c0ab9dd130b1e4c5,,,,,,
-gsm8k-dev-2176,c7fbc76610c4b39335ccaa2491c08ec49817fa22ac8aea08910c26b6c8699131,,,,,,
-gsm8k-dev-4067,534c50f1210780a08f23602bb369e8e9f11800ec23c6905714c19b6367037bca,,,,,,
-gsm8k-dev-5184,32f56a551c055fe679418b2a304f871ed2cb5b65b873da7a2895d7546d82173e,,,,,,
-gsm8k-dev-117,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,,,,,,
-gsm8k-dev-5603,76cf781da5de20e3acf4396caeaef64ee3c761a5971c9077ed7cfe5b531edfd7,,,,,,
-gsm8k-dev-417,256c7c971715da12c1ccf2f91c55d8979a58a7c7913b0e6e8a69ee8cb431c844,,,,,,
-gsm8k-dev-3837,c44ea13b4c7c91319270179acc450ca012dec7df571341a22475c84cd08f0655,,,,,,
-gsm8k-dev-3504,d1a6b1eea2f463900ae9e3ebc2efd1701833fcc28d09ee0a3ed669365bcca343,,,,,,
-gsm8k-dev-54,5e88485878de453a35f28b7d9917131197e5c91b2a0b4f457e6d3f2aa2d9f6b1,,,,,,
-gsm8k-dev-4175,01584c42b4c57d1ecbe177c5a69807bcaca45208026dd2648db25d1d8853a184,,,,,,
-gsm8k-dev-3028,c7313f3bedbd88b79dfee75f9badfa56a9bed032bd67aa910f78bd8e85b3590c,,,,,,
-gsm8k-dev-6544,84aa6739b2a08bb067de9b860826cf64103db63b366f69276d10f1250ff7ec11,,,,,,
+gsm8k-dev-986,5c41f8755db5e7f31b81add27d8c2303953818d533e39da600f6e393b1bdcd0c,localized,L002,other,,L006 L007,"This solution finds the monthly total instead of the weekly total. Adding the swims together and dividing by 4 just gives the combined weekly average, which does not help compare the swimmers. Finally, taking the different of 24 and 16 gives the monthly difference, not the weekly difference."
+gsm8k-dev-5292,90979a3e31fd4428aabc0f99d06aaab97eba484de1712ca88af4d265f1701a12,unlocalizable,,,,,"The solution is just a series of question/answer pairs, and it keeps repeating itself, not making any progress on the question itself."
+gsm8k-dev-5931,c2c7ec44a123cd11525a3f08a677495939f96431a6ebc2c130b7a84501c9903e,localized,L002,wrong_operation,L004 L006 L008 L010 L012,L018,"The intial assumption was that Jake's dad covers half the distance in half the time, but this is incorrect and leads to cascading errors."
+gsm8k-dev-332,691fa9383c11cdc24298df406d0fac3950a8dfc091cdf96549c469d7af88bfc0,localized,L004,arithmetic,L005,,"The error was the incorrect computation of 60000 - 10800, which is not 48000, but instead 49200."
+gsm8k-dev-1473,d216739d7ad5ff16b341ed420229bbbe2f43a80b5bcdf6ed800e22b3131a931e,no_error,,,,,17 books is correct.
+gsm8k-dev-7108,d8af6814b081e5f55c06fcf3d91e2998e61fc33f5402683ed4275eec4ceeff46,unlocalizable,,,,,"The solution confuses how many jumps Bobby did with how much time passed, and then compares two completely different time frames without realizing it."
+gsm8k-dev-1740,4ed4555bf7541786c0e64d589a7e8cb052d839d98de766b1155a35234b839e64,no_error,,,,,"$3,450 is correct."
+gsm8k-dev-4903,03bd3849c1b1fc38d0ab664a4c62fd76cf709107d2a8fb5e320aa6d08266eae2,no_error,,,,,$200 is correct.
+gsm8k-dev-6875,7ec58f0ab89d71f9f43e9d758285c29772e3f083388b443bf62c2e3c1f68c0f1,localized,L007,misread_question,L010 L011,,The solution incorrectly assumes that each fish type has 40oz of fat when calculating the final solution.
+gsm8k-dev-5508,830a5e13f389b3e6a7c5eaabdf7c2ffe969981ffc6040e45f4de97813b14507b,localized,L007,arithmetic,L011 L012,,"The solution incorrecty adds 1000 + 720 + 80 to get 1,740, which propagates through the answer."
+gsm8k-dev-2181,96382c12e3ca24114f1e6b608d1bd5d24c429a2dbe2bf1618e75ee1152a62bf3,no_error,,,,,$1200 is correct.
+gsm8k-dev-3049,d99bfecf4065938e57ddbbfc48360ab41f3ff0a9167ca81b008266611527b64e,unlocalizable,,,,,"The final answer is correct, but the majority of the trace contains hallucinations and unrelated information."
+gsm8k-dev-2286,fd127e780c6172417b76f0114009c5a8ac35f04cc195da1efe251a23bd6529e8,localized,L008,wrong_operation,L012 L014,,"The $240 includes the tips, so they should instead be subtracted from this total to find the hourly wages, but instead it is added."
+gsm8k-dev-789,82598b06ffd52761c3d12c03e8939d5c8537c476cac023a2c3c4960280896853,localized,L012,misread_question,L013,L014,"The solution incorrectly double counts the time of the pain subsiding intially and the full healing time by adding them together. Also, there is an addition error, the equation shoudl evaluate to 42 even with the incorrect values, not 45."
+gsm8k-dev-4322,682748013123232cf8a4b43252cfab4b5c021a6a37676cc32fbeec090c4f9f33,no_error,,,,,4 hours is correct.
+gsm8k-dev-6634,220657901ba9daa9c9987df36fe0f989fd6f5754986d380589ce4263e6538125,localized,L008,wrong_operation,L010 L012 L014 L016,,"The solution incorrect sets up the proportion 60/100 = x/300, but it should be 60/40 = x/300."
+gsm8k-dev-2954,c661738699b3a03b8876f30645916646a18de8424bbf2b0c3f75888a4169f2ef,no_error,,,,,440 is correct.
+gsm8k-dev-7098,c6903855319e8a43257109afb7979cfc444ee8c48de168c8c0ab9dd130b1e4c5,localized,L015,other,L017 L018 L020,,There is a substitution/hallucination error that causes the already correct value for Maud to be incorrectly substituted.
+gsm8k-dev-2176,c7fbc76610c4b39335ccaa2491c08ec49817fa22ac8aea08910c26b6c8699131,localized,L005,arithmetic,L006 L007 L008,,"The solution incorrectly combines the terms to get 4x, but it should be 4x + 1."
+gsm8k-dev-4067,534c50f1210780a08f23602bb369e8e9f11800ec23c6905714c19b6367037bca,localized,L008,misread_question,L012 L013,,"The solution incorrectly multiplies 2 * 2 * $8 to get the total cost of ice cream, but there are 5 children, and each get two cones, so it should be 5 * 2 * $8."
+gsm8k-dev-5184,32f56a551c055fe679418b2a304f871ed2cb5b65b873da7a2895d7546d82173e,no_error,,,,,49 feet is correct.
+gsm8k-dev-117,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,unlocalizable,,,,,The model failed to output a response.
+gsm8k-dev-5603,76cf781da5de20e3acf4396caeaef64ee3c761a5971c9077ed7cfe5b531edfd7,unlocalizable,,,,,The solution answers a completely unrelated set of questions and repeats a hallucinated calculation.
+gsm8k-dev-417,256c7c971715da12c1ccf2f91c55d8979a58a7c7913b0e6e8a69ee8cb431c844,localized,L005,misread_question,L007 L008,,"The solution incorrectly assumes cost of the entire package is simply the discounted price of one carwash, and forgets to multiply by 20."
+gsm8k-dev-3837,c44ea13b4c7c91319270179acc450ca012dec7df571341a22475c84cd08f0655,unlocalizable,,,,,"The solution hallucinates and invents its own unrelated math problems, failing to answer the question."
+gsm8k-dev-3504,d1a6b1eea2f463900ae9e3ebc2efd1701833fcc28d09ee0a3ed669365bcca343,localized,L006,misread_question,L010 L011,,"The solution incorrectly assumes that the total new number of bricks in the new courses is 2000, but that is the total altogether. It attempts to add the numbers of bricks from the inital 3 courses course, all 5 course, and the bricks that were removed, which is incorrect. It should have only used the number of total bricks in all 5 courses, and subtracted the bricks that were removed."
+gsm8k-dev-54,5e88485878de453a35f28b7d9917131197e5c91b2a0b4f457e6d3f2aa2d9f6b1,no_error,,,,,$11 is correct.
+gsm8k-dev-4175,01584c42b4c57d1ecbe177c5a69807bcaca45208026dd2648db25d1d8853a184,localized,L002,other,L004 L006 L008 L009,,The solution completely misunderstands what each separate component of the question is saying.
+gsm8k-dev-3028,c7313f3bedbd88b79dfee75f9badfa56a9bed032bd67aa910f78bd8e85b3590c,localized,L008,other,L009,,"The solution forgets to add the number of sandcastles to the total, only considering the towers and undercounting."
+gsm8k-dev-6544,84aa6739b2a08bb067de9b860826cf64103db63b366f69276d10f1250ff7ec11,localized,L003,other,L004 L005,,"The solution forgets that the $100 is left after spending on groceries, and doesn't add the $20 back to get the true half. Also, it incorrectly states that the other half of the income is $200, but that would be the total."

@@ -1,0 +1,84 @@
+{
+  "metrics": {
+    "n": 500,
+    "a0": 0.348,
+    "a": 0.284,
+    "fix_rate": 0.018404907975460124,
+    "break_rate": 0.21839080459770116,
+    "n_wrong": 326,
+    "n_right": 174
+  },
+  "fixes": 6,
+  "breaks": 38,
+  "mcnemar": {
+    "n01": 6,
+    "n10": 38,
+    "p": 9.430375484953402e-07
+  },
+  "ci95": {
+    "draft_accuracy": [
+      0.308,
+      0.388
+    ],
+    "edit_accuracy": [
+      0.246,
+      0.322
+    ],
+    "delta": [
+      -0.09,
+      -0.04
+    ],
+    "fix_rate": [
+      0.006134969325153374,
+      0.03374233128834356
+    ],
+    "break_rate": [
+      0.16091954022988506,
+      0.28160919540229884
+    ]
+  },
+  "extraction_failures": {
+    "draft": 8,
+    "edit": 28
+  },
+  "status_counts": {
+    "draft": {
+      "assertion_failure": 222,
+      "pass": 174,
+      "exception": 95,
+      "timeout": 1,
+      "extraction_failed": 8
+    },
+    "edit": {
+      "assertion_failure": 226,
+      "pass": 142,
+      "exception": 104,
+      "extraction_failed": 28
+    }
+  },
+  "mean_mask_share": 0.8047528767608706,
+  "mean_forward_passes": 28.848,
+  "mean_draft_seconds": 11.649923816728,
+  "mean_edit_seconds": 0.9433865558239993,
+  "benchmark": "mbpp",
+  "split": "test",
+  "score_suite": "base",
+  "launch_sha256": "1a4b847cc59c691fbf52e10bff2d71cad8105c96696a7a43ab8b211efce59e81",
+  "canonical_sha256": "44b04f1b29cc261c43930be38d04bcaeb07af98095959dad1f09ecb870ebe81b",
+  "canonical_passed": 496,
+  "shards": [
+    {
+      "shard": 0,
+      "sha256": "2e19f8e5f458603fe427745317e025a7b25090cf81cd31c8d02733ce7d1aa9c8",
+      "seconds": 305.06300911000005,
+      "gpu": "NVIDIA L40S"
+    },
+    {
+      "shard": 1,
+      "sha256": "13a5aa1fc17d77257c098774e50a9179b7619619a027775bae2155373dbf9aed",
+      "seconds": 310.844374583,
+      "gpu": "NVIDIA L40S"
+    }
+  ],
+  "human_spot_check": "pending"
+}

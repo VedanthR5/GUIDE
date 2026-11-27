@@ -107,14 +107,21 @@ def _line_spans(text: str) -> list[tuple[int, int]]:
 
 
 def draft_and_features(model, tok, question: str, max_new_tokens: int = 256, prompt_name: str = "current") -> dict:
+    prompt = PROMPTS[prompt_name].format(question=question)
+    return generate_features(model, tok, prompt, max_new_tokens, kept_generation, STOP_STRINGS)
+
+
+def generate_features(model, tok, prompt, max_new_tokens, retain, stop_strings=()):
+    """Generate a continuation, retain the requested IDs, and reread only those IDs."""
     import torch
 
-    prompt = PROMPTS[prompt_name].format(question=question)
     p_ids = tok(prompt, return_tensors="pt").input_ids.to(model.device)
     with torch.no_grad():
         gen = model.generate(p_ids, max_new_tokens=max_new_tokens, do_sample=False,
-                             pad_token_id=tok.eos_token_id, stop_strings=list(STOP_STRINGS), tokenizer=tok)
-    d_ids, text, spans, stop_reason = kept_generation(tok, gen[0, p_ids.shape[1]:].tolist(), max_new_tokens, prompt)
+                             pad_token_id=tok.eos_token_id, **(
+                                 {"stop_strings": list(stop_strings), "tokenizer": tok} if stop_strings else {}
+                             ))
+    d_ids, text, spans, stop_reason = retain(tok, gen[0, p_ids.shape[1]:].tolist(), max_new_tokens, prompt)
 
     full = torch.tensor([p_ids[0].tolist() + d_ids], device=model.device)
     with torch.no_grad():

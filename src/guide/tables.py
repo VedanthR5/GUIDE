@@ -156,9 +156,13 @@ def compute(compute_log: Path, prices: dict | None = None) -> str:
     body, eq_total, eq_known = [], 0.0, True
     for (p, gpu), (j, h, usd) in sorted(groups.items()):
         rate = modal_rates.get(gpu)
-        eq_known &= rate is not None
-        eq_total += h * rate if rate is not None else 0.0
-        eq = f"{h * rate:.2f}" if rate is not None else MISSING
+        if p == "modal":  # Modal jobs (GPU or CPU sandbox) were already priced at Modal's rates
+            eq_value = usd
+        else:
+            eq_value = h * rate if rate is not None else None
+        eq_known &= eq_value is not None
+        eq_total += eq_value or 0.0
+        eq = f"{eq_value:.2f}" if eq_value is not None else MISSING
         body.append(f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} & {eq} \\\\")
     tj, th, tu = (sum(g[i] for g in groups.values()) for i in range(3))
     eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
@@ -394,6 +398,167 @@ def rq2_paired(rows: list[dict], split: str) -> str:
         "\\begin{tabular}{lllcccc}",
         "\\hline",
         "Arena & Budget & Comparison & $n$ & $\\Delta A$ & $\\Delta F$ & $\\Delta B$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def _p(v: float | None) -> str:
+    if v is None:
+        return MISSING
+    return "$<$0.001" if v < 0.001 else f"{v:.2g}"
+
+
+def _count(events: int | None, n: int | None) -> str:
+    if events is None or not n:
+        return MISSING
+    return f"{events}/{n} ({100 * events / n:.1f})"
+
+
+def _ci_points(d: dict | None) -> str:
+    if not d:
+        return MISSING
+    lo, hi = d["paired_bootstrap_ci95_points"]
+    return (f"{signed_points(d['difference_points'] / 100)} "
+            f"{{\\scriptsize [{signed_points(lo / 100)}, {signed_points(hi / 100)}]}}")
+
+
+def placement_confirmation(results_dir: Path) -> str:
+    """RQ3 confirmation: fixed rules vs entropy at the same hidden count on every draft, 400 held-out dev drafts.
+
+    Reads the preregistered summary results/t2_confirm400_summary.json (docs/tasks/T2-confirm-400.md). Those runs
+    are final: false by design and feed the report only through this summary.
+    """
+    f = results_dir / "t2_confirm400_summary.json"
+    s = json.loads(f.read_text()) if f.exists() else None
+    rows = [("Wrong drafts fixed ($F$)", "primary_fixed_minus_entropy_fix_rate"),
+            ("Correct drafts broken ($B$)", "secondary_fixed_minus_entropy_break_rate"),
+            ("Final accuracy ($A$)", "secondary_fixed_minus_entropy_accuracy")]
+    body = []
+    for label, key in rows:
+        d = s.get(key) if s else None
+        body.append(f"{label} & {_count(d and d['fixed_events'], d and d['n'])} & "
+                    f"{_count(d and d['entropy_events'], d and d['n'])} & {_ci_points(d)} & "
+                    f"{_p(d and d['exact_mcnemar_p'])} \\\\")
+    note = (f"n = {s['n']} dev drafts outside the {s['pilot_n_excluded']}-draft pilot, S = {s['refine_steps']}, "
+            f"scorer {s['scorer_version']}, preregistered at {s['preregistration_commit'][:7]}." if s else "Not run yet.")
+    return header("results/t2_confirm400_summary.json", None, note) + "\n".join([
+        "\\begin{tabular}{lcccc}",
+        "\\hline",
+        "Outcome & Fixed rules & Entropy, same count & Difference & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+# (label, run directory, summary file). Held-out rows use extraction v3 (`*_specref_cut_test`, decisions.md
+# 2026-11-19), which supersedes the v2 `*_specref_test` runs. Plus rows grade the same edits with EvalPlus tests.
+CODE_ROWS = [
+    ("MBPP validation", "t3b_mbpp_validation", "paired_summary.json"),
+    ("MBPP test", "t3b_mbpp_specref_cut_test", "base_summary.json"),
+    ("MBPP+ test", "t3b_mbpp_specref_cut_test", "plus_summary.json"),
+    ("HumanEval", "t3b_humaneval_specref_cut_test", "base_summary.json"),
+    ("HumanEval+", "t3b_humaneval_specref_cut_test", "plus_summary.json"),
+]
+
+
+def code_control(results_dir: Path) -> str:
+    """RQ4: SpecRef on code, paired per problem, one row per suite. Missing runs stay planned."""
+    body, used = [], []
+    for label, run, name in CODE_ROWS:
+        f = results_dir / run / name
+        s = json.loads(f.read_text()) if f.exists() else None
+        if s:
+            m = s["metrics"]
+            used.append(f"{run}/{name}")
+            fixes, breaks = s["mcnemar"]["n01"], s["mcnemar"]["n10"]
+            # Plus grades the same edits as base, so the hidden share comes from the run's base summary.
+            share = s.get("mean_mask_share")
+            base = results_dir / run / "base_summary.json"
+            if share is None and base.exists():
+                share = json.loads(base.read_text()).get("mean_mask_share")
+            rho = MISSING if share is None else f"{share:.2f}"
+            body.append(f"{label} & {m['n']} & {rho} & {pct(m['a0'])} & {pct(m['a'])} & "
+                        f"{fixes}/{m['n_wrong']} & {breaks}/{m['n_right']} & {_p(s['mcnemar']['p'])} \\\\")
+        else:
+            body.append(f"{label} & " + " & ".join([MISSING] * 7) + " \\\\")
+    return header("results/<code run>/{paired,base,plus}_summary.json", used,
+                  "rho is the mean share of tokens hidden. Pass rates are percentages.") + "\n".join([
+        "\\begin{tabular}{lccccccc}",
+        "\\hline",
+        "Problems & $n$ & $\\rho$ & Draft pass & Edit pass & Fixed & Broken & $p$ \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def soft_touched(results_dir: Path) -> str:
+    """RQ7: matched budget versus touched share at the middle budget (results/t2_middle_checks.json).
+    Hard rules touch exactly the tokens they hide. Soft spends the same mean strength over more tokens."""
+    f = results_dir / "t2_middle_checks.json"
+    d = json.loads(f.read_text()) if f.exists() else {}
+    body, used = [], []
+    for arena, label in (("Selective math", "Selective"), ("All math hidden", "All math hidden")):
+        for rule, name in (("soft", "Soft"),):
+            x = d.get("arenas", {}).get(arena, {}).get(rule)
+            a = (x or {}).get("audit")
+            if a:
+                used.append(x["run"])
+                body.append(f"{label} & {name} & {a['mean_strength']:.2f} & {a['touched_share']:.2f} \\\\")
+            else:
+                body.append(f"{label} & {name} & {MISSING} & {MISSING} \\\\")
+    return header("results/t2_middle_checks.json", used,
+                  "Mean intervention is the hidden share for TopK and the mean blend strength for Soft.") + "\n".join([
+        "\\begin{tabular}{llcc}",
+        "\\hline",
+        "Setting & Rule & Strength & Touched \\\\",
+        "\\hline",
+        *body,
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def compute_projection(compute_log: Path, plan: dict, prices: dict) -> str:
+    """Projected GPU hours and cost for planned experiments, from measured per-problem costs in the compute
+    log (configs/compute_projection.yaml names the source runs). Forecasts, not spending."""
+    rows = list(csv.DictReader(compute_log.open())) if compute_log.exists() else []
+    rate = float(prices["modal"]["L40S"])
+    units = {}
+    for name, u in plan["units"].items():
+        hits = [r for r in rows if any(r["run_name"].startswith(p) for p in u["run_prefixes"])
+                and r["gpu"] == u.get("gpu", "L40S")]
+        if not hits:
+            raise TableError(f"compute projection: no log rows for unit {name}")
+        if u.get("per") == "run":
+            units[name] = sum(float(r["usd_estimate"] or 0) for r in hits) / u["runs"]
+        else:
+            units[name] = sum(float(r["gpu_hours"] or 0) for r in hits) / u["problems"]
+    body, used = [], sorted({p for u in plan["units"].values() for p in u["run_prefixes"]})
+    for tier in plan["tiers"]:
+        rows_t, tier_h, tier_usd = [], 0.0, 0.0
+        for e in tier["experiments"]:
+            # scale: cost multiplier relative to the measured unit, e.g. 2 for S = 128 against S = 64 refinement.
+            # extra: further (unit, runs, problems) parts of the same experiment, e.g. drafting before refinement.
+            hours = e["runs"] * e["problems"] * units[e["unit"]] * e.get("scale", 1)
+            hours += sum(x["runs"] * x["problems"] * units[x["unit"]] for x in e.get("extra", []))
+            usd = hours * rate + e["runs"] * units[e["grading"]] if e.get("grading") else hours * rate
+            tier_h, tier_usd = tier_h + hours, tier_usd + usd
+            rows_t.append(f"\\quad {e['label']} & {e['runs']} $\\times$ {e['problems']:,} & {hours:.1f} & {usd:.0f} \\\\")
+        # The tier header carries the tier total.
+        body.append(f"\\textit{{{tier['name']}}} & & \\textit{{{tier_h:.1f}}} & \\textit{{{tier_usd:.0f}}} \\\\")
+        body.extend(rows_t)
+    return header("docs/compute_log.csv and configs/compute_projection.yaml", used,
+                  "Projections: runs x problems x measured L40S hours per problem, priced at configs/compute_prices.yaml.") + "\n".join([
+        "\\begin{tabular}{lrrr}",
+        "\\hline",
+        "Planned experiment & Runs $\\times$ problems & GPU h & USD \\\\",
         "\\hline",
         *body,
         "\\hline",

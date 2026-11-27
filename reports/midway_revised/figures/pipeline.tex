@@ -1,0 +1,18 @@
+% Overview figure: how one problem moves through the pipeline.
+% Hand-drawn TikZ. It holds no numbers. Include it with \input{figures/pipeline} inside a figure.
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=1.35cm, text width=2.95cm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (x) {\textbf{1. Problem}\\GSM8K word problem, or MBPP or HumanEval function};
+\node[box, right=0.4cm of x] (d) {\textbf{2. Draft}\\Phi-2 writes once and scores each token by entropy};
+\node[box, right=0.4cm of d] (l) {\textbf{3. Locate}\\entropy, arithmetic checker, LLM judge, or router};
+\node[box, below=0.35cm of l] (m) {\textbf{4. Mask}\\TopK, Thresh, Graded, Soft, or Random, plus fixed rules};
+\node[box, left=0.4cm of m] (r) {\textbf{5. Refill}\\LLaDA fills the hidden tokens in $S$ steps};
+\node[box, left=0.4cm of r] (e) {\textbf{6. Score}\\answer or unit tests, fixes and breaks per draft};
+\draw[arr] (x) -- (d);
+\draw[arr] (d) -- (l);
+\draw[arr] (l) -- (m);
+\draw[arr] (m) -- (r);
+\draw[arr] (r) -- (e);
+\end{tikzpicture}}
