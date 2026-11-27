@@ -1,6 +1,6 @@
 # T7. Finding the first error and repairing its consequences
 
-**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The human reference and manual alignment check are complete. The CPU plan and cost receipt await explicit launch approval. T3 code evaluation and the T2 confirmation proceed independently.
+**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded human reasoning review is pending. T3 code evaluation and the T2 confirmation proceed independently.
 
 ## Cohort and source records
 
@@ -35,10 +35,10 @@ Require nonempty localized spans, downstream line IDs strictly after the first e
 
 For the first offline gate calculation, use the existing full SpecRef edits on the original shared 100. Edit exactly when the existing arithmetic checker flags at least one line in the raw draft, using only the draft and question. This untrained gate has no tuned parameters. Compare with keeping every draft, editing every draft, and the analytical expectation of a uniform random gate that edits the same number. Treat this as exploratory. This calculation requires saved final-answer outcomes and supplies no human error locations.
 
-The [CPU gate analysis](../../results/rq9_checker_gate_dev/gate.json) records each decision and paired outcome. Reproduce it with `python scripts/t7_checker_gate.py --cache <frozen-cache-directory>`. Human error-location annotations are still pending.
+The [CPU gate analysis](../../results/rq9_checker_gate_dev/gate.json) records each decision and paired outcome. Reproduce it with `python scripts/t7_checker_gate.py --cache <frozen-cache-directory>`. The gate analysis uses final-answer outcomes only.
 
-The [pilot token map](../../results/rq9_oracle_prep/pilot_alignment.json) joins the frozen T5 reviewer packet to the exact LLaDA tokenizer revision without reading labels. Each line retains half-open character and token ranges and an explicit list of tokens crossing the visible boundary. An empty token range requires a separate alignment decision. Replay with `python scripts/t7_alignment.py --packet <T5 pilot.jsonl> --drafts <frozen drafts.jsonl> --out results/rq9_oracle_prep/pilot_alignment.json`. This is machine alignment. The ten-example manual check remains open.
+The [pilot token map](../../results/rq9_oracle_prep/pilot_alignment.json) joins the frozen T5 reviewer packet to the exact LLaDA tokenizer revision without reading labels. Each line retains half-open character and token ranges and an explicit list of tokens crossing the visible boundary. An empty token range requires a separate alignment decision. Replay with `python scripts/t7_alignment.py --packet <T5 pilot.jsonl> --drafts <frozen drafts.jsonl> --out results/rq9_oracle_prep/pilot_alignment.json`. The machine alignment and ten-example manual check are complete.
 
 ### Execution handoff
 
-Use the [ten-case alignment packet](../reviews/t7-token-alignment.md) and the [execution runbook](../reviews/t7-runbook.md). The saved T2 edits can be replayed on CPU now. Coverage estimates and oracle inference require adjudicated labels and manual alignment verification. Inference also requires approval of the exact plan and cost.
+Use the [ten-case alignment packet](../reviews/t7-token-alignment.md) and the [execution runbook](../reviews/t7-runbook.md). The saved T2 edits can be replayed on CPU now. The approved run used those adjudications and the signed alignment review. See the [paired endpoint metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json) and the [CPU verification receipt](../../results/rq9_oracle_07303cd70596af8f/verification.json). The private blind edit sample is ready for human review.
