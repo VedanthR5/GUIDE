@@ -1,6 +1,6 @@
 # T5 reader and response handoff
 
-Vedanth confirmed these assignments after distributing the independent packets on November 19, 2026. The packets contain questions and numbered draft text. The returned labels are pending.
+Vedanth confirmed these assignments after distributing the independent packets on November 19, 2026. The packets contain questions and numbered draft text. All five assigned returns were subsequently locked and the pilot and overlap reference adjudicated. Agreement and the frozen reference are stored privately. The procedure below is retained as the intake record, not an instruction to repeat the completed work. Remaining T5 reviews and experiments are tracked in [PR #33](https://github.com/VedanthR5/GUIDE/pull/33).
 
 | Assignment | Reader | Initial set | Additional overlap set |
 | --- | --- | --- | --- |

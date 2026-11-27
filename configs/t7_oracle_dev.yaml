@@ -1,0 +1,8 @@
+# Consumed by the reviewed T7 launcher in modal_app.py.
+stage: t7_oracle
+run_name: t7_oracle_dev
+rq: RQ9
+score: human_oracle
+data: {split: dev, limit: 100, cache_tag: t1_frozen_v2_cap384}
+mask: {name: reviewed_oracle, specref_expand: false}
+refine: {steps: 64, seeds: [0], temperature: 0.0}

@@ -1,0 +1,9 @@
+{
+  "run_name": "rq9_oracle_07303cd70596af8f",
+  "plan_sha256": "07303cd70596af8fcdc5ef1a2bbd06e2e9edae10549cb26f906eb48ea5adb817",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "gpu": "NVIDIA L40S",
+  "torch": "2.4.1+cu121",
+  "transformers": "4.46.3",
+  "seconds": 276.1705402
+}

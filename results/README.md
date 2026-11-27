@@ -26,6 +26,10 @@ Config keys (defaults in `configs/base.yaml`) that label a run:
 
 `make tables` (`scripts/make_tables.py`) builds `reports/midway/tables/*.tex` only from runs with `final: true`. It picks the split each table is for, so a dev run can never land in a test table. If two final runs fill the same cell, it stops and names them. Set `final: false` on the one you don't want. `make report-data` runs both `make index` and `make tables`.
 
+## Multi-arm development experiments
+
+The reviewed T7 experiment in `rq9_oracle_07303cd70596af8f/` records four paired interventions within a single run. Its `metrics.json` contains arm-specific counts and paired contrasts rather than a single A/F/B row. The `reasoning_review_summary.json` and `verification.json` record the human review and CPU outcome verification. The generic index registers its cohort and compute cost; blank single-policy metric cells are expected. A dedicated generated table is needed for report inclusion, using the committed arm-specific metrics and review summary. The run remains `final: false` pending explicit approval. See the [T7 card](../docs/tasks/T7-finding-fixing.md) for the results, limits and remaining report-safe exports.
+
 ## Mask shares
 
 `scripts/mask_shares.py --split <split>` writes `results/mask_shares_<split>.json`. It reports how much of each draft each part of SpecRef's mask hides (TopK 60% alone, math window, tail, the fixed rules together, and the full mask), how much the fixed rules leave visible, and ρ_free,SpecRef. It needs only the cached drafts and LLaDA's tokenizer, no GPU. `make tables` turns it into `mask_shares.tex`.

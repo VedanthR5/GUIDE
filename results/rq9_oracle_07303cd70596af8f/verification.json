@@ -1,0 +1,23 @@
+{
+  "cases": 31,
+  "saved_arm_scores_replayed": 124,
+  "forward_passes": 4914,
+  "paired_correct_counts": {
+    "first_error": {
+      "00": 31,
+      "01": 0,
+      "10": 0,
+      "11": 0
+    },
+    "first_error_and_dependencies": {
+      "00": 20,
+      "01": 0,
+      "10": 10,
+      "11": 1
+    }
+  },
+  "plan_sha256": "07303cd70596af8fcdc5ef1a2bbd06e2e9edae10549cb26f906eb48ea5adb817",
+  "per_problem_sha256": "755cb4209c9d80c53533eaf9565f0d1a1d8e348b09180c3814d96655cb1abaf4",
+  "runtime_sha256": "9a80e54865ca58b09f2078fa74555aacba668bbea94302dd3587d4e4c747b71a",
+  "metrics_sha256": "51a71837b34ebd7a282c00c08ba20e139e1d4c54db3d9b683610285ab1ba0d03"
+}

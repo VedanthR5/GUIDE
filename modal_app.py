@@ -124,6 +124,8 @@ def main(config: str, wandb: bool = False, prepare_cache: bool = False, cached_a
         return _run_t3_prompt_pilot_local(config)
 
     cfg = load_config(config)
+    if cfg["stage"] == "t7_oracle":
+        raise ValueError("Use the gated t7_oracle entrypoint with reviewed inputs and budget approval")
     if prepare_cache:
         import json
         result = prepare_draft_assets.remote(cfg["assets"])
@@ -655,3 +657,82 @@ def t3_heldout_cut_control(benchmark: str):
         compute_log.append("modal", "L40S", "refine", str(freeze_path), seconds, notes=notes, run_name=f"{run_name}_{i}")
     if failures:
         raise RuntimeError("\n".join(failures))
+
+
+_T7_STARTUP_SECONDS = 120
+_T7_SCALEDOWN_SECONDS = 2
+
+
+@app.function(gpu="L40S", cpu=2, memory=8192, timeout=1800, startup_timeout=_T7_STARTUP_SECONDS,
+              retries=0, max_containers=1, scaledown_window=_T7_SCALEDOWN_SECONDS, volumes={"/vol": volume},
+              secrets=[modal.Secret.from_name("huggingface")], env={"HF_HUB_DISABLE_XET": "1"})
+def run_t7_oracle(launch: dict, records: list[dict]) -> dict:
+    """Refine reviewed masks on the pinned GSM8K development drafts."""
+    import hashlib
+    import json
+    import sys
+
+    import torch
+    import transformers
+    from huggingface_hub import snapshot_download
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.answers import SCORER_VERSION
+    from guide.refine import MODEL_ID
+    from guide.t7_oracle import records_sha256, refine_oracle
+
+    started = time.monotonic()
+    run_name = f"rq9_oracle_{launch['plan_sha256'][:16]}"
+    if launch["run_name"] != run_name or not launch["plan_sha256"].isalnum():
+        raise ValueError("Unexpected T7 run name")
+    result = {"run_name": run_name, "plan_sha256": launch["plan_sha256"],
+              "llada_revision": launch["llada_revision"], "gpu": torch.cuda.get_device_name(),
+              "torch": str(torch.__version__), "transformers": transformers.__version__}
+    out = Path("/vol/results") / run_name
+    try:
+        out.mkdir(parents=True, exist_ok=False)
+        if records_sha256(records) != launch["records_sha256"] or SCORER_VERSION != launch["scorer"]:
+            raise ValueError("Oracle input or scorer differs from the approved launch")
+        if any(result[key] != value for key, value in launch["reference_runtime"].items()):
+            raise ValueError("GPU or package version differs from the frozen T2 runtime")
+        for name, sha in launch["source_sha256"].items():
+            if hashlib.sha256((Path("/root/guide_src/guide") / name).read_bytes()).hexdigest() != sha:
+                raise ValueError(f"{name} differs from the frozen reference implementation")
+        cache = Path(launch["remote_cache"])
+        raw = cache.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != launch["drafts"]:
+            raise ValueError("Modal draft cache differs from the verified local cache")
+        drafts = {row["id"]: row for row in map(json.loads, raw.splitlines())}
+        snapshot = Path(snapshot_download(MODEL_ID, revision=launch["llada_revision"]))
+        if snapshot.name != launch["llada_revision"]:
+            raise ValueError("LLaDA snapshot differs from the approved launch")
+        tokenizer = transformers.AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+        model = transformers.AutoModel.from_pretrained(
+            snapshot, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="auto",
+        )
+        model.eval()
+        result["rows"] = list(refine_oracle(records, drafts, model, tokenizer, launch["config"]["refine"]))
+        result["seconds"] = time.monotonic() - started
+        with (out / "result.json").open("x") as f:
+            json.dump(result, f, allow_nan=False)
+        volume.commit()
+    except Exception as exc:
+        result.pop("rows", None)
+        result.update(error=f"{type(exc).__name__}: {exc}", seconds=time.monotonic() - started)
+    return result
+
+
+@app.local_entrypoint()
+def t7_oracle(packet: str, drafts: str, labels: str, alignment_review: str, plan: str, cost: str,
+               budget_approval: str):
+    """Launch the reviewed T7 oracle plan after confirming its reserve and approval."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from t7_oracle_launch import launch_job
+
+    def spawn(launch, records):
+        timeout = launch["budget_check_seconds"] - _T7_STARTUP_SECONDS - _T7_SCALEDOWN_SECONDS
+        return run_t7_oracle.with_options(timeout=timeout).spawn(launch, records)
+
+    launch_job(spawn, packet, drafts, labels, alignment_review, plan, cost, budget_approval)

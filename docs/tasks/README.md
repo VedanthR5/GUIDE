@@ -24,8 +24,8 @@ Scope follows `docs/research_questions.md` and `decisions.md` (2026-11-19). Core
 | 2 Masking rules | [T2-masking](T2-masking.md) | RQ2, RQ3, RQ7 | Core | exploratory runs complete. Paired confirmation complete on the remaining development drafts ([PR 21](https://github.com/VedanthR5/GUIDE/pull/21)) |
 | 3 Code | [T3-code](T3-code.md) | RQ1 (code half), RQ4, RQ2 on code | Core, with focused follow-up | T3-B extraction v3 controls complete. Human spot-checks and T3-C pending. [T3-D](T3-code.md#t3-d--syntax-aware-masking-on-code) is a validation-first follow-up that does not block core work |
 | 4 Selection | T4-selection (not written) | RQ5 | Stretch | not started |
-| 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | checker census complete and judge predictions sealed ([PR 22](https://github.com/VedanthR5/GUIDE/pull/22)). Human readings and router fit pending |
+| 5 Finding mistakes | [T5-finding](T5-finding.md) | RQ6 (checker, labels, judge, router, masking by finder) | Core | checker census, frozen human reference and pilot finder comparison complete. Expansion partial; remaining audits, router, external evaluation and refinement tracked in [PR #33](https://github.com/VedanthR5/GUIDE/pull/33) |
 | 6 Masking by score source | T6-score-masking (not written) | RQ10 grid | Stretch (finder-guided masking is in T5) | not started |
-| 7 Finding vs fixing | [T7-finding-fixing](T7-finding-fixing.md) | RQ9 | Core | oracle design and offline checker gate ready. Oracle inference awaits verified T5 labels |
+| 7 Finding vs fixing | [T7-finding-fixing](T7-finding-fixing.md) | RQ9 | Core | reviewed development experiment complete ([PR #25](https://github.com/VedanthR5/GUIDE/pull/25)). Saved-edit coverage and conditional repair summaries and broader predictive analysis remain to be published |
 | 8 Latent editor | T8-latent-editor (not written) | RQ8 | Stretch | not started |
 | 9 Reports | [T9-midway-report](T9-midway-report.md) | all | Core | todo |

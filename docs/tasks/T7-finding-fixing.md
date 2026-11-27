@@ -1,6 +1,6 @@
 # T7. Finding the first error and repairing its consequences
 
-**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. Oracle inference awaits verified T5 human labels and an alignment check. T3 code evaluation and the T2 confirmation proceed independently.
+**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded reasoning sample has one completed human review. Vedanth confirmed that Shiva Soundappan checked the full T7 result set. The second-person check is recorded in [PR #25](https://github.com/VedanthR5/GUIDE/pull/25). T3 code evaluation and the T2 confirmation proceed independently. The controlled development experiment is complete; RQ9 as a whole remains partial until the saved-edit coverage and predictive analysis are published.
 
 ## Cohort and source records
 
@@ -35,6 +35,40 @@ Require nonempty localized spans, downstream line IDs strictly after the first e
 
 For the first offline gate calculation, use the existing full SpecRef edits on the original shared 100. Edit exactly when the existing arithmetic checker flags at least one line in the raw draft, using only the draft and question. This untrained gate has no tuned parameters. Compare with keeping every draft, editing every draft, and the analytical expectation of a uniform random gate that edits the same number. Treat this as exploratory. This calculation requires saved final-answer outcomes and supplies no human error locations.
 
-The [CPU gate analysis](../../results/rq9_checker_gate_dev/gate.json) records each decision and paired outcome. Reproduce it with `python scripts/t7_checker_gate.py --cache <frozen-cache-directory>`. Human error-location annotations are still pending.
+The [CPU gate analysis](../../results/rq9_checker_gate_dev/gate.json) records each decision and paired outcome. Reproduce it with `python scripts/t7_checker_gate.py --cache <frozen-cache-directory>`. The gate analysis uses final-answer outcomes only.
 
-The [pilot token map](../../results/rq9_oracle_prep/pilot_alignment.json) joins the frozen T5 reviewer packet to the exact LLaDA tokenizer revision without reading labels. Each line retains half-open character and token ranges and an explicit list of tokens crossing the visible boundary. An empty token range requires a separate alignment decision. Replay with `python scripts/t7_alignment.py --packet <T5 pilot.jsonl> --drafts <frozen drafts.jsonl> --out results/rq9_oracle_prep/pilot_alignment.json`. This is machine alignment. The ten-example manual check remains open.
+The [pilot token map](../../results/rq9_oracle_prep/pilot_alignment.json) joins the frozen T5 reviewer packet to the exact LLaDA tokenizer revision without reading labels. Each line retains half-open character and token ranges and an explicit list of tokens crossing the visible boundary. An empty token range requires a separate alignment decision. Replay with `python scripts/t7_alignment.py --packet <T5 pilot.jsonl> --drafts <frozen drafts.jsonl> --out results/rq9_oracle_prep/pilot_alignment.json`. The machine alignment and ten-example manual check are complete.
+
+## Results of the reviewed development experiment
+
+The first wrong line and its downstream dependent lines are a more effective editing target than entropy at the same token count. Editing only the first wrong line fixed no final answers.
+
+| Mask | Correct final answers | Fix rate | Mean masked share |
+| --- | ---: | ---: | ---: |
+| First wrong line | 0/31 | 0.0% | 0.14 |
+| Entropy at its count | 0/31 | 0.0% | 0.14 |
+| First wrong line and dependent lines | 11/31 | 35.5% | 0.40 |
+| Entropy at its expanded count | 1/31 | 3.2% | 0.40 |
+
+The expanded human-location mask improves the fix rate by 32.3 percentage points over its count-matched entropy control (paired 95% bootstrap interval 16.1 to 48.4 points, exact McNemar p = 0.0020). Ten drafts were fixed only by the expanded human-location mask and one by both methods. None was fixed only by the expanded entropy mask. These comparisons hold the token count constant within each draft. The four-arm incremental dependency contrast is also 32.3 points (same interval).
+
+The experiment uses 31 eligible initially wrong drafts from the original 48 initially wrong shared-pilot drafts. The other 17 do not enter this paired estimate. Their detailed exclusion categories and the coverage/conditional-repair summaries must be exported from the private preflight and saved-edit analysis before the broader RQ9 analysis is closed. No break rate or population-wide accuracy improvement can be inferred from a wrong-draft-only experiment.
+
+One reviewer assessed eight plan-sampled drafts blind to intervention, covering all 32 edited solutions. Full reasoning repair requires correcting the first error, consistent downstream reasoning, and no new material error.
+
+| Mask | First error repaired | Correct final answer | Full reasoning repair |
+| --- | ---: | ---: | ---: |
+| First wrong line | 0/8 | 0/8 | 0/8 |
+| Entropy at its count | 0/8 | 0/8 | 0/8 |
+| First wrong line and dependent lines | 3/8 | 3/8 | 2/8 |
+| Entropy at its expanded count | 0/8 | 1/8 | 0/8 |
+
+Two of the four correct final answers in this sample did not meet the full reasoning-repair criterion. The expanded mask introduced a new material error in three of the eight reviewed edits, so the final-answer result does not imply reliably correct reasoning. The reasoning sample is small and has one reviewer; the separate second-person check concerns the experimental results, not a second blind reasoning annotation.
+
+The run evaluated 124 distinct masks, used 4,914 forward passes, and took 276.2 seconds (0.08 L40S GPU-hours, $0.15 estimated). CPU verification replayed all 124 saved answer scores. The team recorded the ten-case alignment review, the budget approval, the blinded reasoning review and the second-person results check.
+
+Evidence: [four-arm metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json), [manifest](../../results/rq9_oracle_07303cd70596af8f/manifest.json), [runtime](../../results/rq9_oracle_07303cd70596af8f/runtime.json), [verification](../../results/rq9_oracle_07303cd70596af8f/verification.json), and [reasoning review summary](../../results/rq9_oracle_07303cd70596af8f/reasoning_review_summary.json). The run is registered as a non-final development experiment. A dedicated generated report table, compact report-safe per-draft outcome and mask-count export, and explicit approval for report inclusion remain follow-up work. Preserve the existing private source records and hashes.
+
+### Execution handoff
+
+Use the [ten-case alignment packet](../reviews/t7-token-alignment.md) and the [execution runbook](../reviews/t7-runbook.md). The saved T2 edits can be replayed on CPU now. The approved run used those adjudications and the signed alignment review. See the [paired endpoint metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json) and the [CPU verification receipt](../../results/rq9_oracle_07303cd70596af8f/verification.json). See the [blinded reasoning review summary](../../results/rq9_oracle_07303cd70596af8f/reasoning_review_summary.json). The original review and four candidate examples are stored in private intake.
