@@ -1,0 +1,16 @@
+{
+  "provider": "Modal",
+  "app_id": "ap-6YURpZWS4FtcO9P8BmkHPT",
+  "call_id": "fc-01M8FYJY1JT3STHP98T1CYEAZD",
+  "task_id": "ta-01M8FYK54JPHJEVJ3KJH79J52R",
+  "status": "GENERIC_STATUS_TERMINATED",
+  "reason": "Container terminated due to reaching billing cycle spend limit",
+  "gpu": "L40S",
+  "started_at": "2026-11-28T02:08:53.768154+00:00",
+  "finished_at": "2026-11-28T02:57:49.544906+00:00",
+  "seconds": 2935.7767519950867,
+  "gpu_only_usd_estimate": 1.5902124073306718,
+  "compute_usd_estimate": 1.7202477455990408,
+  "completed_evaluation": false,
+  "recoverable_output": false
+}

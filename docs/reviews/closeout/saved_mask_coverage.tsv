@@ -1,0 +1,23 @@
+Run	Coverage definition	Covered and fixed	Covered and wrong	Missed and fixed	Missed and wrong	Fixed given coverage (%)	Fixed given miss (%)
+decomp_count_entropy_dev	whole_span_hidden	0.00	2.00	3.00	26.00	0.0	10.3
+decomp_count_random_dev	whole_span_hidden	0.00	0.00	0.67	30.33	NA	2.2
+decomp_entropy_only_dev	whole_span_hidden	0.00	1.00	3.00	27.00	0.0	10.0
+decomp_fixed_only_dev	whole_span_hidden	5.00	5.00	9.00	12.00	50.0	42.9
+decomp_math_only_dev	whole_span_hidden	3.00	5.00	5.00	18.00	37.5	21.7
+decomp_specref_dev	whole_span_hidden	9.00	6.00	7.00	9.00	60.0	43.8
+decomp_tail_only_dev	whole_span_hidden	5.00	0.00	3.00	23.00	100.0	11.5
+m_nm_graded_25_dev	whole_span_hidden	5.33	6.00	8.67	11.00	47.1	44.1
+m_nm_graded_50_dev	whole_span_hidden	7.33	4.67	7.33	11.67	61.1	38.6
+m_nm_graded_75_dev	whole_span_hidden	8.33	5.33	8.00	9.33	61.0	46.2
+m_nm_soft_50_dev	whole_span_positive_strength (touch diagnostic)	13.00	18.00	0.00	0.00	41.9	NA
+m_nm_thresh_50_dev	whole_span_hidden	8.00	5.00	6.00	12.00	61.5	33.3
+m_nm_topk_25_dev	whole_span_hidden	5.00	6.00	7.00	13.00	45.5	35.0
+m_nm_topk_50_dev	whole_span_hidden	9.00	3.00	7.00	12.00	75.0	36.8
+m_nm_topk_75_dev	whole_span_hidden	9.00	5.00	8.00	9.00	64.3	47.1
+m_sel_graded_30_dev	whole_span_hidden	0.00	0.00	0.00	31.00	NA	0.0
+m_sel_graded_45_dev	whole_span_hidden	0.00	0.00	0.33	30.67	NA	1.1
+m_sel_random_30_dev	whole_span_hidden	0.00	0.00	0.67	30.33	NA	2.2
+m_sel_soft_30_dev	whole_span_positive_strength (touch diagnostic)	0.00	31.00	0.00	0.00	0.0	NA
+m_sel_thresh_30_dev	whole_span_hidden	0.00	0.00	2.00	29.00	NA	6.5
+m_sel_topk_30_dev	whole_span_hidden	0.00	0.00	3.00	28.00	NA	9.7
+m_sel_topk_45_dev	whole_span_hidden	0.00	0.00	2.00	29.00	NA	6.5

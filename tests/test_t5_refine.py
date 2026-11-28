@@ -42,3 +42,27 @@ def test_summarize_counts_fixes_breaks_and_abstentions():
     assert s["arms"]["specref"]["breaks"] == 1 and "edit_rate" not in s["arms"]["specref"]
     pair = s["paired"]["judge_tail__vs__judge_tail_entropy"]
     assert (pair["fixes_a"], pair["fixes_b"], pair["breaks_a"], pair["breaks_b"]) == (1, 0, 1, 0)
+
+
+def test_checkpoints_keep_completed_batches_after_worker_failure(tmp_path):
+    from guide.t5_refine import checkpoint_rows
+
+    records = [{"id": str(i), "draft_sha256": f"digest-{i}", "arms": {}} for i in range(5)]
+    completed = []
+    commits = []
+
+    def worker(batch):
+        completed.append([r["id"] for r in batch])
+        if completed == [["0", "1"], ["2", "3"]]:
+            raise RuntimeError("container interrupted")
+        return [dict(r) for r in batch]
+
+    with pytest.raises(RuntimeError, match="interrupted"):
+        checkpoint_rows(tmp_path, "plan", records, worker, lambda: commits.append(True), batch_size=2)
+    assert len(commits) == 1
+    result, reused = checkpoint_rows(tmp_path, "plan", records, worker, lambda: commits.append(True), batch_size=2)
+    assert result == records
+    assert reused == 2
+    assert completed == [["0", "1"], ["2", "3"], ["2", "3"], ["4"]]
+    with pytest.raises(ValueError, match="checkpoint"):
+        checkpoint_rows(tmp_path, "different plan", records, worker, lambda: None, batch_size=2)

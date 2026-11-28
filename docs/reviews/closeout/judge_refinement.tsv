@@ -1,0 +1,7 @@
+Policy	Final accuracy (%)	Wrong drafts fixed	Correct drafts broken	Masked share
+Unedited Phi-2	52	0/48	0/52	0.00
+Full SpecRef	65	19/48	6/52	0.87
+Judge-gated SpecRef	69	18/48	1/52	NA
+Judge suffix	70	19/48	1/52	0.27
+Entropy at judge suffix count	54	4/48	2/52	0.27
+Finder-free suffix	61	12/48	3/52	0.27

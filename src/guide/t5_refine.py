@@ -6,8 +6,11 @@ abstained and the draft is kept as written. Identical masks on one draft are ref
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import time
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
@@ -96,6 +99,36 @@ def refine_arms(records, drafts, model, tokenizer, ref):
         yield {"id": ident, "draft_sha256": record["draft_sha256"], "before": before, "draft_tokens": len(tokens),
                "distinct_masks": len(by_mask) - 1,
                "arms": {name: {"edited_draft": bool(mask), **by_mask[mask]} for name, mask in masks.items()}}
+
+
+def write_atomic_json(path, data):
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
+        json.dump(data, stream, allow_nan=False)
+    Path(stream.name).replace(path)
+
+
+def checkpoint_rows(directory, plan_sha256, records, worker, persist, batch_size=64):
+    """Commit complete batches for one frozen plan and replay them in plan order after interruption."""
+    directory.mkdir(parents=True, exist_ok=True)
+    rows, reused = [], 0
+    for start in range(0, len(records), batch_size):
+        batch = records[start:start + batch_size]
+        checkpoint = directory / f"{start:04d}.json"
+        identity = {"plan_sha256": plan_sha256, "start": start,
+                    "ids": [[record["id"], record["draft_sha256"]] for record in batch]}
+        existing = checkpoint.exists()
+        result = json.loads(checkpoint.read_bytes()) if existing else {**identity, "rows": list(worker(batch))}
+        output_rows = result["rows"]
+        if (any(result.get(key) != value for key, value in identity.items())
+                or [[row["id"], row["draft_sha256"]] for row in output_rows] != identity["ids"]):
+            raise ValueError("T5 batch checkpoint does not match the frozen plan")
+        if existing:
+            reused += len(output_rows)
+        else:
+            write_atomic_json(checkpoint, result)
+            persist()
+        rows.extend(output_rows)
+    return rows, reused
 
 
 def _paired(after_a, after_b, before):

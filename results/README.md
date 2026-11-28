@@ -26,9 +26,11 @@ Config keys (defaults in `configs/base.yaml`) that label a run:
 
 `make tables` (`scripts/make_tables.py`) builds `reports/midway/tables/*.tex` only from runs with `final: true`. It picks the split each table is for, so a dev run can never land in a test table. If two final runs fill the same cell, it stops and names them. Set `final: false` on the one you don't want. `make report-data` runs both `make index` and `make tables`.
 
-## Multi-arm development experiments
+## Multi-arm experiments
 
-The reviewed T7 experiment in `rq9_oracle_07303cd70596af8f/` records four paired interventions within a single run. Its `metrics.json` contains arm-specific counts and paired contrasts rather than a single A/F/B row. The `reasoning_review_summary.json` and `verification.json` record the human review and CPU outcome verification. The generic index registers its cohort and compute cost; blank single-policy metric cells are expected. A dedicated generated table is needed for report inclusion, using the committed arm-specific metrics and review summary. The run remains `final: false` pending explicit approval. See the [T7 card](../docs/tasks/T7-finding-fixing.md) for the results, limits and remaining report-safe exports.
+The reviewed T7 experiment in `rq9_oracle_07303cd70596af8f/` records four paired interventions within a single run. Its `metrics.json` contains arm-specific counts and paired contrasts rather than a single A/F/B row. The `reasoning_review_summary.json` and `verification.json` record the human review and CPU outcome verification. The generic index registers its cohort and compute cost; blank single-policy metric cells are expected. A dedicated generated table is needed for report inclusion, using the committed arm-specific metrics and review summary. The run remains `final: false` pending explicit approval. See the [T7 card](../docs/tasks/T7-finding-fixing.md) for the results, limits and report-safe exports.
+
+The [completed T5 GSM8K test](./rq6_refine_test_judge_d9a835d5d7ab_delta/report.md) records six policies and their paired comparisons in one run. The generic index represents the preregistered judge-suffix arm, while the generated report and figure preserve all policy results. The execution receipt records Slurm accounting and checksums of the original Delta files and 21 checkpoint batches. The full output and judge predictions stay private. This run remains `final: false` pending manuscript review.
 
 ## Mask shares
 

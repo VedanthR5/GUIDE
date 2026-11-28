@@ -1,0 +1,10 @@
+# Confirmatory RQ6 evaluation. See docs/tasks/T5-test-confirmation.md.
+stage: t5_refine
+run_name: t5_refine_test
+rq: RQ6
+score: judge
+target_share: null
+final: false
+data: {split: test, limit: null, cache_tag: t1_frozen_v2_cap384}
+mask: {name: finder_guided, specref_expand: false, fixed_suffix_fraction: 0.2726393857407805}
+refine: {steps: 64, seeds: [0], temperature: 0.0}

@@ -1,0 +1,76 @@
+{
+  "run_name": "rq6_refine_test_judge_d9a835d5d7ab",
+  "plan_sha256": "d9a835d5d7abd2bc0d43566e79d30292822b9a82614844017aa37c12a9f4385d",
+  "cost_sha256": "2f66df447b547619fbcad6649746d1a3dba9256bf1ea33bac4f301e6518994d4",
+  "approval_sha256": "1e1645f3b39511f7eec8292ac2fcb2ea4863aae42634ca138362c30d1ab104e6",
+  "drafts": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+  "config_path": "configs/t5_refine_test.yaml",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "scorer": "gsm8k-v3",
+  "config": {
+    "stage": "t5_refine",
+    "run_name": "rq6_refine_test_judge_d9a835d5d7ab",
+    "tune_on": "dev",
+    "rq": "RQ6",
+    "score": "judge",
+    "target_share": null,
+    "final": false,
+    "data": {
+      "dataset": "gsm8k",
+      "split": "test",
+      "limit": null,
+      "subset_seed": 0,
+      "cache_tag": "t1_frozen_v2_cap384"
+    },
+    "draft": {
+      "prompt": "current",
+      "quant_4bit": true,
+      "max_new_tokens": 384
+    },
+    "mask": {
+      "name": "finder_guided",
+      "k": 0.6,
+      "specref_expand": false,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150,
+      "fixed_suffix_fraction": 0.2726393857407805
+    },
+    "refine": {
+      "steps": 64,
+      "seeds": [
+        0
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "cache",
+      "results": "results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    }
+  },
+  "reference_runtime": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.46.3"
+  },
+  "source_sha256": {
+    "answers.py": "722cf7f85a9374478e72a45ca808ffaf77081a5de2e13aa7ed53f697237a24f8",
+    "pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8",
+    "refine.py": "630afd7b5d54bf94c53d1c23b4f426d202ef08c9a05c0c9bbd9c77039ec95df3"
+  },
+  "records_sha256": "d4d16af1f596d0bc83fb75894d44b0f2b57ed6d4d6badf985407009d59791491",
+  "budget_check_seconds": 11563,
+  "reserve_usd": 6.7716,
+  "monthly_logged_usd": 28.2914,
+  "monthly_budget_usd": 35.07,
+  "remote_cache": "/vol/cache/gsm8k_test_t1_frozen_v2_cap384/drafts.jsonl",
+  "git_sha": "eec8fb4e640bdbac0c50ffaf2c1938eb8347ec89",
+  "date": "2026-11-28T02:08:42+00:00"
+}

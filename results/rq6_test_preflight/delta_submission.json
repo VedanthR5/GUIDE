@@ -1,0 +1,21 @@
+{
+  "slurm_job_id": "24720361",
+  "submitted_at_delta_local": "2026-11-27T22:16:31",
+  "state_at_check": "PENDING",
+  "reason_at_check": "Priority",
+  "partition": "gpuA100x4-preempt",
+  "requested_resources": "cpu=8,mem=48G,node=1,billing=500,gres/gpu=1",
+  "max_wall_seconds": 14400,
+  "backfill_minimum_seconds": 10800,
+  "max_allocation_su": 2.0,
+  "source_git_sha": "269794272709e20816598cfbe867f12f30deafc8",
+  "launch_sha256": "69c150b0303788448de5a1a38c33c81b81c26a1fb49919af7f290dc338382463",
+  "mask_plan_sha256": "d9a835d5d7abd2bc0d43566e79d30292822b9a82614844017aa37c12a9f4385d",
+  "drafts_sha256": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "reference_runtime": {
+    "torch": "2.4.1+cu121",
+    "transformers": "4.46.3",
+    "accelerate": "1.1.1"
+  }
+}

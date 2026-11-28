@@ -124,8 +124,8 @@ def main(config: str, wandb: bool = False, prepare_cache: bool = False, cached_a
         return _run_t3_prompt_pilot_local(config)
 
     cfg = load_config(config)
-    if cfg["stage"] == "t7_oracle":
-        raise ValueError("Use the gated t7_oracle entrypoint with reviewed inputs and budget approval")
+    if cfg["stage"] in {"t7_oracle", "t5_refine"}:
+        raise ValueError(f"Use the gated {cfg['stage']} entrypoint with reviewed inputs and budget approval")
     if prepare_cache:
         import json
         result = prepare_draft_assets.remote(cfg["assets"])
@@ -827,7 +827,7 @@ def t5_processbench_features(rows: str, out_dir: str):
               retries=0, max_containers=1, scaledown_window=_T7_SCALEDOWN_SECONDS, volumes={"/vol": volume},
               secrets=[modal.Secret.from_name("huggingface")], env={"HF_HUB_DISABLE_XET": "1"})
 def run_t5_refine(launch: dict, records: list[dict]) -> dict:
-    """Refine T5 finder-guided masks on the pinned shared dev 100, with T7's frozen-runtime checks."""
+    """Refine approved T5 masks on the frozen development or test cohort."""
     import hashlib
     import json
     import sys
@@ -839,7 +839,7 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
     sys.path.insert(0, "/root/guide_src")
     from guide.answers import SCORER_VERSION
     from guide.refine import MODEL_ID
-    from guide.t5_refine import refine_arms
+    from guide.t5_refine import checkpoint_rows, refine_arms, write_atomic_json
 
     started = time.monotonic()
     result = {"run_name": launch["run_name"], "plan_sha256": launch["plan_sha256"],
@@ -863,8 +863,27 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
         model = transformers.AutoModel.from_pretrained(snapshot, trust_remote_code=True,
                                                        torch_dtype=torch.bfloat16, device_map="auto")
         model.eval()
-        result["rows"] = list(refine_arms(records, drafts, model, tokenizer, launch["config"]["refine"]))
+        def refine_batch(batch):
+            return refine_arms(batch, drafts, model, tokenizer, launch["config"]["refine"])
+
+        test = launch["config"]["data"]["split"] == "test"
+        if test:
+            def persist():
+                volume.commit()
+                print("Committed a completed T5 batch", flush=True)
+
+            checkpoint_dir = Path("/vol/results/t5_checkpoints") / launch["plan_sha256"]
+            result["rows"], result["resumed_rows"] = checkpoint_rows(
+                checkpoint_dir, launch["plan_sha256"], records, refine_batch, persist)
+        else:
+            result["rows"] = list(refine_batch(records))
         result["seconds"] = time.monotonic() - started
+        if test:
+            out = Path("/vol/results") / launch["run_name"]
+            out.mkdir(parents=True, exist_ok=False)
+            result["call_id"] = modal.current_function_call_id()
+            write_atomic_json(out / "result.json", result)
+            volume.commit()
     except Exception as exc:
         result.pop("rows", None)
         result.update(error=f"{type(exc).__name__}: {exc}", seconds=time.monotonic() - started)
@@ -872,7 +891,7 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
 
 
 @app.local_entrypoint()
-def t5_refine(plan: str, approval: str):
+def t5_refine(plan: str, approval: str, drafts: str = "", attempt: int = 1):
     """Launch a committed T5 refinement plan after its budget and approval checks."""
     import sys
 
@@ -883,4 +902,4 @@ def t5_refine(plan: str, approval: str):
         timeout = launch["budget_check_seconds"] - _T7_STARTUP_SECONDS - _T7_SCALEDOWN_SECONDS
         return run_t5_refine.with_options(timeout=timeout).spawn(launch, records)
 
-    launch_job(spawn, plan, approval)
+    launch_job(spawn, plan, approval, drafts, attempt)

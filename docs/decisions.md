@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-28 (Completed and verified the frozen T5 GSM8K test)
+
+The standard Delta queue was several days out. Two one-hour interactive A100 allocations completed the original sealed mask plan through checkpoint resume. The fallback batch job was cancelled before it accrued GPU time. The first interactive job reached its time limit after saving 768 drafts. The second reused those drafts and completed the remaining 551. The original Delta result, local copy and all 21 checkpoints match. Slurm recorded 1.75 A100 GPU-hours across both jobs, or 3.50 allocation service units at the interactive charge factor. The decoder, scorer, model and mask hashes follow the original freeze. [Execution receipt](../results/rq6_refine_test_judge_d9a835d5d7ab_delta/execution.json) · [Frozen protocol](tasks/T5-test-confirmation.md)
+
+At matched token counts on the same drafts, the judge suffix improved final-answer accuracy over entropy and increased breaks slightly. The judge gate reduced breaks at the cost of some fixes when reusing SpecRef. Those two contrasts isolate placement and selection respectively. Comparisons between newly generated edits and saved SpecRef involve different GPU types. The held-out endpoint measures final-answer correctness. Keep the results non-final pending team review for manuscript inclusion. [Results](../results/rq6_refine_test_judge_d9a835d5d7ab_delta/report.md) · [Independent verification](../results/rq6_refine_test_judge_d9a835d5d7ab_delta/verification.json)
+
+## 2026-11-27 (Execution move from Modal to Delta for the frozen T5 test)
+
+Modal terminated the original worker at the workspace billing limit before it saved any edits. Move the same sealed mask plan to one A100 on NCSA Delta. All three new policies use the same Delta runtime. The pin, scorer, decoding settings, draft cohort and masks remain frozen. Reuse the saved full SpecRef edits for the historical cross-policy reference and gate. Those edits ran on an L40S, so comparisons with that reference span GPU types. Record the completed Delta job's allocation hours separately from billed API and failed Modal costs. [Frozen test protocol](tasks/T5-test-confirmation.md) · [Execution runbook](reviews/t5-test-runbook.md)
+
 ## 2026-11-27 (Team decision: T5 exception to protocol rule 8, and remaining T5 manual reviews)
 
 **Status.** The team agreed to minimize outstanding manual verification for T5 (relayed by Vedanth on [PR 33](https://github.com/VedanthR5/GUIDE/pull/33)). This entry applies to T5 only. It changes no other card and no completed human review.

@@ -29,14 +29,27 @@ def api_key(env_file: Path) -> str:
     raise SystemExit(f"No OPENAI_API_KEY line in {env_file}")
 
 
-def predict(client, row, private, schema):
+def request_lineage(row):
     ident, request = row["id"], row["input"]
     if set(request) != {"question", "lines"} or any(set(x) != {"line_id", "text"} for x in request["lines"]):
         raise ValueError("unexpected judge input fields")
+    return {"id": ident, "draft_sha256": row["draft_sha256"], "prompt_sha256": digest(PROMPT),
+            "schema_sha256": digest(SCHEMA), "request_sha256": hashlib.sha256(json.dumps(request).encode()).hexdigest(),
+            "model_requested": MODEL, "reasoning_effort": EFFORT, "transport": TRANSPORT}
+
+
+def request_prediction(client, request, schema):
+    return client.responses.create(
+        model=MODEL, reasoning={"effort": EFFORT}, tools=[], store=False,
+        input=[{"role": "user", "content": PROMPT.read_text() + "\n" + json.dumps(request)}],
+        text={"format": {"type": "json_schema", "name": "first_error", "schema": schema, "strict": True}},
+    )
+
+
+def predict(client, row, private, schema):
+    ident, request = row["id"], row["input"]
     out = private / f"{ident}.json"
-    lineage = {"id": ident, "draft_sha256": row["draft_sha256"], "prompt_sha256": digest(PROMPT),
-               "schema_sha256": digest(SCHEMA), "request_sha256": hashlib.sha256(json.dumps(request).encode()).hexdigest(),
-               "model_requested": MODEL, "reasoning_effort": EFFORT, "transport": TRANSPORT}
+    lineage = request_lineage(row)
     if out.exists():
         saved = json.loads(out.read_text())
         if any(saved.get(k) != value for k, value in lineage.items()):
@@ -44,11 +57,7 @@ def predict(client, row, private, schema):
         check_answer(saved["prediction"], request)
         return saved
     started = time.monotonic()
-    response = client.responses.create(
-        model=MODEL, reasoning={"effort": EFFORT}, tools=[], store=False,
-        input=[{"role": "user", "content": PROMPT.read_text() + "\n" + json.dumps(request)}],
-        text={"format": {"type": "json_schema", "name": "first_error", "schema": schema, "strict": True}},
-    )
+    response = request_prediction(client, request, schema)
     seconds = time.monotonic() - started
     if response.status != "completed":
         raise RuntimeError(f"judge response {response.status} on {ident}")
@@ -94,12 +103,15 @@ def main():
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--cohort")
     args = parser.parse_args()
+    requests = [json.loads(line) for line in args.requests.read_text().splitlines()]
+    if any(row["id"].startswith("gsm8k-test-") for row in requests):
+        parser.error("Use the approved test workflow in scripts/t5_test_confirmation.py")
+    requests = requests[:args.limit]
     from openai import OpenAI
 
     client = OpenAI(api_key=api_key(args.env_file), max_retries=4, timeout=600)
     args.private_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     os.chmod(args.private_dir, 0o700)
-    requests = [json.loads(line) for line in args.requests.read_text().splitlines()][: args.limit]
     schema = json.loads(SCHEMA.read_text())
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         saved = list(pool.map(lambda row: predict(client, row, args.private_dir, schema), requests))
