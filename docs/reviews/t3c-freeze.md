@@ -1,6 +1,6 @@
 # T3-C freeze for team review
 
-**Decision requested.** Approve the frozen code masking comparison for RQ2 and RQ4, designate a CUDA host and approve a compute reservation. The proposed execution target is one L40S CUDA host using the logged local runner. Host access, allocation and spend authorization are pending.
+**Approval and launch status.** Shiva relayed the team's verbal approval for the frozen RQ2 and RQ4 comparison and its host. He designated his separate Modal account for this run, reported USD 29.35 in remaining usage and requested separate accounting. The run was submitted on one L40S with a 2.00 GPU-hour allowance. [Modal run](https://modal.com/apps/sksound/main/ap-pUQMSBLIsesqdOvXYL9NcS)
 
 ## Frozen inputs
 
@@ -14,10 +14,10 @@
 
 The manifest estimates **1.18 L40S GPU-hours for decoding** from saved MBPP validation timing. Propose **2.00 L40S GPU-hours** for refinement, with roughly 0.82 GPU-hours of headroom for startup and variation. This is a planning allowance. Confirm host availability and its allocation or billing terms before launch. Base and Plus grading are separate CPU work. The previous Plus baseline grading cost at most $0.19 on its recorded setup. Confirm the grading host and quota separately. [Baseline compute](../tasks/T3-code.md#held-out-specref-control-extraction-v3-current)
 
-The v3 calibration and manifest replayed on CPU. The launcher passed a simulated interrupted resume, and the CPU suite passed with 272 tests and one skip. No new held-out edits or grades exist.
+The v3 calibration and manifest replayed on CPU. The launcher passed a simulated interrupted resume, and the CPU suite passed with 272 tests and one skip. The frozen base and Plus graders accepted the first completed HumanEval arm with the same draft pass verdicts as the saved control.
 
 ## Human review
 
 Assign a reviewer to each baseline packet. For each of the 10 preselected cases in each packet, compare the original draft, edited output, extracted function and recorded test result. Record the reviewer and any discrepancies in the packet. Both reviews are pending. [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
 
-Record the approved manifest hash, host, compute allowance and approving reviewer before launching any held-out arm. The preflight and resume commands are on the task card. [T3-C runbook](../tasks/T3-code.md#t3-c-preflight-and-resume)
+Use the `sksound` Modal profile and the [separate T3-C ledger](../compute_log_t3c_modal.csv). The Modal entry point replays the frozen manifest before staging inputs and uses the dedicated `guide-t3c-data` volume for model files and checkpoints. The launch command requires an explicit workspace balance and checks the reservation against both that balance and the separate ledger. [Modal launch and collection commands](../tasks/T3-code.md#t3-c-on-modal)

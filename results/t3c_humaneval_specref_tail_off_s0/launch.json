@@ -1,0 +1,8 @@
+{
+  "plan_sha256": "fb0689ed7c4dddaefd229e01e8d5853551774f2a9c3d4d074858f924664afb4f",
+  "benchmark": "humaneval",
+  "policy": "specref_tail_off",
+  "seed": 0,
+  "platform": "modal",
+  "gpu": "L40S"
+}

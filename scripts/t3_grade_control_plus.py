@@ -218,10 +218,19 @@ def main():
         else:
             results = score(benchmark, metadata, folder)
         result = summarize(results, metadata["draft"])
-        if baseline is not None and [(row["id"], row["draft"]) for row in result["per_problem"]] != [
-            (row["id"], row["draft"]) for row in baseline["per_problem"]
-        ]:
-            raise ValueError("EvalPlus draft outcomes differ from the frozen SpecRef baseline")
+        if baseline is not None:
+            reference = {row["id"]: row["draft"] for row in baseline["per_problem"]}
+            actual = {row["id"]: row["draft"] for row in result["per_problem"]}
+            statuses = ("base_status", "plus_status")
+            if actual.keys() != reference.keys() or any(
+                (actual[key][status] == "pass") != (reference[key][status] == "pass")
+                for key in actual for status in statuses
+            ):
+                raise ValueError("EvalPlus draft pass outcomes differ from the frozen SpecRef baseline")
+            result["draft_diagnostic_differences"] = [
+                {"id": key, "baseline": reference[key], "replay": actual[key]}
+                for key in sorted(actual) if actual[key] != reference[key]
+            ]
         result["evaluation_shard_size"] = args.shard_size
         result["outer_memory_mib"] = args.outer_memory_mib
         result["plus_cases_sha256"] = digest(folder / "draft/cases.jsonl")

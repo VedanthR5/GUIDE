@@ -1,0 +1,3 @@
+date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
+2026-11-28,shivasoundappan,modal,L40S,t3c_refine,results/t3_code_freeze/t3c_manifest.json,t3c_fb0689ed7c4d,3184.0,0.8844,1.7247,"Conservative upper bound from stopped Modal app lifecycle ap-pUQMSBLIsesqdOvXYL9NcS, interrupted worker fc-01M8HSXZXQ337FFHWNJX2V37W9"
+2026-11-28,shivasoundappan,modal,L40S,t3c_refine,results/t3_code_freeze/t3c_manifest.json,t3c_fb0689ed7c4d,2696.0,0.7489,1.4603,"T3-C reservation accounting, including startup allowance. fc-01M8HXFMAKHDNGD8P6PWCCZ7KZ"

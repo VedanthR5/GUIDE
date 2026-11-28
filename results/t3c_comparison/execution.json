@@ -1,0 +1,23 @@
+{
+  "first_modal_app": "ap-pUQMSBLIsesqdOvXYL9NcS",
+  "first_app_lifecycle": {
+    "state": "stopped",
+    "created_at": "2026-11-28 14:25:42-05:00",
+    "created_by": "sksound",
+    "deployed_at": null,
+    "deployed_by": null,
+    "version": null,
+    "stopped_at": "2026-11-28 15:18:46-05:00",
+    "stopped_by": null
+  },
+  "resume_modal_app": "ap-nksTKl0lEBfk0PqnWDdbrS",
+  "resume_modal_call": "fc-01M8HXFMAKHDNGD8P6PWCCZ7KZ",
+  "resume_worker_result": {
+    "completed": true,
+    "new_checkpoints": 3241,
+    "seconds": 2515.9838934219997
+  },
+  "gpu_hours_accounted": 1.6333333333333333,
+  "gpu_usd_estimate": 3.1849999999999996,
+  "accounting": "First app lifetime and second worker duration plus startup allowance"
+}

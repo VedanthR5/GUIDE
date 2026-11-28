@@ -85,6 +85,37 @@ PYTHONPATH=src python scripts/t3_grade_control_plus.py --run-dir "$arm" --t3c-ma
 
 Both commands verify checkpoint coverage, draft hashes, policy and mask counts before evaluating edits. Base scoring checks the pre-edit pass outcomes against the saved baseline. Plus scoring checks the frozen test-case and draft-sample hashes before sandbox execution, then checks the pre-edit outcomes against the baseline.
 
+After all arms finish grading, replay the paired report from their outcome files:
+
+```sh
+mkdir -p results/t3c_comparison
+PYTHONPATH=src python scripts/t3c_report.py --out results/t3c_comparison/paired_summary.json \
+  --table results/t3c_comparison/report.md
+```
+
+The report averages stochastic seeds per problem before the paired bootstrap and uses seed 0 for exact McNemar tests. Check realized masked shares before interpreting the selective comparisons. The tail-off and full SpecRef arms have their own masked shares.
+
+### T3-C on Modal
+
+With the pinned tokenizers available locally, run the Modal preflight first:
+
+```sh
+MODAL_PROFILE=sksound modal run modal_app.py::t3c_modal
+```
+
+To launch, set the separate ledger and provide the workspace balance available at launch:
+
+```sh
+MODAL_PROFILE=sksound GUIDE_COMPUTE_LOG="$PWD/docs/compute_log_t3c_modal.csv" \
+  modal run --detach modal_app.py::t3c_modal --launch --workspace-remaining-usd 29.35
+```
+
+The launcher stages the frozen drafts, then runs the arms sequentially on one L40S. It commits checkpoints in groups of 16 to the dedicated volume. Detached mode keeps the worker running through a client disconnect. Run one launch at a time. If the worker stops, collect the committed files with the command below and reconcile the logged allowance with the stopped app's provider timestamps before relaunching. The worker skips compatible checkpoints.
+
+```sh
+MODAL_PROFILE=sksound modal run modal_app.py::t3c_modal --collect-only
+```
+
 ### T3-B validation preflight
 
 The recorded MBPP validation continuations now replay through the code token-retention path before teacher-forced readback. The [fixed-mask geometry](../../results/t3b_mbpp_validation_preflight/fixed_mask_geometry.json) measures the strict math window and tail on the retained text and the pinned LLaDA tokenizer. It measures the fixed portion of SpecRef only. The pilot saved text, so this check re-encodes the text and makes no claim about the original Phi-2 token IDs.
@@ -125,7 +156,7 @@ PYTHONPATH=src:scripts python scripts/t3_grade_control_plus.py --run-dir results
 
 MBPP Plus covers 221 tasks: the 224 MBPP+ v0.2.0 tasks that are also MBPP test IDs, minus 3 whose function names differ between releases (`Mbpp/160`, `Mbpp/166`, `Mbpp/167`). Plus summaries store statuses and failing-test counts, not failing inputs.
 
-The cut drafts and their features are the caches for T3-C. The MBPP validation mask receipt was calibrated on v2 validation drafts, so T3-C budgets must be recalibrated under v3 before T3-C runs. On validation, v3 changes only 2 of 90 drafts ([check](../../results/t3_code_freeze/extraction_v3_validation.json)). The ten-case human spot-checks are pending (protocol rule 8). T3-C and the tail-off diagnostic wait for the team.
+T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The baseline human spot-checks remain pending under protocol rule 8. The results are non-final pending human review. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
 
 ### Superseded: v2 controls (parser bug)
 
