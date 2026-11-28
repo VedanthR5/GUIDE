@@ -23,7 +23,7 @@ PARTITION = "gpuA100x4"
 WALL_SECONDS = 4 * 3600
 RUNTIME = {"torch": "2.4.1+cu121", "transformers": "4.46.3", "accelerate": "1.1.1"}
 FILES = ("src/guide/answers.py", "src/guide/pipeline.py", "src/guide/refine.py", "src/guide/t5_refine.py",
-         "scripts/t5_delta.py")
+         "scripts/t5_delta.py", "scripts/t5_delta.slurm")
 
 
 def stage(plan_path, drafts_path, out):
