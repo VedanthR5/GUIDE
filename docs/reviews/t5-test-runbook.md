@@ -48,7 +48,11 @@ To retrieve an already submitted call, use the run directory printed by the laun
 PLAN_PREFIX=$(shasum -a 256 "$WORK/masks.json" | cut -c 1-12)
 python scripts/t5_refine.py collect --plan "$WORK/masks.json" \
   --run "results/rq6_refine_test_judge_${PLAN_PREFIX}"
+python scripts/t5_test_results.py --drafts "$DRAFTS" --plan "$WORK/masks.json" \
+  --run "results/rq6_refine_test_judge_${PLAN_PREFIX}"
 make report-data
 ```
 
 The collect step verifies the historical saved edits and joins outcomes only after the judge records have been sealed. Standalone policy timing and forward-pass estimates count saved SpecRef work when that policy would use it. The incremental execution counts deduplicated new inference and the API requests. The result stores paired accuracy, fix and break comparisons and carries all problems through every policy. Keep this run non-final until review, including independent reproduction of the paired comparisons.
+
+The verification step independently replays every score, mask count and paired comparison against the frozen drafts and saved outputs. It generates a verification receipt, a review table and a paired accuracy figure.
