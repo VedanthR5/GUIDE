@@ -57,7 +57,7 @@ On the 79 adjudicated drafts, the judge found the first wrong line in 33 of 34 p
 
 - **Finder-guided refinement** ([results](../../results/rq6_refine_dev/README.md)). The judge's line plus tail beats entropy at the same count (where to edit), beats a finder-free suffix at the same mean share by 9 points (whether to edit, p = 0.04), and beats the judge's line plus its numerically traced dependents by 12 points (how much to rewrite, p = 0.002). Against full SpecRef it is 5 points ahead, which 100 drafts cannot separate (p = 0.36). An offline gate on the saved SpecRef edits that skips every draft the judge calls clean keeps 18 of 19 fixes and cuts breaks from 6 to 1 (CPU only).
 - **Router** ([results](../../results/rq6_router_dev/README.md)). Judge labels give 89 positive train lines in 78 of 200 drafts, 54 of them non-arithmetic. Verified arithmetic flags give 24 in 23 drafts. Neither label source, hidden states nor the 500-draft cohort made a detectable difference on the reference. The full router does beat an entropy-only router (for example 16 against 3 discordant drafts at top-1, p = 0.004). On held-out train folds the 500 cohort gained at most 2.5 points, below the pre-registered 5-point rule, so no drafts toward 1,000 were made.
-- **External check** ([ProcessBench](../../results/rq6_processbench/README.md)). Router cutoffs set on Phi-2's own drafts do not transfer to other models' solutions. The routers flag nearly all 193 correct ProcessBench solutions, because Phi-2 finds foreign text far less likely. The ranking transfers: the best router's top line is the labeled first wrong step in 89 of 207 erroneous solutions, entropy's in 56.
+- **External check** ([ProcessBench](../../results/rq6_processbench/README.md)). The judge holds up on independent labels: exact first step in 172 of 207 erroneous solutions and no flag on 187 of 193 correct ones (F1 0.89, against 0.79 to 0.93 for the critic models in the ProcessBench paper, with a different prompt and format). It beats the best router's top line by 93 against 10 discordant solutions. Router cutoffs set on Phi-2's own drafts do not transfer to other models' solutions. The routers flag nearly all 193 correct ProcessBench solutions, because Phi-2 finds foreign text far less likely. The ranking transfers: the best router's top line is the labeled first wrong step in 89 of 207 erroneous solutions, entropy's in 56.
 - **Arithmetic flags on train.** A person rejected 15 of the checker's 39 train flags as parsing artifacts or correct rounding.
 
 ### Acceptance checks as of 2026-11-27
@@ -84,7 +84,7 @@ None of these runs is `final: true`. They feed a report only after the open chec
 | ProcessBench Phi-2 features (400) | Modal L40S | 0.04 h | $0.08 |
 | Judge-guided refinement (262 masks) | Modal L40S | 0.19 h | $0.37 |
 | Router-guided refinement (124 masks) | Modal L40S | 0.10 h | $0.19 |
-| Judge, API transport (668 calls: 64 check, 104 dev, 500 train) | OpenAI API | about 2.5 s per call | 500,434 input and 83,020 output tokens, billed to the owner's OpenAI account |
+| Judge, API transport (1,068 calls: 64 check, 104 dev, 500 train, 400 ProcessBench) | OpenAI API | about 2.5 s per call | 838,996 input and 132,457 output tokens, billed to the owner's OpenAI account |
 | Routers (fit and score) | laptop CPU | seconds | none |
 
 The teacher's cost (the judge) is separate from the student's (the router). The router scores a draft in under half a millisecond on a CPU, once the Phi-2 drafting pass has produced its features.

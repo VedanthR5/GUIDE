@@ -115,9 +115,49 @@ def evaluate(args):
               f"correct {s['correct']['k']}/{s['correct']['n']} F1 {s['f1']:.3f}")
 
 
+def judge(args):
+    """Score the frozen judge with ProcessBench's metric and pair it with saved finder decisions."""
+    from guide.evaluate import mcnemar_exact
+
+    rows = [json.loads(line) for line in args.features.read_text().splitlines()]
+    decided, statuses = {}, {}
+    for row in rows:
+        record = json.loads((args.judge_dir / f"{row['id']}.json").read_text())
+        if record["draft_sha256"] != hashlib.sha256(row["draft"].encode()).hexdigest():
+            raise ValueError(f"Judge record does not match the solution text for {row['id']}")
+        prediction = record["prediction"]
+        statuses[prediction["status"]] = statuses.get(prediction["status"], 0) + 1
+        line = prediction["first_wrong_line_id"] if prediction["status"] == "localized" else None
+        decided[row["id"]] = first_flagged_step([line] if line else [], line_steps(row))
+    labels = [{"id": r["id"], "label": r["label"]} for r in rows]
+    cases = {c["id"]: c for path in args.cases for c in map(json.loads, path.read_text().splitlines())}
+    wrong = [r["id"] for r in rows if r["label"] >= 0]
+    hit = np.array([decided[pid] == next(r["label"] for r in rows if r["id"] == pid) for pid in wrong], dtype=int)
+    paired = {}
+    for name in args.compare:
+        other = np.array([cases[pid][name] == cases[pid]["label"] for pid in wrong], dtype=int)
+        paired[name] = {"judge_only": int((hit & ~other.astype(bool)).sum()),
+                        "other_only": int((other & ~hit.astype(bool)).sum()),
+                        "mcnemar": mcnemar_exact(hit, other)}
+    result = {"rq": "RQ6", "benchmark": "ProcessBench GSM8K", "n": len(rows),
+              "judge_receipt_sha256": sha256(args.receipt), "judge_status": statuses,
+              "judge": processbench_scores(labels, decided),
+              "paired_exact_step_on_erroneous": paired}
+    with args.out.open("x") as stream:
+        stream.write(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    jd = commands.add_parser("judge")
+    jd.add_argument("--features", type=Path, required=True)
+    jd.add_argument("--judge-dir", type=Path, required=True)
+    jd.add_argument("--receipt", type=Path, required=True)
+    jd.add_argument("--cases", type=Path, nargs="+", required=True, help="private cases from evaluate")
+    jd.add_argument("--compare", nargs="+", default=[], help="finder names in the cases to pair with the judge")
+    jd.add_argument("--out", type=Path, required=True)
     prep = commands.add_parser("prepare")
     prep.add_argument("--source", type=Path, required=True)
     prep.add_argument("--out", type=Path, required=True)
@@ -130,7 +170,7 @@ def main():
     ev.add_argument("--out", type=Path, required=True)
     ev.add_argument("--private-cases", type=Path)
     args = parser.parse_args()
-    prepare(args) if args.command == "prepare" else evaluate(args)
+    {"prepare": prepare, "evaluate": evaluate, "judge": judge}[args.command](args)
 
 
 if __name__ == "__main__":
