@@ -140,6 +140,7 @@ def plan(args):
 
 
 def launch_inputs(plan_path: Path, approval_path: Path):
+    plan_path, approval_path = plan_path.resolve(), approval_path.resolve()
     for path in (plan_path, plan_path.with_name(plan_path.stem + "_cost.json"), ROOT / "modal_app.py",
                  ROOT / "src/guide/t5_refine.py", CONFIG, ROOT / "scripts/t5_refine.py"):
         if subprocess.check_output(["git", "show", f"HEAD:{path.relative_to(ROOT)}"], cwd=ROOT) != path.read_bytes():
