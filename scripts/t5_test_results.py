@@ -39,6 +39,14 @@ def check(label, actual, expected):
         raise ValueError(f"{label} differs from independent replay")
 
 
+def csv_score(value):
+    """outcomes.csv writes reused SpecRef baseline scores as floats ("1.0"), the rest as ints."""
+    scores = {"0": 0, "1": 1, "0.0": 0, "1.0": 1}
+    if value not in scores:
+        raise ValueError(f"outcomes.csv score {value!r} is not 0 or 1")
+    return scores[value]
+
+
 def pair_check(a, b, stored, ci, label):
     change = a - b
     wins, losses = int(np.count_nonzero(change == 1)), int(np.count_nonzero(change == -1))
@@ -84,7 +92,7 @@ def verify(run, drafts_path, plan_path):
         before[pid] = correctness(draft["draft"], gold)
         check(f"{pid} baseline score", old[pid]["before"], before[pid])
         check(f"{pid} recorded before score", row["before"], before[pid])
-        check(f"{pid} compact before score", int(compact[pid]["before"]), before[pid])
+        check(f"{pid} compact before score", csv_score(compact[pid]["before"]), before[pid])
         check(f"{pid} arm set", set(row["arms"]), set(expected_arms))
         check(f"{pid} matched entropy count", len(rec["arms"]["judge_tail_entropy"]), len(rec["arms"]["judge_tail"]))
         visited = set()
@@ -109,7 +117,7 @@ def verify(run, drafts_path, plan_path):
                 edited = bool(share)
             score = correctness(text, gold)
             check(f"{pid} {name} score", entry["correct"], score)
-            check(f"{pid} {name} csv score", int(compact[pid][name]), score)
+            check(f"{pid} {name} csv score", csv_score(compact[pid][name]), score)
             check(f"{pid} {name} intervention", entry["edited_draft"], edited)
             check(f"{pid} {name} masked share", entry["masked_share"], share)
             check(f"{pid} {name} forward passes", entry["forward_passes"], passes)
@@ -136,7 +144,7 @@ def verify(run, drafts_path, plan_path):
         for key, value in expected.items():
             check(f"{name} {key}", arm[key], value)
     check("paired contrasts", set(metrics["paired"]), {f"{a}__vs__{b}" for a, b in PAIRS})
-    paired = {pid: {key: int(compact[pid][key]) for key in expected_arms} for pid in ids}
+    paired = {pid: {key: csv_score(compact[pid][key]) for key in expected_arms} for pid in ids}
     for a, b in PAIRS:
         label = f"{a}__vs__{b}"
         entry = metrics["paired"][label]
@@ -186,7 +194,10 @@ def report(metrics):
                              for key, value in metrics["judge_policy_dispositions"].items())
     failed_cost = cost.get("modal_failed_attempts_usd_estimate", 0.0)
     delta = "delta_allocation_su" in cost
-    platform = "Delta A100" if delta else "Modal"
+    if delta:
+        worker_time = f"The Delta A100 jobs used {cost['delta_a100_hours']:.2f} GPU-hours in total."
+    else:
+        worker_time = f"The completing Modal worker took {metrics['seconds'] / 3600:.2f} hours."
     if delta:
         worker_cost = (f"The completed run used {cost['delta_allocation_su']:.2f} Delta allocation service units. "
                        f"The API and failed Modal attempt cost an estimated ${cost['incremental_total_usd_estimate']:.2f} "
@@ -196,8 +207,19 @@ def report(metrics):
                        f"${cost['api_usd_from_reported_tokens']:.2f} for reported API tokens and "
                        f"${cost['modal_usd_from_worker_seconds']:.2f} for the completing Modal worker. "
                        + (f"The total includes ${failed_cost:.2f} for earlier failed Modal attempts." if failed_cost else ""))
+    suffix, entropy = arms["judge_tail"], arms["judge_tail_entropy"]
+    gated, full = arms["judge_gated_specref"], arms["specref"]
     lines = [
         "# GSM8K test confirmation",
+        "",
+        f"At the same hidden-token count on each edited draft, judge suffix reached {suffix['accuracy']:.1%} "
+        f"accuracy versus {entropy['accuracy']:.1%} for entropy. Judge suffix fixed {suffix['fixes']} wrong drafts "
+        f"and broke {suffix['breaks']} correct drafts, versus {entropy['fixes']} fixes and {entropy['breaks']} "
+        "breaks for entropy.",
+        "",
+        f"Gating the saved SpecRef edits with the judge raised accuracy from {full['accuracy']:.1%} to "
+        f"{gated['accuracy']:.1%}. The gate retained {gated['fixes']} of SpecRef's {full['fixes']} fixes "
+        f"and reduced breaks from {full['breaks']} to {gated['breaks']}.",
         "",
         f"The comparison covers all {metrics['n']:,} original test drafts. "
         "Each policy uses the same Phi-2 draft and final-answer scorer. "
@@ -238,8 +260,7 @@ def report(metrics):
         "",
         f"Judge dispositions were {dispositions}. The judge policies left {metrics['abstentions']:,} drafts unchanged. "
         f"Mean latency across {judge['timed_requests']:,} timed requests was {latency}. "
-        f"The completing {platform} worker took {metrics['seconds'] / 3600:.2f} hours. "
-        f"The final evaluation contains {metrics['unique_new_inference']['forward_passes']:,} "
+        f"{worker_time} The final evaluation contains {metrics['unique_new_inference']['forward_passes']:,} "
         "forward passes after mask deduplication.",
         "",
         worker_cost + " Per-policy LLaDA time includes reused SpecRef work where applicable. "

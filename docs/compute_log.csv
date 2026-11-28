@@ -88,3 +88,5 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-27,VedanthR5,modal,L40S,t5_refine,configs/t5_refine_dev.yaml,rq6_refine_judge_cb969a7c1efe,677.7,0.1883,0.3671,Measured worker runtime; fc-01M8FR606NSVKMZATF5X5EASRF
 2026-11-27,VedanthR5,modal,L40S,t5_refine,configs/t5_refine_dev.yaml,rq6_refine_router_cb9d6d43cb73,354.8,0.0985,0.1922,Measured worker runtime; fc-01M8FRVWMK7Q064CRN7G25WWSG
 2026-11-27,VedanthR5,modal,L40S,t5_refine,configs/t5_refine_test.yaml,rq6_refine_test_judge_d9a835d5d7ab,2935.8,0.8155,1.5902,Modal billing-cycle limit terminated worker (provider task duration); fc-01M8FYJY1JT3STHP98T1CYEAZD
+2026-11-28,VedanthR5,delta,A100-40GB,t5_refine,configs/t5_refine_test.yaml,rq6_refine_test_judge_d9a835d5d7ab_delta,3624,1.0067,0.0,"Slurm 24720607, TIMEOUT, gpuA100x4-interactive; 2.0133 allocation SU"
+2026-11-28,VedanthR5,delta,A100-40GB,t5_refine,configs/t5_refine_test.yaml,rq6_refine_test_judge_d9a835d5d7ab_delta,2667,0.7408,0.0,"Slurm 24722192, COMPLETED, gpuA100x4-interactive; 1.4817 allocation SU"

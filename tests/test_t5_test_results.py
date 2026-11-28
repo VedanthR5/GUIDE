@@ -23,7 +23,7 @@ def test_collection_replays_scores_pairs_and_catches_changed_csv(tmp_path, monke
     drafts = {pid: {"id": pid, "draft": text(score), "line_spans": [[0, len(text(score))]],
                     "question": "What is one plus one?", "gold": "2"}
               for pid, score in zip(ids, before)}
-    old = {pid: {"before": b, "after": a, "edited": text(a), "masked_share": 0.5,
+    old = {pid: {"before": b, "after": float(a), "edited": text(a), "masked_share": 0.5,
                  "forward_passes": 2, "seconds": 0.1}
            for pid, b, a in zip(ids, before, after)}
     monkeypatch.setattr(confirmation, "historical", lambda ids: old)

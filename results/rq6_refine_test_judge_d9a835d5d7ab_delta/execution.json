@@ -1,0 +1,150 @@
+{
+  "backend": "NCSA Delta",
+  "jobs": [
+    {
+      "job_id": "24720361",
+      "partition": "gpuA100x4-preempt",
+      "state": "CANCELLED by 100733",
+      "allocated_seconds": 0,
+      "exit_code": "0:0",
+      "allocated_resources": ""
+    },
+    {
+      "job_id": "24720607",
+      "partition": "gpuA100x4-interactive",
+      "state": "TIMEOUT",
+      "allocated_seconds": 3624,
+      "exit_code": "0:0",
+      "allocated_resources": "billing=2000,cpu=8,gres/gpu=1,mem=48G,node=1"
+    },
+    {
+      "job_id": "24722192",
+      "partition": "gpuA100x4-interactive",
+      "state": "COMPLETED",
+      "allocated_seconds": 2667,
+      "exit_code": "0:0",
+      "allocated_resources": "billing=2000,cpu=8,gres/gpu=1,mem=48G,node=1"
+    }
+  ],
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "worker_code_commit": "1b35196b95d9465224f489a9409fa889b639959d",
+  "allocated_seconds": 6291,
+  "gpu_hours": 1.7475,
+  "allocation_su": 3.495,
+  "interactive_charge_factor": 2,
+  "resumed_drafts": 768,
+  "checkpoint_batches": [
+    {
+      "start": 0,
+      "n": 64,
+      "sha256": "d2338fc889f2e77c3f5c9fd47e7e4b1da23e86670b98cf437d03045b49213e46"
+    },
+    {
+      "start": 64,
+      "n": 64,
+      "sha256": "201bda9c911264b4a072a1f380a6b09d34e2edc458cbbed301a79769639fd488"
+    },
+    {
+      "start": 128,
+      "n": 64,
+      "sha256": "8e856d707d8b75b4785363412727eb4ab6d8848a3d547a74f5c59cb769743507"
+    },
+    {
+      "start": 192,
+      "n": 64,
+      "sha256": "1270421cc0430c3dc2f0c680149a8eeb2bf954a86913f31d8e4626444cadabee"
+    },
+    {
+      "start": 256,
+      "n": 64,
+      "sha256": "5e3e5dc68d63a12d4de2aa60d8009d3749890fb69cf33d44fd78595d6e29a6fb"
+    },
+    {
+      "start": 320,
+      "n": 64,
+      "sha256": "623f25b73947c02f9cd261310b36a5ef1974c564f6ba2347925c50f2c24b0a43"
+    },
+    {
+      "start": 384,
+      "n": 64,
+      "sha256": "540999e35848c18bd7a22fa31aff7e0e28f7d5b4ff5fcfb4a09245032f296a39"
+    },
+    {
+      "start": 448,
+      "n": 64,
+      "sha256": "f04eb4de03cdbc2c01385852073b83c27c6d23ad07ea220c820d1809bf634141"
+    },
+    {
+      "start": 512,
+      "n": 64,
+      "sha256": "a4ee6d8f2d18614ba562e53e6f7746838a0724ccfd1ae9596f2ec3de91b2ed1f"
+    },
+    {
+      "start": 576,
+      "n": 64,
+      "sha256": "59e474bee0ca9bcc31db71ea0e501bfc802551634dae5df8f73f41f7440242e9"
+    },
+    {
+      "start": 640,
+      "n": 64,
+      "sha256": "7afb51d0fb9c81fe69a90886c2d35936d92321b0a34047a752893a9287573e97"
+    },
+    {
+      "start": 704,
+      "n": 64,
+      "sha256": "210abe5ce30a5c82be111c7d171bd02e5b6dad9464a2dbb28a795c52edf4b7fd"
+    },
+    {
+      "start": 768,
+      "n": 64,
+      "sha256": "7125f51c3548ff724ee05294a429d0e7eeb6a674d81971feb9949db263a21ad2"
+    },
+    {
+      "start": 832,
+      "n": 64,
+      "sha256": "9693e44d25af5908f94f800a29c52e1e6e6ba7212a2b95d23dedbb38d378ec68"
+    },
+    {
+      "start": 896,
+      "n": 64,
+      "sha256": "223344a8c41d4009b14acd22ffeb15d33cc9a733600ea91a5b1153c80600ffc6"
+    },
+    {
+      "start": 960,
+      "n": 64,
+      "sha256": "890e926386db0ad3ea07b84bbadb23abae60d7ba99721d69989048d0878aaa8d"
+    },
+    {
+      "start": 1024,
+      "n": 64,
+      "sha256": "440e123b52f48f482b1cfc1c31a690c81413b0f96a20f67b2b1844ffc23c8b12"
+    },
+    {
+      "start": 1088,
+      "n": 64,
+      "sha256": "0bb4cb131edd5db0d656b0099cd6f0230bbb54f219837479819d68c5f37c9764"
+    },
+    {
+      "start": 1152,
+      "n": 64,
+      "sha256": "7d722fe564e2690ee8f8d1bac764ec0b38ac54565c4acad03415bae94c92dae3"
+    },
+    {
+      "start": 1216,
+      "n": 64,
+      "sha256": "c466200193be99077837e4db75d3c968c9ed60f97930f903227da4ddebebf06e"
+    },
+    {
+      "start": 1280,
+      "n": 39,
+      "sha256": "3680d44c76f3ac7622564147ac38c1ca8b2f8842e0a5e11460b4136fd34bb41b"
+    }
+  ],
+  "delta_original_sha256": {
+    "result.json": "04636cae5e032beaee4c522567ba4f22b719c3ad19863fc563982783537c3aac",
+    "masks.json": "d9a835d5d7abd2bc0d43566e79d30292822b9a82614844017aa37c12a9f4385d",
+    "drafts.jsonl": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+    "launch.json": "7202850c5eccf524c40a87d7db11bbc7345d52bb938142cd40b8b4d1f4f782d0"
+  },
+  "judge_seal_sha256": "b357f5b1dbe6d37c6bd9543ce56291fa8e4cf9ac913cc32f102be39c8113a6f2"
+}

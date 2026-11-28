@@ -1,5 +1,7 @@
 # T5-finding  Finding mistakes: checker, human labels, LLM judge, router (RQ6)
-RQ: RQ6              Status: finder comparison, protocol and judge-supervised routers, ProcessBench check and judge- and router-guided refinement done on dev and reproduced automatically. Checker audit deferred    Core (`decisions.md`, 2026-11-19)
+RQ: RQ6              Status: finder comparison, protocol and judge-supervised routers, ProcessBench check and judge- and router-guided refinement done on dev and reproduced automatically. Frozen held-out refinement completed and verified. Checker audit deferred    Core (`decisions.md`, 2026-11-19)
+
+The frozen follow-up evaluated every GSM8K test draft. Judge suffix improved accuracy and repair rates over exact-count entropy, with a small increase in breaks. On the saved SpecRef edits, the judge gate prevented more breaks than fixes it forfeited. The held-out results measure final-answer correctness. [Frozen follow-up](T5-test-confirmation.md) · [Verified test results](../../results/rq6_refine_test_judge_d9a835d5d7ab_delta/report.md)
 Depends on: T1 dev drafts (frozen cache `t1_frozen_v2_cap384`). Train drafts are needed for the router only ([pilot config](../../configs/draft_gsm8k_train.yaml)).
 Why it matters now: on the shared dev 100, entropy at the fixed rules' count fixed 3 of 48 wrong drafts, and the fixed rules fixed 15 (PR #15). Finding the mistake looks like the bottleneck. This card measures how well each finder locates real errors, and whether masking by it improves F and B.
 
