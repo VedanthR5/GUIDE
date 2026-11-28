@@ -25,5 +25,5 @@ Numbers come from [summary_arithmetic.json](summary_arithmetic.json), [summary_j
 
 - 43 localized errors cannot separate differences of a few drafts. "No detectable difference" here means that, not that the routers are equal.
 - Cross-validation chose the smallest penalty in the pre-registered grid (0.01) for every fit, so a weaker penalty might fit better.
-- The judge-label routers are reportable only if the 20-draft audit of the judge's train labels rejects at most 5 ([packet](../../data/labels/rq6_train/judge_train_audit.md)). That audit is pending.
+- The judge's train labels were not audited by hand. Its first-line precision is 32 of 42 on the human reference with the same API transport and 172 of 206 on ProcessBench, so roughly one positive label in five may be wrong. That can contribute to the null result against arithmetic labels, but cannot create a false gain (`decisions.md`, 2026-11-27).
 - The router variant used for refinement was chosen on train folds only, after the reference results above were seen.

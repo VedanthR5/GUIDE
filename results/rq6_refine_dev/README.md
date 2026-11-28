@@ -49,4 +49,4 @@ The judge itself cost about 870 API tokens and 2.5 seconds per draft. The router
 - 64 of the 100 drafts are the pilot drafts on which the judge was first compared with human labels. Nothing was tuned on them, but the judge's accuracy there is known. Those 64 use the frozen Codex judge and the other 36 the same judge through the API ([transport check](../rq6_judge_pilot_dev/api_transport_reference.json)).
 - The suffix share was set to the judge tail's mean share on these same drafts. That uses only the judge's flags and token counts, no outcome.
 - `results/index.csv` lists both runs with `score: judge` because they share `configs/t5_refine_dev.yaml`. The plan files name the finder.
-- Not final. A second-person check is needed before any report table.
+- Not final. Every number here was reproduced by `scripts/t5_reproduce.py` ([verification.json](../rq6_verification.json)). That replaces the second-person check for T5. No human numerical review was performed.

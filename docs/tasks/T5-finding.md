@@ -1,5 +1,5 @@
 # T5-finding  Finding mistakes: checker, human labels, LLM judge, router (RQ6)
-RQ: RQ6              Status: finder comparison, protocol and judge-supervised routers, ProcessBench check and judge- and router-guided refinement done on dev. Checker audit, judge-label audit and second-person check open    Core (`decisions.md`, 2026-11-19)
+RQ: RQ6              Status: finder comparison, protocol and judge-supervised routers, ProcessBench check and judge- and router-guided refinement done on dev and reproduced automatically. Checker audit deferred    Core (`decisions.md`, 2026-11-19)
 Depends on: T1 dev drafts (frozen cache `t1_frozen_v2_cap384`). Train drafts are needed for the router only ([pilot config](../../configs/draft_gsm8k_train.yaml)).
 Why it matters now: on the shared dev 100, entropy at the fixed rules' count fixed 3 of 48 wrong drafts, and the fixed rules fixed 15 (PR #15). Finding the mistake looks like the bottleneck. This card measures how well each finder locates real errors, and whether masking by it improves F and B.
 
@@ -69,11 +69,11 @@ On the 79 adjudicated drafts, the judge found the first wrong line in 33 of 34 p
 | No evaluation on synthetic mistakes | Holds. Human reference and ProcessBench are natural errors |
 | Finder comparisons on the same drafts | Done for checker, entropy, judge and 15 routers on the 79-draft reference, and on ProcessBench |
 | Masking runs at matched budget within one arena | Done in the selective-math arena: every finder arm has an entropy control at the identical per-draft count |
-| Step 1 checker audit | Open ([handoff](../reviews/t5-audits.md)) |
-| Judge-label router audit (20 train drafts) | Open. Gates reporting the judge-supervised routers |
-| Second-person check of numbers | Open |
+| Step 1 checker audit | **Deferred** by team decision (`decisions.md`, 2026-11-27). Not performed, so step 1's audit check stays open |
+| Judge-label router audit (20 train drafts) | **Not required.** Replaced by measured first-line precision of the judge: 32 of 42 (API) and 33 of 40 (Codex) on the human reference, 172 of 206 on ProcessBench. Not performed |
+| Numerical verification (protocol rule 8) | **Replaced for T5** by independent automated reproduction ([verification.json](../../results/rq6_verification.json)) and ChatGPT's reported recalculation at `3045a9f`. No human numerical review was performed |
 
-None of these runs is `final: true`. They feed a report only after the open checks above.
+None of these runs is `final: true`. Marking them final for a report table is a separate team decision.
 
 ### Compute and cost
 
