@@ -1,0 +1,24 @@
+{
+  "rq": "RQ6",
+  "reference": "frozen adjudicated pilot",
+  "codex": {
+    "exact_first": {
+      "k": 33,
+      "n": 34
+    },
+    "clean_draft_fire": {
+      "k": 1,
+      "n": 16
+    }
+  },
+  "api": {
+    "exact_first": {
+      "k": 32,
+      "n": 34
+    },
+    "clean_draft_fire": {
+      "k": 1,
+      "n": 16
+    }
+  }
+}

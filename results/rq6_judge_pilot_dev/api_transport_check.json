@@ -1,0 +1,30 @@
+{
+  "cohort": "frozen dev pilot, API transport check",
+  "transport": "openai_responses_api",
+  "model_requested": "gpt-6.1-terra",
+  "models_returned": [
+    "gpt-6.1-terra"
+  ],
+  "reasoning_effort": "medium",
+  "prompt_sha256": "66d730a5db257c84fd44f9cc4b5c83157e8abac7d3e5fd83a081561742570dac",
+  "schema_sha256": "5e02a3214a615da14b60cde2a33977fb7e340dac156f3970aabb36bdf5b7cc99",
+  "requests_sha256": "8d127d6890856496e8940c7d2a1bec2cc83b53640de9c1902a688f880d6c2ca4",
+  "validated_predictions": 64,
+  "usage": {
+    "input_tokens": 50680,
+    "output_tokens": 9476,
+    "reasoning_tokens": 5456
+  },
+  "seconds_mean": 2.8,
+  "predictions_sha256_in_request_order": "4b131a2a9bb51c1888e31c15f3412e6e3b445c13f52052d2d7665c2058c1a667",
+  "agreement_with_codex": {
+    "n": 64,
+    "agree": {
+      "status": 62,
+      "first_wrong_line_id": 60,
+      "error_type": 57
+    },
+    "codex_localized": 40,
+    "same_first_line_on_codex_localized": 38
+  }
+}
