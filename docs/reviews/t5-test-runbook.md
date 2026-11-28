@@ -56,3 +56,26 @@ make report-data
 The collect step verifies the historical saved edits and joins outcomes only after the judge records have been sealed. Standalone policy timing and forward-pass estimates count saved SpecRef work when that policy would use it. The incremental execution counts deduplicated new inference and the API requests. The result stores paired accuracy, fix and break comparisons and carries all problems through every policy. Keep this run non-final until review, including independent reproduction of the paired comparisons.
 
 The verification step independently replays every score, mask count and paired comparison against the frozen drafts and saved outputs. It generates a verification receipt, a review table and a paired accuracy figure.
+
+## Retry after workspace billing termination
+
+The first test worker was terminated by Modal after 2,935.8 seconds when the workspace reached its billing-cycle spend limit. No refinement outcomes were saved from that attempt. The [provider task receipt](../../results/rq6_refine_test_judge_d9a835d5d7ab/failure.json) and project GPU ledger account for it. The API predictions and exact masks were already sealed and remain available.
+
+Before retrying, the Modal workspace needs at least $6.77 of billing-cycle headroom. The current project ledger leaves the same retry reserve only under a ceiling of at least $36.66. The team needs to approve both. Bind the retry to the same freeze, judge seal, plan and cost hashes in a new private approval file with the additional fields `attempt: 2` and numeric `monthly_ceiling_usd: 36.66`. The earlier authorization is for the first attempt. Keep its run directory and receipts.
+
+```sh
+GUIDE_MONTHLY_BUDGET_USD=36.66 modal run --detach modal_app.py::t5_refine \
+  --drafts "$DRAFTS" --plan "$WORK/masks.json" --approval "$WORK/modal_retry_approval.json" --attempt 2
+PLAN_PREFIX=$(shasum -a 256 "$WORK/masks.json" | cut -c 1-12)
+RUN="rq6_refine_test_judge_${PLAN_PREFIX}_attempt2"
+python scripts/t5_refine.py collect --run "results/$RUN" --plan "$WORK/masks.json"
+python scripts/t5_test_results.py --run "results/$RUN" --plan "$WORK/masks.json" --drafts "$DRAFTS"
+```
+
+The retry commits every complete 64-draft batch to the Modal volume under the frozen plan hash. A later approved attempt can reuse validated complete batches. Collection requires the full cohort. If a completed worker's RPC result is unavailable, recover the complete volume result and then run the same independent verifier.
+
+```sh
+modal volume get guide-data "/results/$RUN/result.json" "$WORK/$RUN-worker.json"
+python scripts/t5_refine.py collect --run "results/$RUN" --plan "$WORK/masks.json" \
+  --worker-result "$WORK/$RUN-worker.json"
+```

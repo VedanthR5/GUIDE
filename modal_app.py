@@ -839,7 +839,7 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
     sys.path.insert(0, "/root/guide_src")
     from guide.answers import SCORER_VERSION
     from guide.refine import MODEL_ID
-    from guide.t5_refine import refine_arms
+    from guide.t5_refine import checkpoint_rows, refine_arms
 
     started = time.monotonic()
     result = {"run_name": launch["run_name"], "plan_sha256": launch["plan_sha256"],
@@ -863,8 +863,27 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
         model = transformers.AutoModel.from_pretrained(snapshot, trust_remote_code=True,
                                                        torch_dtype=torch.bfloat16, device_map="auto")
         model.eval()
-        result["rows"] = list(refine_arms(records, drafts, model, tokenizer, launch["config"]["refine"]))
+        def refine_batch(batch):
+            return refine_arms(batch, drafts, model, tokenizer, launch["config"]["refine"])
+
+        test = launch["config"]["data"]["split"] == "test"
+        if test:
+            def persist():
+                volume.commit()
+                print("Committed a completed T5 batch", flush=True)
+
+            checkpoint_dir = Path("/vol/results/t5_checkpoints") / launch["plan_sha256"]
+            result["rows"], result["resumed_rows"] = checkpoint_rows(
+                checkpoint_dir, launch["plan_sha256"], records, refine_batch, persist)
+        else:
+            result["rows"] = list(refine_batch(records))
         result["seconds"] = time.monotonic() - started
+        if test:
+            out = Path("/vol/results") / launch["run_name"]
+            out.mkdir(parents=True, exist_ok=False)
+            with (out / "result.json").open("x") as stream:
+                json.dump(result, stream, allow_nan=False)
+            volume.commit()
     except Exception as exc:
         result.pop("rows", None)
         result.update(error=f"{type(exc).__name__}: {exc}", seconds=time.monotonic() - started)
@@ -872,7 +891,7 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
 
 
 @app.local_entrypoint()
-def t5_refine(plan: str, approval: str, drafts: str = ""):
+def t5_refine(plan: str, approval: str, drafts: str = "", attempt: int = 1):
     """Launch a committed T5 refinement plan after its budget and approval checks."""
     import sys
 
@@ -883,4 +902,4 @@ def t5_refine(plan: str, approval: str, drafts: str = ""):
         timeout = launch["budget_check_seconds"] - _T7_STARTUP_SECONDS - _T7_SCALEDOWN_SECONDS
         return run_t5_refine.with_options(timeout=timeout).spawn(launch, records)
 
-    launch_job(spawn, plan, approval, drafts)
+    launch_job(spawn, plan, approval, drafts, attempt)

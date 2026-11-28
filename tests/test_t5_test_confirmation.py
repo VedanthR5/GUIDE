@@ -94,3 +94,15 @@ def test_summary_gate_uses_identical_saved_edits():
     assert result["arms"]["judge_gated_specref"]["breaks"] == 0
     assert result["arms"]["specref"]["fixes"] == 2
     assert result["paired"]["judge_tail__vs__judge_tail_entropy"]["paired_break_ci95"] == (0.0, 0.0)
+
+
+def test_collector_stops_when_modal_has_no_output_and_reports_terminal_failure():
+    from t5_refine import wait_for_result
+
+    def poll(timeout):
+        raise TimeoutError
+
+    failed = SimpleNamespace(get=poll, object_id="fixture",
+                             get_call_graph=lambda: [SimpleNamespace(status=SimpleNamespace(name="FAILURE"))])
+    with pytest.raises(RuntimeError, match="without returning a result"):
+        wait_for_result(failed)

@@ -157,7 +157,31 @@ def plan(args):
     print(json.dumps({k: v for k, v in plan_record.items() if k != "records"} | cost, indent=2))
 
 
-def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None = None):
+def test_attempt_name(plan_hash, attempt):
+    base = f"rq6_refine_test_judge_{plan_hash[:12]}"
+    return base if attempt == 1 else f"{base}_attempt{attempt}"
+
+
+def failed_attempts(plan_hash, attempt):
+    failed = []
+    for index in range(1, attempt):
+        path = ROOT / "results" / test_attempt_name(plan_hash, index)
+        prior_launch = json.loads((path / "launch.json").read_bytes())
+        failure_path = path / "failure.json"
+        if prior_launch["plan_sha256"] != plan_hash or not failure_path.is_file() or (path / "metrics.json").exists():
+            raise ValueError("Retry requires a documented terminal failure for the same plan")
+        receipt = json.loads(failure_path.read_bytes())
+        if receipt["completed_evaluation"] or receipt["recoverable_output"]:
+            raise ValueError("Collect the previous attempt before starting a retry")
+        with compute_log.log_path().open() as stream:
+            if not any(row["run_name"] == path.name for row in csv.DictReader(stream)):
+                raise ValueError("Log the previous attempt's measured compute before retrying")
+        failed.append({"run_name": path.name, "failure_sha256": digest(failure_path),
+                       "compute_usd_estimate": receipt["compute_usd_estimate"]})
+    return failed
+
+
+def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None = None, attempt: int = 1):
     plan_path, approval_path = plan_path.resolve(), approval_path.resolve()
     from t5_test_confirmation import CONFIG as TEST_CONFIG
     from t5_test_confirmation import validate_plan
@@ -169,6 +193,8 @@ def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None
     plan_hash = digest(plan_path)
     config_name = record.get("config")
     is_test = config_name == str(TEST_CONFIG.relative_to(ROOT))
+    if attempt < 1 or (not is_test and attempt != 1):
+        raise ValueError("Only test plans support a numbered retry")
     config = TEST_CONFIG if is_test else CONFIG
     if config_name != str(config.relative_to(ROOT)):
         raise ValueError("Unknown refinement config")
@@ -177,6 +203,9 @@ def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None
         tracked.extend(ROOT / "scripts" / name for name in ("t5_test_confirmation.py", "t5_api_judge.py",
                                                            "t5_blind_judge.py", "t5_judge_requests.py"))
         validate_plan(plan_path, record, cost, approval, drafts_path)
+        if approval.get("attempt", 1) != attempt:
+            raise ValueError("The budget approval must bind the numbered attempt")
+        failed = failed_attempts(plan_hash, attempt)
     else:
         tracked.extend((plan_path, cost_path))
         if not approval.get("approver", "").strip() or approval.get("plan_sha256") != plan_hash:
@@ -188,6 +217,8 @@ def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None
     ceiling = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
     if not all(math.isfinite(value) and value >= 0 for value in (spent, ceiling, cost["budget_check_usd"])):
         raise ValueError("Monthly spend, ceiling and reserve must be finite and nonnegative")
+    if is_test and attempt > 1 and approval.get("monthly_ceiling_usd") != ceiling:
+        raise ValueError("The launch ceiling must match the approved retry ceiling")
     if cost["budget_check_usd"] > approval["max_usd"] or spent + cost["budget_check_usd"] > ceiling:
         raise ValueError(f"Reserve ${cost['budget_check_usd']:.2f} exceeds the approval or the "
                          f"remaining budget (${spent:.2f} of ${ceiling:.2f} spent)")
@@ -200,7 +231,7 @@ def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None
         raise ValueError("Plan LLaDA revision differs from the frozen T2 runtime")
     cfg = load_config(config)
     if is_test:
-        run_name = f"rq6_refine_test_judge_{plan_hash[:12]}"
+        run_name = test_attempt_name(plan_hash, attempt)
     else:
         run_name = f"rq6_refine_{record['finder']}_{plan_hash[:12]}"
     cfg["run_name"] = run_name
@@ -216,11 +247,13 @@ def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None
         "monthly_logged_usd": spent, "monthly_budget_usd": ceiling, "remote_cache": str(remote),
         "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "date": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    if is_test:
+        launch.update(attempt=attempt, failed_attempts=failed)
     return launch, record
 
 
-def launch_job(spawn, plan_path: str, approval_path: str, drafts_path: str = ""):
-    launch, record = launch_inputs(Path(plan_path), Path(approval_path), Path(drafts_path) if drafts_path else None)
+def launch_job(spawn, plan_path: str, approval_path: str, drafts_path: str = "", attempt: int = 1):
+    launch, record = launch_inputs(Path(plan_path), Path(approval_path), Path(drafts_path) if drafts_path else None, attempt)
     out = ROOT / "results" / launch["run_name"]
     out.mkdir(exist_ok=False)
     write_json(out / "launch.json", launch)
@@ -247,7 +280,17 @@ def references(ids):
         pid: float(rows[pid]["masked_share"]) for pid in ids}
 
 
-def collect_run(out: Path, plan_path: Path, call=None):
+def wait_for_result(call):
+    while True:
+        try:
+            return call.get(timeout=55)
+        except TimeoutError:
+            statuses = {node.status.name for node in call.get_call_graph()}
+            if statuses & {"FAILURE", "TERMINATED", "TIMEOUT", "CANCELLED"}:
+                raise RuntimeError(f"Modal ended {call.object_id} without returning a result: {sorted(statuses)}") from None
+
+
+def collect_run(out: Path, plan_path: Path, call=None, worker_result=None):
     import fcntl
 
     import modal
@@ -258,17 +301,21 @@ def collect_run(out: Path, plan_path: Path, call=None):
     record = json.loads(plan_path.read_text())
     if digest(plan_path) != launch["plan_sha256"] or out.name != launch["run_name"]:
         raise ValueError("Plan or output directory differs from the recorded launch")
-    call = call or modal.FunctionCall.from_id((out / "call_id.txt").read_text().strip())
-    try:
-        result = call.get()
-    except (FunctionTimeoutError, InputCancellation) as exc:
-        with launch_path.open() as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            log_once(launch, launch["budget_check_seconds"], f"Terminal {type(exc).__name__}; reserve bound; {call.object_id}")
-        raise
+    call_id = call.object_id if call else (out / "call_id.txt").read_text().strip()
+    if worker_result is not None:
+        result = json.loads(worker_result.read_bytes())
+    else:
+        call = call or modal.FunctionCall.from_id(call_id)
+        try:
+            result = wait_for_result(call)
+        except (FunctionTimeoutError, InputCancellation) as exc:
+            with launch_path.open() as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                log_once(launch, launch["budget_check_seconds"], f"Terminal {type(exc).__name__}; reserve bound; {call_id}")
+            raise
     with launch_path.open() as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        save_run(out, launch, record, result, call.object_id)
+        save_run(out, launch, record, result, call_id)
 
 
 def save_run(out, launch, record, result, call_id):
@@ -290,11 +337,13 @@ def save_run(out, launch, record, result, call_id):
         judge_receipt = record["judge_receipt"]
         metrics["judge"] = judge_receipt
         metrics["judge_policy_dispositions"] = dict(Counter(r["judge_disposition"] for r in record["records"]))
+        failed_cost = sum(attempt["compute_usd_estimate"] for attempt in launch.get("failed_attempts", []))
         metrics["cost"] = {
             "modal_usd_from_worker_seconds": result["seconds"] * MODAL_USD_PER_SECOND,
+            "modal_failed_attempts_usd_estimate": failed_cost,
             "api_usd_from_reported_tokens": judge_receipt["estimated_api_usd_from_reported_tokens"],
             "incremental_total_usd_estimate": result["seconds"] * MODAL_USD_PER_SECOND
-            + judge_receipt["estimated_api_usd_from_reported_tokens"],
+            + judge_receipt["estimated_api_usd_from_reported_tokens"] + failed_cost,
             "modal_reserved_usd": launch["reserve_usd"],
             "historical_baseline_costs_excluded": True,
         }
@@ -377,6 +426,7 @@ def main():
     c = commands.add_parser("collect")
     c.add_argument("--run", type=Path, required=True)
     c.add_argument("--plan", type=Path, required=True)
+    c.add_argument("--worker-result", type=Path)
     g = commands.add_parser("gate")
     g.add_argument("--drafts", type=Path, required=True)
     g.add_argument("--judge-dir", type=Path, required=True)
@@ -389,7 +439,7 @@ def main():
     elif args.command == "gate":
         gate(args)
     else:
-        collect_run(args.run, args.plan)
+        collect_run(args.run, args.plan, worker_result=args.worker_result)
 
 
 if __name__ == "__main__":

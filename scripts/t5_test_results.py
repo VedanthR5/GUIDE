@@ -184,6 +184,7 @@ def report(metrics):
                      "malformed": "malformed or refused", "request_failed": "request failed", "interrupted": "interrupted"}
     dispositions = ", ".join(f"{value:,} {status_labels[key]}"
                              for key, value in metrics["judge_policy_dispositions"].items())
+    failed_cost = cost.get("modal_failed_attempts_usd_estimate", 0.0)
     lines = [
         "# GSM8K test confirmation",
         "",
@@ -226,13 +227,15 @@ def report(metrics):
         "",
         f"Judge dispositions were {dispositions}. The judge policies left {metrics['abstentions']:,} drafts unchanged. "
         f"Mean latency across {judge['timed_requests']:,} timed requests was {latency}. "
-        f"The Modal worker took {metrics['seconds'] / 3600:.2f} hours and executed "
-        f"{metrics['unique_new_inference']['forward_passes']:,} new forward passes after mask deduplication.",
+        f"The completing Modal worker took {metrics['seconds'] / 3600:.2f} hours. "
+        f"The final evaluation contains {metrics['unique_new_inference']['forward_passes']:,} "
+        "forward passes after mask deduplication.",
         "",
         f"Incremental estimated cost was ${cost['incremental_total_usd_estimate']:.2f}, including "
         f"${cost['api_usd_from_reported_tokens']:.2f} for reported API tokens and "
-        f"${cost['modal_usd_from_worker_seconds']:.2f} from measured Modal runtime. "
-        "Per-policy LLaDA time includes reused SpecRef work where applicable. The incremental total excludes historical "
+        f"${cost['modal_usd_from_worker_seconds']:.2f} for the completing Modal worker. "
+        + (f"The total includes ${failed_cost:.2f} estimated for earlier failed Modal attempts. " if failed_cost else "")
+        + "Per-policy LLaDA time includes reused SpecRef work where applicable. The incremental total excludes historical "
         "draft generation and saved SpecRef inference."
         + (f" The API cost omits unreported token usage from {judge['attempts_without_reported_usage']:,} attempted requests."
            if judge["attempts_without_reported_usage"] else ""),
