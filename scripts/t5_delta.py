@@ -19,7 +19,7 @@ from guide.pipeline import ids_sha256
 from guide.refine import MODEL_ID
 from guide.t5_refine import checkpoint_rows, refine_arms, write_atomic_json
 
-PARTITIONS = {"gpuA100x4": 1.0, "gpuA100x4-preempt": 0.5}
+PARTITIONS = {"gpuA100x4": 1.0, "gpuA100x4-preempt": 0.5, "gpuA100x4-interactive": 2.0}
 WALL_SECONDS = 4 * 3600
 RUNTIME = {"torch": "2.4.1+cu121", "transformers": "4.46.3", "accelerate": "1.1.1"}
 FILES = ("src/guide/answers.py", "src/guide/pipeline.py", "src/guide/refine.py", "src/guide/t5_refine.py",
@@ -125,10 +125,11 @@ def worker(inputs, out):
 
 
 def collect(inputs, worker_result, plan_path, job_id, allocated_seconds):
+    """job_id may be a "+"-joined chain of resumed Slurm jobs; the last one wrote the result."""
     launch_path = inputs / "launch.json"
     launch = read(launch_path)
     result = read(worker_result)
-    if (result["launch_sha256"] != digest(launch_path) or result["call_id"] != job_id
+    if (result["launch_sha256"] != digest(launch_path) or result["call_id"] != job_id.split("+")[-1]
             or digest(plan_path) != launch["plan_sha256"] or not result["gpu"].startswith("NVIDIA A100")
             or result["partition"] != launch["partition"]
             or not math.isfinite(allocated_seconds) or not 0 < allocated_seconds <= WALL_SECONDS
@@ -136,6 +137,7 @@ def collect(inputs, worker_result, plan_path, job_id, allocated_seconds):
         raise ValueError("Delta result does not match its frozen stage, approved GPU time or Slurm job")
     launch["reference_runtime"]["gpu"] = result["gpu"]
     result["allocated_seconds"] = allocated_seconds
+    result["call_id"] = job_id
     out = ROOT / "results" / launch["run_name"]
     out.mkdir(exist_ok=True)
     save_run(out, launch, read(plan_path), result, job_id)
