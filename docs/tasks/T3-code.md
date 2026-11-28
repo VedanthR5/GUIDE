@@ -73,6 +73,18 @@ python scripts/run.py --t3c-manifest results/t3_code_freeze/t3c_manifest.json --
 
 Each arm saves one atomic checkpoint per draft under `results/t3c_<benchmark>_<policy>_s<seed>/`. Rerun the same command with the same result directory to resume. On Colab, use `--results` to select a persistent destination. Checkpoint identity includes the manifest, draft, policy, seed, platform and GPU label. Grade the completed edits with the frozen base and Plus harnesses in the evaluation step.
 
+For each completed arm, run base grading on the frozen macOS Python runtime and Plus grading with the existing offline EvalPlus sandbox. For example:
+
+```sh
+manifest=results/t3_code_freeze/t3c_manifest.json
+arm=results/t3c_mbpp_topk_s0
+PYTHONPATH=src python scripts/t3_grade_control.py --run-dir "$arm" --t3c-manifest "$manifest"
+PYTHONPATH=src python scripts/t3_grade_control_plus.py --run-dir "$arm" --t3c-manifest "$manifest" \
+  --shard-size 24 --outer-memory-mib 8192 --checkpoint "$arm/plus_checkpoints"
+```
+
+Both commands verify checkpoint coverage, draft hashes, policy and mask counts before evaluating edits. Base scoring checks the pre-edit pass outcomes against the saved baseline. Plus scoring checks the frozen test-case and draft-sample hashes before sandbox execution, then checks the pre-edit outcomes against the baseline.
+
 ### T3-B validation preflight
 
 The recorded MBPP validation continuations now replay through the code token-retention path before teacher-forced readback. The [fixed-mask geometry](../../results/t3b_mbpp_validation_preflight/fixed_mask_geometry.json) measures the strict math window and tail on the retained text and the pinned LLaDA tokenizer. It measures the fixed portion of SpecRef only. The pilot saved text, so this check re-encodes the text and makes no claim about the original Phi-2 token IDs.
