@@ -1,0 +1,214 @@
+{
+  "rq": "RQ6",
+  "label_source": "arithmetic (protocol): checker flags verified by a person",
+  "labels": "data/labels/rq6_train/arithmetic_verified.jsonl",
+  "labels_sha256": "8ce2f87880ff0874e9a3d27321209ec5c9c02bc498ea6cea5a57885151a634aa",
+  "fit_plan": "results/rq6_router_train/fit_plan.json",
+  "review": {
+    "responses": "data/labels/rq6_train/arithmetic_review_responses.csv",
+    "reviewer": "Vedanth Ramanathan (author of commit f9f33ee)",
+    "flags_reviewed": 39,
+    "arithmetic_error": 24,
+    "not_an_error": 15,
+    "unsure": 0
+  },
+  "variants": {
+    "entropy": {
+      "feature_names": [
+        "entropy_mean",
+        "entropy_max"
+      ],
+      "label_status": "human_verified",
+      "l2": 0.01,
+      "l2_cross_validation": {
+        "folds": 5,
+        "seed": 10423,
+        "loss_by_l2": {
+          "0.01": 0.13092910737309216,
+          "0.1": 0.1658560109112495,
+          "1.0": 0.1866399423151815,
+          "10.0": 0.19003462205886187
+        },
+        "best_l2": 0.01
+      },
+      "pca_components_requested": null,
+      "train_ids_sha256": "b9bf88a2767c",
+      "train_drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+      "train_hidden_sha256": null,
+      "arithmetic_labels_sha256": "8ce2f87880ff0874e9a3d27321209ec5c9c02bc498ea6cea5a57885151a634aa",
+      "fit_stats": {
+        "drafts_supplied": 200,
+        "drafts_with_qualified_positive": 23,
+        "positive_lines": 24,
+        "negative_lines": 756,
+        "positive_weight": 24.0,
+        "negative_weight": 488.5,
+        "pca_components": 0,
+        "optimizer_iterations": 10
+      },
+      "model_sha256": "fbd36c86ae89591de3f8fe7417c68be34c79092778cca70f46c96a36dcfacee3"
+    },
+    "tokens": {
+      "feature_names": [
+        "entropy_mean",
+        "entropy_max",
+        "logprob_min",
+        "top2_gap_min",
+        "tokens",
+        "numeric_tokens",
+        "relative_position"
+      ],
+      "label_status": "human_verified",
+      "l2": 0.01,
+      "l2_cross_validation": {
+        "folds": 5,
+        "seed": 10423,
+        "loss_by_l2": {
+          "0.01": 0.08001856280602619,
+          "0.1": 0.11257269648427508,
+          "1.0": 0.16949895243114133,
+          "10.0": 0.18801633720048402
+        },
+        "best_l2": 0.01
+      },
+      "pca_components_requested": null,
+      "train_ids_sha256": "b9bf88a2767c",
+      "train_drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+      "train_hidden_sha256": null,
+      "arithmetic_labels_sha256": "8ce2f87880ff0874e9a3d27321209ec5c9c02bc498ea6cea5a57885151a634aa",
+      "fit_stats": {
+        "drafts_supplied": 200,
+        "drafts_with_qualified_positive": 23,
+        "positive_lines": 24,
+        "negative_lines": 756,
+        "positive_weight": 24.0,
+        "negative_weight": 488.5,
+        "pca_components": 0,
+        "optimizer_iterations": 14
+      },
+      "model_sha256": "6a2546c062958846dd8600aa258473429931258b993b53d36869576ac4522974"
+    },
+    "tokens_checker": {
+      "feature_names": [
+        "entropy_mean",
+        "entropy_max",
+        "logprob_min",
+        "top2_gap_min",
+        "tokens",
+        "numeric_tokens",
+        "relative_position",
+        "checker_flag"
+      ],
+      "label_status": "human_verified",
+      "l2": 0.01,
+      "l2_cross_validation": {
+        "folds": 5,
+        "seed": 10423,
+        "loss_by_l2": {
+          "0.01": 0.004896890281453655,
+          "0.1": 0.028837888716799785,
+          "1.0": 0.11906813732170725,
+          "10.0": 0.18143519018439552
+        },
+        "best_l2": 0.01
+      },
+      "pca_components_requested": null,
+      "train_ids_sha256": "b9bf88a2767c",
+      "train_drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+      "train_hidden_sha256": null,
+      "arithmetic_labels_sha256": "8ce2f87880ff0874e9a3d27321209ec5c9c02bc498ea6cea5a57885151a634aa",
+      "fit_stats": {
+        "drafts_supplied": 200,
+        "drafts_with_qualified_positive": 23,
+        "positive_lines": 24,
+        "negative_lines": 756,
+        "positive_weight": 24.0,
+        "negative_weight": 488.5,
+        "pca_components": 0,
+        "optimizer_iterations": 13
+      },
+      "model_sha256": "c5328bf44f6c10044d2a71711657bebe3e7790ec39826cc1c735cbf77ab76a84"
+    },
+    "hidden": {
+      "feature_names": [
+        "entropy_mean",
+        "entropy_max",
+        "logprob_min",
+        "top2_gap_min",
+        "tokens",
+        "numeric_tokens",
+        "relative_position"
+      ],
+      "label_status": "human_verified",
+      "l2": 0.01,
+      "l2_cross_validation": {
+        "folds": 5,
+        "seed": 10423,
+        "loss_by_l2": {
+          "0.01": 0.06907863324732032,
+          "0.1": 0.10050473668422345,
+          "1.0": 0.16384708609866913,
+          "10.0": 0.18730037381230893
+        },
+        "best_l2": 0.01
+      },
+      "pca_components_requested": 32,
+      "train_ids_sha256": "b9bf88a2767c",
+      "train_drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+      "train_hidden_sha256": "219c105c3b882291b0d2fc6e3c889e0a792d79267278c9d34fb38c574e406dbf",
+      "arithmetic_labels_sha256": "8ce2f87880ff0874e9a3d27321209ec5c9c02bc498ea6cea5a57885151a634aa",
+      "fit_stats": {
+        "drafts_supplied": 200,
+        "drafts_with_qualified_positive": 23,
+        "positive_lines": 24,
+        "negative_lines": 756,
+        "positive_weight": 24.0,
+        "negative_weight": 488.5,
+        "pca_components": 32,
+        "optimizer_iterations": 16
+      },
+      "model_sha256": "6c687e92ba573f504da752002493ca00e0cc79143e2228a67bd9fbd05e9a411c"
+    },
+    "hidden_checker": {
+      "feature_names": [
+        "entropy_mean",
+        "entropy_max",
+        "logprob_min",
+        "top2_gap_min",
+        "tokens",
+        "numeric_tokens",
+        "relative_position",
+        "checker_flag"
+      ],
+      "label_status": "human_verified",
+      "l2": 0.01,
+      "l2_cross_validation": {
+        "folds": 5,
+        "seed": 10423,
+        "loss_by_l2": {
+          "0.01": 0.005061364915207634,
+          "0.1": 0.028358814922628237,
+          "1.0": 0.11575315213445811,
+          "10.0": 0.1807362790516384
+        },
+        "best_l2": 0.01
+      },
+      "pca_components_requested": 32,
+      "train_ids_sha256": "b9bf88a2767c",
+      "train_drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+      "train_hidden_sha256": "219c105c3b882291b0d2fc6e3c889e0a792d79267278c9d34fb38c574e406dbf",
+      "arithmetic_labels_sha256": "8ce2f87880ff0874e9a3d27321209ec5c9c02bc498ea6cea5a57885151a634aa",
+      "fit_stats": {
+        "drafts_supplied": 200,
+        "drafts_with_qualified_positive": 23,
+        "positive_lines": 24,
+        "negative_lines": 756,
+        "positive_weight": 24.0,
+        "negative_weight": 488.5,
+        "pca_components": 32,
+        "optimizer_iterations": 14
+      },
+      "model_sha256": "a1b649a7e8b01ffe2ea65af4d534caf8dd87ea0ae86a4a01434af3a8f1c7114d"
+    }
+  }
+}

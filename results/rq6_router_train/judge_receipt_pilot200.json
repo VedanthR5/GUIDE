@@ -1,0 +1,20 @@
+{
+  "cohort": "train pilot 200 (b9bf88a2767c)",
+  "transport": "openai_responses_api",
+  "model_requested": "gpt-6.1-terra",
+  "models_returned": [
+    "gpt-6.1-terra"
+  ],
+  "reasoning_effort": "medium",
+  "prompt_sha256": "66d730a5db257c84fd44f9cc4b5c83157e8abac7d3e5fd83a081561742570dac",
+  "schema_sha256": "5e02a3214a615da14b60cde2a33977fb7e340dac156f3970aabb36bdf5b7cc99",
+  "requests_sha256": "ddeef14a17d9da19d585b5f4d9fcba6128e16bf9a864f8f01e9b72b23cab5413",
+  "validated_predictions": 200,
+  "usage": {
+    "input_tokens": 146322,
+    "output_tokens": 23556,
+    "reasoning_tokens": 11279
+  },
+  "seconds_mean": 2.45,
+  "predictions_sha256_in_request_order": "6d97304361f1f28ec34916aa7074b741c475232704d6f92baff2c77e4538f062"
+}

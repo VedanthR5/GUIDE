@@ -1,0 +1,20 @@
+{
+  "cohort": "ProcessBench GSM8K, 400 solutions (external check of the judge)",
+  "transport": "openai_responses_api",
+  "model_requested": "gpt-6.1-terra",
+  "models_returned": [
+    "gpt-6.1-terra"
+  ],
+  "reasoning_effort": "medium",
+  "prompt_sha256": "66d730a5db257c84fd44f9cc4b5c83157e8abac7d3e5fd83a081561742570dac",
+  "schema_sha256": "5e02a3214a615da14b60cde2a33977fb7e340dac156f3970aabb36bdf5b7cc99",
+  "requests_sha256": "1b23337652875a4432c54e81e32d3fc9018adaf888c21552b83abd081571baa3",
+  "validated_predictions": 400,
+  "usage": {
+    "input_tokens": 338562,
+    "output_tokens": 49437,
+    "reasoning_tokens": 23504
+  },
+  "seconds_mean": 2.44,
+  "predictions_sha256_in_request_order": "4113f01f23bdeb156c0fe4b590f851eb07382678b5d17bf96d8d92ddd57f2457"
+}

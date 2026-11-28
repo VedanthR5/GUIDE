@@ -1,0 +1,30 @@
+{
+  "rq": "RQ6",
+  "status": "Written and committed before any judge train label existed and before any judge-supervised router was fitted or scored. Extends fit_plan.json without changing it.",
+  "decision": "docs/decisions.md, 2026-11-27 (judge labels for router training, adopted with the audit gate moved to reporting)",
+  "cohorts": {
+    "200": {"config": "configs/draft_gsm8k_train.yaml", "ids_sha256": "b9bf88a2767c"},
+    "500": {"rule": "scripts/t5_train_cohort.py --size 500: the 200 pilot IDs, then the first 300 of a seed-10423 permutation of the remaining train IDs", "ids_sha256": "7aa39532dbf3", "receipt": "results/rq6_router_train/generation_receipt_500.json"}
+  },
+  "label_sources": {
+    "arithmetic": "Protocol labels: the 24 checker flags a person verified (fits_arithmetic.json). Fitted on the 200 cohort only, because verifying flags on the extension would need another manual round.",
+    "judge": "Frozen judge (GPT-6.1 Terra, medium reasoning, frozen prompt and schema) on train drafts only, labeled by guide.router_data.judge_training_labels. Human-verified arithmetic positives stay positive. Fitted on the 200 and the 500 cohorts."
+  },
+  "variants": ["entropy", "tokens", "tokens_checker", "hidden", "hidden_checker"],
+  "pca_components": 32,
+  "l2_grid": [0.01, 0.1, 1.0, 10.0],
+  "l2_selection": "Five draft-grouped folds on the training cohort (seed 10423), weighted held-out log loss on that cohort's own labels. No dev data.",
+  "operating_points": "Cutoffs at 10% and 25% fire rates on the 207 scorer-correct dev calibration drafts outside every human packet (scripts/t5_compare.py calibrate), committed before evaluation. Top-1 is a ranking baseline.",
+  "comparisons": {
+    "supervision": "arithmetic against judge labels, same five variants, same 200 drafts",
+    "hidden_states": "hidden against tokens and hidden_checker against tokens_checker, same labels and cohort; exact McNemar on exact first-error detection at 0.10 and at top-1 on the 43 localized reference drafts",
+    "training_size": "judge labels, 200 against 500, every variant"
+  },
+  "expansion_rule": "Draft toward 1,000 only if, for the best judge variant, the 500 cohort beats the 200 cohort by at least 5 points of exact top-1 on held-out folds of the 500 cohort's own judge labels (train only, no dev), and the monthly Modal budget still covers the drafting.",
+  "evaluation": [
+    "Frozen adjudicated human reference, 79 dev drafts (scripts/t5_compare.py evaluate)",
+    "ProcessBench GSM8K, 400 solutions (scripts/t5_processbench.py evaluate) at the same dev cutoffs and at top-1"
+  ],
+  "report_gate": "The judge-supervised routers are reportable only if the 20-draft train-label audit (scripts/t5_judge_audit.py) rejects at most 5 of 20 first lines.",
+  "headline": "Exact first-error detection on the 43 localized drafts at the 10% operating point, with clean-draft fire, flags on verified-correct lines, error type and the checker-missed stratum, plus CPU inference time per draft against the judge's time and cost"
+}

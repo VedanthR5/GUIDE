@@ -1,0 +1,66 @@
+{
+  "rq": "RQ6",
+  "folds": 5,
+  "seed": 10423,
+  "judge_predictions_sha256": "2ed7e0889fa1bf888ca004ce89a7e5b54985d99e2bc5463c815ffe4dec117065",
+  "held_out_targets": 199,
+  "variants": {
+    "entropy": {
+      "200": {
+        "k": 39,
+        "n": 199
+      },
+      "500": {
+        "k": 40,
+        "n": 199
+      },
+      "gain_points": 0.5
+    },
+    "tokens": {
+      "200": {
+        "k": 61,
+        "n": 199
+      },
+      "500": {
+        "k": 62,
+        "n": 199
+      },
+      "gain_points": 0.5
+    },
+    "tokens_checker": {
+      "200": {
+        "k": 62,
+        "n": 199
+      },
+      "500": {
+        "k": 64,
+        "n": 199
+      },
+      "gain_points": 1.0
+    },
+    "hidden": {
+      "200": {
+        "k": 65,
+        "n": 199
+      },
+      "500": {
+        "k": 70,
+        "n": 199
+      },
+      "gain_points": 2.5
+    },
+    "hidden_checker": {
+      "200": {
+        "k": 71,
+        "n": 199
+      },
+      "500": {
+        "k": 72,
+        "n": 199
+      },
+      "gain_points": 0.5
+    }
+  },
+  "best_variant_500": "hidden_checker",
+  "expand_to_1000_by_rule": false
+}

@@ -1,0 +1,53 @@
+{
+  "rq": "RQ6",
+  "purpose": "Operating cutoffs fixed before reading any human evaluation label",
+  "rule": "Smallest observed cutoff at which at most the target share of scorer-correct calibration drafts have any line scoring above it",
+  "target_rates": [
+    0.1,
+    0.25
+  ],
+  "frozen_dev_cache_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "calibration_ids_sha256": "98fdefe912b7",
+  "n_calibration_drafts": 334,
+  "n_scorer_correct_calibration_drafts": 207,
+  "excluded_packets": [
+    "pilot",
+    "expansion",
+    "miss_supplement",
+    "second_reader",
+    "rq6_checker_dev/checker_review_input"
+  ],
+  "router_prediction_sha256": {
+    "arith_entropy": "4956b0fdff9f27704a5322925fa39da7f74474db5690012627fe0fc362141431",
+    "arith_tokens": "685b284f855732eee8d4ac5c6ecaea97e2962bc8efd06d48b1850b62e609866c",
+    "arith_tokens_checker": "f08590f0d812209bdeee2551f04801d4f4a6b66ae4e59a7132a47626365eabc8",
+    "arith_hidden": "869d1202cd0c8143d818e8fc225c905ff3d36d533f03d9d3b041ee433918e34e",
+    "arith_hidden_checker": "d913ab22c08eeb0d1693b69620e51712fad59cca660cd7b93b554f19c4a741e4"
+  },
+  "thresholds": {
+    "entropy": {
+      "0.10": 0.2930244207382202,
+      "0.25": 0.26326099038124084
+    },
+    "arith_entropy": {
+      "0.10": 0.16894932030954316,
+      "0.25": 0.12180912894329415
+    },
+    "arith_tokens": {
+      "0.10": 0.1699162808372498,
+      "0.25": 0.08387031147867252
+    },
+    "arith_tokens_checker": {
+      "0.10": 0.006193444000073321,
+      "0.25": 0.004678138255125671
+    },
+    "arith_hidden": {
+      "0.10": 0.16575297007016404,
+      "0.25": 0.08050683427517362
+    },
+    "arith_hidden_checker": {
+      "0.10": 0.007778838036171046,
+      "0.25": 0.005636717115781488
+    }
+  }
+}

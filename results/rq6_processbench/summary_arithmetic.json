@@ -1,0 +1,303 @@
+{
+  "rq": "RQ6",
+  "benchmark": "ProcessBench GSM8K",
+  "n": 400,
+  "features_sha256": "0e8e3ba870aae7585d02a8fb71de33637b549605b996f645407036454e7fd567",
+  "hidden_sha256": "2fcaefac1d38ee442e6131c5424339e04674f181146f5175b04f33f2ed5de88b",
+  "calibration_sha256": "2dac9ca946fc72a7d976bcee07884cee373a5693e680c62e64e8eee86bf1e3c7",
+  "router_model_sha256": {
+    "arith_entropy": "fbd36c86ae89591de3f8fe7417c68be34c79092778cca70f46c96a36dcfacee3",
+    "arith_tokens": "6a2546c062958846dd8600aa258473429931258b993b53d36869576ac4522974",
+    "arith_tokens_checker": "c5328bf44f6c10044d2a71711657bebe3e7790ec39826cc1c735cbf77ab76a84",
+    "arith_hidden": "6c687e92ba573f504da752002493ca00e0cc79143e2228a67bd9fbd05e9a411c",
+    "arith_hidden_checker": "a1b649a7e8b01ffe2ea65af4d534caf8dd87ea0ae86a4a01434af3a8f1c7114d"
+  },
+  "decision_rule": "first step with a line above the frozen dev cutoff; top1 always picks one step",
+  "finders": {
+    "checker": {
+      "erroneous": {
+        "k": 16,
+        "n": 207
+      },
+      "correct": {
+        "k": 187,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 5,
+        "n": 207
+      },
+      "f1": 0.1431681699643515
+    },
+    "entropy_top1": {
+      "erroneous": {
+        "k": 56,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 66,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "entropy@0.10": {
+      "erroneous": {
+        "k": 25,
+        "n": 207
+      },
+      "correct": {
+        "k": 164,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 26,
+        "n": 207
+      },
+      "f1": 0.21148737523534417
+    },
+    "entropy@0.25": {
+      "erroneous": {
+        "k": 40,
+        "n": 207
+      },
+      "correct": {
+        "k": 124,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 47,
+        "n": 207
+      },
+      "f1": 0.29711273511441233
+    },
+    "arith_entropy_top1": {
+      "erroneous": {
+        "k": 52,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 55,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_entropy@0.10": {
+      "erroneous": {
+        "k": 18,
+        "n": 207
+      },
+      "correct": {
+        "k": 150,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 14,
+        "n": 207
+      },
+      "f1": 0.15641293013555785
+    },
+    "arith_entropy@0.25": {
+      "erroneous": {
+        "k": 21,
+        "n": 207
+      },
+      "correct": {
+        "k": 104,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 37,
+        "n": 207
+      },
+      "f1": 0.17075172979946054
+    },
+    "arith_tokens_top1": {
+      "erroneous": {
+        "k": 60,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 47,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_tokens@0.10": {
+      "erroneous": {
+        "k": 46,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 160,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_tokens@0.25": {
+      "erroneous": {
+        "k": 43,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 164,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_tokens_checker_top1": {
+      "erroneous": {
+        "k": 73,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 47,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_tokens_checker@0.10": {
+      "erroneous": {
+        "k": 43,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 164,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_tokens_checker@0.25": {
+      "erroneous": {
+        "k": 41,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 166,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_hidden_top1": {
+      "erroneous": {
+        "k": 62,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 43,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_hidden@0.10": {
+      "erroneous": {
+        "k": 45,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 161,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_hidden@0.25": {
+      "erroneous": {
+        "k": 43,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 164,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_hidden_checker_top1": {
+      "erroneous": {
+        "k": 75,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 42,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_hidden_checker@0.10": {
+      "erroneous": {
+        "k": 44,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 162,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "arith_hidden_checker@0.25": {
+      "erroneous": {
+        "k": 43,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 164,
+        "n": 207
+      },
+      "f1": 0.0
+    }
+  }
+}

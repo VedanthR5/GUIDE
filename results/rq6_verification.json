@@ -1,0 +1,317 @@
+{
+  "rq": "RQ6",
+  "commit": "c1c50adbc531af2a07a6f53b134aadbe2fb7d5f5",
+  "checks": 40,
+  "all_match": true,
+  "mismatches": [],
+  "results": [
+    {
+      "item": "judge cohort",
+      "match": true,
+      "detail": {
+        "ids_are_the_shared_100": true,
+        "ids_sha256_matches_manifest": true,
+        "before_matches_t2_baseline": true,
+        "plan_sha256_matches_manifest": true,
+        "plan_ids_match_outcomes": true,
+        "drafts_sha256_is_frozen_t1": true
+      }
+    },
+    {
+      "item": "judge arm judge_tail",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.7,
+        "fixes": 19,
+        "breaks": 1,
+        "masked_share_mean": 0.26718659802596484
+      }
+    },
+    {
+      "item": "judge arm judge_tail_entropy",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.54,
+        "fixes": 4,
+        "breaks": 2,
+        "masked_share_mean": 0.26718659802596484
+      }
+    },
+    {
+      "item": "judge arm judge_trace",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.58,
+        "fixes": 6,
+        "breaks": 0,
+        "masked_share_mean": 0.10649930155179783
+      }
+    },
+    {
+      "item": "judge arm judge_trace_entropy",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.51,
+        "fixes": 0,
+        "breaks": 1,
+        "masked_share_mean": 0.10649930155179783
+      }
+    },
+    {
+      "item": "judge arm fixed_suffix",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.61,
+        "fixes": 12,
+        "breaks": 3,
+        "masked_share_mean": 0.27026107968136226
+      }
+    },
+    {
+      "item": "judge arm specref",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.65,
+        "fixes": 19,
+        "breaks": 6
+      }
+    },
+    {
+      "item": "judge arm no_edit",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.52,
+        "fixes": 0,
+        "breaks": 0
+      }
+    },
+    {
+      "item": "judge paired judge_tail__vs__judge_tail_entropy",
+      "match": true,
+      "recomputed": {
+        "n10": 17,
+        "n01": 1,
+        "p": 0.00014495849609375
+      }
+    },
+    {
+      "item": "judge paired judge_trace__vs__judge_trace_entropy",
+      "match": true,
+      "recomputed": {
+        "n10": 7,
+        "n01": 0,
+        "p": 0.015625
+      }
+    },
+    {
+      "item": "judge paired judge_tail__vs__judge_trace",
+      "match": true,
+      "recomputed": {
+        "n10": 13,
+        "n01": 1,
+        "p": 0.0018310546875
+      }
+    },
+    {
+      "item": "judge paired judge_tail__vs__fixed_suffix",
+      "match": true,
+      "recomputed": {
+        "n10": 12,
+        "n01": 3,
+        "p": 0.03515625
+      }
+    },
+    {
+      "item": "judge paired judge_tail__vs__specref",
+      "match": true,
+      "recomputed": {
+        "n10": 12,
+        "n01": 7,
+        "p": 0.359283447265625
+      }
+    },
+    {
+      "item": "judge paired judge_tail__vs__no_edit",
+      "match": true,
+      "recomputed": {
+        "n10": 19,
+        "n01": 1,
+        "p": 4.00543212890625e-05
+      }
+    },
+    {
+      "item": "router cohort",
+      "match": true,
+      "detail": {
+        "ids_are_the_shared_100": true,
+        "ids_sha256_matches_manifest": true,
+        "before_matches_t2_baseline": true,
+        "plan_sha256_matches_manifest": true,
+        "plan_ids_match_outcomes": true,
+        "drafts_sha256_is_frozen_t1": true
+      }
+    },
+    {
+      "item": "router arm router_tail",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.59,
+        "fixes": 9,
+        "breaks": 2,
+        "masked_share_mean": 0.1827249329244302
+      }
+    },
+    {
+      "item": "router arm router_tail_entropy",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.53,
+        "fixes": 2,
+        "breaks": 1,
+        "masked_share_mean": 0.1827249329244302
+      }
+    },
+    {
+      "item": "router arm router_trace",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.56,
+        "fixes": 4,
+        "breaks": 0,
+        "masked_share_mean": 0.06567762976304008
+      }
+    },
+    {
+      "item": "router arm router_trace_entropy",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.52,
+        "fixes": 0,
+        "breaks": 0,
+        "masked_share_mean": 0.06567762976304008
+      }
+    },
+    {
+      "item": "router arm specref",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.65,
+        "fixes": 19,
+        "breaks": 6
+      }
+    },
+    {
+      "item": "router arm no_edit",
+      "match": true,
+      "recomputed": {
+        "accuracy": 0.52,
+        "fixes": 0,
+        "breaks": 0
+      }
+    },
+    {
+      "item": "router paired router_tail__vs__router_tail_entropy",
+      "match": true,
+      "recomputed": {
+        "n10": 8,
+        "n01": 2,
+        "p": 0.109375
+      }
+    },
+    {
+      "item": "router paired router_trace__vs__router_trace_entropy",
+      "match": true,
+      "recomputed": {
+        "n10": 4,
+        "n01": 0,
+        "p": 0.125
+      }
+    },
+    {
+      "item": "router paired router_tail__vs__router_trace",
+      "match": true,
+      "recomputed": {
+        "n10": 5,
+        "n01": 2,
+        "p": 0.453125
+      }
+    },
+    {
+      "item": "router paired router_tail__vs__specref",
+      "match": true,
+      "recomputed": {
+        "n10": 7,
+        "n01": 13,
+        "p": 0.26317596435546875
+      }
+    },
+    {
+      "item": "router paired router_tail__vs__no_edit",
+      "match": true,
+      "recomputed": {
+        "n10": 9,
+        "n01": 2,
+        "p": 0.0654296875
+      }
+    },
+    {
+      "item": "rerun results/rq6_finders_dev/calibration.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_dev/calibration_arithmetic.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_dev/calibration_judge.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_dev/summary_arithmetic.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_dev/summary_judge.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_dev/paired_routers.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_processbench/summary_arithmetic.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_processbench/summary_judge.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_processbench/summary_llm_judge.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_train/label_yield.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_router_train/learning_curve.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_refine_dev/judge_gate_specref.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_judge_pilot_dev/api_transport_reference.json",
+      "match": true
+    },
+    {
+      "item": "rerun results/rq6_refine_dev/oracle_tail_proxy.json",
+      "match": true
+    }
+  ],
+  "skipped": [
+    "results/rq6_router_dev/latency.json (wall-clock timing)"
+  ]
+}

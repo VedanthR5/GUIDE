@@ -1,0 +1,8 @@
+{
+  "approver": "Vedanth Ramanathan (owner)",
+  "approved_at": "2026-11-27",
+  "basis": "Session instruction continuing PR 33: 'Evaluate router-guided refinement after obtaining the trained router' and 'Proceed immediately with implementation and all unblocked experiments', within the existing $30 monthly Modal budget. The plan below was frozen and committed before launch.",
+  "plan": "results/rq6_refine_dev/plan_router.json",
+  "plan_sha256": "cb9d6d43cb73a403fab1d0546bdad2c594dec9f6f9eae869d89e5f644de2fed1",
+  "max_usd": 0.40
+}

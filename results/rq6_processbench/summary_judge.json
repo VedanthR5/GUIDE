@@ -1,0 +1,533 @@
+{
+  "rq": "RQ6",
+  "benchmark": "ProcessBench GSM8K",
+  "n": 400,
+  "features_sha256": "0e8e3ba870aae7585d02a8fb71de33637b549605b996f645407036454e7fd567",
+  "hidden_sha256": "2fcaefac1d38ee442e6131c5424339e04674f181146f5175b04f33f2ed5de88b",
+  "calibration_sha256": "eb863cbb0136cd6edd1b24f50b651231bc51f8737de174c2c67bdc67028e5ca3",
+  "router_model_sha256": {
+    "judge200_entropy": "9b14db2974389945a7a7503cefd75fe5296200a026eeda2afb907f4594d87b5a",
+    "judge200_tokens": "9da88042bfcd326e7365cc25b3c3d1e9b532831f31461154139003d592af858d",
+    "judge200_tokens_checker": "db5fae548da9d02b0ab9b3c379d5f8e09d3895da7f8151a7b35966f5212021a7",
+    "judge200_hidden": "fcb119bd4a97b1b86cfaec3e5ed1c726e8bdc3986526f38ff77814da604d8a41",
+    "judge200_hidden_checker": "eebc49d05014dc52bc6119a019ddbbb80d9df8a9ac80cacac3fbe951456e0577",
+    "judge500_entropy": "5f31f3765dc8223a9bb38646061cb02f4536cfdfc4ab242f1b29202c15afe74b",
+    "judge500_tokens": "2940360a9c72e97722aa96221bc47e45cbc60aa9a176ac86d9317d1346f37d23",
+    "judge500_tokens_checker": "d8b35dc2aeb3d912517a5e8466cd0f3141087bba76d7d779d3be624cd019bcee",
+    "judge500_hidden": "98ec37e051ebfac3b0c42e9c0c54598a0a3f3fcde36da224731adff822d208af",
+    "judge500_hidden_checker": "f46eda93da31867c8e6b74a8a981ada0fc781705ce1b717f410f4ac03f29c620"
+  },
+  "decision_rule": "first step with a line above the frozen dev cutoff; top1 always picks one step",
+  "finders": {
+    "checker": {
+      "erroneous": {
+        "k": 16,
+        "n": 207
+      },
+      "correct": {
+        "k": 187,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 5,
+        "n": 207
+      },
+      "f1": 0.1431681699643515
+    },
+    "entropy_top1": {
+      "erroneous": {
+        "k": 56,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 66,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "entropy@0.10": {
+      "erroneous": {
+        "k": 25,
+        "n": 207
+      },
+      "correct": {
+        "k": 164,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 26,
+        "n": 207
+      },
+      "f1": 0.21148737523534417
+    },
+    "entropy@0.25": {
+      "erroneous": {
+        "k": 40,
+        "n": 207
+      },
+      "correct": {
+        "k": 124,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 47,
+        "n": 207
+      },
+      "f1": 0.29711273511441233
+    },
+    "judge200_entropy_top1": {
+      "erroneous": {
+        "k": 58,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 57,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_entropy@0.10": {
+      "erroneous": {
+        "k": 29,
+        "n": 207
+      },
+      "correct": {
+        "k": 153,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 27,
+        "n": 207
+      },
+      "f1": 0.2381131265428786
+    },
+    "judge200_entropy@0.25": {
+      "erroneous": {
+        "k": 39,
+        "n": 207
+      },
+      "correct": {
+        "k": 111,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 41,
+        "n": 207
+      },
+      "f1": 0.2838316286388671
+    },
+    "judge200_tokens_top1": {
+      "erroneous": {
+        "k": 59,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 42,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_tokens@0.10": {
+      "erroneous": {
+        "k": 40,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 167,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_tokens@0.25": {
+      "erroneous": {
+        "k": 38,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 169,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_tokens_checker_top1": {
+      "erroneous": {
+        "k": 61,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 48,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_tokens_checker@0.10": {
+      "erroneous": {
+        "k": 40,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 167,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_tokens_checker@0.25": {
+      "erroneous": {
+        "k": 37,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 170,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_hidden_top1": {
+      "erroneous": {
+        "k": 63,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 38,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_hidden@0.10": {
+      "erroneous": {
+        "k": 45,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 161,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_hidden@0.25": {
+      "erroneous": {
+        "k": 44,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 163,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_hidden_checker_top1": {
+      "erroneous": {
+        "k": 69,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 40,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_hidden_checker@0.10": {
+      "erroneous": {
+        "k": 48,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 158,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge200_hidden_checker@0.25": {
+      "erroneous": {
+        "k": 42,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 165,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_entropy_top1": {
+      "erroneous": {
+        "k": 56,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 62,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_entropy@0.10": {
+      "erroneous": {
+        "k": 29,
+        "n": 207
+      },
+      "correct": {
+        "k": 161,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 26,
+        "n": 207
+      },
+      "f1": 0.2399034015003597
+    },
+    "judge500_entropy@0.25": {
+      "erroneous": {
+        "k": 38,
+        "n": 207
+      },
+      "correct": {
+        "k": 118,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 46,
+        "n": 207
+      },
+      "f1": 0.282367758186398
+    },
+    "judge500_tokens_top1": {
+      "erroneous": {
+        "k": 69,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 39,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_tokens@0.10": {
+      "erroneous": {
+        "k": 45,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 161,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_tokens@0.25": {
+      "erroneous": {
+        "k": 45,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 162,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_tokens_checker_top1": {
+      "erroneous": {
+        "k": 74,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 38,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_tokens_checker@0.10": {
+      "erroneous": {
+        "k": 45,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 161,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_tokens_checker@0.25": {
+      "erroneous": {
+        "k": 40,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 167,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_hidden_top1": {
+      "erroneous": {
+        "k": 74,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 31,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_hidden@0.10": {
+      "erroneous": {
+        "k": 67,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 130,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_hidden@0.25": {
+      "erroneous": {
+        "k": 56,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 147,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_hidden_checker_top1": {
+      "erroneous": {
+        "k": 89,
+        "n": 207
+      },
+      "correct": {
+        "k": 0,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 32,
+        "n": 207
+      },
+      "f1": 0.0
+    },
+    "judge500_hidden_checker@0.10": {
+      "erroneous": {
+        "k": 69,
+        "n": 207
+      },
+      "correct": {
+        "k": 9,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 119,
+        "n": 207
+      },
+      "f1": 0.08181818181818182
+    },
+    "judge500_hidden_checker@0.25": {
+      "erroneous": {
+        "k": 63,
+        "n": 207
+      },
+      "correct": {
+        "k": 1,
+        "n": 193
+      },
+      "early_on_erroneous": {
+        "k": 137,
+        "n": 207
+      },
+      "f1": 0.010189228529839884
+    }
+  }
+}

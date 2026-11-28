@@ -1,5 +1,5 @@
 # T5-finding  Finding mistakes: checker, human labels, LLM judge, router (RQ6)
-RQ: RQ6              Status: checker census and blind judge pilot complete, human reference frozen, finder pilot evaluated, human audits pending    Core (`decisions.md`, 2026-11-19)
+RQ: RQ6              Status: finder comparison, protocol and judge-supervised routers, ProcessBench check and judge- and router-guided refinement done on dev and reproduced automatically. Checker audit deferred    Core (`decisions.md`, 2026-11-19)
 Depends on: T1 dev drafts (frozen cache `t1_frozen_v2_cap384`). Train drafts are needed for the router only ([pilot config](../../configs/draft_gsm8k_train.yaml)).
 Why it matters now: on the shared dev 100, entropy at the fixed rules' count fixed 3 of 48 wrong drafts, and the fixed rules fixed 15 (PR #15). Finding the mistake looks like the bottleneck. This card measures how well each finder locates real errors, and whether masking by it improves F and B.
 
@@ -37,9 +37,61 @@ Start the [blind annotation](../../data/labels/rq6/README.md) with all 48 scorer
 
 The GPT-family judge prompt, pilot input, response schema and 20-case review assignment are frozen with the packets. The independent run saved 64 sealed predictions from GPT-6.1 Terra at medium reasoning. That model was available in the CLI. The [execution receipt](../../results/rq6_judge_pilot_dev/receipt.json) records the input and prediction hashes. The reference and overlap agreement were subsequently frozen and the predictions opened for the pilot comparison, as described below.
 
-### Blind annotation intake
+### Blind annotation intake and finder comparison
 
-The five independent returns passed validation after the human reviewers clarified the flagged rows. The team confirmed their provenance. Independent agreement is recorded privately for the predetermined overlap, with pilot and expansion reported separately. The human adjudicator resolved the packets before model outputs were opened. The reference and its hashes are stored privately. The sealed judge payload matched the original receipt before scoring. The pilot finder comparison is complete and the annotated expansion is partial. The remaining audits and router work are tracked in [PR #33](https://github.com/VedanthR5/GUIDE/pull/33), including the proposed change to the separate judge audit. This PR does not approve that change or certify an unperformed audit.
+The five independent returns were locked and adjudicated before any model output was opened ([PR 25](https://github.com/VedanthR5/GUIDE/pull/25)). The frozen reference and its hashes stay in the team's private intake directory. Two readers agreed on status in 27 of 30 overlap drafts and on the first wrong line in 13 of the 16 both localized.
+
+On the 79 adjudicated drafts, the judge found the first wrong line in 33 of 34 pilot errors, the checker in 5 of 43 and entropy's calibrated cutoff in 3 of 43. The checker found no wrong-operation or misread-question error, and those are 30 of the 43. See the [finder comparison](../../results/rq6_finders_dev/README.md).
+
+## Results as of 2026-11-27
+
+**The LLM judge is the finder that works, and it turns T7's oracle result into a practical policy.** Hiding everything from the judge's flagged line to the end of the draft fixed 19 of 48 wrong drafts on the shared dev 100 and broke 1 of 52 right ones, at a 27% masked share. Full SpecRef fixed 19 and broke 6 at 87%. Entropy at the same per-draft token count fixed 4 (17 against 1 discordant drafts, p = 0.0001). The cheap learned router did not get close to the judge: training labels, hidden states and a larger training set made no detectable difference.
+
+| Finder | Exact first error (43 localized reference drafts) | Fires on clean drafts | Refinement on the shared 100, line plus tail: fixes / breaks |
+|---|---|---|---|
+| Arithmetic checker | 5 of 43 | 0 of 20 | not run (abstains on most drafts) |
+| Entropy, 10% cutoff | 3 of 43 | 1 of 20 | 4 / 2 (at the judge's per-draft count) |
+| Router, judge labels, 500 drafts, 10% cutoff | 11 of 43 | 2 of 20 | 9 / 2 |
+| LLM judge | 33 of 34 (pilot) | 1 of 16 | **19 / 1** |
+| Full SpecRef, no finder | | | 19 / 6 |
+
+- **Finder-guided refinement** ([results](../../results/rq6_refine_dev/README.md)). The judge's line plus tail beats entropy at the same count (where to edit), beats a finder-free suffix at the same mean share by 9 points (whether to edit, p = 0.04), and beats the judge's line plus its numerically traced dependents by 12 points (how much to rewrite, p = 0.002). Against full SpecRef it is 5 points ahead, which 100 drafts cannot separate (p = 0.36). An offline gate on the saved SpecRef edits that skips every draft the judge calls clean keeps 18 of 19 fixes and cuts breaks from 6 to 1 (CPU only).
+- **Router** ([results](../../results/rq6_router_dev/README.md)). Judge labels give 89 positive train lines in 78 of 200 drafts, 54 of them non-arithmetic. Verified arithmetic flags give 24 in 23 drafts. Neither label source, hidden states nor the 500-draft cohort made a detectable difference on the reference. The full router does beat an entropy-only router (for example 16 against 3 discordant drafts at top-1, p = 0.004). On held-out train folds the 500 cohort gained at most 2.5 points, below the pre-registered 5-point rule, so no drafts toward 1,000 were made.
+- **External check** ([ProcessBench](../../results/rq6_processbench/README.md)). The judge holds up on independent labels: exact first step in 172 of 207 erroneous solutions and no flag on 187 of 193 correct ones (F1 0.89, against 0.79 to 0.93 for the critic models in the ProcessBench paper, with a different prompt and format). It beats the best router's top line by 93 against 10 discordant solutions. Router cutoffs set on Phi-2's own drafts do not transfer to other models' solutions. The routers flag nearly all 193 correct ProcessBench solutions, because Phi-2 finds foreign text far less likely. The ranking transfers: the best router's top line is the labeled first wrong step in 89 of 207 erroneous solutions, entropy's in 56.
+- **Arithmetic flags on train.** A person rejected 15 of the checker's 39 train flags as parsing artifacts or correct rounding.
+
+### Acceptance checks as of 2026-11-27
+
+| Check | Status |
+|---|---|
+| Hand-label agreement reported | Done on 30 overlap drafts |
+| Judge reviewed by a person | **Waived and replaced** on the owner's direction (`decisions.md`, 2026-11-27). The separate 20-case audit was not performed. The judge was checked against blind human labels on all 64 judged pilot drafts |
+| No evaluation on synthetic mistakes | Holds. Human reference and ProcessBench are natural errors |
+| Finder comparisons on the same drafts | Done for checker, entropy, judge and 15 routers on the 79-draft reference, and on ProcessBench |
+| Masking runs at matched budget within one arena | Done in the selective-math arena: every finder arm has an entropy control at the identical per-draft count |
+| Step 1 checker audit | **Deferred** by team decision (`decisions.md`, 2026-11-27). Not performed, so step 1's audit check stays open |
+| Judge-label router audit (20 train drafts) | **Not required.** Replaced by measured first-line precision of the judge: 32 of 42 (API) and 33 of 40 (Codex) on the human reference, 172 of 206 on ProcessBench. Not performed |
+| Numerical verification (protocol rule 8) | **Replaced for T5** by independent automated reproduction ([verification.json](../../results/rq6_verification.json)) and ChatGPT's reported recalculation at `3045a9f`. No human numerical review was performed |
+
+None of these runs is `final: true`. Marking them final for a report table is a separate team decision.
+
+### Compute and cost
+
+| Job | Platform | Time | Cost |
+|---|---|---|---|
+| Train pilot drafts (200) | Modal L40S | 0.23 h | $0.45 |
+| Train extension drafts (300) | Modal L40S | 0.35 h | $0.69 |
+| ProcessBench Phi-2 features (400) | Modal L40S | 0.04 h | $0.08 |
+| Judge-guided refinement (262 masks) | Modal L40S | 0.19 h | $0.37 |
+| Router-guided refinement (124 masks) | Modal L40S | 0.10 h | $0.19 |
+| Judge, API transport (1,068 calls: 64 check, 104 dev, 500 train, 400 ProcessBench) | OpenAI API | about 2.5 s per call | 838,996 input and 132,457 output tokens, billed to the owner's OpenAI account |
+| Routers (fit and score) | laptop CPU | seconds | none |
+
+The teacher's cost (the judge) is separate from the student's (the router). The router scores a draft in under half a millisecond on a CPU, once the Phi-2 drafting pass has produced its features.
+
+### Train pilot, cohort and labels
+
+The 200 train drafts ([receipt](../../results/rq6_router_train/generation_receipt.json)) and a 300-draft extension form a nested 500 cohort ([receipt](../../results/rq6_router_train/generation_receipt_500.json), `scripts/t5_train_cohort.py`). The pilot cache was never redrafted. The [fit plan](../../results/rq6_router_train/fit_plan.json) and the [judge fit plan](../../results/rq6_router_train/fit_plan_judge.json) were committed before the respective fits. The judge's train labels are in `data/labels/rq6_train/judge_predictions_train500.jsonl`. The API transport of the frozen judge agreed with the Codex transport on status in 62 of 64 pilot drafts and matched the human first line in 32 of 34 against Codex's 33 ([check](../../results/rq6_judge_pilot_dev/api_transport_reference.json)). The diagnostic fit on unreviewed flags remains a diagnostic and is not reported.
 
 ### Router data and fit
 

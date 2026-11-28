@@ -1,0 +1,26 @@
+{
+  "rq": "RQ6",
+  "purpose": "Training class coverage before human verification of checker flags",
+  "drafts_sha256": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+  "n_drafts": 200,
+  "counts": {
+    "dependent_flags_correct": 0,
+    "dependent_flags_wrong": 7,
+    "drafts_correct": 107,
+    "drafts_with_candidate_correct": 5,
+    "drafts_with_candidate_wrong": 31,
+    "drafts_wrong": 93,
+    "flag_candidates_correct": 5,
+    "flag_candidates_wrong": 34,
+    "lines_correct": 887,
+    "lines_wrong": 1110,
+    "negatives_full_correct": 221,
+    "negatives_full_wrong": 0,
+    "negatives_half_correct": 535,
+    "negatives_half_wrong": 0,
+    "scorer_wrong_without_flag": 62,
+    "unlabeled_lines_correct": 126,
+    "unlabeled_lines_wrong": 1076
+  },
+  "note": "flag_candidates are checker flags awaiting human verification. Positives can only come from verified candidates, so they bound the arithmetic positives from above. Wrong drafts without any flag have no arithmetic positive under the protocol."
+}

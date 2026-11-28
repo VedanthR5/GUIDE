@@ -1,0 +1,49 @@
+{
+  "rq": "RQ6",
+  "judge_predictions_sha256": "2ed7e0889fa1bf888ca004ce89a7e5b54985d99e2bc5463c815ffe4dec117065",
+  "judge_status_500": {
+    "no_error": 248,
+    "localized": 233,
+    "unlocalizable": 19
+  },
+  "arithmetic": {
+    "200": {
+      "drafts": 200,
+      "drafts_with_any_label": 129,
+      "drafts_with_positive": 23,
+      "positive_lines": 24,
+      "negative_lines": 756,
+      "negative_weight": 488.5
+    }
+  },
+  "judge": {
+    "200": {
+      "drafts": 200,
+      "drafts_with_any_label": 176,
+      "drafts_with_positive": 78,
+      "positive_lines": 89,
+      "negative_lines": 1051,
+      "negative_weight": 814.0,
+      "positive_drafts_by_error_type": {
+        "wrong_operation": 35,
+        "arithmetic": 19,
+        "misread_question": 18,
+        "other": 6
+      }
+    },
+    "500": {
+      "drafts": 500,
+      "drafts_with_any_label": 435,
+      "drafts_with_positive": 200,
+      "positive_lines": 211,
+      "negative_lines": 2675,
+      "negative_weight": 2053.0,
+      "positive_drafts_by_error_type": {
+        "wrong_operation": 97,
+        "arithmetic": 40,
+        "misread_question": 51,
+        "other": 12
+      }
+    }
+  }
+}

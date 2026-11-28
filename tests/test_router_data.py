@@ -71,3 +71,41 @@ def test_hidden_states_follow_frozen_line_indices():
         hidden_for_features(row, features, hidden[:1])
     with pytest.raises(ValueError, match="line identity"):
         hidden_for_features(row, [{"line_id": "L001", "line_index": 1}], hidden)
+
+
+def test_arithmetic_candidates_list_scoring_prefix_flags_with_discrepancy():
+    from guide.router_data import arithmetic_candidates
+
+    draft = _train_draft("2 + 3 = 5.\n5 + 3 = 7.\nSo 7.\nQuestion: 1 + 1 = 3", "8")
+    candidates = arithmetic_candidates(draft)
+    assert [c["line_id"] for c in candidates] == ["L002"]
+    assert candidates[0]["equations"] == [{"text": "5 + 3 = 7", "stated": "7", "computed": "8"}]
+    assert candidates[0]["dependent"] is False
+
+
+def test_review_records_accept_only_named_arithmetic_confirmations():
+    import hashlib
+
+    from guide.router_data import arithmetic_candidates, arithmetic_review_records
+
+    draft = _train_draft("2 + 3 = 5.\n5 + 3 = 7.\nSo 7.", "8")
+    sha = hashlib.sha256(draft["draft"].encode()).hexdigest()
+    review = {"id": draft["id"], "draft_sha256": sha, "line_id": "L002",
+              "verdict": "arithmetic_error", "rationale": "5 + 3 is 8"}
+    records = arithmetic_review_records([draft], [review], reviewer="A Reader")
+    assert records == [{
+        "id": draft["id"], "draft_sha256": sha, "line_id": "L002", "error_type": "arithmetic",
+        "verification": "human_verified", "reviewer": "A Reader", "rationale": "5 + 3 is 8",
+        "equations": arithmetic_candidates(draft)[0]["equations"],
+    }]
+    assert arithmetic_review_records([draft], [{**review, "verdict": "not_an_error"}], reviewer="A Reader") == []
+    with pytest.raises(ValueError, match="every candidate"):
+        arithmetic_review_records([draft], [], reviewer="A Reader")
+    with pytest.raises(ValueError, match="verdict"):
+        arithmetic_review_records([draft], [{**review, "verdict": ""}], reviewer="A Reader")
+    with pytest.raises(ValueError, match="rationale"):
+        arithmetic_review_records([draft], [{**review, "rationale": " "}], reviewer="A Reader")
+    with pytest.raises(ValueError, match="reviewer"):
+        arithmetic_review_records([draft], [review], reviewer="")
+    with pytest.raises(ValueError, match="draft"):
+        arithmetic_review_records([draft], [{**review, "draft_sha256": "0" * 64}], reviewer="A Reader")

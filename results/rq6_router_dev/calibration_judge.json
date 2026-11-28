@@ -1,0 +1,78 @@
+{
+  "rq": "RQ6",
+  "purpose": "Operating cutoffs fixed before reading any human evaluation label",
+  "rule": "Smallest observed cutoff at which at most the target share of scorer-correct calibration drafts have any line scoring above it",
+  "target_rates": [
+    0.1,
+    0.25
+  ],
+  "frozen_dev_cache_sha256": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "calibration_ids_sha256": "98fdefe912b7",
+  "n_calibration_drafts": 334,
+  "n_scorer_correct_calibration_drafts": 207,
+  "excluded_packets": [
+    "pilot",
+    "expansion",
+    "miss_supplement",
+    "second_reader",
+    "rq6_checker_dev/checker_review_input"
+  ],
+  "router_prediction_sha256": {
+    "judge200_entropy": "10436a06252cbfc6411516ee7f6441fd0e0019e6c0bbaaf81bd71804aa286322",
+    "judge200_tokens": "cc8b5cee38b49e152cc054d2d17366bd7ac85f6484c8a00113a36c5f4b810e3a",
+    "judge200_tokens_checker": "bf2813756914b6b6d51a1edc7744e21d21caed71d463cefd392a679fc7979403",
+    "judge200_hidden": "361285c8ca131c74d866ffc230118519d664b3584c2f897443f9430df0e68e4d",
+    "judge200_hidden_checker": "3da150b0d7d4606dbcad6090574ffd972002e7cb8b64dbd014f368307922dfe5",
+    "judge500_entropy": "80b29968434572eae80e780e96f801cd3a09f0df5f6cfd5d9a44fe41b39f69d2",
+    "judge500_tokens": "fcbc408bb5305c0a5edcbbe4fc2e132ee02615c2ceff4ed80bba72bc351dbcbc",
+    "judge500_tokens_checker": "809d87f831911c94278bab53d6e9620cd91fca04ff26ecb733e5d5f4ad90cada",
+    "judge500_hidden": "9f320fa30fa92c71ca4f7428ed5616df8c6d1b235f70bd03f8306eac73260b1f",
+    "judge500_hidden_checker": "69933a2bd7f357d4502232b292f11284414e34b16a73d37bbbac5e55def548d0"
+  },
+  "thresholds": {
+    "entropy": {
+      "0.10": 0.2930244207382202,
+      "0.25": 0.26326099038124084
+    },
+    "judge200_entropy": {
+      "0.10": 0.23958714348906424,
+      "0.25": 0.2041578876830751
+    },
+    "judge200_tokens": {
+      "0.10": 0.32437006386036965,
+      "0.25": 0.2350037921529409
+    },
+    "judge200_tokens_checker": {
+      "0.10": 0.24250671305488383,
+      "0.25": 0.16752702884818957
+    },
+    "judge200_hidden": {
+      "0.10": 0.3846013225365645,
+      "0.25": 0.2693691944270436
+    },
+    "judge200_hidden_checker": {
+      "0.10": 0.2968255942170978,
+      "0.25": 0.20660943098011872
+    },
+    "judge500_entropy": {
+      "0.10": 0.22124113174617438,
+      "0.25": 0.1871903131747341
+    },
+    "judge500_tokens": {
+      "0.10": 0.33106815312013677,
+      "0.25": 0.24239286090822246
+    },
+    "judge500_tokens_checker": {
+      "0.10": 0.2893478067697894,
+      "0.25": 0.2004683959099698
+    },
+    "judge500_hidden": {
+      "0.10": 0.41978830689798635,
+      "0.25": 0.2922937136194773
+    },
+    "judge500_hidden_checker": {
+      "0.10": 0.38169357871725207,
+      "0.25": 0.24989697704938532
+    }
+  }
+}

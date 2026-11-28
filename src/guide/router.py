@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence, Set
+from collections.abc import Callable, Mapping, Sequence, Set
 from dataclasses import dataclass
 
 import numpy as np
@@ -39,6 +39,8 @@ def fit_router(
     include_checker: bool,
     hidden: Mapping[str, np.ndarray] | None = None,
     pca_components: int = 128,
+    token_features: tuple[str, ...] = TOKEN_FEATURES,
+    labels_for: Callable[[dict], Mapping[str, tuple[int, float]]] | None = None,
 ) -> tuple[LineRouter, dict]:
     """Fit train-only scaling, optional PCA and weighted regularized logistic regression."""
     from scipy.optimize import minimize
@@ -52,12 +54,15 @@ def fit_router(
     if not np.isfinite(l2) or l2 <= 0:
         raise ValueError("Router L2 penalty must be finite and positive")
 
-    names = TOKEN_FEATURES + (("checker_flag",) if include_checker else ())
+    if not set(token_features) <= set(TOKEN_FEATURES):
+        raise ValueError("Router token features must come from the frozen feature contract")
+    names = tuple(token_features) + (("checker_flag",) if include_checker else ())
     features, labels, sample_weights, hidden_rows = [], [], [], []
     drafts_with_positive = 0
     for row in drafts:
         pid = row["id"]
-        decisions = qualified_training_labels(row, verified_arithmetic.get(pid, set()))
+        decisions = (labels_for(row) if labels_for is not None
+                     else qualified_training_labels(row, verified_arithmetic.get(pid, set())))
         by_line = {line["line_id"]: line for line in line_features(row)}
         if decisions.keys() - by_line.keys():
             raise ValueError(f"Qualified label has no aligned Phi-2 features for {pid}")
@@ -113,6 +118,50 @@ def fit_router(
     }
     model = LineRouter(names, hidden_mean, basis, mean, scale, fit.x[:-1], float(fit.x[-1]))
     return model, stats
+
+
+def cross_validate_l2(
+    drafts: Sequence[dict],
+    verified_arithmetic: Mapping[str, Set[str]],
+    grid: Sequence[float],
+    *,
+    folds: int = 5,
+    seed: int = 10423,
+    hidden: Mapping[str, np.ndarray] | None = None,
+    labels_for: Callable[[dict], Mapping[str, tuple[int, float]]] | None = None,
+    **fit_options,
+) -> dict:
+    """Choose the L2 penalty by weighted held-out log loss, holding out whole train drafts per fold."""
+    from math import log
+
+    order = sorted(row["id"] for row in drafts)
+    permutation = np.random.default_rng(seed).permutation(len(order))
+    fold_ids = [sorted(order[j] for j in permutation[k::folds]) for k in range(folds)]
+    by_id = {row["id"]: row for row in drafts}
+    losses = {}
+    for l2 in grid:
+        total = weight_sum = 0.0
+        for held in fold_ids:
+            held_out = set(held)
+            model, _ = fit_router(
+                [by_id[pid] for pid in order if pid not in held_out],
+                {pid: lines for pid, lines in verified_arithmetic.items() if pid not in held_out},
+                l2=l2, hidden=hidden, labels_for=labels_for, **fit_options,
+            )
+            for pid in held:
+                labels = (labels_for(by_id[pid]) if labels_for is not None
+                          else qualified_training_labels(by_id[pid], verified_arithmetic.get(pid, set())))
+                if not labels:
+                    continue
+                scores = predict_router(model, by_id[pid], hidden[pid] if hidden is not None else None)
+                probability = {line["line_id"]: min(max(line["probability"], 1e-12), 1 - 1e-12) for line in scores}
+                for lid, (label, weight) in labels.items():
+                    p = probability[lid]
+                    total -= weight * (log(p) if label else log(1 - p))
+                    weight_sum += weight
+        losses[str(l2)] = total / weight_sum
+    return {"folds": folds, "seed": seed, "fold_ids": fold_ids, "loss_by_l2": losses,
+            "best_l2": min(grid, key=lambda value: losses[str(value)])}
 
 
 def predict_router(model: LineRouter, row: dict, hidden: np.ndarray | None = None) -> list[dict]:

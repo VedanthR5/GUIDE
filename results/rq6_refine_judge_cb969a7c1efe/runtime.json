@@ -1,0 +1,9 @@
+{
+  "run_name": "rq6_refine_judge_cb969a7c1efe",
+  "plan_sha256": "cb969a7c1efe1b271fa971c30eb73718bae066bfbdc8939a8a88fc624d82b9a4",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "gpu": "NVIDIA L40S",
+  "torch": "2.4.1+cu121",
+  "transformers": "4.46.3",
+  "seconds": 677.708275695
+}

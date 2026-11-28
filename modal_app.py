@@ -736,3 +736,151 @@ def t7_oracle(packet: str, drafts: str, labels: str, alignment_review: str, plan
         return run_t7_oracle.with_options(timeout=timeout).spawn(launch, records)
 
     launch_job(spawn, packet, drafts, labels, alignment_review, plan, cost, budget_approval)
+
+
+_T5_PB_STARTUP_SECONDS = 120
+_T5_PB_EXECUTION_SECONDS = 1200
+_T5_PB_IDLE_SECONDS = 2
+
+
+@app.function(gpu="L40S", cpu=2, memory=8192, timeout=_T5_PB_EXECUTION_SECONDS,
+              startup_timeout=_T5_PB_STARTUP_SECONDS, retries=0, max_containers=1,
+              scaledown_window=_T5_PB_IDLE_SECONDS, env=CACHED_ASSET_ENV, volumes={"/vol": volume})
+def run_t5_teacher_forced(rows: list[dict], revision: str) -> dict:
+    """Frozen T1 Phi-2 feature pass (4-bit, offline snapshot) on given solution texts, no generation."""
+    import json
+    import sys
+
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.processbench import teacher_forced_features
+
+    started = time.monotonic()
+    prepared = json.loads(Path("/vol/t1_assets/prepared.json").read_text())
+    if prepared["revision"] != revision or prepared["model"] != "microsoft/phi-2":
+        raise ValueError("Prepared Phi-2 assets differ from the frozen T1 revision")
+    snapshot = Path("/vol/t1_assets/hub/models--microsoft--phi-2/snapshots") / revision
+    tok = AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(
+        snapshot, local_files_only=True, device_map="auto", torch_dtype=torch.float16,
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16),
+    )
+    model.eval()
+    loaded = time.monotonic()
+    out, hidden = [], {}
+    for row in rows:
+        features = teacher_forced_features(model, tok, row["question"], row["draft"])
+        hidden[row["id"]] = features.pop("_line_hidden")
+        out.append({**row, **features})
+    return {"rows": out, "hidden": hidden, "gpu": torch.cuda.get_device_name(), "torch": str(torch.__version__),
+            "model_load_seconds": loaded - started, "feature_seconds": time.monotonic() - loaded}
+
+
+@app.local_entrypoint()
+def t5_processbench_features(rows: str, out_dir: str):
+    """Phi-2 teacher-forced features for the prepared ProcessBench GSM8K rows (T5, RQ6)."""
+    import hashlib
+    import json
+    import sys
+
+    import numpy as np
+
+    sys.path.insert(0, str(ROOT / "src"))
+    from guide import compute_log
+
+    revision = "810d367871c1d460086d9f82db8696f2e0a0fcd0"
+    out = Path(out_dir)
+    if (out / "drafts.jsonl").exists():
+        raise FileExistsError(f"Features already exist in {out}")
+    raw = Path(rows).read_bytes()
+    items = [json.loads(line) for line in raw.splitlines()]
+    rate = compute_log.price_per_hour("modal", "L40S")
+    max_seconds = _T5_PB_STARTUP_SECONDS + _T5_PB_EXECUTION_SECONDS + _T5_PB_IDLE_SECONDS
+    upper_cost = max_seconds * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    budget = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    spent = compute_log.spent_this_month("modal")
+    if rate <= 0 or spent + upper_cost > budget:
+        raise RuntimeError(f"ProcessBench features could cost ${upper_cost:.2f}; ${spent:.2f} of ${budget:.2f} spent")
+    print(f"One L40S, {len(items)} solutions, at most {max_seconds}s (ceiling ${upper_cost:.2f}); ${spent:.2f} logged")
+    now = time.monotonic()
+    try:
+        report = run_t5_teacher_forced.remote(items, revision)
+    finally:
+        compute = compute_log.append("modal", "L40S", "teacher_forced", "configs/draft_gsm8k_train.yaml",
+                                     time.monotonic() - now, run_name="t5_processbench_gsm8k_features",
+                                     notes="T5 ProcessBench GSM8K: Phi-2 teacher-forced features on 400 given solutions")
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "drafts.jsonl").open("x") as f:
+        f.writelines(json.dumps(row) + "\n" for row in report.pop("rows"))
+    np.savez_compressed(out / "line_hidden.npz", **report.pop("hidden"))
+    receipt = {**report, "rows_sha256": hashlib.sha256(raw).hexdigest(), "phi2_revision": revision,
+               "drafts_sha256": hashlib.sha256((out / "drafts.jsonl").read_bytes()).hexdigest(),
+               "hidden_sha256": hashlib.sha256((out / "line_hidden.npz").read_bytes()).hexdigest(),
+               "compute_log": compute}
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps(receipt, indent=2))
+
+
+@app.function(gpu="L40S", cpu=2, memory=8192, timeout=3600, startup_timeout=_T7_STARTUP_SECONDS,
+              retries=0, max_containers=1, scaledown_window=_T7_SCALEDOWN_SECONDS, volumes={"/vol": volume},
+              secrets=[modal.Secret.from_name("huggingface")], env={"HF_HUB_DISABLE_XET": "1"})
+def run_t5_refine(launch: dict, records: list[dict]) -> dict:
+    """Refine T5 finder-guided masks on the pinned shared dev 100, with T7's frozen-runtime checks."""
+    import hashlib
+    import json
+    import sys
+
+    import torch
+    import transformers
+    from huggingface_hub import snapshot_download
+
+    sys.path.insert(0, "/root/guide_src")
+    from guide.answers import SCORER_VERSION
+    from guide.refine import MODEL_ID
+    from guide.t5_refine import refine_arms
+
+    started = time.monotonic()
+    result = {"run_name": launch["run_name"], "plan_sha256": launch["plan_sha256"],
+              "llada_revision": launch["llada_revision"], "gpu": torch.cuda.get_device_name(),
+              "torch": str(torch.__version__), "transformers": transformers.__version__}
+    try:
+        digest = hashlib.sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        if digest != launch["records_sha256"] or SCORER_VERSION != launch["scorer"]:
+            raise ValueError("Plan records or scorer differ from the launch")
+        if any(result[key] != value for key, value in launch["reference_runtime"].items()):
+            raise ValueError("GPU or package version differs from the frozen T2 runtime")
+        for name, sha in launch["source_sha256"].items():
+            if hashlib.sha256((Path("/root/guide_src/guide") / name).read_bytes()).hexdigest() != sha:
+                raise ValueError(f"{name} differs from the frozen reference implementation")
+        raw = Path(launch["remote_cache"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != launch["drafts"]:
+            raise ValueError("Modal draft cache differs from the verified local cache")
+        drafts = {row["id"]: row for row in map(json.loads, raw.splitlines())}
+        snapshot = Path(snapshot_download(MODEL_ID, revision=launch["llada_revision"]))
+        tokenizer = transformers.AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+        model = transformers.AutoModel.from_pretrained(snapshot, trust_remote_code=True,
+                                                       torch_dtype=torch.bfloat16, device_map="auto")
+        model.eval()
+        result["rows"] = list(refine_arms(records, drafts, model, tokenizer, launch["config"]["refine"]))
+        result["seconds"] = time.monotonic() - started
+    except Exception as exc:
+        result.pop("rows", None)
+        result.update(error=f"{type(exc).__name__}: {exc}", seconds=time.monotonic() - started)
+    return result
+
+
+@app.local_entrypoint()
+def t5_refine(plan: str, approval: str):
+    """Launch a committed T5 refinement plan after its budget and approval checks."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from t5_refine import launch_job
+
+    def spawn(launch, records):
+        timeout = launch["budget_check_seconds"] - _T7_STARTUP_SECONDS - _T7_SCALEDOWN_SECONDS
+        return run_t5_refine.with_options(timeout=timeout).spawn(launch, records)
+
+    launch_job(spawn, plan, approval)

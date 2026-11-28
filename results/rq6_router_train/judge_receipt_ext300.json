@@ -1,0 +1,20 @@
+{
+  "cohort": "train extension 300 (4e021eef837b)",
+  "transport": "openai_responses_api",
+  "model_requested": "gpt-6.1-terra",
+  "models_returned": [
+    "gpt-6.1-terra"
+  ],
+  "reasoning_effort": "medium",
+  "prompt_sha256": "66d730a5db257c84fd44f9cc4b5c83157e8abac7d3e5fd83a081561742570dac",
+  "schema_sha256": "5e02a3214a615da14b60cde2a33977fb7e340dac156f3970aabb36bdf5b7cc99",
+  "requests_sha256": "06411ec377c9f18ae9de33e6cb8d19478431b19ee48d9db3214430a0dd650703",
+  "validated_predictions": 300,
+  "usage": {
+    "input_tokens": 227637,
+    "output_tokens": 38476,
+    "reasoning_tokens": 19481
+  },
+  "seconds_mean": 2.56,
+  "predictions_sha256_in_request_order": "da928cf8e6b2a778c1e2f86858e0c2b38b0282f04b1452a6f8bbc4f9bac4a574"
+}

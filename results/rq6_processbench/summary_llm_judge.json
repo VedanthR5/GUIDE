@@ -1,0 +1,55 @@
+{
+  "rq": "RQ6",
+  "benchmark": "ProcessBench GSM8K",
+  "n": 400,
+  "judge_receipt_sha256": "5c3702052a47113aa43298f22109226c37f822fe5b9469071e951dae56c13cff",
+  "judge_status": {
+    "localized": 206,
+    "unlocalizable": 1,
+    "no_error": 193
+  },
+  "judge": {
+    "erroneous": {
+      "k": 172,
+      "n": 207
+    },
+    "correct": {
+      "k": 187,
+      "n": 193
+    },
+    "early_on_erroneous": {
+      "k": 15,
+      "n": 207
+    },
+    "f1": 0.8946248522355886
+  },
+  "paired_exact_step_on_erroneous": {
+    "judge500_hidden_checker_top1": {
+      "judge_only": 93,
+      "other_only": 10,
+      "mcnemar": {
+        "n01": 10,
+        "n10": 93,
+        "p": 5.198609903817759e-18
+      }
+    },
+    "entropy_top1": {
+      "judge_only": 122,
+      "other_only": 6,
+      "mcnemar": {
+        "n01": 6,
+        "n10": 122,
+        "p": 3.3496859003124053e-29
+      }
+    },
+    "checker": {
+      "judge_only": 157,
+      "other_only": 1,
+      "mcnemar": {
+        "n01": 1,
+        "n10": 157,
+        "p": 8.703377180767419e-46
+      }
+    }
+  }
+}

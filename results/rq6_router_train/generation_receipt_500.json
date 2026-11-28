@@ -1,0 +1,36 @@
+{
+  "rq": "RQ6",
+  "split": "train",
+  "n": 500,
+  "ids_sha256": "7aa39532dbf3",
+  "nested_in": {
+    "pilot_ids_sha256": "b9bf88a2767c"
+  },
+  "sources": {
+    "cache/gsm8k_train_t5_frozen_v3_cap384_pilot": "d92b1aa532fb8e7cfec28f6ed4e4ecc98d2624b0ce0a43b7beef22c91b1de3c7",
+    "cache/gsm8k_train_t5_frozen_v3_cap384_ext300": "c9cbb839d323da64a60414a7a2d070725d7849908a32d77f2ff7e21b579c8f24"
+  },
+  "config_sha256": "bd4ef1365f20848d0a6825c5518d107085ed43753bffd8d702007ff13a179eb3",
+  "model_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "settings": {
+    "version": 1,
+    "model": "microsoft/phi-2",
+    "prompt": "current",
+    "template": "Question: {question}\nAnswer: Let's think step by step.\n",
+    "stops": [
+      "\nFollow-up",
+      "\nExercise",
+      "\nPh.D.-level Essay:",
+      "\nTopic:",
+      "\nComplete detailed textbook-level solutions",
+      "\nQuestion:"
+    ],
+    "max_new_tokens": 384,
+    "quant_4bit": true
+  },
+  "drafts_sha256": "2e8ab7900812481a7112f6e9fb5ea263afa1f2aa128d541112ba5b5f84d63fa8",
+  "hidden_sha256": "13c587212c782f7a2dff9713f402c3cea269b6b094cc2e5dff2ffba0fbec730b",
+  "hidden_width": 2560,
+  "lines": 5315,
+  "draft_correct": 269
+}

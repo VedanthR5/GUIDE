@@ -6,3 +6,5 @@ target_share: null
 final: false
 data: {split: train, limit: 200, subset_seed: 10423, cache_tag: t5_frozen_v3_cap384_pilot}
 draft: {prompt: current, max_new_tokens: 384}
+# The frozen T1 Phi-2 snapshot on the Modal volume. Launch with --cached-assets so drafting runs offline on it.
+assets: {model: microsoft/phi-2, revision: 810d367871c1d460086d9f82db8696f2e0a0fcd0}

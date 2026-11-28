@@ -1,0 +1,189 @@
+{
+  "n": 100,
+  "initial_accuracy": 0.52,
+  "arms": {
+    "router_tail": {
+      "n": 100,
+      "accuracy": 0.59,
+      "fixes": 9,
+      "initially_wrong": 48,
+      "breaks": 2,
+      "initially_right": 52,
+      "fix_rate": 0.1875,
+      "break_rate": 0.038461538461538464,
+      "masked_share_mean": 0.1827249329244302,
+      "edit_rate": 0.31,
+      "forward_passes": 1871,
+      "seconds": 85.40263643999987
+    },
+    "router_tail_entropy": {
+      "n": 100,
+      "accuracy": 0.53,
+      "fixes": 2,
+      "initially_wrong": 48,
+      "breaks": 1,
+      "initially_right": 52,
+      "fix_rate": 0.041666666666666664,
+      "break_rate": 0.019230769230769232,
+      "masked_share_mean": 0.1827249329244302,
+      "edit_rate": 0.31,
+      "forward_passes": 1871,
+      "seconds": 85.08197158099996
+    },
+    "router_trace": {
+      "n": 100,
+      "accuracy": 0.56,
+      "fixes": 4,
+      "initially_wrong": 48,
+      "breaks": 0,
+      "initially_right": 52,
+      "fix_rate": 0.08333333333333333,
+      "break_rate": 0.0,
+      "masked_share_mean": 0.06567762976304006,
+      "edit_rate": 0.31,
+      "forward_passes": 1220,
+      "seconds": 55.68461610000004
+    },
+    "router_trace_entropy": {
+      "n": 100,
+      "accuracy": 0.52,
+      "fixes": 0,
+      "initially_wrong": 48,
+      "breaks": 0,
+      "initially_right": 52,
+      "fix_rate": 0.0,
+      "break_rate": 0.0,
+      "masked_share_mean": 0.06567762976304006,
+      "edit_rate": 0.31,
+      "forward_passes": 1220,
+      "seconds": 55.72023025699997
+    },
+    "specref": {
+      "n": 100,
+      "accuracy": 0.65,
+      "fixes": 19,
+      "initially_wrong": 48,
+      "breaks": 6,
+      "initially_right": 52,
+      "fix_rate": 0.3958333333333333,
+      "break_rate": 0.11538461538461539,
+      "masked_share_mean": 0.8740534799999999
+    },
+    "no_edit": {
+      "n": 100,
+      "accuracy": 0.52,
+      "fixes": 0,
+      "initially_wrong": 48,
+      "breaks": 0,
+      "initially_right": 52,
+      "fix_rate": 0.0,
+      "break_rate": 0.0
+    }
+  },
+  "paired": {
+    "router_tail__vs__router_tail_entropy": {
+      "n": 100,
+      "correct_a": 59,
+      "correct_b": 53,
+      "delta_accuracy": 0.06,
+      "paired_ci95": [
+        0.0,
+        0.12
+      ],
+      "mcnemar": {
+        "n01": 2,
+        "n10": 8,
+        "p": 0.109375
+      },
+      "fixes_a": 9,
+      "fixes_b": 2,
+      "breaks_a": 2,
+      "breaks_b": 1
+    },
+    "router_trace__vs__router_trace_entropy": {
+      "n": 100,
+      "correct_a": 56,
+      "correct_b": 52,
+      "delta_accuracy": 0.04,
+      "paired_ci95": [
+        0.01,
+        0.08
+      ],
+      "mcnemar": {
+        "n01": 0,
+        "n10": 4,
+        "p": 0.125
+      },
+      "fixes_a": 4,
+      "fixes_b": 0,
+      "breaks_a": 0,
+      "breaks_b": 0
+    },
+    "router_tail__vs__router_trace": {
+      "n": 100,
+      "correct_a": 59,
+      "correct_b": 56,
+      "delta_accuracy": 0.03,
+      "paired_ci95": [
+        -0.02,
+        0.08
+      ],
+      "mcnemar": {
+        "n01": 2,
+        "n10": 5,
+        "p": 0.453125
+      },
+      "fixes_a": 9,
+      "fixes_b": 4,
+      "breaks_a": 2,
+      "breaks_b": 0
+    },
+    "router_tail__vs__specref": {
+      "n": 100,
+      "correct_a": 59,
+      "correct_b": 65,
+      "delta_accuracy": -0.06,
+      "paired_ci95": [
+        -0.15,
+        0.02
+      ],
+      "mcnemar": {
+        "n01": 13,
+        "n10": 7,
+        "p": 0.26317596435546875
+      },
+      "fixes_a": 9,
+      "fixes_b": 19,
+      "breaks_a": 2,
+      "breaks_b": 6
+    },
+    "router_tail__vs__no_edit": {
+      "n": 100,
+      "correct_a": 59,
+      "correct_b": 52,
+      "delta_accuracy": 0.07,
+      "paired_ci95": [
+        0.01,
+        0.13024999999999864
+      ],
+      "mcnemar": {
+        "n01": 2,
+        "n10": 9,
+        "p": 0.0654296875
+      },
+      "fixes_a": 9,
+      "fixes_b": 0,
+      "breaks_a": 2,
+      "breaks_b": 0
+    }
+  },
+  "distinct_masks": 124,
+  "seconds": 354.772939527,
+  "seconds_per_problem": 3.54772939527,
+  "primary": [
+    "router_tail",
+    "router_tail_entropy"
+  ],
+  "suffix_fraction": null,
+  "abstentions": 69
+}
