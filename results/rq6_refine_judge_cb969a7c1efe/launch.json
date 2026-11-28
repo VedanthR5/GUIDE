@@ -1,0 +1,74 @@
+{
+  "run_name": "rq6_refine_judge_cb969a7c1efe",
+  "plan_sha256": "cb969a7c1efe1b271fa971c30eb73718bae066bfbdc8939a8a88fc624d82b9a4",
+  "cost_sha256": "b6979e1020f60526b003ca06053a8598c27b4702def88f13d35fc558c0449d6b",
+  "approval_sha256": "a73ae963abaaaf30e91b5f771d6c8952d93d4b62f007ca56802e4ddc697add65",
+  "drafts": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "scorer": "gsm8k-v3",
+  "config": {
+    "stage": "t5_refine",
+    "run_name": "rq6_refine_judge_cb969a7c1efe",
+    "tune_on": "dev",
+    "rq": "RQ6",
+    "score": "judge",
+    "target_share": null,
+    "final": false,
+    "data": {
+      "dataset": "gsm8k",
+      "split": "dev",
+      "limit": 100,
+      "subset_seed": 0,
+      "cache_tag": "t1_frozen_v2_cap384"
+    },
+    "draft": {
+      "prompt": "current",
+      "quant_4bit": true,
+      "max_new_tokens": 384
+    },
+    "mask": {
+      "name": "finder_guided",
+      "k": 0.6,
+      "specref_expand": false,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150
+    },
+    "refine": {
+      "steps": 64,
+      "seeds": [
+        0
+      ],
+      "temperature": 0.0
+    },
+    "paths": {
+      "cache": "cache",
+      "results": "results"
+    },
+    "wandb": {
+      "enabled": false,
+      "project": "guide",
+      "entity": null
+    }
+  },
+  "reference_runtime": {
+    "gpu": "NVIDIA L40S",
+    "torch": "2.4.1+cu121",
+    "transformers": "4.46.3"
+  },
+  "source_sha256": {
+    "answers.py": "722cf7f85a9374478e72a45ca808ffaf77081a5de2e13aa7ed53f697237a24f8",
+    "pipeline.py": "5e44b3ce824b964cbb1ad3a83dba033507ae162c86f3b205d3ed3fe91f52b1e8",
+    "refine.py": "630afd7b5d54bf94c53d1c23b4f426d202ef08c9a05c0c9bbd9c77039ec95df3"
+  },
+  "records_sha256": "63fb49c95f3d9c5f6df12f2c1f6f07b1d0f7712911204605fb78f07bdcab31cd",
+  "budget_check_seconds": 1202,
+  "reserve_usd": 0.7039,
+  "monthly_logged_usd": 28.65189999999999,
+  "monthly_budget_usd": 30.0,
+  "remote_cache": "/vol/cache/gsm8k_dev_t1_frozen_v2_cap384/drafts.jsonl",
+  "git_sha": "8a9ec1737fc7b427dcf75d12c8b26389c3e0f784",
+  "date": "2026-11-28T00:16:48+00:00"
+}
