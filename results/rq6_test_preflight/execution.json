@@ -1,0 +1,48 @@
+{
+  "freeze_commit": "3f71e5a7695c5571950a4128675d7b8bad2cae94",
+  "drafts_sha256": "8cb44147eb365e00ccb98898a6b7f9036ecfeb0311b719cee7484aa798706e78",
+  "source_sha256": {
+    "api_approval": "bf73a4e2c0b847522dea3a156510f8c3362237fb27d5b4a0b107bdf2e1cfed10",
+    "modal_approval": "1e1645f3b39511f7eec8292ac2fcb2ea4863aae42634ca138362c30d1ab104e6",
+    "judge_seal": "b357f5b1dbe6d37c6bd9543ce56291fa8e4cf9ac913cc32f102be39c8113a6f2",
+    "mask_plan": "d9a835d5d7abd2bc0d43566e79d30292822b9a82614844017aa37c12a9f4385d",
+    "mask_cost": "2f66df447b547619fbcad6649746d1a3dba9256bf1ea33bac4f301e6518994d4"
+  },
+  "judge": {
+    "transport": "openai_responses_api",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "medium",
+    "n": 1319,
+    "requests_sha256": "580dbb67ef434b7ff3796decbe489283cf1b7a489a08dec54e70aa58ec246c3e",
+    "predictions_sha256": "1c2c5653239aef904904e3214bb3cd6e8e25cf9185b999f5d70140fa48c8f9b8",
+    "status_counts": {
+      "no_error": 609,
+      "localized": 641,
+      "unlocalizable": 23,
+      "empty": 46
+    },
+    "usage": {
+      "input_tokens": 965966,
+      "output_tokens": 148449,
+      "reasoning_tokens": 68571
+    },
+    "estimated_api_usd_from_reported_tokens": 1.708211,
+    "request_seconds_total": 3029.3577627564373,
+    "timed_requests": 1273,
+    "request_seconds_mean": 2.379699735079684,
+    "attempts_without_reported_usage": 0
+  },
+  "modal": {
+    "distinct_masks": 2550,
+    "forward_passes": 135699,
+    "seconds_per_pass": 0.056206756206756206,
+    "safety_factor": 1.5,
+    "budget_check_seconds": 11563,
+    "estimated_usd": 4.1314,
+    "budget_check_usd": 6.7716,
+    "run_name": "rq6_refine_test_judge_d9a835d5d7ab",
+    "submitted_at": "2026-11-28T02:08:42+00:00",
+    "monthly_logged_usd": 28.2914,
+    "approved_monthly_ceiling_usd": 35.07
+  }
+}
