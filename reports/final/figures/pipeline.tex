@@ -1,0 +1,28 @@
+% Study overview. Include inside a two-column figure.
+\begin{tikzpicture}[
+  stage/.style={draw, rounded corners=2pt, align=center, font=\small,
+    text width=4cm, minimum height=9mm, inner sep=3pt},
+  policy/.style={stage, minimum height=15mm},
+  arrow/.style={-{Stealth[length=2mm]}, thick}]
+\node[stage] (draft) at (0,0) {\textbf{Frozen \mbox{Phi-2} drafts}};
+\node[policy, anchor=north] (specref) at (-4.85,-1.25)
+  {\textbf{SpecRef baseline}\\High-entropy tokens, math windows and a fixed tail};
+\node[policy, anchor=north] (development) at (0,-1.25)
+  {\textbf{GSM8K development}\\Matched-count masks and human-identified error spans};
+\node[policy, anchor=north] (judge) at (4.85,-1.25)
+  {\textbf{Judge-guided GSM8K editing}\\Mask the suffix from the first identified error};
+\node[stage] (refill) at (0,-3.63)
+  {\textbf{LLaDA refill}\\Fill the masked tokens};
+\node[stage] (score) at (0,-4.9)
+  {\textbf{Offline scoring}\\Check answers or run code unit tests};
+
+\coordinate (fork) at ([yshift=-3.5mm]draft.south);
+\draw[thick] (draft.south) -- (fork);
+\draw[arrow] (fork) -| (specref.north);
+\draw[arrow] (fork) -- (development.north);
+\draw[arrow] (fork) -| (judge.north);
+\draw[arrow] (specref.south) |- (refill.west);
+\draw[arrow] (development) -- (refill);
+\draw[arrow] (judge.south) |- (refill.east);
+\draw[arrow] (refill) -- (score);
+\end{tikzpicture}

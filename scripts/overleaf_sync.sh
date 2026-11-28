@@ -10,6 +10,7 @@
 #   OVERLEAF_PROJECT  Overleaf project id (the part after git.overleaf.com/)
 #   PREFIX            repo folder to mirror (default reports/midway)
 #   OVERLEAF_URL      override the remote URL (used by local tests)
+#   OVERLEAF_FIRST_SYNC=merge   merge an existing folder with an existing project on first sync
 #
 # How it works: reports/.overleaf/<name>.base stores the Overleaf commit the folder was last
 # synced with. The script clones Overleaf, commits the folder's committed contents (git HEAD)
@@ -111,15 +112,23 @@ if [ -z "$(git ls-files -- "$PREFIX")" ]; then
   mkdir -p "$(dirname "$BASE_FILE")"
   echo "$O" > "$BASE_FILE"
   git add -A -f -- "$PREFIX" "$BASE_FILE"
-  git commit -q -m "Import $NAME report from Overleaf (overleaf@${O:0:7})"
+  git commit -q -m "Import $NAME report from Overleaf (overleaf@${O:0:7})" -- "$PREFIX" "$BASE_FILE"
   echo "Imported $(git ls-files -- "$PREFIX" | wc -l | tr -d ' ') files."
   exit 0
 fi
 
-[ -f "$BASE_FILE" ] || fail "$PREFIX exists but $BASE_FILE is missing, so there is no common base to merge from. Restore that file, or delete $PREFIX in a commit and rerun to re-import."
-B="$(tr -d '[:space:]' < "$BASE_FILE")"
-olgit cat-file -e "$B^{commit}" 2>/dev/null \
-  || fail "Base commit $B (from $BASE_FILE) is not in the Overleaf history. Was the Overleaf project reset? Delete $PREFIX and $BASE_FILE in a commit and rerun to re-import."
+MERGE_FLAGS=(--no-edit)
+if [ -f "$BASE_FILE" ]; then
+  B="$(tr -d '[:space:]' < "$BASE_FILE")"
+  olgit cat-file -e "$B^{commit}" 2>/dev/null \
+    || fail "Base commit $B (from $BASE_FILE) is not in the Overleaf history. Was the Overleaf project reset? Delete $PREFIX and $BASE_FILE in a commit and rerun to re-import."
+elif [ "${OVERLEAF_FIRST_SYNC:-}" = merge ]; then
+  echo "First run: merging independent copies of $NAME"
+  B="$(olgit commit-tree "$(olgit mktree </dev/null)" -m 'Empty base for initial report sync')"
+  MERGE_FLAGS+=(--allow-unrelated-histories)
+else
+  fail "$PREFIX exists but $BASE_FILE is missing, so there is no common base to merge from. Restore that file, or delete $PREFIX in a commit and rerun to re-import."
+fi
 
 # Put the repo's committed folder on top of the base, then merge Overleaf's branch into it.
 olgit checkout -q -b sync-from-github "$B"
@@ -132,22 +141,25 @@ if ! olgit diff --cached --quiet; then
   olgit commit -q -m "Edits from GitHub (${REPO_SHA})"
   REPO_CHANGED=1
 fi
-if ! olgit merge -q --no-edit -m "Merge Overleaf edits" "$BRANCH" > "$TMP/merge.out" 2>&1; then
+if ! olgit merge -q "${MERGE_FLAGS[@]}" -m "Merge Overleaf edits" "$BRANCH" > "$TMP/merge.out" 2>&1; then
   CONFLICTS="$(olgit diff --name-only --diff-filter=U | paste -sd ' ' -)"
   cat "$TMP/merge.out" >&2
   if [ "$MODE" = pull ]; then
     # Leave the conflict markers in the folder and move the base to Overleaf's branch head, so that
     # once the markers are fixed and committed, 'make overleaf-push' sends the fix without conflict.
+    mkdir -p "$(dirname "$BASE_FILE")"
     mirror "$OL" "$PREFIX"
     echo "$O" > "$BASE_FILE"
     echo "Conflict in: $CONFLICTS" >&2
-    echo "Fix the <<<<<<< ======= >>>>>>> markers in $PREFIX, commit $PREFIX and $BASE_FILE, then run 'make overleaf-push'." >&2
+    echo "Resolve the conflicts in $PREFIX, commit $PREFIX and $BASE_FILE, then rerun the script in sync mode." >&2
     exit 1
   fi
-  fail "Merge conflict between Overleaf and $PREFIX in: ${CONFLICTS:-unknown files}. Nothing was pushed or committed. To fix it, run 'make overleaf-pull' locally, resolve the conflict markers it writes, commit, and run 'make overleaf-push'."
+  fail "Merge conflict between Overleaf and $PREFIX in: ${CONFLICTS:-unknown files}. Nothing was pushed or committed. See reports/README.md to resolve it locally."
 fi
 M="$(olgit rev-parse HEAD)"
 
+# Prepare the state directory before the remote can advance.
+mkdir -p "$(dirname "$BASE_FILE")"
 NEW_BASE="$O"
 if [ "$MODE" = sync ] && [ "$M" != "$O" ]; then
   echo "Pushing repo edits to Overleaf..."
@@ -161,11 +173,11 @@ fi
 mirror "$OL" "$PREFIX"
 echo "$NEW_BASE" > "$BASE_FILE"
 git add -A -f -- "$PREFIX" "$BASE_FILE"
-if git diff --cached --quiet; then
+if git diff --cached --quiet -- "$PREFIX" "$BASE_FILE"; then
   echo "Already in sync (overleaf@${O:0:7})."
 else
   MSG="Sync $NAME report with Overleaf (overleaf@${NEW_BASE:0:7})"
   [ "$REPO_CHANGED" = 1 ] && [ "$MODE" = sync ] && MSG="$MSG, pushed GitHub edits"
-  git commit -q -m "$MSG"
+  git commit -q -m "$MSG" -- "$PREFIX" "$BASE_FILE"
   echo "$MSG"
 fi

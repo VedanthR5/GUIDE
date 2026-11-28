@@ -1,0 +1,20 @@
+% Decision path for the judge-suffix policy. Include inside a single-column figure.
+\begin{tikzpicture}[
+  stage/.style={draw, rounded corners=2pt, align=center, font=\small,
+    text width=3.6cm, minimum height=9mm, inner sep=3pt},
+  arrow/.style={-{Stealth[length=2mm]}, thick}]
+\node[stage] (judge) at (0,0)
+  {\textbf{Judge}\\Read question and numbered draft};
+\node[stage] (mask) at (0,-1.65)
+  {\textbf{Suffix mask}\\Hide the first wrong line through the end};
+\node[stage] (refill) at (0,-2.95)
+  {\textbf{LLaDA refill}\\Fill the masked tokens};
+\node[stage] (score) at (0,-4.15)
+  {\textbf{Offline scoring}\\Check the final answer};
+
+\draw[arrow] (judge) -- node[left, font=\footnotesize] {Usable error line} (mask);
+\draw[arrow] (mask) -- (refill);
+\draw[arrow] (refill) -- (score);
+\draw[arrow, dashed] (judge.east) -- ++(6mm,0) coordinate (bypass) --
+  node[right, align=left, font=\footnotesize] {No usable\\error line} (bypass |- score.east) -- (score.east);
+\end{tikzpicture}
