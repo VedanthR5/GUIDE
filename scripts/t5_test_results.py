@@ -185,6 +185,17 @@ def report(metrics):
     dispositions = ", ".join(f"{value:,} {status_labels[key]}"
                              for key, value in metrics["judge_policy_dispositions"].items())
     failed_cost = cost.get("modal_failed_attempts_usd_estimate", 0.0)
+    delta = "delta_allocation_su" in cost
+    platform = "Delta A100" if delta else "Modal"
+    if delta:
+        worker_cost = (f"The completed run used {cost['delta_allocation_su']:.2f} Delta allocation service units. "
+                       f"The API and failed Modal attempt cost an estimated ${cost['incremental_total_usd_estimate']:.2f} "
+                       f"in total (${cost['api_usd_from_reported_tokens']:.2f} API and ${failed_cost:.2f} Modal).")
+    else:
+        worker_cost = (f"Incremental estimated cost was ${cost['incremental_total_usd_estimate']:.2f}, including "
+                       f"${cost['api_usd_from_reported_tokens']:.2f} for reported API tokens and "
+                       f"${cost['modal_usd_from_worker_seconds']:.2f} for the completing Modal worker. "
+                       + (f"The total includes ${failed_cost:.2f} for earlier failed Modal attempts." if failed_cost else ""))
     lines = [
         "# GSM8K test confirmation",
         "",
@@ -227,20 +238,19 @@ def report(metrics):
         "",
         f"Judge dispositions were {dispositions}. The judge policies left {metrics['abstentions']:,} drafts unchanged. "
         f"Mean latency across {judge['timed_requests']:,} timed requests was {latency}. "
-        f"The completing Modal worker took {metrics['seconds'] / 3600:.2f} hours. "
+        f"The completing {platform} worker took {metrics['seconds'] / 3600:.2f} hours. "
         f"The final evaluation contains {metrics['unique_new_inference']['forward_passes']:,} "
         "forward passes after mask deduplication.",
         "",
-        f"Incremental estimated cost was ${cost['incremental_total_usd_estimate']:.2f}, including "
-        f"${cost['api_usd_from_reported_tokens']:.2f} for reported API tokens and "
-        f"${cost['modal_usd_from_worker_seconds']:.2f} for the completing Modal worker. "
-        + (f"The total includes ${failed_cost:.2f} estimated for earlier failed Modal attempts. " if failed_cost else "")
-        + "Per-policy LLaDA time includes reused SpecRef work where applicable. The incremental total excludes historical "
+        worker_cost + " Per-policy LLaDA time includes reused SpecRef work where applicable. "
+        "The incremental total excludes historical "
         "draft generation and saved SpecRef inference."
         + (f" The API cost omits unreported token usage from {judge['attempts_without_reported_usage']:,} attempted requests."
            if judge["attempts_without_reported_usage"] else ""),
         "",
-        "The held-out endpoint is final-answer correctness. Human reasoning repair was assessed separately in the "
+        ("The three new policies share a Delta A100 runtime. The saved SpecRef reference ran on an L40S, "
+         "so comparisons involving that reference span GPU types. " if delta else "")
+        + "The held-out endpoint is final-answer correctness. Human reasoning repair was assessed separately in the "
         "development oracle study.",
         "",
     ])

@@ -367,17 +367,13 @@ def plan(args):
     print(json.dumps(cost, indent=2))
 
 
-def validate_plan(path, record, cost, approval, drafts_path):
+def replay_plan(path, record, drafts_path):
     if (record["freeze_commit"] != freeze_sha() or record["source_sha256"]["drafts"] != DRAFT_SHA
             or record["llada_revision"] != LLADA_REVISION or record["scorer"] != SCORER_VERSION
             or record["finder"] != "judge" or record["steps"] != 64
             or record["suffix_fraction"] != load_config(CONFIG)["mask"]["fixed_suffix_fraction"]
             or record["pairs"] != list(map(list, PAIRS)) or record["primary"] != list(PAIRS[0])):
         raise ValueError("Mask plan differs from the frozen test policy")
-    check_approval(approval, {"freeze_commit": record["freeze_commit"], "plan_sha256": digest(path),
-                             "cost_sha256": digest(path.with_name(path.stem + "_cost.json")),
-                             "judge_seal_sha256": record["judge_seal_sha256"]},
-                   "max_usd", cost["budget_check_usd"])
     if drafts_path is None:
         raise ValueError("Supply --drafts to independently reproduce the test masks before launch")
     ids, drafts = frozen_drafts(drafts_path)
@@ -396,8 +392,16 @@ def validate_plan(path, record, cost, approval, drafts_path):
     rebuilt = build_records(drafts, requests, predictions, record["suffix_fraction"])
     if rebuilt != record["records"]:
         raise ValueError("The approved plan masks differ from the frozen policy replay")
-    passes = sum(min(len(mask), 64) for row in records.values()
-                 for mask in {tuple(v) for v in row["arms"].values() if v})
+    return sum(min(len(mask), 64) for row in records.values()
+               for mask in {tuple(v) for v in row["arms"].values() if v})
+
+
+def validate_plan(path, record, cost, approval, drafts_path):
+    check_approval(approval, {"freeze_commit": record["freeze_commit"], "plan_sha256": digest(path),
+                             "cost_sha256": digest(path.with_name(path.stem + "_cost.json")),
+                             "judge_seal_sha256": record["judge_seal_sha256"]},
+                   "max_usd", cost["budget_check_usd"])
+    passes = replay_plan(path, record, drafts_path)
     if any(cost.get(k) != value for k, value in cost_for(passes, 1.5).items()):
         raise ValueError("Modal reserve does not match the frozen masks")
 

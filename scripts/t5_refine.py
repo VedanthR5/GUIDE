@@ -269,7 +269,8 @@ def log_once(launch, seconds, note):
     with compute_log.log_path().open() as f:
         if any(row["run_name"] == launch["run_name"] for row in csv.DictReader(f)):
             return
-    compute_log.append("modal", "L40S", "t5_refine", launch.get("config_path", str(CONFIG.relative_to(ROOT))), seconds,
+    compute_log.append(launch.get("platform", "modal"), launch.get("gpu_model", "L40S"), "t5_refine",
+                       launch.get("config_path", str(CONFIG.relative_to(ROOT))), seconds,
                        run_name=launch["run_name"], notes=note)
 
 
@@ -351,7 +352,11 @@ def save_run(out, launch, record, result, call_id):
             or any(result[key] != expected for key, expected in launch["reference_runtime"].items())
             or not 0 < result["seconds"] <= launch["budget_check_seconds"]):
         raise ValueError("Result does not match the recorded launch")
-    log_once(launch, result["seconds"], f"Measured worker runtime; {call_id}")
+    if launch.get("platform") == "delta":
+        elapsed = result["allocated_seconds"]
+        log_once(launch, elapsed, f"Slurm {call_id}, {launch['partition']}; {elapsed / 3600:.4f} allocation SU")
+    else:
+        log_once(launch, result["seconds"], f"Measured worker runtime; {call_id}")
     pairs = [tuple(p) for p in record["pairs"]]
     if launch["config"]["data"]["split"] == "test":
         metrics = summarize_test(rows, record["records"], historical(ids), pairs)
@@ -359,15 +364,18 @@ def save_run(out, launch, record, result, call_id):
         metrics["judge"] = judge_receipt
         metrics["judge_policy_dispositions"] = dict(Counter(r["judge_disposition"] for r in record["records"]))
         failed_cost = sum(attempt["compute_usd_estimate"] for attempt in launch.get("failed_attempts", []))
-        metrics["cost"] = {
-            "modal_usd_from_worker_seconds": result["seconds"] * MODAL_USD_PER_SECOND,
-            "modal_failed_attempts_usd_estimate": failed_cost,
-            "api_usd_from_reported_tokens": judge_receipt["estimated_api_usd_from_reported_tokens"],
-            "incremental_total_usd_estimate": result["seconds"] * MODAL_USD_PER_SECOND
-            + judge_receipt["estimated_api_usd_from_reported_tokens"] + failed_cost,
-            "modal_reserved_usd": launch["reserve_usd"],
-            "historical_baseline_costs_excluded": True,
-        }
+        api_cost = judge_receipt["estimated_api_usd_from_reported_tokens"]
+        cost = {"modal_failed_attempts_usd_estimate": failed_cost, "api_usd_from_reported_tokens": api_cost,
+                "historical_baseline_costs_excluded": True}
+        if launch.get("platform") == "delta":
+            hours = result["allocated_seconds"] / 3600
+            cost.update(delta_allocation_su=hours, delta_a100_hours=hours, delta_reserved_su=launch["reserve_su"],
+                        incremental_total_usd_estimate=api_cost + failed_cost)
+        else:
+            modal_cost = result["seconds"] * MODAL_USD_PER_SECOND
+            cost.update(modal_usd_from_worker_seconds=modal_cost, modal_reserved_usd=launch["reserve_usd"],
+                        incremental_total_usd_estimate=modal_cost + api_cost + failed_cost)
+        metrics["cost"] = cost
     else:
         refs, specref_share = references(ids)
         metrics = summarize(rows, refs, pairs)

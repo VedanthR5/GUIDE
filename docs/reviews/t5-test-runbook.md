@@ -85,3 +85,34 @@ For a later terminal failure without a complete volume result, use the provider 
 ```sh
 python scripts/t5_refine.py record-failure --run "results/$RUN" --receipt "$WORK/$RUN-provider-failure.json"
 ```
+
+## Run on NCSA Delta
+
+After the Modal termination, the Delta run reuses the original signed prediction and mask hashes. Use one A100 in `gpuA100x4` with an approved four-hour wall limit. Verify the course allocation using `accounts`. The A100 replaces L40S for the three new refinement policies. Record that hardware distinction when comparing with the saved full SpecRef reference.
+
+Stage the bundle on a machine with the sealed predictions and the pinned tokenizer. The stage step independently rebuilds and checks every mask. Copy only the staged inputs, the committed source directory and the required worker scripts into the owner's private Delta directory. Keep the raw judge responses and secrets local.
+
+```sh
+python scripts/t5_delta.py stage --drafts "$DRAFTS" --plan "$WORK/masks.json" --out "$WORK/delta"
+```
+
+On Delta, prepare a Python 3.11 environment with CUDA 12.1 PyTorch 2.4.1, Transformers 4.46.3, Accelerate 1.1.1, Jinja2, NumPy and PyYAML. Cache the pinned LLaDA model on the login node in the private directory's `hf` subdirectory. The worker checks the package versions and patch hashes before inference. Set `DELTA_PRIVATE` to the private directory and place the source under `$DELTA_PRIVATE/code`, the staged files under `$DELTA_PRIVATE/input` and the environment under `$DELTA_PRIVATE/env`.
+
+```sh
+sbatch --parsable --output="$DELTA_PRIVATE/logs/%x-%j.out" \
+  "$DELTA_PRIVATE/code/scripts/t5_delta.slurm" "$DELTA_PRIVATE"
+sacct -X -j "$JOB_ID" --parsable2 --format=JobIDRaw,State,ElapsedRaw,ExitCode
+```
+
+After Slurm reports completion, copy `output/result.json` back to the local private work directory. Use the root job's `ElapsedRaw` for `ELAPSED_SECONDS` and the Slurm job ID for `JOB_ID`.
+
+```sh
+python scripts/t5_delta.py collect --inputs "$WORK/delta" --worker-result "$WORK/delta-result.json" \
+  --plan "$WORK/masks.json" --job-id "$JOB_ID" --allocated-seconds "$ELAPSED_SECONDS"
+PLAN_PREFIX=$(shasum -a 256 "$WORK/masks.json" | cut -c 1-12)
+python scripts/t5_test_results.py --run "results/rq6_refine_test_judge_${PLAN_PREFIX}_delta" \
+  --drafts "$DRAFTS" --plan "$WORK/masks.json"
+make report-data
+```
+
+The Delta worker checkpoints every complete batch on the private filesystem. Until all drafts are present, the checkpoints are recovery data. Collect and verify the full cohort before reporting.
