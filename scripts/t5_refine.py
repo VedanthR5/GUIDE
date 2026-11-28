@@ -18,6 +18,7 @@ import os
 import shlex
 import subprocess
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -280,42 +281,59 @@ def references(ids):
         pid: float(rows[pid]["masked_share"]) for pid in ids}
 
 
-def wait_for_result(call):
+def wait_for_result(call, poll_timeout=TimeoutError, terminal=(), seconds=120):
+    deadline = time.monotonic() + seconds
     while True:
         try:
-            return call.get(timeout=55)
-        except TimeoutError:
+            return call.get(timeout=max(0, min(55, deadline - time.monotonic())))
+        except terminal:
+            raise
+        except poll_timeout:
             statuses = {node.status.name for node in call.get_call_graph()}
-            if statuses & {"FAILURE", "TERMINATED", "TIMEOUT", "CANCELLED"}:
-                raise RuntimeError(f"Modal ended {call.object_id} without returning a result: {sorted(statuses)}") from None
+            finished = statuses & {"SUCCESS", "FAILURE", "INIT_FAILURE", "TERMINATED", "TIMEOUT"}
+            if finished or time.monotonic() >= deadline:
+                raise RuntimeError(f"Modal call {call.object_id} ended or timed out without returning a result "
+                                   f"({sorted(statuses)}). Check the volume result and provider task.") from None
 
 
 def collect_run(out: Path, plan_path: Path, call=None, worker_result=None):
     import fcntl
 
     import modal
-    from modal.exception import FunctionTimeoutError, InputCancellation
+    from modal.exception import FunctionTimeoutError, InputCancellation, OutputExpiredError
+    from modal.exception import TimeoutError as ModalPollTimeout
 
     launch_path = out / "launch.json"
     launch = json.loads(launch_path.read_text())
     record = json.loads(plan_path.read_text())
     if digest(plan_path) != launch["plan_sha256"] or out.name != launch["run_name"]:
         raise ValueError("Plan or output directory differs from the recorded launch")
-    call_id = call.object_id if call else (out / "call_id.txt").read_text().strip()
+    call_path = out / "call_id.txt"
+    call_id = call.object_id if call else call_path.read_text().strip() if call_path.is_file() else None
     if worker_result is not None:
         result = json.loads(worker_result.read_bytes())
+        if not result.get("call_id") or (call_id is not None and result["call_id"] != call_id):
+            raise ValueError("Saved worker result does not match the recorded call")
+        call_id = result["call_id"]
     else:
+        if call_id is None:
+            raise ValueError("The local call receipt is missing. Fetch the full worker result from the volume.")
         call = call or modal.FunctionCall.from_id(call_id)
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(launch["date"])).total_seconds()
         try:
-            result = wait_for_result(call)
-        except (FunctionTimeoutError, InputCancellation) as exc:
-            with launch_path.open() as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX)
-                log_once(launch, launch["budget_check_seconds"], f"Terminal {type(exc).__name__}; reserve bound; {call_id}")
-            raise
+            result = wait_for_result(call, ModalPollTimeout, (OutputExpiredError, FunctionTimeoutError, InputCancellation),
+                                     seconds=max(0, launch["budget_check_seconds"] + 180 - age))
+        except OutputExpiredError:
+            raise RuntimeError("The Modal call output expired. Fetch the saved worker result from the volume.") from None
+        except (FunctionTimeoutError, InputCancellation):
+            raise RuntimeError("Modal ended the call. Check the volume for a full result and confirm billed duration "
+                               "before recording a failure.") from None
     with launch_path.open() as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         save_run(out, launch, record, result, call_id)
+        if not call_path.exists():
+            with call_path.open("x") as stream:
+                stream.write(call_id + "\n")
 
 
 def save_run(out, launch, record, result, call_id):
@@ -328,6 +346,8 @@ def save_run(out, launch, record, result, call_id):
     ids = [row["id"] for row in record["records"]]
     indexed(rows, ids)
     if (result["plan_sha256"] != launch["plan_sha256"] or result["run_name"] != launch["run_name"]
+            or result.get("call_id", call_id) != call_id or result["llada_revision"] != launch["llada_revision"]
+            or any(result[key] != expected for key, expected in launch["reference_runtime"].items())
             or not 0 < result["seconds"] <= launch["budget_check_seconds"]):
         raise ValueError("Result does not match the recorded launch")
     log_once(launch, result["seconds"], f"Measured worker runtime; {call_id}")
@@ -371,6 +391,34 @@ def save_run(out, launch, record, result, call_id):
             with path.open("x") as stream:
                 stream.write(value)
     print(json.dumps({k: v for k, v in metrics.items() if k != "paired"}, indent=1)[:3000])
+
+
+def record_failure(out, receipt_path):
+    import fcntl
+
+    from t5_test_confirmation import MODAL_USD_PER_SECOND
+
+    launch_path = out / "launch.json"
+    launch = json.loads(launch_path.read_bytes())
+    receipt = json.loads(receipt_path.read_bytes())
+    call_id = (out / "call_id.txt").read_text().strip()
+    seconds = receipt["seconds"]
+    if (receipt["call_id"] != call_id or receipt["completed_evaluation"] is not False
+            or receipt["recoverable_output"] is not False or not receipt["reason"].strip()
+            or not math.isfinite(seconds) or seconds < 0):
+        raise ValueError("Provide a matching provider failure receipt with measured run time")
+    receipt["compute_usd_estimate"] = seconds * MODAL_USD_PER_SECOND
+    with launch_path.open() as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        destination = out / "failure.json"
+        if (out / "metrics.json").exists():
+            raise ValueError("This call already has a complete evaluation")
+        if destination.exists():
+            if json.loads(destination.read_bytes()) != receipt:
+                raise ValueError("Existing failure receipt is different")
+        else:
+            write_json(destination, receipt)
+        log_once(launch, seconds, f"Modal provider confirmed terminal failure; {call_id}")
 
 
 def gate(args):
@@ -432,12 +480,17 @@ def main():
     g.add_argument("--judge-dir", type=Path, required=True)
     g.add_argument("--judge-extra-dir", type=Path)
     g.add_argument("--out", type=Path, required=True)
+    f = commands.add_parser("record-failure")
+    f.add_argument("--run", type=Path, required=True)
+    f.add_argument("--receipt", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "plan":
         args.work.mkdir(parents=True, exist_ok=True)
         plan(args)
     elif args.command == "gate":
         gate(args)
+    elif args.command == "record-failure":
+        record_failure(args.run, args.receipt)
     else:
         collect_run(args.run, args.plan, worker_result=args.worker_result)
 

@@ -79,3 +79,9 @@ modal volume get guide-data "/results/$RUN/result.json" "$WORK/$RUN-worker.json"
 python scripts/t5_refine.py collect --run "results/$RUN" --plan "$WORK/masks.json" \
   --worker-result "$WORK/$RUN-worker.json"
 ```
+
+For a later terminal failure without a complete volume result, use the provider task record to capture the call ID, termination reason and measured task duration. In a private receipt JSON, include `call_id`, `reason`, `seconds`, `completed_evaluation: false` and `recoverable_output: false`. Keep the provider task identifier and status in the receipt for traceability. This command records the receipt and logs the measured duration once.
+
+```sh
+python scripts/t5_refine.py record-failure --run "results/$RUN" --receipt "$WORK/$RUN-provider-failure.json"
+```

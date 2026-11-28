@@ -839,7 +839,7 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
     sys.path.insert(0, "/root/guide_src")
     from guide.answers import SCORER_VERSION
     from guide.refine import MODEL_ID
-    from guide.t5_refine import checkpoint_rows, refine_arms
+    from guide.t5_refine import checkpoint_rows, refine_arms, write_atomic_json
 
     started = time.monotonic()
     result = {"run_name": launch["run_name"], "plan_sha256": launch["plan_sha256"],
@@ -881,8 +881,8 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
         if test:
             out = Path("/vol/results") / launch["run_name"]
             out.mkdir(parents=True, exist_ok=False)
-            with (out / "result.json").open("x") as stream:
-                json.dump(result, stream, allow_nan=False)
+            result["call_id"] = modal.current_function_call_id()
+            write_atomic_json(out / "result.json", result)
             volume.commit()
     except Exception as exc:
         result.pop("rows", None)

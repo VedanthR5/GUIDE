@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import time
+from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import numpy as np
@@ -100,6 +101,12 @@ def refine_arms(records, drafts, model, tokenizer, ref):
                "arms": {name: {"edited_draft": bool(mask), **by_mask[mask]} for name, mask in masks.items()}}
 
 
+def write_atomic_json(path, data):
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as stream:
+        json.dump(data, stream, allow_nan=False)
+    Path(stream.name).replace(path)
+
+
 def checkpoint_rows(directory, plan_sha256, records, worker, persist, batch_size=64):
     """Commit complete batches for one frozen plan and replay them in plan order after interruption."""
     directory.mkdir(parents=True, exist_ok=True)
@@ -118,10 +125,7 @@ def checkpoint_rows(directory, plan_sha256, records, worker, persist, batch_size
         if existing:
             reused += len(output_rows)
         else:
-            with NamedTemporaryFile(mode="w", dir=directory, delete=False) as stream:
-                json.dump(result, stream, allow_nan=False)
-            temporary = directory / stream.name
-            temporary.replace(checkpoint)
+            write_atomic_json(checkpoint, result)
             persist()
         rows.extend(output_rows)
     return rows, reused
