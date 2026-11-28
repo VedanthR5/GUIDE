@@ -19,14 +19,14 @@ from guide.pipeline import ids_sha256
 from guide.refine import MODEL_ID
 from guide.t5_refine import checkpoint_rows, refine_arms, write_atomic_json
 
-PARTITION = "gpuA100x4"
+PARTITIONS = {"gpuA100x4": 1.0, "gpuA100x4-preempt": 0.5}
 WALL_SECONDS = 4 * 3600
 RUNTIME = {"torch": "2.4.1+cu121", "transformers": "4.46.3", "accelerate": "1.1.1"}
 FILES = ("src/guide/answers.py", "src/guide/pipeline.py", "src/guide/refine.py", "src/guide/t5_refine.py",
          "scripts/t5_delta.py", "scripts/t5_delta.slurm")
 
 
-def stage(plan_path, drafts_path, out):
+def stage(plan_path, drafts_path, out, partition):
     record = read(plan_path)
     passes = replay_plan(plan_path, record, drafts_path)
     known = read(ROOT / "results/rq6_test_preflight/execution.json")
@@ -48,8 +48,9 @@ def stage(plan_path, drafts_path, out):
     cfg = load_config(CONFIG)
     cfg.pop("_config_path", None)
     cfg["run_name"] = name
-    launch = {"run_name": name, "platform": "delta", "gpu_model": "A100", "partition": PARTITION,
-              "budget_check_seconds": WALL_SECONDS, "reserve_su": WALL_SECONDS / 3600,
+    launch = {"run_name": name, "platform": "delta", "gpu_model": "A100", "partition": partition,
+              "budget_check_seconds": WALL_SECONDS, "reserve_su": WALL_SECONDS / 3600 * PARTITIONS[partition],
+              "charge_factor": PARTITIONS[partition],
               "plan_sha256": plan_hash, "drafts": DRAFT_SHA, "ids_sha256": ID_SHA,
               "llada_revision": LLADA_REVISION, "scorer": SCORER_VERSION, "config": cfg,
               "config_path": str(CONFIG.relative_to(ROOT)), "source_sha256": source,
@@ -77,8 +78,10 @@ def worker(inputs, out):
         raise ValueError("Delta inputs differ from the staged test plan or draft cache")
     if any(digest(ROOT / name) != expected for name, expected in launch["source_sha256"].items()):
         raise ValueError("Delta code differs from the staged source")
-    if os.environ.get("SLURM_JOB_PARTITION") != PARTITION or not torch.cuda.is_available() or torch.cuda.device_count() != 1:
-        raise ValueError("Use one GPU in an approved Delta gpuA100x4 batch job")
+    partition = os.environ.get("SLURM_JOB_PARTITION")
+    if (partition not in PARTITIONS or partition != launch["partition"] or not torch.cuda.is_available()
+            or torch.cuda.device_count() != 1):
+        raise ValueError("Use one GPU in the staged Delta A100 batch partition")
     gpu = torch.cuda.get_device_name()
     versions = {"torch": str(torch.__version__), "transformers": transformers.__version__,
                 "accelerate": accelerate.__version__}
@@ -115,7 +118,8 @@ def worker(inputs, out):
     result = {"run_name": launch["run_name"], "plan_sha256": launch["plan_sha256"], "rows": rows,
               "llada_revision": LLADA_REVISION, "gpu": gpu, **versions,
               "seconds": time.monotonic() - started, "resumed_rows": reused,
-              "call_id": os.environ["SLURM_JOB_ID"], "launch_sha256": digest(inputs / "launch.json")}
+              "call_id": os.environ["SLURM_JOB_ID"], "partition": partition,
+              "launch_sha256": digest(inputs / "launch.json")}
     write_atomic_json(complete, result)
     print(f"Saved all {len(rows)} rows in {result['seconds']:.1f} worker seconds", flush=True)
 
@@ -126,6 +130,7 @@ def collect(inputs, worker_result, plan_path, job_id, allocated_seconds):
     result = read(worker_result)
     if (result["launch_sha256"] != digest(launch_path) or result["call_id"] != job_id
             or digest(plan_path) != launch["plan_sha256"] or not result["gpu"].startswith("NVIDIA A100")
+            or result["partition"] != launch["partition"]
             or not math.isfinite(allocated_seconds) or not 0 < allocated_seconds <= WALL_SECONDS
             or result["seconds"] > allocated_seconds + 1):
         raise ValueError("Delta result does not match its frozen stage, approved GPU time or Slurm job")
@@ -142,6 +147,7 @@ def main():
     stage_args = commands.add_parser("stage")
     for name in ("plan", "drafts", "out"):
         stage_args.add_argument(f"--{name}", type=Path, required=True)
+    stage_args.add_argument("--partition", choices=PARTITIONS, default="gpuA100x4")
     run_args = commands.add_parser("worker")
     collect_args = commands.add_parser("collect")
     for sub in (run_args, collect_args):
@@ -153,7 +159,7 @@ def main():
     collect_args.add_argument("--allocated-seconds", type=int, required=True)
     args = parser.parse_args()
     if args.command == "stage":
-        stage(args.plan, args.drafts, args.out)
+        stage(args.plan, args.drafts, args.out, args.partition)
     elif args.command == "worker":
         worker(args.inputs, args.out)
     else:

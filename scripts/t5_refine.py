@@ -354,7 +354,8 @@ def save_run(out, launch, record, result, call_id):
         raise ValueError("Result does not match the recorded launch")
     if launch.get("platform") == "delta":
         elapsed = result["allocated_seconds"]
-        log_once(launch, elapsed, f"Slurm {call_id}, {launch['partition']}; {elapsed / 3600:.4f} allocation SU")
+        units = elapsed / 3600 * launch["charge_factor"]
+        log_once(launch, elapsed, f"Slurm {call_id}, {launch['partition']}; {units:.4f} allocation SU")
     else:
         log_once(launch, result["seconds"], f"Measured worker runtime; {call_id}")
     pairs = [tuple(p) for p in record["pairs"]]
@@ -369,7 +370,8 @@ def save_run(out, launch, record, result, call_id):
                 "historical_baseline_costs_excluded": True}
         if launch.get("platform") == "delta":
             hours = result["allocated_seconds"] / 3600
-            cost.update(delta_allocation_su=hours, delta_a100_hours=hours, delta_reserved_su=launch["reserve_su"],
+            cost.update(delta_allocation_su=hours * launch["charge_factor"], delta_a100_hours=hours,
+                        delta_reserved_su=launch["reserve_su"],
                         incremental_total_usd_estimate=api_cost + failed_cost)
         else:
             modal_cost = result["seconds"] * MODAL_USD_PER_SECOND
