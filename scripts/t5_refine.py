@@ -104,7 +104,9 @@ def plan(args):
                         "draft_tokens": len(token_ids),
                         "arms": finder_arms(args.finder, start, trace, ranges, scores)})
     tail = f"{args.finder}_tail"
-    fraction = sum(len(r["arms"][tail]) / r["draft_tokens"] for r in records) / len(records)
+    # Empty drafts have no tokens to hide. They stay in the cohort with every arm empty (kept as written).
+    nonempty = [r for r in records if r["draft_tokens"]]
+    fraction = sum(len(r["arms"][tail]) / r["draft_tokens"] for r in nonempty) / len(nonempty)
     for record in records:
         if args.suffix:
             record["arms"]["fixed_suffix"] = fixed_suffix(record["draft_tokens"], fraction)
@@ -118,7 +120,7 @@ def plan(args):
         "source_sha256": {"drafts": digest(args.drafts), "alignment_frozen_pilot": digest(FROZEN_ALIGNMENT)},
         "llada_revision": alignment["tokenizer_revision"], "scorer": "gsm8k-v3", "steps": 64,
         "suffix_fraction": fraction if args.suffix else None,
-        "suffix_rule": "last ceil(f * n) tokens of every draft, f = mean finder-tail masked share over the 100 drafts "
+        "suffix_rule": "last ceil(f * n) tokens of every draft, f = mean finder-tail masked share over the nonempty drafts "
                        "(budget only, no outcome)" if args.suffix else None,
         "abstentions": sum(first[pid] is None for pid in ids),
         "pairs": [[f"{args.finder}_tail", f"{args.finder}_tail_entropy"],

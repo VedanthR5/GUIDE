@@ -1,0 +1,20 @@
+{
+  "cohort": "dev: 36 shared-100 drafts outside the pilot and the 68-draft expansion packet (sealed)",
+  "transport": "openai_responses_api",
+  "model_requested": "gpt-6.1-terra",
+  "models_returned": [
+    "gpt-6.1-terra"
+  ],
+  "reasoning_effort": "medium",
+  "prompt_sha256": "66d730a5db257c84fd44f9cc4b5c83157e8abac7d3e5fd83a081561742570dac",
+  "schema_sha256": "5e02a3214a615da14b60cde2a33977fb7e340dac156f3970aabb36bdf5b7cc99",
+  "requests_sha256": "4e62378ce96bcbd2afcbe85db661089aa02fc14c980aca84fd87f913758c1c7e",
+  "validated_predictions": 104,
+  "usage": {
+    "input_tokens": 75795,
+    "output_tokens": 11512,
+    "reasoning_tokens": 5057
+  },
+  "seconds_mean": 2.4,
+  "predictions_sha256_in_request_order": "23ebac288789a44e0a66587d8fd2e567d086fdb533727b667982094752fa1270"
+}

@@ -1,0 +1,9 @@
+{
+  "distinct_masks": 262,
+  "forward_passes": 12799,
+  "seconds_per_pass": 0.056206756206756206,
+  "safety_factor": 1.5,
+  "budget_check_seconds": 1202,
+  "estimated_usd": 0.3897,
+  "budget_check_usd": 0.7039
+}
