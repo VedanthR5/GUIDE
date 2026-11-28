@@ -1,0 +1,2401 @@
+{
+  "source_sha256": {
+    "plan_sha256": "07303cd70596af8fcdc5ef1a2bbd06e2e9edae10549cb26f906eb48ea5adb817",
+    "cost_sha256": "24de1bdf833248e4da9cb01c307acd991fed93fa634ba067f70630f493e721a9",
+    "approval_sha256": "ba40e7126a3ebf92a94e9e8b4d7b7ce56c81048f75d980ac37062f0b6ac44351",
+    "manual_alignment_review": "4528ed102e6eff7f17677cd1df24fe3de291bc5a273ff45c762af4a6d35172bb",
+    "adjudications": "1e672dd49a4636e20a82fdbc200285e6da6847d61a3fc35471346a8294637d9e",
+    "drafts": "db8d1aff2e65c9aaf875932d337c277f0cbda768e3da07711bf6073b8a7980e3",
+    "packet": "b71750bbdf49aab611f642c01a2aad54ccbba9868ca24e89752e53d800c0f4c2",
+    "alignment": "3eace5fd0be3614394b876bda80d328b280ab7fb74d430d2c478666f578db8f2",
+    "saved_analysis": "93587cd6520090e37b0d8559ac68555ef285b02f816f28669db4a21b6ba27c71",
+    "oracle_outcomes": "755cb4209c9d80c53533eaf9565f0d1a1d8e348b09180c3814d96655cb1abaf4",
+    "reasoning_summary": "9fafd5fbfd96629868fcbd25a2ecd700f86ea3c984a8a36a516a3b7f4af18b8f"
+  },
+  "cohort": {
+    "shared_dev": 100,
+    "initially_wrong": 48,
+    "included": 31,
+    "excluded_counts": {
+      "no_error": 5,
+      "unlocalizable": 12
+    },
+    "exclusions": [
+      {
+        "case": "case-01",
+        "reason": "no_error"
+      },
+      {
+        "case": "case-02",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-06",
+        "reason": "no_error"
+      },
+      {
+        "case": "case-08",
+        "reason": "no_error"
+      },
+      {
+        "case": "case-10",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-11",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-12",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-15",
+        "reason": "no_error"
+      },
+      {
+        "case": "case-19",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-21",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-22",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-26",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-29",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-36",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-41",
+        "reason": "no_error"
+      },
+      {
+        "case": "case-43",
+        "reason": "unlocalizable"
+      },
+      {
+        "case": "case-45",
+        "reason": "unlocalizable"
+      }
+    ]
+  },
+  "oracle_cases": [
+    {
+      "case": "case-03",
+      "draft_tokens": 95,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 9,
+          "fixed_answer": 0,
+          "forward_passes": 9
+        },
+        "first_error_entropy": {
+          "masked_tokens": 9,
+          "fixed_answer": 0,
+          "forward_passes": 9
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 34,
+          "fixed_answer": 0,
+          "forward_passes": 34
+        },
+        "expanded_entropy": {
+          "masked_tokens": 34,
+          "fixed_answer": 0,
+          "forward_passes": 34
+        }
+      }
+    },
+    {
+      "case": "case-04",
+      "draft_tokens": 182,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 18,
+          "fixed_answer": 0,
+          "forward_passes": 18
+        },
+        "first_error_entropy": {
+          "masked_tokens": 18,
+          "fixed_answer": 0,
+          "forward_passes": 18
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 100,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 100,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-05",
+      "draft_tokens": 190,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 34,
+          "fixed_answer": 0,
+          "forward_passes": 34
+        },
+        "first_error_entropy": {
+          "masked_tokens": 34,
+          "fixed_answer": 0,
+          "forward_passes": 34
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 50,
+          "fixed_answer": 1,
+          "forward_passes": 50
+        },
+        "expanded_entropy": {
+          "masked_tokens": 50,
+          "fixed_answer": 0,
+          "forward_passes": 50
+        }
+      }
+    },
+    {
+      "case": "case-07",
+      "draft_tokens": 141,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 17,
+          "fixed_answer": 0,
+          "forward_passes": 17
+        },
+        "first_error_entropy": {
+          "masked_tokens": 17,
+          "fixed_answer": 0,
+          "forward_passes": 17
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 48,
+          "fixed_answer": 0,
+          "forward_passes": 48
+        },
+        "expanded_entropy": {
+          "masked_tokens": 48,
+          "fixed_answer": 0,
+          "forward_passes": 48
+        }
+      }
+    },
+    {
+      "case": "case-09",
+      "draft_tokens": 163,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 19,
+          "fixed_answer": 0,
+          "forward_passes": 19
+        },
+        "first_error_entropy": {
+          "masked_tokens": 19,
+          "fixed_answer": 0,
+          "forward_passes": 19
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 43,
+          "fixed_answer": 0,
+          "forward_passes": 43
+        },
+        "expanded_entropy": {
+          "masked_tokens": 43,
+          "fixed_answer": 0,
+          "forward_passes": 43
+        }
+      }
+    },
+    {
+      "case": "case-13",
+      "draft_tokens": 131,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 25,
+          "fixed_answer": 0,
+          "forward_passes": 25
+        },
+        "first_error_entropy": {
+          "masked_tokens": 25,
+          "fixed_answer": 0,
+          "forward_passes": 25
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 38,
+          "fixed_answer": 1,
+          "forward_passes": 38
+        },
+        "expanded_entropy": {
+          "masked_tokens": 38,
+          "fixed_answer": 0,
+          "forward_passes": 38
+        }
+      }
+    },
+    {
+      "case": "case-14",
+      "draft_tokens": 152,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 29,
+          "fixed_answer": 0,
+          "forward_passes": 29
+        },
+        "first_error_entropy": {
+          "masked_tokens": 29,
+          "fixed_answer": 0,
+          "forward_passes": 29
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 43,
+          "fixed_answer": 0,
+          "forward_passes": 43
+        },
+        "expanded_entropy": {
+          "masked_tokens": 43,
+          "fixed_answer": 0,
+          "forward_passes": 43
+        }
+      }
+    },
+    {
+      "case": "case-16",
+      "draft_tokens": 212,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 25,
+          "fixed_answer": 0,
+          "forward_passes": 25
+        },
+        "first_error_entropy": {
+          "masked_tokens": 25,
+          "fixed_answer": 0,
+          "forward_passes": 25
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 45,
+          "fixed_answer": 1,
+          "forward_passes": 45
+        },
+        "expanded_entropy": {
+          "masked_tokens": 45,
+          "fixed_answer": 0,
+          "forward_passes": 45
+        }
+      }
+    },
+    {
+      "case": "case-17",
+      "draft_tokens": 124,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 25,
+          "fixed_answer": 0,
+          "forward_passes": 25
+        },
+        "first_error_entropy": {
+          "masked_tokens": 25,
+          "fixed_answer": 0,
+          "forward_passes": 25
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 43,
+          "fixed_answer": 1,
+          "forward_passes": 43
+        },
+        "expanded_entropy": {
+          "masked_tokens": 43,
+          "fixed_answer": 0,
+          "forward_passes": 43
+        }
+      }
+    },
+    {
+      "case": "case-18",
+      "draft_tokens": 180,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 33,
+          "fixed_answer": 0,
+          "forward_passes": 33
+        },
+        "first_error_entropy": {
+          "masked_tokens": 33,
+          "fixed_answer": 0,
+          "forward_passes": 33
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 42,
+          "fixed_answer": 1,
+          "forward_passes": 42
+        },
+        "expanded_entropy": {
+          "masked_tokens": 42,
+          "fixed_answer": 0,
+          "forward_passes": 42
+        }
+      }
+    },
+    {
+      "case": "case-20",
+      "draft_tokens": 217,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 35,
+          "fixed_answer": 0,
+          "forward_passes": 35
+        },
+        "first_error_entropy": {
+          "masked_tokens": 35,
+          "fixed_answer": 0,
+          "forward_passes": 35
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 50,
+          "fixed_answer": 0,
+          "forward_passes": 50
+        },
+        "expanded_entropy": {
+          "masked_tokens": 50,
+          "fixed_answer": 0,
+          "forward_passes": 50
+        }
+      }
+    },
+    {
+      "case": "case-23",
+      "draft_tokens": 211,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 23,
+          "fixed_answer": 0,
+          "forward_passes": 23
+        },
+        "first_error_entropy": {
+          "masked_tokens": 23,
+          "fixed_answer": 0,
+          "forward_passes": 23
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 54,
+          "fixed_answer": 0,
+          "forward_passes": 54
+        },
+        "expanded_entropy": {
+          "masked_tokens": 54,
+          "fixed_answer": 0,
+          "forward_passes": 54
+        }
+      }
+    },
+    {
+      "case": "case-24",
+      "draft_tokens": 138,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 29,
+          "fixed_answer": 0,
+          "forward_passes": 29
+        },
+        "first_error_entropy": {
+          "masked_tokens": 29,
+          "fixed_answer": 0,
+          "forward_passes": 29
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 62,
+          "fixed_answer": 0,
+          "forward_passes": 62
+        },
+        "expanded_entropy": {
+          "masked_tokens": 62,
+          "fixed_answer": 0,
+          "forward_passes": 62
+        }
+      }
+    },
+    {
+      "case": "case-25",
+      "draft_tokens": 280,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 12,
+          "fixed_answer": 0,
+          "forward_passes": 12
+        },
+        "first_error_entropy": {
+          "masked_tokens": 12,
+          "fixed_answer": 0,
+          "forward_passes": 12
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 72,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 72,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-27",
+      "draft_tokens": 224,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 14,
+          "fixed_answer": 0,
+          "forward_passes": 14
+        },
+        "first_error_entropy": {
+          "masked_tokens": 14,
+          "fixed_answer": 0,
+          "forward_passes": 14
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 113,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 113,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-28",
+      "draft_tokens": 458,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 16,
+          "fixed_answer": 0,
+          "forward_passes": 16
+        },
+        "first_error_entropy": {
+          "masked_tokens": 16,
+          "fixed_answer": 0,
+          "forward_passes": 16
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 340,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 340,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-30",
+      "draft_tokens": 205,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 22,
+          "fixed_answer": 0,
+          "forward_passes": 22
+        },
+        "first_error_entropy": {
+          "masked_tokens": 22,
+          "fixed_answer": 0,
+          "forward_passes": 22
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 57,
+          "fixed_answer": 1,
+          "forward_passes": 57
+        },
+        "expanded_entropy": {
+          "masked_tokens": 57,
+          "fixed_answer": 1,
+          "forward_passes": 57
+        }
+      }
+    },
+    {
+      "case": "case-31",
+      "draft_tokens": 132,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 40,
+          "fixed_answer": 0,
+          "forward_passes": 40
+        },
+        "first_error_entropy": {
+          "masked_tokens": 40,
+          "fixed_answer": 0,
+          "forward_passes": 40
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 91,
+          "fixed_answer": 1,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 91,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-32",
+      "draft_tokens": 230,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 10,
+          "fixed_answer": 0,
+          "forward_passes": 10
+        },
+        "first_error_entropy": {
+          "masked_tokens": 10,
+          "fixed_answer": 0,
+          "forward_passes": 10
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 36,
+          "fixed_answer": 0,
+          "forward_passes": 36
+        },
+        "expanded_entropy": {
+          "masked_tokens": 36,
+          "fixed_answer": 0,
+          "forward_passes": 36
+        }
+      }
+    },
+    {
+      "case": "case-33",
+      "draft_tokens": 309,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 38,
+          "fixed_answer": 0,
+          "forward_passes": 38
+        },
+        "first_error_entropy": {
+          "masked_tokens": 38,
+          "fixed_answer": 0,
+          "forward_passes": 38
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 94,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 94,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-34",
+      "draft_tokens": 219,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 26,
+          "fixed_answer": 0,
+          "forward_passes": 26
+        },
+        "first_error_entropy": {
+          "masked_tokens": 26,
+          "fixed_answer": 0,
+          "forward_passes": 26
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 101,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 101,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-35",
+      "draft_tokens": 165,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 40,
+          "fixed_answer": 0,
+          "forward_passes": 40
+        },
+        "first_error_entropy": {
+          "masked_tokens": 40,
+          "fixed_answer": 0,
+          "forward_passes": 40
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 102,
+          "fixed_answer": 1,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 102,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-37",
+      "draft_tokens": 288,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 28,
+          "fixed_answer": 0,
+          "forward_passes": 28
+        },
+        "first_error_entropy": {
+          "masked_tokens": 28,
+          "fixed_answer": 0,
+          "forward_passes": 28
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 66,
+          "fixed_answer": 1,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 66,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-38",
+      "draft_tokens": 65,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 12,
+          "fixed_answer": 0,
+          "forward_passes": 12
+        },
+        "first_error_entropy": {
+          "masked_tokens": 12,
+          "fixed_answer": 0,
+          "forward_passes": 12
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 22,
+          "fixed_answer": 0,
+          "forward_passes": 22
+        },
+        "expanded_entropy": {
+          "masked_tokens": 22,
+          "fixed_answer": 0,
+          "forward_passes": 22
+        }
+      }
+    },
+    {
+      "case": "case-39",
+      "draft_tokens": 356,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 56,
+          "fixed_answer": 0,
+          "forward_passes": 56
+        },
+        "first_error_entropy": {
+          "masked_tokens": 56,
+          "fixed_answer": 0,
+          "forward_passes": 56
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 148,
+          "fixed_answer": 1,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 148,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-40",
+      "draft_tokens": 66,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 20,
+          "fixed_answer": 0,
+          "forward_passes": 20
+        },
+        "first_error_entropy": {
+          "masked_tokens": 20,
+          "fixed_answer": 0,
+          "forward_passes": 20
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 42,
+          "fixed_answer": 1,
+          "forward_passes": 42
+        },
+        "expanded_entropy": {
+          "masked_tokens": 42,
+          "fixed_answer": 0,
+          "forward_passes": 42
+        }
+      }
+    },
+    {
+      "case": "case-42",
+      "draft_tokens": 304,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 26,
+          "fixed_answer": 0,
+          "forward_passes": 26
+        },
+        "first_error_entropy": {
+          "masked_tokens": 26,
+          "fixed_answer": 0,
+          "forward_passes": 26
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 143,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 143,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-44",
+      "draft_tokens": 447,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 26,
+          "fixed_answer": 0,
+          "forward_passes": 26
+        },
+        "first_error_entropy": {
+          "masked_tokens": 26,
+          "fixed_answer": 0,
+          "forward_passes": 26
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 412,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 412,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-46",
+      "draft_tokens": 197,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 37,
+          "fixed_answer": 0,
+          "forward_passes": 37
+        },
+        "first_error_entropy": {
+          "masked_tokens": 37,
+          "fixed_answer": 0,
+          "forward_passes": 37
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 81,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 81,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    },
+    {
+      "case": "case-47",
+      "draft_tokens": 302,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 16,
+          "fixed_answer": 0,
+          "forward_passes": 16
+        },
+        "first_error_entropy": {
+          "masked_tokens": 16,
+          "fixed_answer": 0,
+          "forward_passes": 16
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 59,
+          "fixed_answer": 0,
+          "forward_passes": 59
+        },
+        "expanded_entropy": {
+          "masked_tokens": 59,
+          "fixed_answer": 0,
+          "forward_passes": 59
+        }
+      }
+    },
+    {
+      "case": "case-48",
+      "draft_tokens": 210,
+      "arms": {
+        "first_error": {
+          "masked_tokens": 33,
+          "fixed_answer": 0,
+          "forward_passes": 33
+        },
+        "first_error_entropy": {
+          "masked_tokens": 33,
+          "fixed_answer": 0,
+          "forward_passes": 33
+        },
+        "first_error_and_dependencies": {
+          "masked_tokens": 120,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        },
+        "expanded_entropy": {
+          "masked_tokens": 120,
+          "fixed_answer": 0,
+          "forward_passes": 64
+        }
+      }
+    }
+  ],
+  "oracle_metrics": {
+    "first_error_vs_entropy": {
+      "n": 31,
+      "fixes_oracle": 0,
+      "fixes_entropy": 0,
+      "delta_fix_rate": 0.0,
+      "paired_ci95": [
+        0.0,
+        0.0
+      ],
+      "mcnemar": {
+        "n01": 0,
+        "n10": 0,
+        "p": 1.0
+      }
+    },
+    "expanded_vs_entropy": {
+      "n": 31,
+      "fixes_oracle": 11,
+      "fixes_entropy": 1,
+      "delta_fix_rate": 0.3225806451612903,
+      "paired_ci95": [
+        0.16129032258064516,
+        0.4838709677419355
+      ],
+      "mcnemar": {
+        "n01": 0,
+        "n10": 10,
+        "p": 0.001953125
+      }
+    },
+    "expanded_vs_entropy_with_added_tokens": {
+      "n": 31,
+      "fixes_oracle": 11,
+      "fixes_entropy": 1,
+      "delta_fix_rate": 0.3225806451612903,
+      "paired_ci95": [
+        0.16129032258064516,
+        0.4838709677419355
+      ],
+      "mcnemar": {
+        "n01": 0,
+        "n10": 10,
+        "p": 0.001953125
+      }
+    },
+    "incremental_dependency_effect": {
+      "n": 31,
+      "delta_fix_rate": 0.3225806451612903,
+      "paired_ci95": [
+        0.16129032258064516,
+        0.4838709677419355
+      ]
+    },
+    "arms": {
+      "first_error": {
+        "n": 31,
+        "fixes": 0,
+        "masked_share_mean": 0.13989357244515588,
+        "seconds_mean": 1.0771192261612899,
+        "forward_passes_mean": 25.580645161290324
+      },
+      "first_error_entropy": {
+        "n": 31,
+        "fixes": 0,
+        "masked_share_mean": 0.13989357244515588,
+        "seconds_mean": 1.0601799665161327,
+        "forward_passes_mean": 25.580645161290324
+      },
+      "first_error_and_dependencies": {
+        "n": 31,
+        "fixes": 11,
+        "masked_share_mean": 0.3960313780197517,
+        "seconds_mean": 2.2612037864193586,
+        "forward_passes_mean": 53.67741935483871
+      },
+      "expanded_entropy": {
+        "n": 31,
+        "fixes": 1,
+        "masked_share_mean": 0.3960313780197517,
+        "seconds_mean": 2.2639899148709683,
+        "forward_passes_mean": 53.67741935483871
+      }
+    },
+    "distinct_masks": 124,
+    "n": 31,
+    "a0": 0.0,
+    "seconds": 276.1705402,
+    "seconds_per_problem": 8.908727103225807
+  },
+  "saved_mask_analysis": {
+    "decomp_count_entropy_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 2.0,
+          "missed_fixed": 3.0,
+          "missed_wrong": 26.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 2.0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "without_coverage": {
+          "fixed": 3.0,
+          "denominator": 29.0,
+          "rate": 0.10344827586206896,
+          "ci95": [
+            0.0,
+            0.22580645161290322
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.7136974317250802
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 3.0,
+        "break_rate": 0.057692307692307696,
+        "mean_touched_tokens": 112.26923076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.15384615384615385,
+            0.038461538461538464
+          ],
+          "delta": -0.057692307692307696,
+          "first_seed_mcnemar": {
+            "n01": 2,
+            "n10": 5,
+            "p": 0.453125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.06451612903225806,
+        "observed_endpoint_fix_rate": 0.0967741935483871,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.0967741935483871
+      },
+      "source_sha256": {
+        "manifest": "5588c19c5699811f24644be759f7f7c0c70801b4c21db4447ab5e07f788748c8",
+        "per_problem": "8d504328e1dfa40a04790569116a5cf3083288a4c417a55cd92b21c856cf06f9"
+      }
+    },
+    "decomp_count_random_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 0.6666666666666666,
+          "missed_wrong": 30.333333333333332
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 0.6666666666666666,
+          "denominator": 31.0,
+          "rate": 0.02150537634408602,
+          "ci95": [
+            0.0,
+            0.05376344086021504
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.6484282650729516
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.6666666666666667,
+        "break_rate": 0.012820512820512822,
+        "mean_touched_tokens": 112.26923076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.19230769230769232,
+            -0.02564102564102564
+          ],
+          "delta": -0.10256410256410256,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 5,
+            "p": 0.21875
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.02150537634408602,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.02150537634408602
+      },
+      "source_sha256": {
+        "manifest": "39d95d1208dae10d69c87ce9bbafde1a5b0403cc9fd0361e89cf2a444b5af1cc",
+        "per_problem": "681e34fe26a18aa77d65e7feecd8da02f71be44d51b122380eac6edfc04346b4"
+      }
+    },
+    "decomp_entropy_only_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 1.0,
+          "missed_fixed": 3.0,
+          "missed_wrong": 27.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 1.0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "without_coverage": {
+          "fixed": 3.0,
+          "denominator": 30.0,
+          "rate": 0.1,
+          "ci95": [
+            0.0,
+            0.22580645161290322
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.6649200923170654
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 1.0,
+        "break_rate": 0.019230769230769232,
+        "mean_touched_tokens": 101.38461538461539,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.19230769230769232,
+            0.0
+          ],
+          "delta": -0.09615384615384616,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 6,
+            "p": 0.125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.03225806451612903,
+        "observed_endpoint_fix_rate": 0.0967741935483871,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.0967741935483871
+      },
+      "source_sha256": {
+        "manifest": "538ec59efdcf39e64252a99e02ee682e23241b205979a2242c915b9c90f8455b",
+        "per_problem": "11a2344bf3a4ced95948a5a8aa9f8c6eb3f2f6e5ee71903611efb10850da5501"
+      }
+    },
+    "decomp_fixed_only_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 5.0,
+          "covered_wrong": 5.0,
+          "missed_fixed": 9.0,
+          "missed_wrong": 12.0
+        },
+        "given_coverage": {
+          "fixed": 5.0,
+          "denominator": 10.0,
+          "rate": 0.5,
+          "ci95": [
+            0.18181818181818182,
+            0.8333333333333334
+          ]
+        },
+        "without_coverage": {
+          "fixed": 9.0,
+          "denominator": 21.0,
+          "rate": 0.42857142857142855,
+          "ci95": [
+            0.21052631578947367,
+            0.6366310160427793
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.7667208466994034
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 7.0,
+        "break_rate": 0.1346153846153846,
+        "mean_touched_tokens": 112.26923076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.057692307692307696,
+            0.09615384615384616
+          ],
+          "delta": 0.019230769230769232,
+          "first_seed_mcnemar": {
+            "n01": 3,
+            "n10": 2,
+            "p": 1.0
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.3225806451612903,
+        "observed_endpoint_fix_rate": 0.45161290322580644,
+        "endpoint_fix_rate_from_covered_cases": 0.16129032258064516,
+        "endpoint_fix_rate_from_missed_cases": 0.2903225806451613
+      },
+      "source_sha256": {
+        "manifest": "a735deed037fcac385ee7c1e8e437c8ffea4663630e1c776117d577a8030027f",
+        "per_problem": "3699a20cedb37d19c71ae938674ab43428c7dd2c280b104eb7c0b19e4327f124"
+      }
+    },
+    "decomp_math_only_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 3.0,
+          "covered_wrong": 5.0,
+          "missed_fixed": 5.0,
+          "missed_wrong": 18.0
+        },
+        "given_coverage": {
+          "fixed": 3.0,
+          "denominator": 8.0,
+          "rate": 0.375,
+          "ci95": [
+            0.0,
+            0.75
+          ]
+        },
+        "without_coverage": {
+          "fixed": 5.0,
+          "denominator": 23.0,
+          "rate": 0.21739130434782608,
+          "ci95": [
+            0.05263157894736842,
+            0.3930357142857133
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.7301659330222487
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 2.0,
+        "break_rate": 0.038461538461538464,
+        "mean_touched_tokens": 97.73076923076923,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.17307692307692307,
+            0.0
+          ],
+          "delta": -0.07692307692307693,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 5,
+            "p": 0.21875
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.25806451612903225,
+        "observed_endpoint_fix_rate": 0.25806451612903225,
+        "endpoint_fix_rate_from_covered_cases": 0.0967741935483871,
+        "endpoint_fix_rate_from_missed_cases": 0.16129032258064516
+      },
+      "source_sha256": {
+        "manifest": "6708bd98baaed16e3b085b5ab93ca1eef3816bf0ea499d2ff83ea1f5fae28dbd",
+        "per_problem": "4b23aae5c88f1797bf5475185175a8f5aa47946ae27d7978f829b681c81d90f0"
+      }
+    },
+    "decomp_specref_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 9.0,
+          "covered_wrong": 6.0,
+          "missed_fixed": 7.0,
+          "missed_wrong": 9.0
+        },
+        "given_coverage": {
+          "fixed": 9.0,
+          "denominator": 15.0,
+          "rate": 0.6,
+          "ci95": [
+            0.34958333333333336,
+            0.8422064777327929
+          ]
+        },
+        "without_coverage": {
+          "fixed": 7.0,
+          "denominator": 16.0,
+          "rate": 0.4375,
+          "ci95": [
+            0.2,
+            0.6875
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.9231916668767859
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 6.0,
+        "break_rate": 0.11538461538461539,
+        "mean_touched_tokens": 151.80769230769232,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta": 0.0,
+          "first_seed_mcnemar": {
+            "n01": 0,
+            "n10": 0,
+            "p": 1.0
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.4838709677419355,
+        "observed_endpoint_fix_rate": 0.5161290322580645,
+        "endpoint_fix_rate_from_covered_cases": 0.2903225806451613,
+        "endpoint_fix_rate_from_missed_cases": 0.22580645161290322
+      },
+      "source_sha256": {
+        "manifest": "930aceb0909be726ea219ec364ce5c5d5ae904eddc2aa0abdf2196d33417cf45",
+        "per_problem": "05b350e58739b049890b0b7dd22ac32aa7a3aa4dfce854fc1a0196a033d188d2"
+      }
+    },
+    "decomp_tail_only_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 5.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 3.0,
+          "missed_wrong": 23.0
+        },
+        "given_coverage": {
+          "fixed": 5.0,
+          "denominator": 5.0,
+          "rate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "without_coverage": {
+          "fixed": 3.0,
+          "denominator": 26.0,
+          "rate": 0.11538461538461539,
+          "ci95": [
+            0.0,
+            0.25
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.22031510551434652
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 4.0,
+        "break_rate": 0.07692307692307693,
+        "mean_touched_tokens": 34.07692307692308,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.11538461538461539,
+            0.038461538461538464
+          ],
+          "delta": -0.038461538461538464,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 3,
+            "p": 0.625
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.16129032258064516,
+        "observed_endpoint_fix_rate": 0.25806451612903225,
+        "endpoint_fix_rate_from_covered_cases": 0.16129032258064516,
+        "endpoint_fix_rate_from_missed_cases": 0.0967741935483871
+      },
+      "source_sha256": {
+        "manifest": "1fe360cad73bdf686153394e5f20581674452cafb3870b3ad50949ed59ced4e1",
+        "per_problem": "7e8f890413b232f21eabaf4988d1383c864cf0149b1c78146e625bb5ed665363"
+      }
+    },
+    "m_nm_graded_25_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 5.333333333333333,
+          "covered_wrong": 5.999999999999999,
+          "missed_fixed": 8.666666666666668,
+          "missed_wrong": 11.0
+        },
+        "given_coverage": {
+          "fixed": 5.333333333333333,
+          "denominator": 11.333333333333332,
+          "rate": 0.4705882352941177,
+          "ci95": [
+            0.21739130434782608,
+            0.7272727272727273
+          ]
+        },
+        "without_coverage": {
+          "fixed": 8.666666666666668,
+          "denominator": 19.666666666666668,
+          "rate": 0.44067796610169496,
+          "ci95": [
+            0.24074074074074078,
+            0.6461764705882352
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.8328389409632493
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 6.000000000000001,
+        "break_rate": 0.1153846153846154,
+        "mean_touched_tokens": 125.71794871794872,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.08333333333333333,
+            0.08333333333333334
+          ],
+          "delta": 4.270088556250602e-18,
+          "first_seed_mcnemar": {
+            "n01": 2,
+            "n10": 3,
+            "p": 1.0
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.3655913978494623,
+        "observed_endpoint_fix_rate": 0.45161290322580644,
+        "endpoint_fix_rate_from_covered_cases": 0.17204301075268816,
+        "endpoint_fix_rate_from_missed_cases": 0.2795698924731183
+      },
+      "source_sha256": {
+        "manifest": "eb71fdbd18a8f70df2e76669eee80d1d4186f58291792a89d6dd34c209c8c9ff",
+        "per_problem": "877177d03d99d1df40591556076c29516d21cab39637cf39d3adbbfaf07f2f62"
+      }
+    },
+    "m_nm_graded_50_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 7.333333333333333,
+          "covered_wrong": 4.666666666666666,
+          "missed_fixed": 7.333333333333334,
+          "missed_wrong": 11.666666666666668
+        },
+        "given_coverage": {
+          "fixed": 7.333333333333333,
+          "denominator": 12.0,
+          "rate": 0.611111111111111,
+          "ci95": [
+            0.41169786096256683,
+            0.8
+          ]
+        },
+        "without_coverage": {
+          "fixed": 7.333333333333334,
+          "denominator": 19.0,
+          "rate": 0.3859649122807018,
+          "ci95": [
+            0.2,
+            0.5778070175438594
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.8841574743319718
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 5.0,
+        "break_rate": 0.09615384615384616,
+        "mean_touched_tokens": 139.73076923076925,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.10897435897435896,
+            0.06410256410256411
+          ],
+          "delta": -0.019230769230769225,
+          "first_seed_mcnemar": {
+            "n01": 3,
+            "n10": 3,
+            "p": 1.0
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.3870967741935484,
+        "observed_endpoint_fix_rate": 0.4731182795698925,
+        "endpoint_fix_rate_from_covered_cases": 0.23655913978494622,
+        "endpoint_fix_rate_from_missed_cases": 0.23655913978494625
+      },
+      "source_sha256": {
+        "manifest": "1182928a920f8081a8ce9d30b2c80838f9dc302c85ca2e88461c9cf31f0505a6",
+        "per_problem": "7c3b596cf44b16603feea4938c9d35d072fb97f2256286ecb1859cd5f77ef0bf"
+      }
+    },
+    "m_nm_graded_75_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 8.333333333333334,
+          "covered_wrong": 5.333333333333333,
+          "missed_fixed": 8.0,
+          "missed_wrong": 9.333333333333334
+        },
+        "given_coverage": {
+          "fixed": 8.333333333333334,
+          "denominator": 13.666666666666668,
+          "rate": 0.6097560975609756,
+          "ci95": [
+            0.40000000000000013,
+            0.8
+          ]
+        },
+        "without_coverage": {
+          "fixed": 8.0,
+          "denominator": 17.333333333333336,
+          "rate": 0.46153846153846145,
+          "ci95": [
+            0.3076923076923077,
+            0.6227004716981128
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.9397379014601334
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 7.333333333333334,
+        "break_rate": 0.14102564102564102,
+        "mean_touched_tokens": 154.10256410256414,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.05769230769230768,
+            0.10913461538461455
+          ],
+          "delta": 0.025641025641025654,
+          "first_seed_mcnemar": {
+            "n01": 2,
+            "n10": 2,
+            "p": 1.0
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.4408602150537635,
+        "observed_endpoint_fix_rate": 0.5268817204301076,
+        "endpoint_fix_rate_from_covered_cases": 0.2688172043010753,
+        "endpoint_fix_rate_from_missed_cases": 0.25806451612903225
+      },
+      "source_sha256": {
+        "manifest": "893f54ebf2d5a431dfc238244d4614824f49bc66d369e75833adfe1e389ba2fc",
+        "per_problem": "ff240a77e8887b7f85b7e9fb1cf5a175b5d9ce1dcc42217e6609f780970b38f2"
+      }
+    },
+    "m_nm_soft_50_dev": {
+      "coverage_definition": "whole_span_positive_strength (touch diagnostic)",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 13.0,
+          "covered_wrong": 18.0,
+          "missed_fixed": 0.0,
+          "missed_wrong": 0.0
+        },
+        "given_coverage": {
+          "fixed": 13.0,
+          "denominator": 31.0,
+          "rate": 0.41935483870967744,
+          "ci95": [
+            0.25806451612903225,
+            0.6129032258064516
+          ]
+        },
+        "without_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        }
+      },
+      "span_metrics": {
+        "mean_strength": 0.8870097670892013,
+        "minimum_strength": 0.5605220343018146,
+        "positive_share": 1.0
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 7.0,
+        "break_rate": 0.1346153846153846,
+        "mean_touched_tokens": 168.98076923076923,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.057692307692307696,
+            0.09615384615384616
+          ],
+          "delta": 0.019230769230769232,
+          "first_seed_mcnemar": {
+            "n01": 3,
+            "n10": 2,
+            "p": 1.0
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 1.0,
+        "observed_endpoint_fix_rate": 0.41935483870967744,
+        "endpoint_fix_rate_from_covered_cases": 0.41935483870967744,
+        "endpoint_fix_rate_from_missed_cases": 0.0
+      },
+      "source_sha256": {
+        "manifest": "a3dca8fc5d343023dfa97ee70253c3c2989a49e6ecb47b442357820c14a072e1",
+        "per_problem": "f4683d89c98fcb0489d695048f2f532e8a34d06ace9d6054d7be96e1b4bbbd8d"
+      }
+    },
+    "m_nm_thresh_50_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 8.0,
+          "covered_wrong": 5.0,
+          "missed_fixed": 6.0,
+          "missed_wrong": 12.0
+        },
+        "given_coverage": {
+          "fixed": 8.0,
+          "denominator": 13.0,
+          "rate": 0.6153846153846154,
+          "ci95": [
+            0.3333333333333333,
+            0.8751838235294107
+          ]
+        },
+        "without_coverage": {
+          "fixed": 6.0,
+          "denominator": 18.0,
+          "rate": 0.3333333333333333,
+          "ci95": [
+            0.1111111111111111,
+            0.5714285714285714
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.8914159730385559
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 4.0,
+        "break_rate": 0.07692307692307693,
+        "mean_touched_tokens": 138.80769230769232,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.1346153846153846,
+            0.038461538461538464
+          ],
+          "delta": -0.038461538461538464,
+          "first_seed_mcnemar": {
+            "n01": 2,
+            "n10": 4,
+            "p": 0.6875
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.41935483870967744,
+        "observed_endpoint_fix_rate": 0.45161290322580644,
+        "endpoint_fix_rate_from_covered_cases": 0.25806451612903225,
+        "endpoint_fix_rate_from_missed_cases": 0.1935483870967742
+      },
+      "source_sha256": {
+        "manifest": "c05edf854170a4accab877564f147b3565d881a00ebb624bf1c1f995f09a1a73",
+        "per_problem": "f8c46a06933f7aa0ca560918bf76ccca075a520a3960e9d692abb531b8c14797"
+      }
+    },
+    "m_nm_topk_25_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 5.0,
+          "covered_wrong": 6.0,
+          "missed_fixed": 7.0,
+          "missed_wrong": 13.0
+        },
+        "given_coverage": {
+          "fixed": 5.0,
+          "denominator": 11.0,
+          "rate": 0.45454545454545453,
+          "ci95": [
+            0.15384615384615385,
+            0.75
+          ]
+        },
+        "without_coverage": {
+          "fixed": 7.0,
+          "denominator": 20.0,
+          "rate": 0.35,
+          "ci95": [
+            0.13636363636363635,
+            0.5557291666666657
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.82055338241246
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 3.0,
+        "break_rate": 0.057692307692307696,
+        "mean_touched_tokens": 126.51923076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.15384615384615385,
+            0.019230769230769232
+          ],
+          "delta": -0.057692307692307696,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 4,
+            "p": 0.375
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.3548387096774194,
+        "observed_endpoint_fix_rate": 0.3870967741935484,
+        "endpoint_fix_rate_from_covered_cases": 0.16129032258064516,
+        "endpoint_fix_rate_from_missed_cases": 0.22580645161290322
+      },
+      "source_sha256": {
+        "manifest": "e15ed150a0f687eb9f769ae25eb41495df4c456ccd35c0d36851672fa7e69301",
+        "per_problem": "ccb4b31928072568d9016138196d4c4fa33ce815d110fa58fb30cda7b83f536b"
+      }
+    },
+    "m_nm_topk_50_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 9.0,
+          "covered_wrong": 3.0,
+          "missed_fixed": 7.0,
+          "missed_wrong": 12.0
+        },
+        "given_coverage": {
+          "fixed": 9.0,
+          "denominator": 12.0,
+          "rate": 0.75,
+          "ci95": [
+            0.5,
+            1.0
+          ]
+        },
+        "without_coverage": {
+          "fixed": 7.0,
+          "denominator": 19.0,
+          "rate": 0.3684210526315789,
+          "ci95": [
+            0.14285714285714285,
+            0.6
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.883993372574881
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 3.0,
+        "break_rate": 0.057692307692307696,
+        "mean_touched_tokens": 140.6346153846154,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.15384615384615385,
+            0.038461538461538464
+          ],
+          "delta": -0.057692307692307696,
+          "first_seed_mcnemar": {
+            "n01": 2,
+            "n10": 5,
+            "p": 0.453125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.3870967741935484,
+        "observed_endpoint_fix_rate": 0.5161290322580645,
+        "endpoint_fix_rate_from_covered_cases": 0.2903225806451613,
+        "endpoint_fix_rate_from_missed_cases": 0.22580645161290322
+      },
+      "source_sha256": {
+        "manifest": "c92ca1268eb85be5b15eb32b7926988c59e5bcbe8487eb5937a863dd9da79e65",
+        "per_problem": "556688137c1309bc8f6b47ac4ebc7d68a56545f9a8c126f956deea1bdfbfa420"
+      }
+    },
+    "m_nm_topk_75_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 9.0,
+          "covered_wrong": 5.0,
+          "missed_fixed": 8.0,
+          "missed_wrong": 9.0
+        },
+        "given_coverage": {
+          "fixed": 9.0,
+          "denominator": 14.0,
+          "rate": 0.6428571428571429,
+          "ci95": [
+            0.375,
+            0.9
+          ]
+        },
+        "without_coverage": {
+          "fixed": 8.0,
+          "denominator": 17.0,
+          "rate": 0.47058823529411764,
+          "ci95": [
+            0.2380252100840336,
+            0.7060924369747889
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.9422547726851103
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 8.0,
+        "break_rate": 0.15384615384615385,
+        "mean_touched_tokens": 154.73076923076923,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.0581730769230769,
+            0.15384615384615385
+          ],
+          "delta": 0.038461538461538464,
+          "first_seed_mcnemar": {
+            "n01": 5,
+            "n10": 3,
+            "p": 0.7265625
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.45161290322580644,
+        "observed_endpoint_fix_rate": 0.5483870967741935,
+        "endpoint_fix_rate_from_covered_cases": 0.2903225806451613,
+        "endpoint_fix_rate_from_missed_cases": 0.25806451612903225
+      },
+      "source_sha256": {
+        "manifest": "00e1cb4ba596c8295af2764c0c00856f3c00290be2857c637483bf40000d7cb9",
+        "per_problem": "4683dd19896fec859632d4f22dd2477b483bb49c6336fd6cc73defab186a321e"
+      }
+    },
+    "m_sel_graded_30_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 0.0,
+          "missed_wrong": 31.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 0.0,
+          "denominator": 31.0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.37603948239390567
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.33333333333333337,
+        "break_rate": 0.006410256410256411,
+        "mean_touched_tokens": 48.24358974358974,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.20512820512820512,
+            -0.03205128205128205
+          ],
+          "delta": -0.10897435897435898,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 6,
+            "p": 0.125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.0,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.0
+      },
+      "source_sha256": {
+        "manifest": "c5e2dfa1b91d68cef25259c92d73b303e8365788ae0596c1e4231739d36754b0",
+        "per_problem": "e219e80a92b6aa9036c97969a37f3757a07248dc5bcacffc21bdc6c5ece0bac8"
+      }
+    },
+    "m_sel_graded_45_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 0.3333333333333333,
+          "missed_wrong": 30.666666666666664
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 0.3333333333333333,
+          "denominator": 30.999999999999996,
+          "rate": 0.010752688172043012,
+          "ci95": [
+            0.0,
+            0.03225806451612903
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.5147914494685581
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.6666666666666667,
+        "break_rate": 0.012820512820512822,
+        "mean_touched_tokens": 73.9423076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.1987179487179487,
+            -0.019230769230769225
+          ],
+          "delta": -0.10256410256410256,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 6,
+            "p": 0.125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.01075268817204301,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.01075268817204301
+      },
+      "source_sha256": {
+        "manifest": "e4d120eb8190a4a70677d0e486b7711ecef4650ef8f453d32eddf4a00ff4bfb5",
+        "per_problem": "7c310cf25d93d3d005db4276d75937b50edbe8e75794d685c0ab5865490428e5"
+      }
+    },
+    "m_sel_random_30_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 0.6666666666666666,
+          "missed_wrong": 30.333333333333336
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 0.6666666666666666,
+          "denominator": 31.000000000000004,
+          "rate": 0.021505376344086016,
+          "ci95": [
+            0.0,
+            0.06451612903225808
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.2844045828274745
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.0,
+        "break_rate": 0.0,
+        "mean_touched_tokens": 50.78846153846154,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.21153846153846154,
+            -0.038461538461538464
+          ],
+          "delta": -0.11538461538461539,
+          "first_seed_mcnemar": {
+            "n01": 0,
+            "n10": 6,
+            "p": 0.03125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.02150537634408602,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.02150537634408602
+      },
+      "source_sha256": {
+        "manifest": "69787dd90e3c78c7be9c091383d4c67871b5ce04b4f0c8542506b506b62163bc",
+        "per_problem": "0184a41c9d9638577f80f295142e6d83e84e3c4e3746e7c86d17bc779a1bf3d1"
+      }
+    },
+    "m_sel_soft_30_dev": {
+      "coverage_definition": "whole_span_positive_strength (touch diagnostic)",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 31.0,
+          "missed_fixed": 0.0,
+          "missed_wrong": 0.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 31.0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "without_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        }
+      },
+      "span_metrics": {
+        "mean_strength": 0.3685511241214987,
+        "minimum_strength": 0.1467725032498538,
+        "positive_share": 1.0
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 1.0,
+        "break_rate": 0.019230769230769232,
+        "mean_touched_tokens": 168.98076923076923,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.19230769230769232,
+            0.0
+          ],
+          "delta": -0.09615384615384616,
+          "first_seed_mcnemar": {
+            "n01": 1,
+            "n10": 6,
+            "p": 0.125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 1.0,
+        "observed_endpoint_fix_rate": 0.0,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.0
+      },
+      "source_sha256": {
+        "manifest": "73f71b77286307366de2838e92dffd57728cd3215635d617385d672ad0a9d3ea",
+        "per_problem": "210597a76be1a42316200d2204570faab2150ea3f25e07a7bc828ea942f12ed4"
+      }
+    },
+    "m_sel_thresh_30_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 2.0,
+          "missed_wrong": 29.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 2.0,
+          "denominator": 31.0,
+          "rate": 0.06451612903225806,
+          "ci95": [
+            0.0,
+            0.16129032258064516
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.4131803763531026
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.0,
+        "break_rate": 0.0,
+        "mean_touched_tokens": 45.76923076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.21153846153846154,
+            -0.038461538461538464
+          ],
+          "delta": -0.11538461538461539,
+          "first_seed_mcnemar": {
+            "n01": 0,
+            "n10": 6,
+            "p": 0.03125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.06451612903225806,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.06451612903225806
+      },
+      "source_sha256": {
+        "manifest": "340b6e196922d06039fb2dbc608ddc1a2e0e79a1876a5f0e6f9ff7f2660ce5a4",
+        "per_problem": "3049e1f07323487e4b3149ca27cce4c1fd73be94a5c4894c671d6837cc6f071e"
+      }
+    },
+    "m_sel_topk_30_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 3.0,
+          "missed_wrong": 28.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 3.0,
+          "denominator": 31.0,
+          "rate": 0.0967741935483871,
+          "ci95": [
+            0.0,
+            0.22580645161290322
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.3944776742890507
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.0,
+        "break_rate": 0.0,
+        "mean_touched_tokens": 50.78846153846154,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.21153846153846154,
+            -0.038461538461538464
+          ],
+          "delta": -0.11538461538461539,
+          "first_seed_mcnemar": {
+            "n01": 0,
+            "n10": 6,
+            "p": 0.03125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.0967741935483871,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.0967741935483871
+      },
+      "source_sha256": {
+        "manifest": "219dcadd3dc54ee59089b78edea322474014a9785b3af4d8669d3d77381c3f10",
+        "per_problem": "3842f495879dea21b413c8985dee8af19920f34c7cb68718daf3e257d30ed98e"
+      }
+    },
+    "m_sel_topk_45_dev": {
+      "coverage_definition": "whole_span_hidden",
+      "seeds": [
+        0
+      ],
+      "coverage_and_fixing": {
+        "n_drafts": 31,
+        "joint_draft_equivalent_counts": {
+          "covered_fixed": 0.0,
+          "covered_wrong": 0.0,
+          "missed_fixed": 2.0,
+          "missed_wrong": 29.0
+        },
+        "given_coverage": {
+          "fixed": 0.0,
+          "denominator": 0.0,
+          "rate": null,
+          "ci95": null
+        },
+        "without_coverage": {
+          "fixed": 2.0,
+          "denominator": 31.0,
+          "rate": 0.06451612903225806,
+          "ci95": [
+            0.0,
+            0.16129032258064516
+          ]
+        }
+      },
+      "span_metrics": {
+        "positive_share": 0.5283130164299144
+      },
+      "breaks": {
+        "n_initially_correct": 52,
+        "broken_draft_equivalents": 0.0,
+        "break_rate": 0.0,
+        "mean_touched_tokens": 75.9423076923077,
+        "descriptive_pair_vs_full_specref": {
+          "ci95": [
+            -0.21153846153846154,
+            -0.038461538461538464
+          ],
+          "delta": -0.11538461538461539,
+          "first_seed_mcnemar": {
+            "n01": 0,
+            "n10": 6,
+            "p": 0.03125
+          }
+        }
+      },
+      "finding_fixing_model": {
+        "coverage_rate": 0.0,
+        "observed_endpoint_fix_rate": 0.06451612903225806,
+        "endpoint_fix_rate_from_covered_cases": 0.0,
+        "endpoint_fix_rate_from_missed_cases": 0.06451612903225806
+      },
+      "source_sha256": {
+        "manifest": "870c232c04395d69db0cde04e3a9cb77d23b9cbb6c2f6c76df2300bfe5a26ed5",
+        "per_problem": "ec86ca8a0312fa60ca95ff8540a52eb7019f6e4e29b6b1c5bf0d455f0cc5c412"
+      }
+    }
+  },
+  "model_assessment": {
+    "hard_mask_runs": 20,
+    "hard_mask_runs_with_fixes_despite_incomplete_coverage": 19,
+    "oracle_first_line_only_fixes": 0,
+    "oracle_first_line_only_n": 31,
+    "independent_predictive_validation": false,
+    "per_token_break_parameter_identified": false
+  }
+}

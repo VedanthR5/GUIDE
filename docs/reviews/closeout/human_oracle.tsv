@@ -1,0 +1,5 @@
+Mask	Masked share	Endpoint fixed	Endpoint fixed in review	Full reasoning repair in review	New material error in review
+First error line	0.14	0/31	0/8	0/8	2/8
+Entropy at the line's count	0.14	0/31	0/8	0/8	1/8
+First error and dependent lines	0.40	11/31	3/8	2/8	3/8
+Entropy at the expanded count	0.40	1/31	1/8	0/8	0/8

@@ -1,0 +1,6 @@
+Finder	First error found	Correct solutions left unflagged	ProcessBench F1
+Arithmetic checker	16/207	187/193	0.14
+Highest-entropy step	56/207	0/193	0.00
+Judge-trained router, cutoff	69/207	9/193	0.08
+Judge-trained router, top rank	89/207	0/193	0.00
+LLM judge	172/207	187/193	0.89

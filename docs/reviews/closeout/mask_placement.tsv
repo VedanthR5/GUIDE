@@ -1,0 +1,4 @@
+Outcome	Fixed rules	Entropy	Difference (pp)	Paired 95% CI (pp)	Exact p
+Wrong drafts fixed	52/199	26/199	13.1	6.5 to 19.6	0.0001564
+Correct drafts broken	15/201	5/201	5.0	1.5 to 8.5	0.01294
+Final answers correct	238/400	222/400	4.0	0.0 to 8.0	0.05189

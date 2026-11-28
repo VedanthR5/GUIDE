@@ -4,7 +4,7 @@ Use the frozen GSM8K dev drafts, the original 100-problem T2 pilot, LLaDA at the
 
 ## Completed run and remaining work
 
-The approved four-arm development run and blinded reasoning review are complete. See the [T7 card](../tasks/T7-finding-fixing.md) and [committed run evidence](../../results/rq9_oracle_07303cd70596af8f/metrics.json). The launch commands below are retained for reproducibility and recovery, not a request to launch the same run again. The detailed cohort accounting, report-safe per-draft outcome export, saved-edit coverage summaries and broader predictive analysis remain to be published. Keep the run non-final until report eligibility is explicitly approved.
+The approved four-arm development run and blinded reasoning review are complete. See the [T7 card](../tasks/T7-finding-fixing.md) and [committed run evidence](../../results/rq9_oracle_07303cd70596af8f/metrics.json). The launch commands below are retained for reproducibility and recovery, not a request to launch the same run again. The [closeout export and evidence](closeout/README.md) provide cohort accounting, report-safe per-draft outcomes and saved-edit coverage. The model assessment uses the existing data, with independent predictive validation outstanding. Keep the run non-final until report eligibility is explicitly approved.
 
 ## Human work
 

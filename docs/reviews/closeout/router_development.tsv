@@ -1,0 +1,4 @@
+Supervision for router with hidden states and checker features	Exact at 10% cutoff	Exact as top rank	Flagged a clean draft at cutoff
+Arithmetic labels, 200 train drafts	9/43	21/43	1/20
+Judge labels, 200 train drafts	9/43	16/43	2/20
+Judge labels, 500 train drafts	11/43	20/43	2/20

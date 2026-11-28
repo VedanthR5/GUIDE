@@ -1,6 +1,6 @@
 # T7. Finding the first error and repairing its consequences
 
-**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded reasoning sample has one completed human review. Vedanth confirmed that Shiva Soundappan checked the full T7 result set. The second-person check is recorded in [PR #25](https://github.com/VedanthR5/GUIDE/pull/25). T3 code evaluation and the T2 confirmation proceed independently. The controlled development experiment is complete; RQ9 as a whole remains partial until the saved-edit coverage and predictive analysis are published.
+**RQ9, core.** Design prepared on Nov 19. The first cohort is the initially wrong drafts in the shared T2 pilot. The approved oracle inference is complete. Endpoint outcomes passed CPU verification. The blinded reasoning sample has one completed human review. Vedanth confirmed that Shiva Soundappan checked the full T7 result set. The second-person check is recorded in [PR #25](https://github.com/VedanthR5/GUIDE/pull/25). T3 code evaluation and the T2 confirmation proceed independently. The controlled development experiment and saved-edit analysis are complete. Independent predictive validation remains outstanding.
 
 ## Cohort and source records
 
@@ -52,7 +52,7 @@ The first wrong line and its downstream dependent lines are a more effective edi
 
 The expanded human-location mask improves the fix rate by 32.3 percentage points over its count-matched entropy control (paired 95% bootstrap interval 16.1 to 48.4 points, exact McNemar p = 0.0020). Ten drafts were fixed only by the expanded human-location mask and one by both methods. None was fixed only by the expanded entropy mask. These comparisons hold the token count constant within each draft. The four-arm incremental dependency contrast is also 32.3 points (same interval).
 
-The experiment uses 31 eligible initially wrong drafts from the original 48 initially wrong shared-pilot drafts. The other 17 do not enter this paired estimate. Their detailed exclusion categories and the coverage/conditional-repair summaries must be exported from the private preflight and saved-edit analysis before the broader RQ9 analysis is closed. No break rate or population-wide accuracy improvement can be inferred from a wrong-draft-only experiment.
+The experiment uses 31 eligible initially wrong drafts from the original 48 initially wrong shared-pilot drafts. The 17 exclusions comprise 12 unlocalizable drafts and five for which reviewers found no reasoning error. The [closeout export](../../results/rq9_oracle_07303cd70596af8f/closeout.json) accounts for each and publishes saved-mask coverage and conditional endpoint repair. No break rate or population-wide accuracy improvement can be inferred from a wrong-draft-only experiment.
 
 One reviewer assessed eight plan-sampled drafts blind to intervention, covering all 32 edited solutions. Full reasoning repair requires correcting the first error, consistent downstream reasoning, and no new material error.
 
@@ -67,7 +67,7 @@ Two of the four correct final answers in this sample did not meet the full reaso
 
 The run evaluated 124 distinct masks, used 4,914 forward passes, and took 276.2 seconds (0.08 L40S GPU-hours, $0.15 estimated). CPU verification replayed all 124 saved answer scores. The team recorded the ten-case alignment review, the budget approval, the blinded reasoning review and the second-person results check.
 
-Evidence: [four-arm metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json), [manifest](../../results/rq9_oracle_07303cd70596af8f/manifest.json), [runtime](../../results/rq9_oracle_07303cd70596af8f/runtime.json), [verification](../../results/rq9_oracle_07303cd70596af8f/verification.json), and [reasoning review summary](../../results/rq9_oracle_07303cd70596af8f/reasoning_review_summary.json). The run is registered as a non-final development experiment. A dedicated generated report table, compact report-safe per-draft outcome and mask-count export, and explicit approval for report inclusion remain follow-up work. Preserve the existing private source records and hashes.
+Evidence: [four-arm metrics](../../results/rq9_oracle_07303cd70596af8f/metrics.json), [manifest](../../results/rq9_oracle_07303cd70596af8f/manifest.json), [runtime](../../results/rq9_oracle_07303cd70596af8f/runtime.json), [verification](../../results/rq9_oracle_07303cd70596af8f/verification.json), and [reasoning review summary](../../results/rq9_oracle_07303cd70596af8f/reasoning_review_summary.json). The run is registered as a non-final development experiment. The [generated figures and tables](../reviews/closeout/README.md) and per-draft outcome and mask-count export are available for review. Report inclusion requires team approval. Preserve the existing private source records and hashes.
 
 ### Execution handoff
 
