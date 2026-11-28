@@ -321,7 +321,8 @@ def collect_run(out: Path, plan_path: Path, call=None, worker_result=None):
         call = call or modal.FunctionCall.from_id(call_id)
         age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(launch["date"])).total_seconds()
         try:
-            result = wait_for_result(call, ModalPollTimeout, (OutputExpiredError, FunctionTimeoutError, InputCancellation),
+            result = wait_for_result(call, (ModalPollTimeout, TimeoutError),
+                                     (OutputExpiredError, FunctionTimeoutError, InputCancellation),
                                      seconds=max(0, launch["budget_check_seconds"] + 180 - age))
         except OutputExpiredError:
             raise RuntimeError("The Modal call output expired. Fetch the saved worker result from the volume.") from None
