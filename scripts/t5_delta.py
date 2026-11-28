@@ -124,7 +124,7 @@ def worker(inputs, out):
     print(f"Saved all {len(rows)} rows in {result['seconds']:.1f} worker seconds", flush=True)
 
 
-def collect(inputs, worker_result, plan_path, job_id, allocated_seconds):
+def collect(inputs, worker_result, plan_path, job_id, allocated_seconds, wall_cap=WALL_SECONDS):
     """job_id may be a "+"-joined chain of resumed Slurm jobs; the last one wrote the result."""
     launch_path = inputs / "launch.json"
     launch = read(launch_path)
@@ -132,7 +132,7 @@ def collect(inputs, worker_result, plan_path, job_id, allocated_seconds):
     if (result["launch_sha256"] != digest(launch_path) or result["call_id"] != job_id.split("+")[-1]
             or digest(plan_path) != launch["plan_sha256"] or not result["gpu"].startswith("NVIDIA A100")
             or result["partition"] != launch["partition"]
-            or not math.isfinite(allocated_seconds) or not 0 < allocated_seconds <= WALL_SECONDS
+            or not math.isfinite(allocated_seconds) or not 0 < allocated_seconds <= wall_cap
             or result["seconds"] > allocated_seconds + 1):
         raise ValueError("Delta result does not match its frozen stage, approved GPU time or Slurm job")
     launch["reference_runtime"]["gpu"] = result["gpu"]
@@ -159,13 +159,16 @@ def main():
     collect_args.add_argument("--plan", type=Path, required=True)
     collect_args.add_argument("--job-id", required=True)
     collect_args.add_argument("--allocated-seconds", type=int, required=True)
+    collect_args.add_argument("--wall-cap-seconds", type=int, default=WALL_SECONDS,
+                              help="total allocation the team approved for this chain (default: the staged 4 hours)")
     args = parser.parse_args()
     if args.command == "stage":
         stage(args.plan, args.drafts, args.out, args.partition)
     elif args.command == "worker":
         worker(args.inputs, args.out)
     else:
-        collect(args.inputs, args.worker_result, args.plan, args.job_id, args.allocated_seconds)
+        collect(args.inputs, args.worker_result, args.plan, args.job_id, args.allocated_seconds,
+                args.wall_cap_seconds)
 
 
 if __name__ == "__main__":
