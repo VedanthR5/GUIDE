@@ -93,4 +93,6 @@ def infill(model, tok, question: str, draft: str, hide: np.ndarray, steps: int,
         visible = np.flatnonzero(~hide)
         assert all(edited_ids[i] == d_ids[i] for i in visible), "A visible draft token changed"
         stats["visible_verified"] = len(visible)
+        if "changed_tokens" in stats:
+            stats["changed_tokens"] = sum(before != after for before, after in zip(d_ids, edited_ids))
     return tok.decode(edited_ids, skip_special_tokens=True)

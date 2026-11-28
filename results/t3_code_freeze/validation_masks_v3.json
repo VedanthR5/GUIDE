@@ -1,0 +1,109 @@
+{
+  "split": "mbpp-validation",
+  "n": 90,
+  "extraction": "python-continuation-extract-v3",
+  "cut_drafts": 2,
+  "empty_drafts": 0,
+  "freeze_config_sha256": "8a0e37e9ee3c03ed64553b20769297a0d2a7d82bde0e541519f3941c1cc39e84",
+  "validation_launch_sha256": "9cc6a73b8944d53e442f4d4567f142dbc8200c892ca344dfc7e80a9d63bbded2",
+  "validation_shards_sha256": {
+    "shard_0.json": "b20a3f27fcfc8791c5bdca0c07b35a54565fa1dfd14a65b6c3188339a86d4c90",
+    "shard_1.json": "f87b57c7da0d40af2c84da38858af6e5076099b5199b68646f8e1c91581ccb58",
+    "shard_2.json": "8d14c93f86b27bfc86f8906556278650da8da67b5181e994af3300bf7459b561"
+  },
+  "policies": {
+    "specref": {
+      "mask": {
+        "name": "topk",
+        "k": 0.6,
+        "specref_expand": true,
+        "math_chars": "strict",
+        "window": 2,
+        "position_cutoff": 150
+      },
+      "seeds": [
+        0
+      ],
+      "validation_mean_share": 0.7943929570739994
+    },
+    "specref_tail_off": {
+      "mask": {
+        "name": "topk",
+        "k": 0.6,
+        "specref_expand": true,
+        "math_chars": "strict",
+        "window": 2,
+        "position_cutoff": null
+      },
+      "seeds": [
+        0
+      ],
+      "validation_mean_share": 0.788748771306022
+    },
+    "topk": {
+      "mask": {
+        "name": "topk",
+        "k": 0.300781,
+        "specref_expand": false
+      },
+      "seeds": [
+        0
+      ],
+      "validation_expected_share_nonempty": 0.2999988467165869
+    },
+    "thresh": {
+      "mask": {
+        "name": "thresh",
+        "tau": 0.0625,
+        "specref_expand": false
+      },
+      "seeds": [
+        0
+      ],
+      "validation_expected_share_nonempty": 0.29938620684333916
+    },
+    "graded": {
+      "mask": {
+        "name": "graded",
+        "tau_lo": -0.010254,
+        "w": 0.2,
+        "specref_expand": false
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "validation_expected_share_nonempty": 0.30075903169628926
+    },
+    "soft": {
+      "mask": {
+        "name": "soft",
+        "tau_lo": -0.010254,
+        "w": 0.2,
+        "specref_expand": false
+      },
+      "seeds": [
+        0
+      ],
+      "validation_expected_share_nonempty": 0.30075903169628926,
+      "validation_touched_share_nonempty": 1.0
+    },
+    "random": {
+      "mask": {
+        "name": "random",
+        "frac": 0.300781,
+        "specref_expand": false
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "validation_expected_share_nonempty": 0.2999988467165869
+    }
+  },
+  "arena": "selective",
+  "target": 0.3,
+  "math_window_mean_share": 0.44063105293289434
+}

@@ -54,6 +54,25 @@ Acceptance: settings frozen before test (protocol rule 9), every comparison pair
 Outputs: `cache/<benchmark>_<tag>/`, `results/code_*`, `reports/<report>/tables/code_*.tex`
 Feeds: Table: code A, F, and B (RQ4). The code row of the replication table (RQ1).
 
+### T3-C preflight and resume
+
+From the repository root, make the pinned Phi-2 and LLaDA tokenizers available in the local Hugging Face cache, then run:
+
+```sh
+PYTHONPATH=src python scripts/t3c.py --out results/t3_code_freeze/t3c_manifest.json
+```
+
+The manifest binds the v3 validation receipt, the implementation and both archived test cohorts. It includes all ten policy and seed combinations, realized validation budgets, Soft coverage and a decode-only L40S estimate based on saved MBPP validation timing. Replay by running the same command again. The freeze packet is ready for review. [Freeze packet](../reviews/t3c-freeze.md)
+
+After approval, run each manifest arm on a CUDA host through the logged launcher. For example:
+
+```sh
+python scripts/run.py --t3c-manifest results/t3_code_freeze/t3c_manifest.json --benchmark humaneval \
+  --policy topk --seed 0 --platform local --gpu L40S
+```
+
+Each arm saves one atomic checkpoint per draft under `results/t3c_<benchmark>_<policy>_s<seed>/`. Rerun the same command with the same result directory to resume. On Colab, use `--results` to select a persistent destination. Checkpoint identity includes the manifest, draft, policy, seed, platform and GPU label. Grade the completed edits with the frozen base and Plus harnesses in the evaluation step.
+
 ### T3-B validation preflight
 
 The recorded MBPP validation continuations now replay through the code token-retention path before teacher-forced readback. The [fixed-mask geometry](../../results/t3b_mbpp_validation_preflight/fixed_mask_geometry.json) measures the strict math window and tail on the retained text and the pinned LLaDA tokenizer. It measures the fixed portion of SpecRef only. The pilot saved text, so this check re-encodes the text and makes no claim about the original Phi-2 token IDs.
