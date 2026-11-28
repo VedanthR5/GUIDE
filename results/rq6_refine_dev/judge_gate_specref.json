@@ -1,0 +1,37 @@
+{
+  "rq": "RQ6",
+  "n": 100,
+  "edited_by_judge_gate": 41,
+  "initially_wrong": 48,
+  "no_edit": {
+    "correct": 52,
+    "fixes": 0,
+    "breaks": 0
+  },
+  "always_specref": {
+    "correct": 65,
+    "fixes": 19,
+    "breaks": 6
+  },
+  "judge_gated_specref": {
+    "correct": 69,
+    "fixes": 18,
+    "breaks": 1
+  },
+  "random_gate_expected_correct": 57.33,
+  "gated_vs_always": {
+    "delta_accuracy": 0.04,
+    "paired_ci95": [
+      0.0,
+      0.09
+    ],
+    "mcnemar": {
+      "n01": 1,
+      "n10": 5,
+      "p": 0.21875
+    }
+  },
+  "wrong_drafts_judge_kept": 12,
+  "right_drafts_judge_edited": 5,
+  "source": "results/decomp_specref_dev/outcomes.csv and frozen judge predictions; CPU only"
+}
