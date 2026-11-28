@@ -51,9 +51,18 @@ def records_sha256(records) -> str:
     return hashlib.sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def finder_lines(name: str, directory: Path, drafts: dict, ids: list[str], extra: Path | None) -> dict:
+def finder_lines(name: str, directory: Path, drafts: dict, ids: list[str], extra: Path | None,
+                 router: Path | None = None, cutoff: float | None = None) -> dict:
     """First flagged line per draft (None when the finder abstains), bound to the exact draft text."""
     first = {}
+    if name == "router":
+        rows = {r["id"]: r for r in map(json.loads, router.read_text().splitlines())}
+        for pid in ids:
+            if rows[pid]["draft_sha256"] != hashlib.sha256(drafts[pid]["draft"].encode()).hexdigest():
+                raise ValueError(f"Router prediction does not match the frozen draft for {pid}")
+            flagged = [p["line_id"] for p in rows[pid]["line_predictions"] if p["probability"] > cutoff]
+            first[pid] = flagged[0] if flagged else None
+        return first
     for pid in ids:
         text_sha = hashlib.sha256(drafts[pid]["draft"].encode()).hexdigest()
         if name == "judge":
@@ -88,7 +97,8 @@ def plan(args):
     records_by_id = {r["id"]: r for r in alignment["records"]}
     if any(records_by_id[pid] != record for pid, record in frozen.items()):
         raise ValueError("Shared-100 alignment differs from T7's frozen pilot alignment")
-    first = finder_lines(args.finder, args.judge_dir, drafts, ids, args.judge_extra_dir)
+    first = finder_lines(args.finder, args.judge_dir, drafts, ids, args.judge_extra_dir,
+                         args.router_predictions, args.cutoff)
     tok = AutoTokenizer.from_pretrained(MODEL_ID, revision=alignment["tokenizer_revision"],
                                         local_files_only=True, trust_remote_code=True)
     records = []
@@ -117,6 +127,8 @@ def plan(args):
     rate = compute_log.price_per_hour("modal", "L40S")
     plan_record = {
         "rq": "RQ6", "finder": args.finder, "config": str(CONFIG.relative_to(ROOT)),
+        "router": {"predictions": str(args.router_predictions), "predictions_sha256": digest(args.router_predictions),
+                   "cutoff": args.cutoff, "choice": args.router_choice} if args.finder == "router" else None,
         "source_sha256": {"drafts": digest(args.drafts), "alignment_frozen_pilot": digest(FROZEN_ALIGNMENT)},
         "llada_revision": alignment["tokenizer_revision"], "scorer": "gsm8k-v3", "steps": 64,
         "suffix_fraction": fraction if args.suffix else None,
@@ -286,7 +298,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     p = commands.add_parser("plan")
-    p.add_argument("--finder", choices=["judge"], default="judge")
+    p.add_argument("--finder", choices=["judge", "router"], default="judge")
+    p.add_argument("--router-predictions", type=Path, help="t5_router.py predict-dev output (router finder)")
+    p.add_argument("--cutoff", type=float, help="frozen label-free cutoff for the router finder")
+    p.add_argument("--router-choice", help="how the router variant was chosen, recorded in the plan")
     p.add_argument("--drafts", type=Path, required=True)
     p.add_argument("--judge-dir", type=Path, required=True)
     p.add_argument("--judge-extra-dir", type=Path)
