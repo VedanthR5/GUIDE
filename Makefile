@@ -16,9 +16,10 @@ calibrate:
 # Rebuild results/index.csv from results/<run>/ (one row per run).
 index:
 	python scripts/make_index.py
-# Rebuild reports/midway/tables/*.tex from final runs. Commit and push: the sync copies them to Overleaf.
+# Rebuild midway and final report tables. The sync copies committed tables to Overleaf.
 tables:
 	python scripts/make_tables.py
+	python scripts/make_tables.py --report final
 # Redraw reports/midway/figures/*.pdf from final runs (skeleton axes where runs are missing).
 figures:
 	python scripts/make_figures.py

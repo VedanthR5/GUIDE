@@ -17,4 +17,5 @@ jobs:
         run: |
           python scripts/make_index.py --check
           python scripts/make_tables.py --check
+          python scripts/make_tables.py --report final --check
       - run: python -m pytest -q

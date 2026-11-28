@@ -1,7 +1,8 @@
-"""Write the report tables in reports/midway/tables/ from results/ and docs/compute_log.csv.
+"""Write report tables from results/ and docs/compute_log.csv.
 
     python scripts/make_tables.py            # write the .tex files
     python scripts/make_tables.py --check    # exit 1 if any table is out of date (CI)
+    python scripts/make_tables.py --report final
 
 Only runs with `final: true` in their config are used. Commit the tables and push to main:
 the Overleaf sync then copies them into the Overleaf project, where the report includes them
@@ -18,7 +19,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from guide import tables  # noqa: E402
+from guide import final_tables, tables  # noqa: E402
 from guide.results_index import load_runs  # noqa: E402
 
 
@@ -47,28 +48,46 @@ def build() -> dict[str, str]:
     }
 
 
+def build_final() -> dict[str, str]:
+    midway = build()
+    results = ROOT / "results"
+    return {
+        **{name: midway[name] for name in (
+            "replication.tex", "masking_dev.tex", "masking_nonmath_dev.tex", "rq2_paired_dev.tex",
+            "placement_confirmation.tex", "code_control.tex", "compute.tex", "compute_projection.tex",
+        )},
+        "human_oracle.tex": final_tables.oracle(results),
+        "error_finders.tex": final_tables.finders(results),
+        "router_development.tex": final_tables.router_dev(results),
+        "router_processbench.tex": final_tables.processbench(results),
+        **final_tables.held_out(results),
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail if a table on disk is out of date")
-    ap.add_argument("--out", default="reports/midway/tables")
+    ap.add_argument("--report", choices=("midway", "final"), default="midway")
+    ap.add_argument("--out", help="override the selected report's table directory")
     args = ap.parse_args()
-    out = ROOT / args.out
+    destination = args.out or f"reports/{args.report}/tables"
+    out = ROOT / destination
     try:
-        files = build()
+        files = build_final() if args.report == "final" else build()
     except tables.TableError as exc:
         print(f"::error::{exc}")
         return 1
     stale = [n for n, t in files.items() if not (out / n).exists() or (out / n).read_text() != t]
     if args.check:
         if stale:
-            print(f"::error::Out-of-date tables in {args.out}: {', '.join(stale)}. Run `make tables` and commit them.")
+            print(f"::error::Out-of-date tables in {destination}: {', '.join(stale)}. Run `make tables` and commit them.")
             return 1
-        print(f"All {len(files)} tables in {args.out} are up to date.")
+        print(f"All {len(files)} tables in {destination} are up to date.")
         return 0
     out.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         (out / name).write_text(text)
-    print(f"Wrote {len(files)} tables to {args.out} ({len(stale)} changed).")
+    print(f"Wrote {len(files)} tables to {destination} ({len(stale)} changed).")
     return 0
 
 

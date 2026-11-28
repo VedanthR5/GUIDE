@@ -5,7 +5,22 @@ Each report folder mirrors its own Overleaf project through Overleaf's Git remot
 | Folder | Overleaf project |
 |---|---|
 | `reports/midway/` | Midway executive summary (project id in repo variable `OVERLEAF_MIDWAY_PROJECT`) |
-| `reports/final/` | add later, same way |
+| `reports/midway_revised/` | Revised midway summary (repo variable `OVERLEAF_MIDWAY_REVISED_PROJECT`) |
+| `reports/final/` | Final executive summary (repo secret or variable `OVERLEAF_FINAL_PROJECT`) |
+
+## Final report
+
+The final scaffold uses the revised midway's course style and bibliography. Its section stubs show what can be reused and what needs writing. The author handoff maps each planned result to its evidence and limitations. [Final source](final/main.tex) · [Author handoff](../docs/reviews/final-report-outline.md)
+
+`make tables` generates the final report's tables alongside the midway tables. Run `python scripts/make_tables.py --report final --check` to verify them. Post-midway claims in the T5 and T7 review artifacts await a team decision on manuscript use. Their generated report tables show a placeholder until their source records are marked `final: true`.
+
+The `overleaf-sync-final` workflow runs after changes to the final report reach `main`, hourly, or by manual dispatch on `main`. It uses `OVERLEAF_FINAL_PROJECT` from Actions secrets, with an Actions variable as fallback, and Actions secret `OVERLEAF_TOKEN`. The first sync keeps files unique to either copy and stops if the two copies contain different versions of the same file. Later syncs use the recorded common commit in `reports/.overleaf/final.base`.
+
+If the first sync reports a conflict, run the pull command below in a clean checkout with your own Overleaf token and the final project ID in your environment. Review the conflicts, commit the agreed source and the generated base file, then rerun with `sync` in place of `pull`.
+
+```sh
+PREFIX=reports/final OVERLEAF_FIRST_SYNC=merge bash scripts/overleaf_sync.sh pull
+```
 
 ## How the sync works
 
