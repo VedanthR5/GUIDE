@@ -1,9 +1,9 @@
 \section{Approach}
-\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Use Figure~\ref{fig:pipeline} to introduce the judge-suffix policy. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside it.}
+\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Use Figure~\ref{fig:pipeline} to introduce the study. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside the judge policy.}
 
-\begin{figure}[t]
+\begin{figure*}[t]
   \centering
   \input{figures/pipeline}
-  \caption{Judge-guided suffix refinement on frozen GSM8K drafts. When the judge supplies a first wrong line, the editor refills the draft from that line onward. Drafts without a usable line go directly to offline scoring with their original answer.}
+  \caption{Study overview. Within each comparison, policies start from the same \mbox{Phi-2} drafts. The development studies compare mask placements at matched counts and give the editor human-identified error spans. In the judge-suffix policy, a draft with no usable error line bypasses refinement, as shown by the dashed arrow. Scoring checks final answers on GSM8K and runs unit tests for the SpecRef code controls. We assess error localization separately using human-labeled drafts and ProcessBench.}
   \label{fig:pipeline}
-\end{figure}
+\end{figure*}

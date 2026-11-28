@@ -1,15 +1,33 @@
-% Schematic of the frozen judge-suffix policy. Include inside a figure.
+% Study overview. Include inside a two-column figure.
 \begin{tikzpicture}[
-  pipeline box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
-    text width=.25\columnwidth, minimum height=1.05cm, inner sep=2pt},
-  arrow/.style={-{Stealth[length=1.5mm]}, thick}]
-\node[pipeline box] (draft) {\textbf{Draft}\\Frozen \mbox{Phi-2} solution};
-\node[pipeline box, right=2.5mm of draft] (judge) {\textbf{Locate}\\Judge reads question and numbered draft};
-\node[pipeline box, right=2.5mm of judge] (mask) {\textbf{Mask}\\Hide first wrong line through the end};
-\node[pipeline box, below=2.5mm of mask] (refill) {\textbf{Refill}\\LLaDA fills hidden tokens};
-\node[pipeline box, left=2.5mm of refill] (score) {\textbf{Score}\\Check final answer offline};
-\draw[arrow] (draft) -- (judge);
-\draw[arrow] (judge) -- (mask);
-\draw[arrow] (mask) -- (refill);
+  stage/.style={draw, rounded corners=2pt, align=center, font=\small,
+    text width=4cm, minimum height=9mm, inner sep=3pt},
+  policy/.style={stage, minimum height=15mm},
+  arrow/.style={-{Stealth[length=2mm]}, thick}]
+\node[stage] (draft) at (0,0) {\textbf{Frozen \mbox{Phi-2} drafts}};
+\node[policy, anchor=north] (specref) at (-4.85,-1.25)
+  {\textbf{SpecRef baseline}\\Mask high-entropy tokens,\\math windows and a fixed tail};
+\node[policy, anchor=north] (development) at (0,-1.25)
+  {\textbf{GSM8K development}\\Compare matched-count masks and human-identified error spans};
+\node[policy, anchor=north] (judge) at (4.85,-1.25)
+  {\textbf{Judge on GSM8K}\\Read the question and numbered draft};
+\node[stage, anchor=north] (suffix) at (4.85,-3.52)
+  {\textbf{Suffix mask}\\Hide the first wrong line through the end of the draft};
+\node[stage] (refill) at (0,-5.36)
+  {\textbf{LLaDA refill}\\Fill the masked tokens};
+\node[stage] (score) at (0,-6.78)
+  {\textbf{Offline scoring}\\Check answers or run code unit tests};
+
+\coordinate (fork) at ([yshift=-3.5mm]draft.south);
+\draw[thick] (draft.south) -- (fork);
+\draw[arrow] (fork) -| (specref.north);
+\draw[arrow] (fork) -- (development.north);
+\draw[arrow] (fork) -| (judge.north);
+\draw[arrow] (judge) -- node[right, font=\footnotesize] {Usable error line} (suffix);
+\draw[arrow] (specref.south) |- (refill.west);
+\draw[arrow] (development) -- (refill);
+\draw[arrow] (suffix.south) |- (refill.east);
 \draw[arrow] (refill) -- (score);
+\draw[arrow, dashed] (judge.east) -- ++(7mm,0) |-
+  node[pos=.74, above, font=\footnotesize] {No usable line. Keep the draft.} (score.east);
 \end{tikzpicture}
