@@ -1,0 +1,30 @@
+{
+  "rq": "RQ6 and RQ9",
+  "t7_drafts": 31,
+  "with_dependency_arm": 31,
+  "judge_start_equals_human_start": 30,
+  "on_all_drafts": {
+    "human_line_plus_dependents_fixes": 11,
+    "judge_line_plus_tail_fixes": 18,
+    "mcnemar": {
+      "n01": 0,
+      "n10": 7,
+      "p": 0.015625
+    }
+  },
+  "on_same_start_drafts": {
+    "n": 30,
+    "human_line_plus_dependents_fixes": 11,
+    "human_line_plus_tail_fixes": 18,
+    "mcnemar": {
+      "n01": 0,
+      "n10": 7,
+      "p": 0.015625
+    },
+    "masked_share_mean": {
+      "dependents": 0.4006609953823148,
+      "tail": 0.5769005899173608
+    }
+  },
+  "note": "CPU join of saved outcomes; the T5 run used the same drafts, refiner, seed and S=64 as T7"
+}
