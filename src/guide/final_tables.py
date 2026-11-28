@@ -134,7 +134,7 @@ def router_dev(results: Path) -> str:
         ("Judge labels, 200 drafts", judge, "judge200_hidden_checker"),
         ("Judge labels, 500 drafts", judge, "judge500_hidden_checker"),
     ):
-        methods = summary["strata"]["all"]["methods"]
+        methods = summary["strata"]["pilot"]["methods"]
         gated, ranked = methods[f"{key}@0.10"], methods[f"{key}_top1"]
         rows.append((label, count(gated["exact_first"]), count(ranked["exact_first"]),
                      count(gated["clean_draft_fire"])))
@@ -160,4 +160,4 @@ def processbench(results: Path) -> str:
     for label, method in methods:
         wrong, correct = method["erroneous"], method["correct"]
         rows.append((label, f"{wrong['k']}/{wrong['n']}", f"{correct['k']}/{correct['n']}", f"{method['f1']:.2f}"))
-    return tabular(source, ("Finder", "First errors found", "Correct left unflagged", "F1"), rows)
+    return tabular(source, ("Finder", "First errors found", "Correct left unflagged", "ProcessBench F1"), rows)

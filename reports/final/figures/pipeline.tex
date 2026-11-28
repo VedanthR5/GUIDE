@@ -1,0 +1,15 @@
+% Schematic of the frozen judge-suffix policy. Include inside a figure.
+\begin{tikzpicture}[
+  pipeline box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+    text width=.25\columnwidth, minimum height=1.05cm, inner sep=2pt},
+  arrow/.style={-{Stealth[length=1.5mm]}, thick}]
+\node[pipeline box] (draft) {\textbf{Draft}\\Frozen \mbox{Phi-2} solution};
+\node[pipeline box, right=2.5mm of draft] (judge) {\textbf{Locate}\\Judge reads question and numbered draft};
+\node[pipeline box, right=2.5mm of judge] (mask) {\textbf{Mask}\\Hide first wrong line through the end};
+\node[pipeline box, below=2.5mm of mask] (refill) {\textbf{Refill}\\LLaDA fills hidden tokens};
+\node[pipeline box, left=2.5mm of refill] (score) {\textbf{Score}\\Check final answer offline};
+\draw[arrow] (draft) -- (judge);
+\draw[arrow] (judge) -- (mask);
+\draw[arrow] (mask) -- (refill);
+\draw[arrow] (refill) -- (score);
+\end{tikzpicture}

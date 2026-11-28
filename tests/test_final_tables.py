@@ -48,5 +48,8 @@ def test_final_tables_gate_frozen_results(tmp_path):
     assert "62.3 & 225/696 & 26/623" in test
     assert "+10.7 & [+8.6, +12.9]" in paired
     assert "33/34" in finders
-    assert "11/43" in router
+    assert router.count("7/34") == 2
+    assert "9/34" in router
+    assert "/43" not in router
+    assert "ProcessBench F1" in processbench
     assert " & 0.89 " in processbench

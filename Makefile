@@ -20,9 +20,10 @@ index:
 tables:
 	python scripts/make_tables.py
 	python scripts/make_tables.py --report final
-# Redraw reports/midway/figures/*.pdf from final runs (skeleton axes where runs are missing).
+# Redraw the midway and final reports' shared figures from final runs.
 figures:
 	python scripts/make_figures.py
+	python scripts/make_figures.py --out reports/final/figures
 report-data: index tables figures
 # Bring Overleaf edits into reports/midway and commit (Overleaf is not changed).
 overleaf-pull:

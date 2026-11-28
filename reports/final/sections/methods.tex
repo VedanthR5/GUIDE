@@ -1,2 +1,9 @@
 \section{Approach}
-\draftnote{Reuse the SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Add the judge input, the saved-edit gate, the first-error-to-end mask, the same-count entropy control and the finder-free suffix. Redraw the pipeline around localization, masking, diffusion infilling and offline scoring.}
+\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Use Figure~\ref{fig:pipeline} to introduce the judge-suffix policy. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside it.}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/pipeline}
+  \caption{Judge-guided suffix refinement on frozen GSM8K drafts. When the judge supplies a first wrong line, the editor refills the draft from that line onward. Drafts without a usable line go directly to offline scoring with their original answer.}
+  \label{fig:pipeline}
+\end{figure}

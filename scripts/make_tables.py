@@ -54,7 +54,8 @@ def build_final() -> dict[str, str]:
     return {
         **{name: midway[name] for name in (
             "replication.tex", "masking_dev.tex", "masking_nonmath_dev.tex", "rq2_paired_dev.tex",
-            "placement_confirmation.tex", "code_control.tex", "compute.tex", "compute_projection.tex",
+            "placement_confirmation.tex", "code_control.tex", "compute.tex",
+            "soft_touched.tex", "specref_decomposition_dev.tex",
         )},
         "human_oracle.tex": final_tables.oracle(results),
         "error_finders.tex": final_tables.finders(results),
