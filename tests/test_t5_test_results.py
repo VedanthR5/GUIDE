@@ -11,7 +11,8 @@ import t5_test_results as results
 from t5_judge_requests import request_row
 
 
-def test_collection_replays_scores_pairs_and_catches_changed_csv(tmp_path, monkeypatch):
+@pytest.mark.parametrize("platform", ["modal", "delta"])
+def test_collection_replays_scores_pairs_and_catches_changed_csv(tmp_path, monkeypatch, platform):
     ids = ["gsm8k-test-2", "gsm8k-test-10", "gsm8k-test-0"]
     before = [0, 1, 0]
     after = [1, 0, 0]
@@ -64,11 +65,19 @@ def test_collection_replays_scores_pairs_and_catches_changed_csv(tmp_path, monke
               "reference_runtime": versions}
     worker = {"run_name": "fixture", "plan_sha256": launch["plan_sha256"], "llada_revision": launch["llada_revision"],
               "seconds": 2, "rows": rows, **versions}
+    if platform == "delta":
+        launch.update(platform=platform, charge_factor=0.5, partition="gpuA100x4-preempt", reserve_su=2)
+        worker["allocated_seconds"] = 3600
     t5_refine.save_run(run, launch, plan, worker, "fixture")
     receipt = results.verify(run, tmp_path / "unused_drafts.jsonl", plan_path)
     assert receipt["arm_scores_replayed"] == 18
     assert receipt["paired_inferences_replayed"] == 18
-    report = results.report(json.loads((run / "metrics.json").read_bytes()))
+    metrics = json.loads((run / "metrics.json").read_bytes())
+    report = results.report(metrics)
+    if platform == "delta":
+        assert metrics["cost"]["delta_allocation_su"] == 0.5
+        assert metrics["cost"]["delta_a100_hours"] == 1
+        assert "comparisons involving that reference span GPU types" in report
     assert "was unavailable" in report
     assert "unreported token usage from 3 attempted requests" in report
     csv = run / "outcomes.csv"
