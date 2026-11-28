@@ -15,8 +15,10 @@ import hashlib
 import json
 import math
 import os
+import shlex
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +51,15 @@ def write_json(path: Path, payload) -> None:
 
 def records_sha256(records) -> str:
     return hashlib.sha256(json.dumps(records, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def cost_for(passes, safety):
+    seconds = math.ceil(passes * SECONDS_PER_PASS * safety) + STARTUP_SECONDS + SCALEDOWN_SECONDS
+    rate = compute_log.price_per_hour("modal", "L40S")
+    full_rate = rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222
+    return {"forward_passes": passes, "seconds_per_pass": SECONDS_PER_PASS, "safety_factor": safety,
+            "budget_check_seconds": seconds, "estimated_usd": round(passes * SECONDS_PER_PASS * rate / 3600, 4),
+            "budget_check_usd": round(seconds * full_rate, 4)}
 
 
 def finder_lines(name: str, directory: Path, drafts: dict, ids: list[str], extra: Path | None,
@@ -123,8 +134,6 @@ def plan(args):
         checked(record["arms"], record["draft_tokens"])
     masks = [m for r in records for m in {tuple(v) for v in r["arms"].values() if v}]
     passes = sum(min(len(m), 64) for m in masks)
-    seconds = math.ceil(passes * SECONDS_PER_PASS * args.safety) + STARTUP_SECONDS + SCALEDOWN_SECONDS
-    rate = compute_log.price_per_hour("modal", "L40S")
     plan_record = {
         "rq": "RQ6", "finder": args.finder, "config": str(CONFIG.relative_to(ROOT)),
         "router": {"predictions": str(args.router_predictions), "predictions_sha256": digest(args.router_predictions),
@@ -142,29 +151,43 @@ def plan(args):
                   [f"{args.finder}_tail", "specref"], [f"{args.finder}_tail", "no_edit"]],
         "primary": [f"{args.finder}_tail", f"{args.finder}_tail_entropy"],
         "records": records}
-    cost = {"distinct_masks": len(masks), "forward_passes": passes, "seconds_per_pass": SECONDS_PER_PASS,
-            "safety_factor": args.safety, "budget_check_seconds": seconds,
-            "estimated_usd": round(passes * SECONDS_PER_PASS * rate / 3600, 4),
-            "budget_check_usd": round(seconds * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222), 4)}
+    cost = {"distinct_masks": len(masks), **cost_for(passes, args.safety)}
     write_json(args.out, plan_record)
     write_json(args.out.with_name(args.out.stem + "_cost.json"), cost)
     print(json.dumps({k: v for k, v in plan_record.items() if k != "records"} | cost, indent=2))
 
 
-def launch_inputs(plan_path: Path, approval_path: Path):
+def launch_inputs(plan_path: Path, approval_path: Path, drafts_path: Path | None = None):
     plan_path, approval_path = plan_path.resolve(), approval_path.resolve()
-    for path in (plan_path, plan_path.with_name(plan_path.stem + "_cost.json"), ROOT / "modal_app.py",
-                 ROOT / "src/guide/t5_refine.py", CONFIG, ROOT / "scripts/t5_refine.py"):
-        if subprocess.check_output(["git", "show", f"HEAD:{path.relative_to(ROOT)}"], cwd=ROOT) != path.read_bytes():
-            raise ValueError(f"Commit {path.relative_to(ROOT)} before launching")
+    from t5_test_confirmation import CONFIG as TEST_CONFIG
+    from t5_test_confirmation import validate_plan
+
     record = json.loads(plan_path.read_text())
-    cost = json.loads(plan_path.with_name(plan_path.stem + "_cost.json").read_text())
+    cost_path = plan_path.with_name(plan_path.stem + "_cost.json")
+    cost = json.loads(cost_path.read_text())
     approval = json.loads(approval_path.read_text())
     plan_hash = digest(plan_path)
-    if not approval.get("approver", "").strip() or approval.get("plan_sha256") != plan_hash:
-        raise ValueError("The approval must name the approver and bind this exact plan")
+    config_name = record.get("config")
+    is_test = config_name == str(TEST_CONFIG.relative_to(ROOT))
+    config = TEST_CONFIG if is_test else CONFIG
+    if config_name != str(config.relative_to(ROOT)):
+        raise ValueError("Unknown refinement config")
+    tracked = [ROOT / "modal_app.py", ROOT / "src/guide/t5_refine.py", config, ROOT / "scripts/t5_refine.py"]
+    if is_test:
+        tracked.extend(ROOT / "scripts" / name for name in ("t5_test_confirmation.py", "t5_api_judge.py",
+                                                           "t5_blind_judge.py", "t5_judge_requests.py"))
+        validate_plan(plan_path, record, cost, approval, drafts_path)
+    else:
+        tracked.extend((plan_path, cost_path))
+        if not approval.get("approver", "").strip() or approval.get("plan_sha256") != plan_hash:
+            raise ValueError("The approval must name the approver and bind this exact plan")
+    for path in tracked:
+        if subprocess.check_output(["git", "show", f"HEAD:{path.relative_to(ROOT)}"], cwd=ROOT) != path.read_bytes():
+            raise ValueError(f"Commit {path.relative_to(ROOT)} before launching")
     spent = compute_log.spent_this_month("modal")
     ceiling = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    if not all(math.isfinite(value) and value >= 0 for value in (spent, ceiling, cost["budget_check_usd"])):
+        raise ValueError("Monthly spend, ceiling and reserve must be finite and nonnegative")
     if cost["budget_check_usd"] > approval["max_usd"] or spent + cost["budget_check_usd"] > ceiling:
         raise ValueError(f"Reserve ${cost['budget_check_usd']:.2f} exceeds the approval or the "
                          f"remaining budget (${spent:.2f} of ${ceiling:.2f} spent)")
@@ -175,13 +198,17 @@ def launch_inputs(plan_path: Path, approval_path: Path):
             raise ValueError(f"{name} differs from the frozen T2 refiner")
     if record["llada_revision"] != runtime["llada_revision"]:
         raise ValueError("Plan LLaDA revision differs from the frozen T2 runtime")
-    cfg = load_config(CONFIG)
-    run_name = f"rq6_refine_{record['finder']}_{plan_hash[:12]}"
+    cfg = load_config(config)
+    if is_test:
+        run_name = f"rq6_refine_test_judge_{plan_hash[:12]}"
+    else:
+        run_name = f"rq6_refine_{record['finder']}_{plan_hash[:12]}"
     cfg["run_name"] = run_name
     cfg.pop("_config_path", None)
     remote = cache_dir({**cfg, "paths": {**cfg["paths"], "cache": "/vol/cache"}}) / "drafts.jsonl"
-    launch = {"run_name": run_name, "plan_sha256": plan_hash, "cost_sha256": digest(plan_path.with_name(
-        plan_path.stem + "_cost.json")), "approval_sha256": digest(approval_path), "drafts": record["source_sha256"]["drafts"],
+    launch = {"run_name": run_name, "plan_sha256": plan_hash, "cost_sha256": digest(cost_path),
+              "approval_sha256": digest(approval_path), "drafts": record["source_sha256"]["drafts"],
+              "config_path": config_name,
         "llada_revision": record["llada_revision"], "scorer": record["scorer"], "config": cfg,
         "reference_runtime": {key: runtime[key] for key in ("gpu", "torch", "transformers")},
         "source_sha256": source, "records_sha256": records_sha256(record["records"]),
@@ -192,14 +219,15 @@ def launch_inputs(plan_path: Path, approval_path: Path):
     return launch, record
 
 
-def launch_job(spawn, plan_path: str, approval_path: str):
-    launch, record = launch_inputs(Path(plan_path), Path(approval_path))
+def launch_job(spawn, plan_path: str, approval_path: str, drafts_path: str = ""):
+    launch, record = launch_inputs(Path(plan_path), Path(approval_path), Path(drafts_path) if drafts_path else None)
     out = ROOT / "results" / launch["run_name"]
     out.mkdir(exist_ok=False)
     write_json(out / "launch.json", launch)
     call = spawn(launch, record["records"])
     (out / "call_id.txt").write_text(call.object_id + "\n")
-    print(f"Submitted {call.object_id}. Reconnect with python scripts/t5_refine.py collect --run {out}", flush=True)
+    recovery = shlex.join(["python", "scripts/t5_refine.py", "collect", "--run", str(out), "--plan", str(plan_path)])
+    print(f"Submitted {call.object_id}. Reconnect with {recovery}", flush=True)
     collect_run(out, Path(plan_path), call)
 
 
@@ -207,7 +235,7 @@ def log_once(launch, seconds, note):
     with compute_log.log_path().open() as f:
         if any(row["run_name"] == launch["run_name"] for row in csv.DictReader(f)):
             return
-    compute_log.append("modal", "L40S", "t5_refine", str(CONFIG.relative_to(ROOT)), seconds,
+    compute_log.append("modal", "L40S", "t5_refine", launch.get("config_path", str(CONFIG.relative_to(ROOT))), seconds,
                        run_name=launch["run_name"], notes=note)
 
 
@@ -220,25 +248,60 @@ def references(ids):
 
 
 def collect_run(out: Path, plan_path: Path, call=None):
-    import modal
+    import fcntl
 
-    launch = json.loads((out / "launch.json").read_text())
+    import modal
+    from modal.exception import FunctionTimeoutError, InputCancellation
+
+    launch_path = out / "launch.json"
+    launch = json.loads(launch_path.read_text())
     record = json.loads(plan_path.read_text())
-    if digest(plan_path) != launch["plan_sha256"]:
-        raise ValueError("Plan differs from the recorded launch")
+    if digest(plan_path) != launch["plan_sha256"] or out.name != launch["run_name"]:
+        raise ValueError("Plan or output directory differs from the recorded launch")
     call = call or modal.FunctionCall.from_id((out / "call_id.txt").read_text().strip())
-    result = call.get()
+    try:
+        result = call.get()
+    except (FunctionTimeoutError, InputCancellation) as exc:
+        with launch_path.open() as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            log_once(launch, launch["budget_check_seconds"], f"Terminal {type(exc).__name__}; reserve bound; {call.object_id}")
+        raise
+    with launch_path.open() as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        save_run(out, launch, record, result, call.object_id)
+
+
+def save_run(out, launch, record, result, call_id):
     if result.get("error"):
-        log_once(launch, result["seconds"], f"Worker failed: {result['error']}; {call.object_id}")
+        log_once(launch, result["seconds"], f"Worker failed: {result['error']}; {call_id}")
         raise RuntimeError(result["error"])
     rows = result.pop("rows")
-    if (result["plan_sha256"] != launch["plan_sha256"] or {r["id"] for r in rows} != {r["id"] for r in record["records"]}
+    from t5_test_confirmation import MODAL_USD_PER_SECOND, historical, indexed, summarize_test
+
+    ids = [row["id"] for row in record["records"]]
+    indexed(rows, ids)
+    if (result["plan_sha256"] != launch["plan_sha256"] or result["run_name"] != launch["run_name"]
             or not 0 < result["seconds"] <= launch["budget_check_seconds"]):
         raise ValueError("Result does not match the recorded launch")
-    log_once(launch, result["seconds"], f"Measured worker runtime; {call.object_id}")
-    refs, specref_share = references([r["id"] for r in rows])
-    metrics = summarize(rows, refs, [tuple(p) for p in record["pairs"]])
-    metrics["arms"]["specref"]["masked_share_mean"] = sum(specref_share.values()) / len(specref_share)
+    log_once(launch, result["seconds"], f"Measured worker runtime; {call_id}")
+    pairs = [tuple(p) for p in record["pairs"]]
+    if launch["config"]["data"]["split"] == "test":
+        metrics = summarize_test(rows, record["records"], historical(ids), pairs)
+        judge_receipt = record["judge_receipt"]
+        metrics["judge"] = judge_receipt
+        metrics["judge_policy_dispositions"] = dict(Counter(r["judge_disposition"] for r in record["records"]))
+        metrics["cost"] = {
+            "modal_usd_from_worker_seconds": result["seconds"] * MODAL_USD_PER_SECOND,
+            "api_usd_from_reported_tokens": judge_receipt["estimated_api_usd_from_reported_tokens"],
+            "incremental_total_usd_estimate": result["seconds"] * MODAL_USD_PER_SECOND
+            + judge_receipt["estimated_api_usd_from_reported_tokens"],
+            "modal_reserved_usd": launch["reserve_usd"],
+            "historical_baseline_costs_excluded": True,
+        }
+    else:
+        refs, specref_share = references(ids)
+        metrics = summarize(rows, refs, pairs)
+        metrics["arms"]["specref"]["masked_share_mean"] = sum(specref_share.values()) / len(specref_share)
     metrics.update(seconds=result["seconds"], seconds_per_problem=result["seconds"] / len(rows),
                    primary=record["primary"], suffix_fraction=record["suffix_fraction"], abstentions=record["abstentions"])
     outputs = {
@@ -255,7 +318,9 @@ def collect_run(out: Path, plan_path: Path, call=None):
         path = out / name
         if path.exists() and path.read_text() != value:
             raise ValueError(f"Existing {name} differs")
-        path.write_text(value)
+        if not path.exists():
+            with path.open("x") as stream:
+                stream.write(value)
     print(json.dumps({k: v for k, v in metrics.items() if k != "paired"}, indent=1)[:3000])
 
 

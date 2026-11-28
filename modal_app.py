@@ -124,8 +124,8 @@ def main(config: str, wandb: bool = False, prepare_cache: bool = False, cached_a
         return _run_t3_prompt_pilot_local(config)
 
     cfg = load_config(config)
-    if cfg["stage"] == "t7_oracle":
-        raise ValueError("Use the gated t7_oracle entrypoint with reviewed inputs and budget approval")
+    if cfg["stage"] in {"t7_oracle", "t5_refine"}:
+        raise ValueError(f"Use the gated {cfg['stage']} entrypoint with reviewed inputs and budget approval")
     if prepare_cache:
         import json
         result = prepare_draft_assets.remote(cfg["assets"])
@@ -827,7 +827,7 @@ def t5_processbench_features(rows: str, out_dir: str):
               retries=0, max_containers=1, scaledown_window=_T7_SCALEDOWN_SECONDS, volumes={"/vol": volume},
               secrets=[modal.Secret.from_name("huggingface")], env={"HF_HUB_DISABLE_XET": "1"})
 def run_t5_refine(launch: dict, records: list[dict]) -> dict:
-    """Refine T5 finder-guided masks on the pinned shared dev 100, with T7's frozen-runtime checks."""
+    """Refine approved T5 masks on the frozen development or test cohort."""
     import hashlib
     import json
     import sys
@@ -872,7 +872,7 @@ def run_t5_refine(launch: dict, records: list[dict]) -> dict:
 
 
 @app.local_entrypoint()
-def t5_refine(plan: str, approval: str):
+def t5_refine(plan: str, approval: str, drafts: str = ""):
     """Launch a committed T5 refinement plan after its budget and approval checks."""
     import sys
 
@@ -883,4 +883,4 @@ def t5_refine(plan: str, approval: str):
         timeout = launch["budget_check_seconds"] - _T7_STARTUP_SECONDS - _T7_SCALEDOWN_SECONDS
         return run_t5_refine.with_options(timeout=timeout).spawn(launch, records)
 
-    launch_job(spawn, plan, approval)
+    launch_job(spawn, plan, approval, drafts)
