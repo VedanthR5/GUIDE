@@ -1,9 +1,16 @@
 \section{Approach}
-\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Use Figure~\ref{fig:pipeline} to introduce the study. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside the judge policy.}
+\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Introduce the study with Figure~\ref{fig:pipeline} and explain the judge's decision with Figure~\ref{fig:judge-policy}. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside the judge policy.}
 
 \begin{figure*}[t]
   \centering
   \input{figures/pipeline}
-  \caption{Study overview. Within each comparison, policies start from the same \mbox{Phi-2} drafts. The development studies compare mask placements at matched counts and give the editor human-identified error spans. In the judge-suffix policy, a draft with no usable error line bypasses refinement, as shown by the dashed arrow. Scoring checks final answers on GSM8K and runs unit tests for the SpecRef code controls. We assess error localization separately using human-labeled drafts and ProcessBench.}
+  \caption{Study overview. Within each comparison, policies start from the same \mbox{Phi-2} drafts. LLaDA fills the masked positions on edited drafts. Scoring checks final answers on GSM8K and runs unit tests for the SpecRef code controls. We assess first-error localization separately using human-labeled drafts and ProcessBench.}
   \label{fig:pipeline}
 \end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/judge-policy}
+  \caption{Judge-guided suffix policy on GSM8K. A usable line determines where the mask starts. The dashed path carries the original draft straight to scoring when the judge supplies no usable line.}
+  \label{fig:judge-policy}
+\end{figure}
