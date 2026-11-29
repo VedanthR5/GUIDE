@@ -1,5 +1,5 @@
 # T3-code  Refinement tension on code: SpecRef, masking rules and syntax-aware masking (RQ1 code half, RQ4)
-RQ: RQ1, RQ4, RQ2 (code)    Status: T3-A, T3-B and T3-C complete. Human verification and manuscript approval pending    Core (`decisions.md`, 2026-11-19)
+RQ: RQ1, RQ4, RQ2 (code)    Status: done. T3-A to T3-D complete and the code direction is closed (`decisions.md`, 2026-11-29). Human verification and manuscript approval pending    Core (`decisions.md`, 2026-11-19)
 Depends on: nothing for T3-A. T3-B needs T3-A. T3-C needs T3-B and the GSM8K Thresh and Soft runs (T2).
 Why: SpecRef's paper reports HumanEval falling from 44.51% to 25.61%. That collapse motivates GUIDE, but the paper gives no per-problem outcomes, so our own SpecRef run on our own frozen code drafts is the control every masking rule is compared against (F and B are paired per problem). Matching the paper's number isn't the goal. If SpecRef doesn't break code in our setup, report that. It changes the code part of objective 2.
 
@@ -186,7 +186,7 @@ The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported th
 
 ## T3-D  Syntax-aware masking on code
 
-RQ: RQ4, RQ2 (code). Status: MBPP validation inference and base grading complete. The MBPP and MBPP+ held-out comparison is complete and replayed. Human verification is pending.
+RQ: RQ4, RQ2 (code). Status: done. The MBPP and MBPP+ held-out comparison is complete and independently replayed. Human verification and manuscript approval are pending.
 Depends on: T3-B extraction v3 controls and frozen drafts. Reuse T3-C controls when their masks match. Do not delay T3-C, T5 or T7.
 
 ### Question
@@ -260,6 +260,23 @@ PYTHONPATH=src python scripts/t3d_grade.py report
 The freeze command uses the measured validation runtime and the archived MBPP cohort hash to prepare a held-out proposal for team review. In validation, neither statement mask repaired a failing draft. At the higher realized budget, statement masking broke one additional passing draft relative to entropy. The lower-budget arms had identical pass verdicts. [Validation grades](../../results/t3d_validation/grading.json) · [Held-out review packet](../reviews/t3d-mbpp-freeze.md)
 
 This post-hoc study was motivated by the earlier code results. The team approved the frozen MBPP-first comparison before the run. On MBPP, the higher-budget statement mask broke more working drafts than equal-count entropy, and most of those edited drafts still compiled. At the lower matched budget, neither suite showed a detectable break-rate difference. The results remain non-final pending human verification. [Held-out report](../../results/t3d_mbpp_test/report.md) · [Verification](../../results/t3d_mbpp_test/verification.json)
+
+### T3-D results and interpretation
+
+Syntax-aware placement did not help on held-out MBPP. Keep this negative result in the record and the report. At the count taken from full SpecRef, statement masks broke 28 of 174 initially passing MBPP programs. Token-level entropy at exactly the same count on every draft broke 9. The paired difference is +10.9 percentage points (95% interval +5.7 to +16.7, exact p < 0.001). MBPP+ pointed the same way, with 12 against 6 of 83 and an interval that reaches zero. At the count taken from selective TopK, neither suite showed a detectable difference. Fix counts were small at both counts and did not differ detectably. [Paired summary](../../results/t3d_mbpp_test/paired_summary.json) · [Review table](../reviews/closeout/code_statement.tsv)
+
+**Syntactic validity is not semantic correctness.** Statement masks keep headers and indentation visible and hide whole statements, so the refiner's output usually stays valid Python. It did here. Of the 28 MBPP programs that statement masking broke, 26 still compiled and failed their tests. The other 2 failed extraction with a syntax error. Every entropy break also left compilable code. Hiding complete statements removes whole units of program logic, and the refiner can fill them with code that parses and behaves differently. Keeping edited code parseable does not keep it correct.
+
+**Requested and realized budgets.** The requested count on each draft came from the frozen full SpecRef or selective TopK mask on that draft, about 0.80 and 0.30 of MBPP draft tokens. Protected structure and indivisible statements meant the statement masks realized 0.37 and 0.12, and 85 and 216 drafts received no mask. Each entropy mask used the statement mask's realized count on the same draft, so the pairs are exact at the realized count, not at the request. Report both shares. Full SpecRef and selective TopK remain descriptive references at their own budgets.
+
+**Two kinds of comparison.** T3-D is an exact-count placement comparison. It holds the number of hidden tokens fixed on every draft and changes only which tokens are hidden. T3-C compares complete policies, each with its own placement and count. Keep the two in separate tables and do not form contrasts across them.
+
+**Scope.** The run covered MBPP and MBPP+ only. Eight MBPP drafts took the logical-line fallback. All eight were initially failing, and none was fixed. HumanEval was outside the approved MBPP-first plan and will not be run, because the code direction is closed (`decisions.md`, 2026-11-29).
+
+Outstanding before manuscript use:
+
+1. A second-person check of the T3-D numbers (protocol rule 8). The independent automated replay passes (`python scripts/t3d_verify.py`). It recomputes the cohort sizes, exact-count pairing, counts, valid-code breaks and exact break tests from the saved grades. `human_review` in the verification file remains `pending`. [Verification](../../results/t3d_mbpp_test/verification.json)
+2. Team approval for manuscript use, after which the paired summary can be marked `final: true`. [Verification proposal](../reviews/code-verification.md)
 
 Acceptance:
 - Test spans and protected tokens on nested blocks, multiline statements, Unicode, malformed drafts and empty masks.
