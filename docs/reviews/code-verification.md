@@ -10,7 +10,7 @@ The code results have passed independent automated replay. The human checks requ
 | T3-B MBPP SpecRef control | Same commands | Same review of 10 cases. [Packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json) | pending |
 | T3-C complete-policy comparison | `python scripts/t3c_verify.py` recomputes every policy's counts and every seed-0 exact McNemar test from the saved grades. `scripts/t3c_report.py` reproduces the paired summary and report exactly | A second person reruns or spot-checks the numbers and notes it in the PR | pending |
 | T3-D exact-count comparison | `python scripts/t3d_verify.py` recomputes cohort sizes, the exact-count pairing on all 1,000 draft and target pairs, counts, valid-code breaks and the four exact break tests. `scripts/t3d_grade.py report` reproduces the paired summary and report exactly | Same as T3-C | pending |
-| Manuscript use | The report tables and figure render as placeholders until approval | The team approves, then marks `final: true` in each paired summary | pending |
+| Manuscript use | The report tables and figure render from the final paired summaries | The team approved both studies on 2026-11-29 | approved |
 
 After a paired summary is marked final, its SHA-256 changes. Delete that study's `verification.json`, rerun its verifier to write a new receipt and run `make tables figures`. The verifiers refuse to overwrite a receipt that differs.
 
