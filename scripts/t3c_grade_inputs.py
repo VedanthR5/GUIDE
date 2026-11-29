@@ -5,9 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 
+from t3c import fingerprint, heldout, make_mask, preflight, read
 from transformers import AutoTokenizer
 
-from t3c import fingerprint, heldout, make_mask, preflight, read
 from guide.code_data import load_code_problems
 from guide.code_prompt import code_prompt
 
