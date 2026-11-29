@@ -3,14 +3,15 @@
   stage/.style={draw, rounded corners=2pt, align=center, font=\small,
     text width=4cm, minimum height=9mm, inner sep=3pt},
   policy/.style={stage, minimum height=15mm},
+  main/.style={policy, line width=1.3pt, fill=black!6},
   arrow/.style={-{Stealth[length=2mm]}, thick}]
 \node[stage] (draft) at (0,0) {\textbf{One \mbox{Phi-2} draft per problem}\\shared by every policy};
 \node[policy, anchor=north] (specref) at (-4.85,-1.25)
   {\textbf{SpecRef baseline}\\High-entropy tokens, math windows and a fixed tail};
 \node[policy, anchor=north] (development) at (0,-1.25)
   {\textbf{Controlled comparisons}\\Equal-count masks, human-identified errors, and code masks};
-\node[policy, anchor=north] (judge) at (4.85,-1.25)
-  {\textbf{Judge-guided GSM8K editing}\\Mask the suffix from the first identified error};
+\node[main, anchor=north] (judge) at (4.85,-1.25)
+  {\textbf{GUIDE: judge-guided suffix}\\Judge reads question and draft, mask from its first wrong line};
 \node[stage] (refill) at (0,-3.63)
   {\textbf{LLaDA refill}\\Fill the masked tokens};
 \node[stage] (score) at (0,-4.9)
@@ -25,4 +26,5 @@
 \draw[arrow] (development) -- (refill);
 \draw[arrow] (judge.south) |- (refill.east);
 \draw[arrow] (refill) -- (score);
+\draw[arrow, dashed] (judge.east) -- ++(3mm,0) |- node[pos=0.25, right, align=left, font=\footnotesize] {No usable\\error line:\\draft kept} (score.east);
 \end{tikzpicture}

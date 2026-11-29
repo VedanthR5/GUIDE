@@ -187,7 +187,8 @@ STATEMENT_TARGETS = (("specref", "Full SpecRef"), ("topk", "Selective TopK"))
 
 def seed_mean(value: float) -> str:
     """Seed-averaged counts keep two decimals. Whole counts print without decimals."""
-    return f"{value:.0f}" if float(value).is_integer() else f"{value:.2f}"
+    value = round(float(value), 2)
+    return f"{value:.0f}" if value.is_integer() else f"{value:.2f}"
 
 
 def ci_points(entry: dict) -> str:
@@ -294,3 +295,199 @@ def judge_api(results: Path) -> str:
              f"{judge['request_seconds_mean']:.1f}", f"{judge['estimated_api_usd_from_reported_tokens']:.2f}")]
     return tabular(source, ("Calls", "Input tokens", "Output tokens", "Mean s per call", "USD"), rows,
                    "Output tokens include reasoning tokens. USD is estimated from the reported token counts.")
+
+
+def pp(value: float) -> str:
+    return tables.signed_points(value)
+
+
+def interval(low: float, high: float) -> str:
+    return f"[{pp(low)}, {pp(high)}]"
+
+
+def oracle_paired(results: Path) -> str:
+    """Human-located masks against entropy masks of exactly the same size, on the same wrong drafts."""
+    source = f"results/{ORACLE}/closeout.json"
+    if not run_approved(results / ORACLE):
+        return pending(source)
+    metrics = read(results / ORACLE / "closeout.json")["oracle_metrics"]
+    rows = []
+    for key, label in (("first_error_vs_entropy", "First wrong line"),
+                       ("expanded_vs_entropy", "First wrong line and dependent lines")):
+        entry = metrics[key]
+        rows.append((label, f"{entry['fixes_oracle']}/{entry['n']}", f"{entry['fixes_entropy']}/{entry['n']}",
+                     pp(entry["delta_fix_rate"]), interval(*entry["paired_ci95"]), tables._p(entry["mcnemar"]["p"])))
+    return tabular(source, ("Human-located mask", "Fixed", "Entropy fixed", r"$\Delta F$ (pp)", "95\\% CI",
+                            "Exact $p$"), rows)
+
+
+REVIEW_ARMS = (("first_error", "First wrong line"), ("first_error_entropy", "Entropy, first-line count"),
+               ("first_error_and_dependencies", "First line and dependents"),
+               ("expanded_entropy", "Entropy, expanded count"))
+
+
+def reasoning_review(results: Path) -> str:
+    """The blinded human reading of eight edits per mask."""
+    source = f"results/{ORACLE}/reasoning_review_summary.json"
+    if not run_approved(results / ORACLE):
+        return pending(source)
+    arms = read(results / ORACLE / "reasoning_review_summary.json")["by_arm"]
+    rows = [(name, *(f"{arms[key][field]}/{arms[key]['reviewed']}" for field in (
+        "endpoint_correct", "first_error_repaired", "downstream_consistent", "new_material_error",
+        "full_reasoning_repair"))) for key, name in REVIEW_ARMS]
+    return tabular(source, ("Mask", "Correct answer", "First error repaired", "Downstream consistent",
+                            "New error", "Full repair"), rows)
+
+
+COVERAGE_RUNS = (
+    ("decomp_specref_dev", "Full SpecRef"), ("decomp_fixed_only_dev", "Fixed rules only"),
+    ("decomp_math_only_dev", "Math window only"), ("decomp_tail_only_dev", "Tail only"),
+    ("decomp_entropy_only_dev", "Top 60\\% entropy only"), ("decomp_count_entropy_dev", "Entropy, fixed-rule count"),
+    ("decomp_count_random_dev", "Random, fixed-rule count"),
+    ("m_sel_topk_30_dev", "Selective TopK, 0.30"), ("m_sel_thresh_30_dev", "Selective Thresh, 0.30"),
+    ("m_sel_graded_30_dev", "Selective Graded, 0.30"), ("m_sel_random_30_dev", "Selective Random, 0.30"),
+    ("m_sel_soft_30_dev", "Selective Soft, 0.30"), ("m_sel_topk_45_dev", "Selective TopK, 0.45"),
+    ("m_sel_graded_45_dev", "Selective Graded, 0.45"),
+    ("m_nm_topk_25_dev", "Fixed rules on, TopK, 0.25"), ("m_nm_graded_25_dev", "Fixed rules on, Graded, 0.25"),
+    ("m_nm_topk_50_dev", "Fixed rules on, TopK, 0.50"), ("m_nm_thresh_50_dev", "Fixed rules on, Thresh, 0.50"),
+    ("m_nm_graded_50_dev", "Fixed rules on, Graded, 0.50"), ("m_nm_soft_50_dev", "Fixed rules on, Soft, 0.50"),
+    ("m_nm_topk_75_dev", "Fixed rules on, TopK, 0.75"), ("m_nm_graded_75_dev", "Fixed rules on, Graded, 0.75"),
+)
+
+
+def coverage(results: Path) -> str:
+    """Finding versus fixing: complete first-line coverage and fixes with and without it, per saved mask."""
+    source = f"results/{ORACLE}/closeout.json"
+    if not run_approved(results / ORACLE):
+        return pending(source)
+    closeout = read(results / ORACLE / "closeout.json")
+    analysis = closeout["saved_mask_analysis"]
+    rows = []
+    for key, label in COVERAGE_RUNS:
+        if key not in analysis:
+            continue
+        joint = analysis[key]["coverage_and_fixing"]
+        given, without = joint["given_coverage"], joint["without_coverage"]
+        rows.append((label, f"{100 * analysis[key]['finding_fixing_model']['coverage_rate']:.0f}",
+                     f"{seed_mean(given['fixed'])}/{seed_mean(given['denominator'])}",
+                     f"{seed_mean(without['fixed'])}/{seed_mean(without['denominator'])}"))
+    model = closeout["model_assessment"]
+    rows.append((r"\textit{Hard masks fixing drafts without full coverage}", "", "",
+                 f"{model['hard_mask_runs_with_fixes_despite_incomplete_coverage']}/{model['hard_mask_runs']} masks"))
+    return tabular(source, ("Saved mask", "Covered (\\%)", "Fixed if covered", "Fixed if not covered"), rows,
+                   "Covered = every token of the human-labeled first wrong line hidden. Soft counts positive strength.")
+
+
+def heldout_paired(results: Path) -> str:
+    """Held-out paired differences in accuracy, fix rate and break rate, with what each comparison holds fixed."""
+    source = f"results/{TEST}/metrics.json"
+    if not run_approved(results / TEST):
+        return pending(source)
+    metrics = read(results / TEST / "metrics.json")
+    paired, base = metrics["paired"], metrics["arms"]["no_edit"]
+    rows = []
+    for key, label in (("judge_tail__vs__judge_tail_entropy", "Judge suffix vs same-count entropy"),
+                       ("judge_gated_specref__vs__specref", "Judge-gated vs full SpecRef"),
+                       ("judge_tail__vs__specref", "Judge suffix vs full SpecRef"),
+                       ("judge_tail__vs__fixed_suffix", "Judge suffix vs finder-free suffix")):
+        c = paired[key]
+        wrong, right = base["initially_wrong"], base["initially_right"]
+        d_fix = (c["fixes_a"] - c["fixes_b"]) / wrong
+        d_break = (c["breaks_a"] - c["breaks_b"]) / right
+        rows.append((label, f"{pp(c['delta_accuracy'])} {interval(*c['paired_ci95'])}",
+                     f"{pp(d_fix)} {interval(*c['paired_fix_ci95'])}", tables._p(c["fix_mcnemar"]["p"]),
+                     f"{pp(d_break)} {interval(*c['paired_break_ci95'])}", tables._p(c["break_mcnemar"]["p"])))
+    return tabular(source, ("Comparison", r"$\Delta A$ (pp)", r"$\Delta F$ (pp)", "$p_F$", r"$\Delta B$ (pp)", "$p_B$"),
+                   rows, "Paired bootstrap 95% intervals. p = exact McNemar on the fix or break discordant drafts.")
+
+
+def transport(results: Path) -> str:
+    """The judge through two interfaces on the same labeled development pilot."""
+    source = "results/rq6_judge_pilot_dev/api_transport_reference.json"
+    data = read(results / "rq6_judge_pilot_dev" / "api_transport_reference.json")
+    rows = [(name, "{k}/{n}".format(**data[key]["exact_first"]), "{k}/{n}".format(**data[key]["clean_draft_fire"]))
+            for key, name in (("codex", "Codex command line (development)"), ("api", "OpenAI API (held-out test)"))]
+    return tabular(source, ("Judge interface", "Exact first error", "Clean drafts flagged"), rows)
+
+
+def router_labels(results: Path) -> str:
+    """Router training supervision actually available, by label source and training-set size."""
+    source = "results/rq6_router_train/label_yield.json"
+    data = read(results / "rq6_router_train" / "label_yield.json")
+    rows = []
+    for source_key, size, name in (("arithmetic", "200", "Verified arithmetic errors"),
+                                   ("judge", "200", "Judge labels"), ("judge", "500", "Judge labels")):
+        d = data[source_key][size]
+        rows.append((name, d["drafts"], d["drafts_with_positive"], d["positive_lines"], d["negative_lines"]))
+    return tabular(source, ("Labels", "Drafts", "Drafts with an error line", "Error lines", "Correct lines"),
+                   [tuple(str(v) for v in row) for row in rows])
+
+
+def judge_dispositions(results: Path) -> str:
+    """What the judge returned on the 1,319 test drafts, and its measured cost."""
+    source = f"results/{TEST}/metrics.json"
+    if not run_approved(results / TEST):
+        return pending(source)
+    judge = read(results / TEST / "metrics.json")["judge"]
+    status, usage = judge["status_counts"], judge["usage"]
+    rows = [("Test drafts judged", f"{judge['n']:,}"), ("First wrong line located", f"{status['localized']:,}"),
+            ("No error found", f"{status['no_error']:,}"), ("Error not placeable on one line", f"{status['unlocalizable']:,}"),
+            ("Empty draft, not sent", f"{status['empty']:,}"), ("Requests with timing", f"{judge['timed_requests']:,}"),
+            ("Mean seconds per request", f"{judge['request_seconds_mean']:.1f}"),
+            ("Input / output tokens", f"{usage['input_tokens']:,} / {usage['output_tokens']:,}"),
+            ("API cost (USD)", f"{judge['estimated_api_usd_from_reported_tokens']:.2f}")]
+    return tabular(source, ("Judge on the held-out test", "Value"), rows,
+                   "Output tokens include reasoning tokens. Cost is estimated from the reported token counts.")
+
+
+def drop_skeleton_rows(tex: str, label_cells: int) -> str:
+    """Remove rows of planned comparisons that were never run (every value cell is --)."""
+    kept = []
+    for line in tex.split("\n"):
+        body = line.rstrip()
+        body = body[:-2] if body.endswith("\\\\") else body
+        cells = [c.strip() for c in body.split("&")]
+        if line.rstrip().endswith("\\\\") and len(cells) > label_cells and all(
+                c == tables.MISSING for c in cells[label_cells:]):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+FINAL_ARENA_LABELS = (("All math hidden", "Fixed rules on"), ("all math hidden", "fixed rules on"))
+
+
+def relabel(tex: str) -> str:
+    for old, new in FINAL_ARENA_LABELS:
+        tex = tex.replace(old, new)
+    return tex
+
+
+def oracle_proxy(results: Path) -> str:
+    """The human dependent-line mask against the judge suffix on the same wrong drafts, at different budgets."""
+    source = "results/rq6_refine_dev/oracle_tail_proxy.json"
+    data = read(results / "rq6_refine_dev" / "oracle_tail_proxy.json")
+    same = data["on_same_start_drafts"]
+    rows = [("First wrong line and dependent lines", f"{data['on_all_drafts']['human_line_plus_dependents_fixes']}/{data['t7_drafts']}",
+             f"{same['masked_share_mean']['dependents']:.2f}"),
+            ("Judge suffix", f"{data['on_all_drafts']['judge_line_plus_tail_fixes']}/{data['t7_drafts']}",
+             f"{same['masked_share_mean']['tail']:.2f}"),
+            ("Judge starts at the human first line", f"{data['judge_start_equals_human_start']}/{data['t7_drafts']}", ""),
+            ("Exact McNemar $p$, fixes", tables._p(data["on_all_drafts"]["mcnemar"]["p"]), "")]
+    return tabular(source, ("Mask on the 31 wrong drafts", "Fixed", "Share"), rows,
+                   "Share = mean hidden share on the drafts where both masks start at the same line.")
+
+
+def latex_text(text: str) -> str:
+    for old, new in (("\\", r"\textbackslash{}"), ("&", r"\&"), ("%", r"\%"), ("$", r"\$"), ("#", r"\#"),
+                     ("_", r"\_"), ("{", r"\{"), ("}", r"\}")):
+        text = text.replace(old, new)
+    return text
+
+
+def judge_prompt(results: Path) -> str:
+    """The judge's fixed instructions, reprinted from the prompt file."""
+    source = "data/labels/rq6/judge_prompt.txt"
+    text = (results.parent / source).read_text().strip()
+    paragraphs = [latex_text(" ".join(block.split())) for block in text.split("\n\n")]
+    return tables.header(source, None) + "{\\footnotesize\n" + "\n\n".join(paragraphs) + "\n\\par}\n"

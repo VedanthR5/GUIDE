@@ -110,7 +110,8 @@ def _specref_point(rows: list[dict], split: str) -> dict | None:
                 and r["math_chars"] == "strict")
 
 
-def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: float | None = None) -> Path:
+def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: float | None = None,
+                 titles: list[tuple[str, str]] | None = None) -> Path:
     """RQ2: fix rate F and break rate B against the masked share, one line per rule, one column per arena.
 
     Each point sits at the run's realized share, nudged left or right by rule so points at one budget don't
@@ -125,7 +126,8 @@ def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: f
     metrics = [("fix_rate", "f_lo", "f_hi", "Fix rate $F$ (%)"), ("break_rate", "b_lo", "b_hi", "Break rate $B$ (%)")]
     with plt.rc_context(STYLE):
         fig, axes = plt.subplots(2, 2, figsize=(PAGE_IN, 3.3), sharex="col")
-        for col, (title, in_arena, share_key, planned, xlabel) in enumerate(ARENAS):
+        arenas = ARENAS if titles is None else [(t, f, k, p, x) for (_, f, k, p, _), (t, x) in zip(ARENAS, titles)]
+        for col, (title, in_arena, share_key, planned, xlabel) in enumerate(arenas):
             arena = [r for r in final if in_arena(r) and r[share_key] is not None]
             for row_i, (key, lo, hi, ylabel) in enumerate(metrics):
                 ax = axes[row_i][col]
@@ -195,14 +197,17 @@ def _code_points(ax, labels, series, offsets):
     ax.set_axisbelow(True)
 
 
-def code_breaks(masking: dict | None, statement: dict | None, path: Path) -> Path:
+def code_breaks(masking: dict | None, statement: dict | None, path: Path, stacked: bool = False) -> Path:
     """Break-rate differences on held-out code with paired 95% intervals.
 
     Left: T3-C complete policies minus full SpecRef, each at its own budget. Right: T3-D statement masks
     minus token-level entropy at exactly the same count on every draft. Pass None for a study that is not
     approved for manuscript use, and its panel stays empty with a note."""
     with plt.rc_context(STYLE):
-        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.6), width_ratios=(1.35, 1))
+        if stacked:  # one column of the report: complete policies on top, exact-count pairs below
+            fig, (left, right) = plt.subplots(2, 1, figsize=(COLUMN_IN, 2.85), height_ratios=(2.1, 1))
+        else:
+            fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.6), width_ratios=(1.35, 1))
         left.set_title("Complete policies minus full SpecRef\n(each policy at its own budget)", loc="left")
         right.set_title("Statement minus entropy\n(same count on every draft)", loc="left")
         for ax in (left, right):
@@ -227,7 +232,64 @@ def code_breaks(masking: dict | None, statement: dict | None, path: Path) -> Pat
             for handle, label in zip(*ax.get_legend_handles_labels()):
                 handles.setdefault(label, handle)
         if handles:
-            fig.legend(handles.values(), handles.keys(), frameon=False, ncol=4, loc="lower center",
-                       bbox_to_anchor=(0.5, -0.08))
-        fig.tight_layout(rect=(0, 0.06, 1, 1))
+            fig.legend(handles.values(), handles.keys(), frameon=False, ncol=4 if not stacked else 2,
+                       loc="lower center", bbox_to_anchor=(0.5, -0.08 if not stacked else -0.04))
+        fig.tight_layout(rect=(0, 0.06 if not stacked else 0.07, 1, 1))
+        return _save(fig, path)
+
+
+HELDOUT_COMPARISONS = (  # (paired key, label, what the comparison holds fixed)
+    ("judge_tail__vs__judge_tail_entropy", "Judge suffix vs entropy", "same drafts, same token count"),
+    ("judge_gated_specref__vs__specref", "Judge-gated SpecRef vs SpecRef", "same edits, judge decides whether"),
+    ("judge_tail__vs__specref", "Judge suffix vs SpecRef", "complete policies, own budgets"),
+    ("judge_tail__vs__fixed_suffix", "Judge suffix vs finder-free suffix", "complete policies, own budgets"),
+)
+HELDOUT_POLICIES = (("judge_tail", "Judge suffix"), ("judge_gated_specref", "Judge-gated SpecRef"),
+                    ("specref", "Full SpecRef"), ("fixed_suffix", "Finder-free suffix"),
+                    ("judge_tail_entropy", "Entropy, same count"))
+
+
+def heldout(metrics: dict, path: Path) -> Path:
+    """Held-out GSM8K test: paired accuracy differences (left) and fix and break rates by policy (right)."""
+    with plt.rc_context(STYLE):
+        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.25), width_ratios=(1.25, 1))
+        labels = []
+        for y, (key, label, held) in enumerate(HELDOUT_COMPARISONS):
+            entry = metrics["paired"][key]
+            change, (low, high) = 100 * entry["delta_accuracy"], (100 * v for v in entry["paired_ci95"])
+            primary = y == 0
+            left.errorbar(change, y, xerr=[[change - low], [high - change]], fmt="s" if primary else "o",
+                          color=INK if primary else "#2a78d6", markersize=6 if primary else 4.5,
+                          elinewidth=1.4 if primary else 0.9, capsize=2.5)
+            left.annotate(f"{change:+.1f}", (high, y), xytext=(4, 0), textcoords="offset points", va="center",
+                          fontsize=7, color=INK_2)
+            labels.append(f"{label}\n{held}")
+        left.set_yticks(range(len(labels)), labels)
+        left.set_ylim(len(labels) - 0.5, -0.5)
+        left.axvline(0, color=INK_3, linewidth=0.8)
+        left.set_xlim(-1, 15)
+        left.set_xlabel("Accuracy difference (percentage points)")
+        left.set_title("Paired differences, 95% intervals (square: primary)", loc="left")
+        left.grid(axis="x", color=GRID, linewidth=0.55)
+        left.set_axisbelow(True)
+        arms = metrics["arms"]
+        ys = range(len(HELDOUT_POLICIES))
+        fix = [100 * arms[k]["fixes"] / arms[k]["initially_wrong"] for k, _ in HELDOUT_POLICIES]
+        brk = [100 * arms[k]["breaks"] / arms[k]["initially_right"] for k, _ in HELDOUT_POLICIES]
+        bars_f = right.barh([y - 0.19 for y in ys], fix, 0.36, color=FIX_COLOR, label="Wrong drafts fixed")
+        bars_b = right.barh([y + 0.19 for y in ys], brk, 0.36, color=BREAK_COLOR, hatch="////", edgecolor="white",
+                            linewidth=0, label="Correct drafts broken")
+        for bars, key in ((bars_f, "fixes"), (bars_b, "breaks")):
+            for bar, (k, _) in zip(bars, HELDOUT_POLICIES):
+                right.annotate(str(arms[k][key]), (bar.get_width(), bar.get_y() + bar.get_height() / 2),
+                               xytext=(3, 0), textcoords="offset points", va="center", fontsize=6.5, color=INK_2)
+        right.set_yticks(list(ys), [name for _, name in HELDOUT_POLICIES])
+        right.set_ylim(len(HELDOUT_POLICIES) - 0.5, -0.5)
+        right.set_xlim(0, 40)
+        right.set_xlabel("Rate (%): fixes of wrong drafts, breaks of correct drafts")
+        right.set_title("Fix and break rates", loc="left")
+        right.grid(axis="x", color=GRID, linewidth=0.55)
+        right.set_axisbelow(True)
+        right.legend(frameon=False, loc="lower right", fontsize=6.5)
+        fig.tight_layout()
         return _save(fig, path)

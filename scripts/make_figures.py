@@ -50,14 +50,30 @@ def copy_generated(source: Path):
     return draw
 
 
+FINAL_ARENAS = [("Selective ($\\rho$ over all tokens)", "Masked share $\\rho$"),
+                ("Fixed rules on ($\\rho_{\\mathrm{free}}$ over the remaining tokens)", "Share of the remaining tokens hidden")]
+TEST_RUN = ROOT / "results" / "rq6_refine_test_judge_d9a835d5d7ab_delta"
+
+
+def heldout(out: Path) -> Path:
+    manifest = json.loads((TEST_RUN / "manifest.json").read_text())
+    if manifest["config"].get("final") is not True:
+        raise SystemExit("The held-out comparison is not approved for the report")
+    return figures.heldout(json.loads((TEST_RUN / "metrics.json").read_text()), out)
+
+
 FINAL_FIGURES = {
+    "heldout.pdf": heldout,
+    "fb_vs_budget_dev.pdf": lambda out: figures.fb_vs_budget(
+        load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv"), "dev", out, specref_free_share_dev(),
+        titles=FINAL_ARENAS),
     # scripts/t5_test_results.py and scripts/make_closeout_evidence.py draw these from the saved outcomes.
     "judge_test_paired.pdf": copy_generated(ROOT / "results" / "rq6_refine_test_judge_d9a835d5d7ab_delta" / "paired_accuracy.pdf"),
     "judge_dev.pdf": copy_generated(ROOT / "docs" / "reviews" / "closeout" / "judge_refinement.pdf"),
     "human_oracle.pdf": copy_generated(ROOT / "docs" / "reviews" / "closeout" / "human_oracle.pdf"),
     "code_breaks.pdf": lambda out: figures.code_breaks(
         approved(ROOT / "results" / "t3c_comparison" / "paired_summary.json"),
-        approved(ROOT / "results" / "t3d_mbpp_test" / "paired_summary.json"), out),
+        approved(ROOT / "results" / "t3d_mbpp_test" / "paired_summary.json"), out, stacked=True),
 }
 
 

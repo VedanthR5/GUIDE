@@ -572,7 +572,7 @@ def soft_touched(results_dir: Path) -> str:
     ]) + "\n"
 
 
-def compute_projection(compute_log: Path, plan: dict, prices: dict) -> str:
+def compute_projection(compute_log: Path, plan: dict, prices: dict, aws: bool = False) -> str:
     """Projected GPU hours and cost for planned experiments, from measured per-problem costs in the compute
     log (configs/compute_projection.yaml names the source runs). Forecasts, not spending."""
     rows = list(csv.DictReader(compute_log.open())) if compute_log.exists() else []
@@ -597,15 +597,17 @@ def compute_projection(compute_log: Path, plan: dict, prices: dict) -> str:
             hours += sum(x["runs"] * x["problems"] * units[x["unit"]] for x in e.get("extra", []))
             usd = hours * rate + e["runs"] * units[e["grading"]] if e.get("grading") else hours * rate
             tier_h, tier_usd = tier_h + hours, tier_usd + usd
-            rows_t.append(f"\\quad {e['label']} & {e['runs']} $\\times$ {e['problems']:,} & {hours:.1f} & {usd:.0f} \\\\")
+            aws_cell = f" & {hours * float(prices['aws']['L40S']):.0f}" if aws else ""
+            rows_t.append(f"\\quad {e['label']} & {e['runs']} $\\times$ {e['problems']:,} & {hours:.1f} & {usd:.0f}{aws_cell} \\\\")
         # The tier header carries the tier total.
-        body.append(f"\\textit{{{tier['name']}}} & & \\textit{{{tier_h:.1f}}} & \\textit{{{tier_usd:.0f}}} \\\\")
+        aws_total = f" & \\textit{{{tier_h * float(prices['aws']['L40S']):.0f}}}" if aws else ""
+        body.append(f"\\textit{{{tier['name']}}} & & \\textit{{{tier_h:.1f}}} & \\textit{{{tier_usd:.0f}}}{aws_total} \\\\")
         body.extend(rows_t)
     return header("docs/compute_log.csv and configs/compute_projection.yaml", used,
                   "Projections: runs x problems x measured L40S hours per problem, priced at configs/compute_prices.yaml.") + "\n".join([
-        "\\begin{tabular}{lrrr}",
+        "\\begin{tabular}{lrrr" + ("r}" if aws else "}"),
         "\\hline",
-        "Planned experiment & Runs $\\times$ problems & GPU h & USD \\\\",
+        "Planned experiment & Runs $\\times$ problems & GPU h & " + ("Modal USD & AWS USD" if aws else "USD") + " \\\\",
         "\\hline",
         *body,
         "\\hline",
