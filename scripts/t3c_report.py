@@ -157,7 +157,9 @@ def main():
     manifest = read(args.manifest)
     from t3_grade_control import save
 
-    report = {"task": "T3-C", "final": False, "plan_sha256": fingerprint(manifest),
+    # Manuscript approval is recorded in the saved summary. Replay keeps it and recomputes everything else.
+    approved = args.out.exists() and read(args.out).get("final") is True
+    report = {"task": "T3-C", "final": approved, "plan_sha256": fingerprint(manifest),
               "mcnemar": "seed 0 only", "bootstrap": "paired problems after averaging seeds",
               "benchmarks": {benchmark: {suite: evaluate_suite(
                   args.results, benchmark, suite, manifest, compact=args.compact_checkpoints,

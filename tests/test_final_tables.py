@@ -80,10 +80,10 @@ def test_code_tables_gate_and_keep_budget_distinctions(tmp_path):
     mark_approved(True)
     masking, paired, statement = render()
     # Requested and realized budgets stay separate, and Soft keeps strength and touched share apart.
-    assert "Full SpecRef & none & 0.79 & 0.80 & 0.79 & 0.80 & 3/10 & 3/8 & 6/38 & 6/16" in masking
-    assert "Soft & 0.30 & 0.29 & 0.31 & 1.00 & 1.00 & 2/23 & 1/20 & 3/51 & 3/19" in masking
-    assert "Graded & 0.30 & 0.30 & 0.30 & 0.30 & 0.30 & 2.67/0" in masking
+    assert "Full SpecRef & none & 0.79 / 0.80 & 0.79 / 0.80 & 3/10 & 3/8 & 6/38 & 6/16" in masking
+    assert "Soft & 0.30 & 0.29 / 0.31 & 1.00 / 1.00 & 2/23 & 1/20 & 3/51 & 3/19" in masking
+    assert "Graded & 0.30 & 0.30 / 0.30 & 0.30 / 0.30 & 2.67/0" in masking
     assert "TopK & -13.3 [-21.4, -5.3]" in paired
     assert "Budgets differ between policies" in paired
-    assert "MBPP & Full SpecRef & 0.80 & 0.37 & 85 & 8/5 of 326 & 28/9 of 174 & 26/9 & +10.9 [+5.7, +16.7]" in statement
+    assert "MBPP & Full SpecRef & 0.80 & 0.37 & 85 & 8/5 of 326 & 28/9 of 174 & 26/9 & +10.9 [+5.7, +16.7] & $<$0.001" in statement
     assert "exactly the same count" in statement

@@ -1,5 +1,5 @@
 {
-  "paired_summary_sha256": "a3e912dab799814de047a14715f88939bb77c26cacdb81654f6be2a0a09b41db",
+  "paired_summary_sha256": "3aba20a0355f12e1ffe3c32ce5e309ab0fbac374f00f09067312a2c6536aa803",
   "method": "Independent exact counts and rational binomial McNemar from grading files",
   "verified": {
     "humaneval_base": {
@@ -23,5 +23,5 @@
       "paired_tests": 16
     }
   },
-  "human_spot_checks": "pending"
+  "human_spot_checks": "not required, automated replay accepted (decisions.md, 2026-11-29)"
 }

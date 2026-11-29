@@ -1,6 +1,39 @@
 \section{Supporting analyses}
 \draftnote{Add the oracle exclusion accounting, saved-mask coverage, conditional endpoint repairs and paired test details. Treat the finding-and-fixing product as a descriptive analysis for this cohort. Preserve private reviews outside the report.}
 
+\section{Detailed code results}
+\label{sec:code-detail}
+Table~\ref{tab:code-control} gives the draft and edited pass rates for full SpecRef on each suite. The MBPP validation row comes from the tasks used to set the code prompt and budgets. Table~\ref{tab:code-masking} gives fixes, breaks, and budgets for every complete masking policy, and Table~\ref{tab:code-masking-paired} gives their paired differences from SpecRef. Table~\ref{tab:code-statement} gives the exact-count comparison of statement and entropy masks.
+
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/code_control}}
+\caption{Full SpecRef on code, paired per problem. $\rho$ is the mean share of draft tokens hidden. Pass rates are percentages. Fixed and broken give failing drafts fixed and passing drafts broken. $p$ is an exact McNemar test. The + rows use EvalPlus tests.}
+\label{tab:code-control}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{tables/code_masking}}
+\caption{Complete masking policies on held-out code. Each suite column gives failing drafts fixed (F) and passing drafts broken (B), out of the failing and passing drafts shown in its header. The requested share is the hidden share each selective rule was calibrated to on MBPP validation. Full SpecRef has no requested share because its fixed rules set its size. The realized share is the mean share of draft tokens hidden on test, shown for HumanEval (HE) and MBPP. For Soft, the realized share is its mean blend strength, and the touched share counts every token it blended at nonzero strength. Graded and Random average three seeds, so their counts can be fractional.}
+\label{tab:code-masking}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{tables/code_masking_paired}}
+\caption{Each complete policy minus full SpecRef on the same drafts. B is the break rate among initially passing programs and A is the pass rate, both in percentage points with paired problem-bootstrap 95\% intervals after averaging seeds per problem. The policies hide different shares, so these are comparisons of whole policies.}
+\label{tab:code-masking-paired}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{tables/code_statement}}
+\caption{Statement masks (S) against token-level entropy masks (E) with the same number of hidden tokens on every MBPP draft. The requested share is the size of the full SpecRef or selective TopK mask on the same draft. The realized share is the share the statement masks reached, and each entropy mask hides exactly that many tokens. Empty masks count drafts with no selected statement, which keep their original text and stay in every denominator. Compiled breaks counts broken programs that still compiled. $\Delta$B is the statement minus entropy break rate with a paired bootstrap 95\% interval, and $p$ is an exact McNemar test on breaks.}
+\label{tab:code-statement}
+\end{table*}
+
 \section{Detailed timeline and work record}
 \label{sec:work-record}
 \draftnote{Record the dates, owners and actual hours by person and stage, covering reading, debugging, coding, running and writing. Have the team verify the entries.}

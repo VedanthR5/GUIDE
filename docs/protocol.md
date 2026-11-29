@@ -27,7 +27,7 @@ The dev/train split is fixed in `data/splits/gsm8k_splits.json` (seed 10423). Ne
 5. **K > 1 with deterministic rules.** TopK and greedy LLaDA give identical edits. Use LLaDA sampling (temperature > 0) for every K = 4 run, or don't compare TopK at K = 4.
 6. **Every number comes from a file.** Tables and figures are generated from `results/` by scripts. Nobody types a result into the paper.
 7. **Log compute.** Every GPU job appends to `docs/compute_log.csv` (automatic in `scripts/run.py` and `modal_app.py`).
-8. **Human verification.** Before a number goes into a report, a second person reruns or spot-checks it and notes it in the PR.
+8. **Verification.** Before a number goes into a report, an independent automated replay reproduces it from the saved outcomes, or a second person reruns or spot-checks it. The PR names the replay command or the reviewer (`decisions.md`, 2026-11-29).
 9. **Code test sets.** For code, the prompt, completion format, token cap, test harness, masking budgets, and the configs to compare are fixed using MBPP validation only, and recorded in `decisions.md` before any HumanEval or MBPP test outcome is read. After test outcomes are read, no method or threshold is chosen from them. A later change means a new decisions entry, and the earlier test numbers stay reported.
 10. **Generated code runs only in a sandbox,** with a time limit per test and no network access.
 

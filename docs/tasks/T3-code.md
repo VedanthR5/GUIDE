@@ -1,5 +1,5 @@
 # T3-code  Refinement tension on code: SpecRef, masking rules and syntax-aware masking (RQ1 code half, RQ4)
-RQ: RQ1, RQ4, RQ2 (code)    Status: done. T3-A to T3-D complete and the code direction is closed (`decisions.md`, 2026-11-29). Human verification and manuscript approval pending    Core (`decisions.md`, 2026-11-19)
+RQ: RQ1, RQ4, RQ2 (code)    Status: done. T3-A to T3-D complete and the code direction is closed (`decisions.md`, 2026-11-29). Approved for manuscript use (`final: true`)    Core (`decisions.md`, 2026-11-19)
 Depends on: nothing for T3-A. T3-B needs T3-A. T3-C needs T3-B and the GSM8K Thresh and Soft runs (T2).
 Why: SpecRef's paper reports HumanEval falling from 44.51% to 25.61%. That collapse motivates GUIDE, but the paper gives no per-problem outcomes, so our own SpecRef run on our own frozen code drafts is the control every masking rule is compared against (F and B are paired per problem). Matching the paper's number isn't the goal. If SpecRef doesn't break code in our setup, report that. It changes the code part of objective 2.
 
@@ -156,7 +156,7 @@ PYTHONPATH=src:scripts python scripts/t3_grade_control_plus.py --run-dir results
 
 MBPP Plus covers 221 tasks: the 224 MBPP+ v0.2.0 tasks that are also MBPP test IDs, minus 3 whose function names differ between releases (`Mbpp/160`, `Mbpp/166`, `Mbpp/167`). Plus summaries store statuses and failing-test counts, not failing inputs.
 
-T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The baseline human spot-checks remain pending under protocol rule 8. The results are non-final pending human review. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
+T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The results are verified by automated replay and final. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
 
 ### T3-C results and interpretation
 
@@ -170,11 +170,7 @@ Read the budgets in two parts:
 
 These are comparisons of complete policies. Each rule chose its own positions and, apart from the calibration target, its own count on each draft. They show which policy broke fewer programs. They do not isolate placement at equal counts. T3-D asks that narrower question. Paired intervals average stochastic seeds per problem, and exact McNemar tests use seed 0.
 
-Outstanding before manuscript use:
-
-1. Human spot-checks of the T3-B baseline packets, 10 preselected cases each for HumanEval and MBPP, by a second person (protocol rule 8). [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
-2. A second-person check of the T3-C numbers. The independent automated replay passes (`PYTHONPATH=src python scripts/t3c_verify.py`). It recomputes the counts and exact tests from the saved grades. `human_spot_checks` in the verification file remains `pending`.
-3. Team approval for manuscript use, after which the source records can be marked `final: true`.
+**Manuscript status.** The team approved the T3-C and T3-D results for manuscript use on 2026-11-29 and both paired summaries are marked `final: true`. The final report uses them in its code section. The independent automated replay passes (`PYTHONPATH=src python scripts/t3c_verify.py`). It recomputes the counts and exact tests from the saved grades. The team accepted this replay as verification under protocol rule 8 (`decisions.md`, 2026-11-29). [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
 
 ### Superseded: v2 controls (parser bug)
 
@@ -186,7 +182,7 @@ The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported th
 
 ## T3-D  Syntax-aware masking on code
 
-RQ: RQ4, RQ2 (code). Status: done. The MBPP and MBPP+ held-out comparison is complete and independently replayed. Human verification and manuscript approval are pending.
+RQ: RQ4, RQ2 (code). Status: done. The MBPP and MBPP+ held-out comparison is complete, independently replayed and approved for manuscript use.
 Depends on: T3-B extraction v3 controls and frozen drafts. Reuse T3-C controls when their masks match. Do not delay T3-C, T5 or T7.
 
 ### Question
@@ -259,7 +255,7 @@ PYTHONPATH=src python scripts/t3d_grade.py report
 
 The freeze command uses the measured validation runtime and the archived MBPP cohort hash to prepare a held-out proposal for team review. In validation, neither statement mask repaired a failing draft. At the higher realized budget, statement masking broke one additional passing draft relative to entropy. The lower-budget arms had identical pass verdicts. [Validation grades](../../results/t3d_validation/grading.json) · [Held-out review packet](../reviews/t3d-mbpp-freeze.md)
 
-This post-hoc study was motivated by the earlier code results. The team approved the frozen MBPP-first comparison before the run. On MBPP, the higher-budget statement mask broke more working drafts than equal-count entropy, and most of those edited drafts still compiled. At the lower matched budget, neither suite showed a detectable break-rate difference. The results remain non-final pending human verification. [Held-out report](../../results/t3d_mbpp_test/report.md) · [Verification](../../results/t3d_mbpp_test/verification.json)
+This post-hoc study was motivated by the earlier code results. The team approved the frozen MBPP-first comparison before the run. On MBPP, the higher-budget statement mask broke more working drafts than equal-count entropy, and most of those edited drafts still compiled. At the lower matched budget, neither suite showed a detectable break-rate difference. The results are verified by automated replay and final. [Held-out report](../../results/t3d_mbpp_test/report.md) · [Verification](../../results/t3d_mbpp_test/verification.json)
 
 ### T3-D results and interpretation
 
@@ -273,10 +269,7 @@ Syntax-aware placement did not help on held-out MBPP. Keep this negative result 
 
 **Scope.** The run covered MBPP and MBPP+ only. Eight MBPP drafts took the logical-line fallback. All eight were initially failing, and none was fixed. HumanEval was outside the approved MBPP-first plan and will not be run, because the code direction is closed (`decisions.md`, 2026-11-29).
 
-Outstanding before manuscript use:
-
-1. A second-person check of the T3-D numbers (protocol rule 8). The independent automated replay passes (`python scripts/t3d_verify.py`). It recomputes the cohort sizes, exact-count pairing, counts, valid-code breaks and exact break tests from the saved grades. `human_review` in the verification file remains `pending`. [Verification](../../results/t3d_mbpp_test/verification.json)
-2. Team approval for manuscript use, after which the paired summary can be marked `final: true`. [Verification proposal](../reviews/code-verification.md)
+**Manuscript status.** The team approved the T3-C and T3-D results for manuscript use on 2026-11-29 and both paired summaries are marked `final: true`. The independent automated replay passes (`python scripts/t3d_verify.py`). It recomputes the cohort sizes, exact-count pairing, counts, valid-code breaks and exact break tests from the saved grades. The team accepted this replay as verification under protocol rule 8 (`decisions.md`, 2026-11-29). [Verification](../../results/t3d_mbpp_test/verification.json) · [Verification record](../reviews/code-verification.md)
 
 Acceptance:
 - Test spans and protected tokens on nested blocks, multiline statements, Unicode, malformed drafts and empty masks.

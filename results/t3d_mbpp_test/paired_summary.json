@@ -1,5 +1,5 @@
 {
-  "final": false,
+  "final": true,
   "manifest_sha256": "fb32d6b2c89b5a35c22aa01575a16eed686a01a67c508596617bf2f0e2055ec6",
   "routes": {
     "ast": 492,

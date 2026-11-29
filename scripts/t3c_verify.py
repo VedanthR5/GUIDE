@@ -68,7 +68,7 @@ def main():
               for benchmark, suites in report["benchmarks"].items() for suite, result in suites.items()}
     receipt = {"paired_summary_sha256": hashlib.sha256(report_bytes).hexdigest(),
                "method": "Independent exact counts and rational binomial McNemar from grading files",
-               "verified": checks, "human_spot_checks": "pending"}
+               "verified": checks, "human_spot_checks": "not required, automated replay accepted (decisions.md, 2026-11-29)"}
     content = json.dumps(receipt, indent=2) + "\n"
     path = COMPARISON / "verification.json"
     if path.exists():

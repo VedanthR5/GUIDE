@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-29 (Automated replay satisfies protocol rule 8, and the code results are final)
+
+Vedanth relayed the team's decision that human verification is not required. An independent automated replay that reproduces a number from the saved outcomes now satisfies protocol rule 8, and the PR names the replay command. A second-person check remains an accepted alternative. The rule text in `protocol.md` is updated to match.
+
+The team approved the T3-C and T3-D results for the final report. Both paired summaries are marked `final: true`. `scripts/t3c_verify.py` and `scripts/t3d_verify.py` regenerated both receipts and record that human review is not required. The report scripts keep the recorded approval when they replay a summary. [Protocol](protocol.md#hard-rules) · [Verification record](reviews/code-verification.md)
+
 ## 2026-11-29 (Closed the code research direction)
 
 Vedanth directed that the T3-C and T3-D results are sufficient to answer RQ4 and close the code direction. Team approval is the merge of PR #37. Launch no further code experiments, including the optional HumanEval extension of T3-D. A new code experiment would need a new entry.
