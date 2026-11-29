@@ -168,7 +168,7 @@ The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported th
 
 ## T3-D  Syntax-aware masking on code
 
-RQ: RQ4, RQ2 (code). Status: MBPP validation inference and base grading complete. The MBPP-first held-out comparison is ready for team review.
+RQ: RQ4, RQ2 (code). Status: MBPP validation inference and base grading complete. The MBPP and MBPP+ held-out comparison is complete and replayed. Human verification is pending.
 Depends on: T3-B extraction v3 controls and frozen drafts. Reuse T3-C controls when their masks match. Do not delay T3-C, T5 or T7.
 
 ### Question
@@ -227,9 +227,21 @@ PYTHONPATH=src python scripts/t3d_validation.py
 PYTHONPATH=src python scripts/t3d_freeze.py
 ```
 
-Run the grader with the frozen macOS Python 3.12.15 environment. The freeze command uses the measured validation runtime and the archived MBPP cohort hash to prepare a held-out proposal for team review. In validation, neither statement mask repaired a failing draft. At the higher realized budget, statement masking broke one additional passing draft relative to entropy. The lower-budget arms had identical pass verdicts. [Validation grades](../../results/t3d_validation/grading.json) · [Held-out review packet](../reviews/t3d-mbpp-freeze.md)
+Run the grader with the frozen macOS Python 3.12.15 environment. The held-out commands use the approved manifest and its separate T3-D ledger.
 
-This study was motivated by code test results already seen. Record it as a post-hoc follow-up, retain all earlier results and make no choices using new held-out outcomes. Team review is required before the held-out comparison.
+```sh
+MODAL_PROFILE=sksound GUIDE_COMPUTE_LOG="$PWD/docs/compute_log_t3d_modal.csv" \
+  modal run --detach modal_app.py::t3d_heldout --launch
+PYTHONPATH=src python scripts/t3d_grade.py base
+for arm in specref_statement specref_entropy topk_statement topk_entropy; do
+  MODAL_PROFILE=sksound PYTHONPATH=src python scripts/t3d_grade.py plus --arm "$arm"
+done
+PYTHONPATH=src python scripts/t3d_grade.py report
+```
+
+The freeze command uses the measured validation runtime and the archived MBPP cohort hash to prepare a held-out proposal for team review. In validation, neither statement mask repaired a failing draft. At the higher realized budget, statement masking broke one additional passing draft relative to entropy. The lower-budget arms had identical pass verdicts. [Validation grades](../../results/t3d_validation/grading.json) · [Held-out review packet](../reviews/t3d-mbpp-freeze.md)
+
+This post-hoc study was motivated by the earlier code results. The team approved the frozen MBPP-first comparison before the run. On MBPP, the higher-budget statement mask broke more working drafts than equal-count entropy, and most of those edited drafts still compiled. At the lower matched budget, neither suite showed a detectable break-rate difference. The results remain non-final pending human verification. [Held-out report](../../results/t3d_mbpp_test/report.md) · [Verification](../../results/t3d_mbpp_test/verification.json)
 
 Acceptance:
 - Test spans and protected tokens on nested blocks, multiline statements, Unicode, malformed drafts and empty masks.

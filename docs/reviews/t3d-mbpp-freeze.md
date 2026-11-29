@@ -1,6 +1,6 @@
 # T3-D MBPP-first freeze for team review
 
-**Decision requested.** Review the frozen MBPP-only comparison. Authorize a held-out launch separately after the worker and grading preflight. This follow-up was motivated by the saved T3-B and T3-C results. The new policy and budgets were checked using only the 90 MBPP validation drafts. [Proposed manifest](../../results/t3d_mbpp_test_freeze/manifest.json)
+**Status.** The team approved the frozen MBPP-only comparison through Shiva, and held-out refinement and grading are complete. Human verification remains pending. [Approval](../../results/t3d_mbpp_test_freeze/approval.json) · [Results](../../results/t3d_mbpp_test/report.md) This follow-up was motivated by the saved T3-B and T3-C results. The new policy and budgets were checked using only the 90 MBPP validation drafts. [Proposed manifest](../../results/t3d_mbpp_test_freeze/manifest.json)
 
 ## Comparison
 
@@ -16,4 +16,4 @@ The primary endpoint is the paired difference in base break rates among initiall
 
 The saved validation plan records mask positions and budget gaps for every draft. The execution and grading receipts preserve the measured runtime and frozen Seatbelt results. The manifest projects aggregate held-out decode time from the observed validation decode time per draft, adds 50% headroom and five startup minutes, then rounds the reservation up to the next 15 minutes. CPU grading is separate. [Mask plan](../../results/t3d_validation/mask_plan.json) · [GPU receipt](../../results/t3d_validation/refinement.json) · [Validation grades](../../results/t3d_validation/grading.json) · [Separate compute ledger](../compute_log_t3d_modal.csv)
 
-The proposed run uses an L40S in Shiva's Modal workspace. Confirm the allowance and manifest in review before staging held-out jobs. HumanEval remains outside this MBPP-first proposal. No new held-out masks, edits or grades were generated for T3-D.
+The run used an L40S in Shiva's Modal workspace and stayed inside the approved reservation. HumanEval remains outside the completed MBPP-first study. [Modal run](https://modal.com/apps/sksound/main/ap-HjglaTJJ6BeZLuxGFUfNtf) · [Separate compute ledger](../compute_log_t3d_modal.csv)

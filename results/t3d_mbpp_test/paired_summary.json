@@ -1,0 +1,866 @@
+{
+  "final": false,
+  "manifest_sha256": "fb32d6b2c89b5a35c22aa01575a16eed686a01a67c508596617bf2f0e2055ec6",
+  "routes": {
+    "ast": 492,
+    "fallback": 8
+  },
+  "new_nonempty_masks": 1019,
+  "new_forward_passes": 19009,
+  "reused_masks": 75,
+  "worker_seconds": 722.961744546,
+  "suites": {
+    "base": {
+      "specref": {
+        "statement": {
+          "n": 500,
+          "a0": 0.348,
+          "a": 0.308,
+          "fix_rate": 0.024539877300613498,
+          "break_rate": 0.16091954022988506,
+          "n_wrong": 326,
+          "n_right": 174,
+          "fixes": 8,
+          "breaks": 28,
+          "syntax": {
+            "extraction_failed": 17,
+            "parse_success": 483,
+            "compile_success": 483,
+            "breaks_with_extraction_failure": 2,
+            "breaks_with_extraction_syntax_error": 2,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 26
+          }
+        },
+        "entropy": {
+          "n": 500,
+          "a0": 0.348,
+          "a": 0.34,
+          "fix_rate": 0.015337423312883436,
+          "break_rate": 0.05172413793103448,
+          "n_wrong": 326,
+          "n_right": 174,
+          "fixes": 5,
+          "breaks": 9,
+          "syntax": {
+            "extraction_failed": 18,
+            "parse_success": 482,
+            "compile_success": 482,
+            "breaks_with_extraction_failure": 0,
+            "breaks_with_extraction_syntax_error": 0,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 9
+          }
+        },
+        "paired_statement_minus_entropy": {
+          "accuracy": {
+            "delta": -0.032,
+            "ci95": [
+              -0.052,
+              -0.012
+            ]
+          },
+          "fix_rate": {
+            "delta": 0.009202453987730062,
+            "ci95": [
+              -0.003067484662576687,
+              0.024539877300613498
+            ]
+          },
+          "break_rate": {
+            "delta": 0.10919540229885058,
+            "ci95": [
+              0.05747126436781609,
+              0.16666666666666666
+            ]
+          }
+        },
+        "mcnemar": {
+          "accuracy": {
+            "n01": 6,
+            "n10": 22,
+            "p": 0.0037191659212112427
+          },
+          "breaks": {
+            "n01": 2,
+            "n10": 21,
+            "p": 6.604194641113281e-05
+          },
+          "fixes": {
+            "n01": 4,
+            "n10": 1,
+            "p": 0.375
+          }
+        },
+        "budget": {
+          "target_share": 0.8047528767608706,
+          "actual_share": 0.3696320040733889,
+          "empty_masks": 85,
+          "mean_gap_tokens": 28.392
+        },
+        "by_route": {
+          "ast": {
+            "statement": {
+              "n": 492,
+              "a0": 0.35365853658536583,
+              "a": 0.3130081300813008,
+              "fix_rate": 0.025157232704402517,
+              "break_rate": 0.16091954022988506,
+              "n_wrong": 318,
+              "n_right": 174,
+              "fixes": 8,
+              "breaks": 28
+            },
+            "entropy": {
+              "n": 492,
+              "a0": 0.35365853658536583,
+              "a": 0.34552845528455284,
+              "fix_rate": 0.015723270440251572,
+              "break_rate": 0.05172413793103448,
+              "n_wrong": 318,
+              "n_right": 174,
+              "fixes": 5,
+              "breaks": 9
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": -0.032520325203252036,
+                "ci95": [
+                  -0.054878048780487805,
+                  -0.012195121951219513
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.009433962264150943,
+                "ci95": [
+                  -0.0031446540880503146,
+                  0.025157232704402517
+                ]
+              },
+              "break_rate": {
+                "delta": 0.10919540229885058,
+                "ci95": [
+                  0.05747126436781609,
+                  0.16666666666666666
+                ]
+              }
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 6,
+                "n10": 22,
+                "p": 0.0037191659212112427
+              },
+              "breaks": {
+                "n01": 2,
+                "n10": 21,
+                "p": 6.604194641113281e-05
+              },
+              "fixes": {
+                "n01": 4,
+                "n10": 1,
+                "p": 0.375
+              }
+            }
+          },
+          "fallback": {
+            "statement": {
+              "n": 8,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 8,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "entropy": {
+              "n": 8,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 8,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "break_rate": null
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "breaks": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "fixes": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              }
+            }
+          }
+        }
+      },
+      "topk": {
+        "statement": {
+          "n": 500,
+          "a0": 0.348,
+          "a": 0.342,
+          "fix_rate": 0.006134969325153374,
+          "break_rate": 0.028735632183908046,
+          "n_wrong": 326,
+          "n_right": 174,
+          "fixes": 2,
+          "breaks": 5,
+          "syntax": {
+            "extraction_failed": 12,
+            "parse_success": 488,
+            "compile_success": 488,
+            "breaks_with_extraction_failure": 0,
+            "breaks_with_extraction_syntax_error": 0,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 5
+          }
+        },
+        "entropy": {
+          "n": 500,
+          "a0": 0.348,
+          "a": 0.346,
+          "fix_rate": 0.003067484662576687,
+          "break_rate": 0.011494252873563218,
+          "n_wrong": 326,
+          "n_right": 174,
+          "fixes": 1,
+          "breaks": 2,
+          "syntax": {
+            "extraction_failed": 8,
+            "parse_success": 492,
+            "compile_success": 492,
+            "breaks_with_extraction_failure": 0,
+            "breaks_with_extraction_syntax_error": 0,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 2
+          }
+        },
+        "paired_statement_minus_entropy": {
+          "accuracy": {
+            "delta": -0.004,
+            "ci95": [
+              -0.014,
+              0.006
+            ]
+          },
+          "fix_rate": {
+            "delta": 0.003067484662576687,
+            "ci95": [
+              0.0,
+              0.009202453987730062
+            ]
+          },
+          "break_rate": {
+            "delta": 0.017241379310344827,
+            "ci95": [
+              -0.005747126436781609,
+              0.04597701149425287
+            ]
+          }
+        },
+        "mcnemar": {
+          "accuracy": {
+            "n01": 2,
+            "n10": 4,
+            "p": 0.6875
+          },
+          "breaks": {
+            "n01": 1,
+            "n10": 4,
+            "p": 0.375
+          },
+          "fixes": {
+            "n01": 1,
+            "n10": 0,
+            "p": 1.0
+          }
+        },
+        "budget": {
+          "target_share": 0.30261161309514983,
+          "actual_share": 0.11703210793247155,
+          "empty_masks": 216,
+          "mean_gap_tokens": 5.874
+        },
+        "by_route": {
+          "ast": {
+            "statement": {
+              "n": 492,
+              "a0": 0.35365853658536583,
+              "a": 0.3475609756097561,
+              "fix_rate": 0.006289308176100629,
+              "break_rate": 0.028735632183908046,
+              "n_wrong": 318,
+              "n_right": 174,
+              "fixes": 2,
+              "breaks": 5
+            },
+            "entropy": {
+              "n": 492,
+              "a0": 0.35365853658536583,
+              "a": 0.3516260162601626,
+              "fix_rate": 0.0031446540880503146,
+              "break_rate": 0.011494252873563218,
+              "n_wrong": 318,
+              "n_right": 174,
+              "fixes": 1,
+              "breaks": 2
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": -0.0040650406504065045,
+                "ci95": [
+                  -0.014227642276422764,
+                  0.006097560975609756
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.0031446540880503146,
+                "ci95": [
+                  0.0,
+                  0.009433962264150943
+                ]
+              },
+              "break_rate": {
+                "delta": 0.017241379310344827,
+                "ci95": [
+                  -0.005747126436781609,
+                  0.04597701149425287
+                ]
+              }
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 2,
+                "n10": 4,
+                "p": 0.6875
+              },
+              "breaks": {
+                "n01": 1,
+                "n10": 4,
+                "p": 0.375
+              },
+              "fixes": {
+                "n01": 1,
+                "n10": 0,
+                "p": 1.0
+              }
+            }
+          },
+          "fallback": {
+            "statement": {
+              "n": 8,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 8,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "entropy": {
+              "n": 8,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 8,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "break_rate": null
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "breaks": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "fixes": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "plus": {
+      "specref": {
+        "statement": {
+          "n": 221,
+          "a0": 0.3755656108597285,
+          "a": 0.34841628959276016,
+          "fix_rate": 0.043478260869565216,
+          "break_rate": 0.14457831325301204,
+          "n_wrong": 138,
+          "n_right": 83,
+          "fixes": 6,
+          "breaks": 12,
+          "syntax": {
+            "extraction_failed": 5,
+            "parse_success": 216,
+            "compile_success": 216,
+            "breaks_with_extraction_failure": 1,
+            "breaks_with_extraction_syntax_error": 1,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 11
+          }
+        },
+        "entropy": {
+          "n": 221,
+          "a0": 0.3755656108597285,
+          "a": 0.3665158371040724,
+          "fix_rate": 0.028985507246376812,
+          "break_rate": 0.07228915662650602,
+          "n_wrong": 138,
+          "n_right": 83,
+          "fixes": 4,
+          "breaks": 6,
+          "syntax": {
+            "extraction_failed": 6,
+            "parse_success": 215,
+            "compile_success": 215,
+            "breaks_with_extraction_failure": 0,
+            "breaks_with_extraction_syntax_error": 0,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 6
+          }
+        },
+        "paired_statement_minus_entropy": {
+          "accuracy": {
+            "delta": -0.01809954751131222,
+            "ci95": [
+              -0.049773755656108594,
+              0.013574660633484163
+            ]
+          },
+          "fix_rate": {
+            "delta": 0.014492753623188406,
+            "ci95": [
+              -0.014492753623188406,
+              0.043478260869565216
+            ]
+          },
+          "break_rate": {
+            "delta": 0.07228915662650602,
+            "ci95": [
+              0.0,
+              0.14457831325301204
+            ]
+          }
+        },
+        "mcnemar": {
+          "accuracy": {
+            "n01": 5,
+            "n10": 9,
+            "p": 0.4239501953125
+          },
+          "breaks": {
+            "n01": 2,
+            "n10": 8,
+            "p": 0.109375
+          },
+          "fixes": {
+            "n01": 3,
+            "n10": 1,
+            "p": 0.625
+          }
+        },
+        "budget": {
+          "target_share": 0.8163579859178117,
+          "actual_share": 0.38078159044219057,
+          "empty_masks": 36,
+          "mean_gap_tokens": 24.728506787330318
+        },
+        "by_route": {
+          "ast": {
+            "statement": {
+              "n": 219,
+              "a0": 0.3789954337899543,
+              "a": 0.3515981735159817,
+              "fix_rate": 0.04411764705882353,
+              "break_rate": 0.14457831325301204,
+              "n_wrong": 136,
+              "n_right": 83,
+              "fixes": 6,
+              "breaks": 12
+            },
+            "entropy": {
+              "n": 219,
+              "a0": 0.3789954337899543,
+              "a": 0.3698630136986301,
+              "fix_rate": 0.029411764705882353,
+              "break_rate": 0.07228915662650602,
+              "n_wrong": 136,
+              "n_right": 83,
+              "fixes": 4,
+              "breaks": 6
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": -0.0182648401826484,
+                "ci95": [
+                  -0.0547945205479452,
+                  0.0136986301369863
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.014705882352941176,
+                "ci95": [
+                  -0.014705882352941176,
+                  0.04411764705882353
+                ]
+              },
+              "break_rate": {
+                "delta": 0.07228915662650602,
+                "ci95": [
+                  0.0,
+                  0.14457831325301204
+                ]
+              }
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 5,
+                "n10": 9,
+                "p": 0.4239501953125
+              },
+              "breaks": {
+                "n01": 2,
+                "n10": 8,
+                "p": 0.109375
+              },
+              "fixes": {
+                "n01": 3,
+                "n10": 1,
+                "p": 0.625
+              }
+            }
+          },
+          "fallback": {
+            "statement": {
+              "n": 2,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 2,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "entropy": {
+              "n": 2,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 2,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "break_rate": null
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "breaks": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "fixes": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              }
+            }
+          }
+        }
+      },
+      "topk": {
+        "statement": {
+          "n": 221,
+          "a0": 0.3755656108597285,
+          "a": 0.38009049773755654,
+          "fix_rate": 0.007246376811594203,
+          "break_rate": 0.0,
+          "n_wrong": 138,
+          "n_right": 83,
+          "fixes": 1,
+          "breaks": 0,
+          "syntax": {
+            "extraction_failed": 4,
+            "parse_success": 217,
+            "compile_success": 217,
+            "breaks_with_extraction_failure": 0,
+            "breaks_with_extraction_syntax_error": 0,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 0
+          }
+        },
+        "entropy": {
+          "n": 221,
+          "a0": 0.3755656108597285,
+          "a": 0.37104072398190047,
+          "fix_rate": 0.007246376811594203,
+          "break_rate": 0.024096385542168676,
+          "n_wrong": 138,
+          "n_right": 83,
+          "fixes": 1,
+          "breaks": 2,
+          "syntax": {
+            "extraction_failed": 2,
+            "parse_success": 219,
+            "compile_success": 219,
+            "breaks_with_extraction_failure": 0,
+            "breaks_with_extraction_syntax_error": 0,
+            "breaks_with_compile_failure": 0,
+            "breaks_with_valid_code": 2
+          }
+        },
+        "paired_statement_minus_entropy": {
+          "accuracy": {
+            "delta": 0.00904977375565611,
+            "ci95": [
+              0.0,
+              0.02262443438914027
+            ]
+          },
+          "fix_rate": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "break_rate": {
+            "delta": -0.024096385542168676,
+            "ci95": [
+              -0.060240963855421686,
+              0.0
+            ]
+          }
+        },
+        "mcnemar": {
+          "accuracy": {
+            "n01": 2,
+            "n10": 0,
+            "p": 0.5
+          },
+          "breaks": {
+            "n01": 2,
+            "n10": 0,
+            "p": 0.5
+          },
+          "fixes": {
+            "n01": 0,
+            "n10": 0,
+            "p": 1.0
+          }
+        },
+        "budget": {
+          "target_share": 0.3035375713759828,
+          "actual_share": 0.10490961386158525,
+          "empty_masks": 110,
+          "mean_gap_tokens": 5.072398190045249
+        },
+        "by_route": {
+          "ast": {
+            "statement": {
+              "n": 219,
+              "a0": 0.3789954337899543,
+              "a": 0.3835616438356164,
+              "fix_rate": 0.007352941176470588,
+              "break_rate": 0.0,
+              "n_wrong": 136,
+              "n_right": 83,
+              "fixes": 1,
+              "breaks": 0
+            },
+            "entropy": {
+              "n": 219,
+              "a0": 0.3789954337899543,
+              "a": 0.3744292237442922,
+              "fix_rate": 0.007352941176470588,
+              "break_rate": 0.024096385542168676,
+              "n_wrong": 136,
+              "n_right": 83,
+              "fixes": 1,
+              "breaks": 2
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": 0.0091324200913242,
+                "ci95": [
+                  0.0,
+                  0.0228310502283105
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "break_rate": {
+                "delta": -0.024096385542168676,
+                "ci95": [
+                  -0.060240963855421686,
+                  0.0
+                ]
+              }
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 2,
+                "n10": 0,
+                "p": 0.5
+              },
+              "breaks": {
+                "n01": 2,
+                "n10": 0,
+                "p": 0.5
+              },
+              "fixes": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              }
+            }
+          },
+          "fallback": {
+            "statement": {
+              "n": 2,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 2,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "entropy": {
+              "n": 2,
+              "a0": 0.0,
+              "a": 0.0,
+              "fix_rate": 0.0,
+              "break_rate": null,
+              "n_wrong": 2,
+              "n_right": 0,
+              "fixes": 0,
+              "breaks": 0
+            },
+            "paired_statement_minus_entropy": {
+              "accuracy": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "fix_rate": {
+                "delta": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "break_rate": null
+            },
+            "mcnemar": {
+              "accuracy": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "breaks": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              },
+              "fixes": {
+                "n01": 0,
+                "n10": 0,
+                "p": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -55,7 +55,7 @@ def score(benchmark, bundles, folder):
     return results
 
 
-def score_chunked(benchmark, folder, size, outer_memory, checkpoint):
+def score_chunked(benchmark, folder, size, outer_memory, checkpoint, *, detach=False):
     """Split only the evaluator work. Keep every frozen case and candidate byte."""
     chunks = folder / "chunks"
     chunks.mkdir()
@@ -121,7 +121,7 @@ def score_chunked(benchmark, folder, size, outer_memory, checkpoint):
 
     results = {arm: {} for arm in samples}
     failures = []
-    with app.run(), ThreadPoolExecutor(max_workers=3) as pool:
+    with app.run(detach=detach), ThreadPoolExecutor(max_workers=3) as pool:
         futures = {pool.submit(batch_score, index): index for index in range(count)}
         for future in as_completed(futures):
             try:
