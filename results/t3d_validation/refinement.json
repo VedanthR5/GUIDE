@@ -1,0 +1,3338 @@
+{
+  "staged_sha256": "6cc075f873d5b30a92c145af872f37b41c29397a084b6223511f24c8c46bcc9b",
+  "per_problem": [
+    {
+      "id": "Mbpp/511",
+      "source_sha256": "1fdb42315866613f401be4a37c76ecdbb490d057b0992b9303a7c0f4692c30a2",
+      "arms": {
+        "specref_statement": {
+          "edit": "    factors = []\n    for i in range(1, num+1):\n        if num % i == 0:\n            factors.append(i)\n    return sum(factors)\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.8669463850000021,
+          "hidden": 9
+        },
+        "specref_entropy": {
+          "edit": "    factors = []\n    for i in range(1, num+1):\n        if num % i == 0:\n            factors.append(i)\n    return sum(factors)\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.2766323100000001,
+          "hidden": 9
+        },
+        "topk_statement": {
+          "edit": "    factors = []\n    for i in range(1, num+1):\n        if num % i == 0:\n            factors.append(i)\n    return sum(factors)\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.8669463850000021,
+          "hidden": 9
+        },
+        "topk_entropy": {
+          "edit": "    factors = []\n    for i in range(1, num+1):\n        if num % i == 0:\n            factors.append(i)\n    return sum(factors)\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.2766323100000001,
+          "hidden": 9
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 18,
+      "decode_seconds": 1.1435786950000022
+    },
+    {
+      "id": "Mbpp/512",
+      "source_sha256": "926bd88297b89fe415216d51977d8b5ce4146d25720714576bdb64abae360d38",
+      "arms": {
+        "specref_statement": {
+          "edit": "    freq_dict = {}\n    for element in test_tuple:\n        if element in freq_dict:\n            freq_dict[element] += 1\n        else:\n            freq_dict[element] = 1\n    return freq_dict\n",
+          "passes": 19,
+          "changed_tokens": 0,
+          "seconds": 0.5857003750000018,
+          "hidden": 19
+        },
+        "specref_entropy": {
+          "edit": "    freq_dict = {}\n    for element in test_tuple:\n        if element in freq_dict:\n            freq_dict[element] += 1\n        else:\n            freq_dict[element] = 1\n    return freq_dict",
+          "passes": 19,
+          "changed_tokens": 1,
+          "seconds": 0.5905344870000029,
+          "hidden": 19
+        },
+        "topk_statement": {
+          "edit": "    freq_dict = {}\n    for element in test_tuple:\n        if element in freq_dict:\n            freq_dict[element] += 1\n        else:\n            freq_dict[element] = 1\n    return freq_dict\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.42973395499999967,
+          "hidden": 14
+        },
+        "topk_entropy": {
+          "edit": "    freq_dict = {}\n    for element in test_tuple:\n        if element in freq_dict:\n            freq_dict[element] += 1\n        else:\n            freq_dict[element] = 1\n    return freq_dict\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.4302595870000019,
+          "hidden": 14
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 66,
+      "decode_seconds": 2.0362284040000063
+    },
+    {
+      "id": "Mbpp/513",
+      "source_sha256": "7a037fd73b5884c3c6322206d30f923f3c0adadac47b833223a0d8353a199987",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return list(i+k for i in test_tup)\n",
+          "passes": 10,
+          "changed_tokens": 10,
+          "seconds": 0.3249644339999982,
+          "hidden": 10
+        },
+        "specref_entropy": {
+          "edit": "    return (list(test_tup) + K)",
+          "passes": 10,
+          "changed_tokens": 6,
+          "seconds": 0.30612698099999847,
+          "hidden": 10
+        },
+        "topk_statement": {
+          "edit": "    return tuple(list(test_tup) + [K])\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.210000000639866e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return tuple(list(test_tup) + [K])\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.210000000639866e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 20,
+      "decode_seconds": 0.6310914149999967
+    },
+    {
+      "id": "Mbpp/514",
+      "source_sha256": "aabf9d966b5cf0c8dfd080db90707c4aa6d207a07663b21e3e73d16afa9b4d0b",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return sum(test_tup)\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.15244753200000005,
+          "hidden": 5
+        },
+        "specref_entropy": {
+          "edit": "    return sum(test_tup)",
+          "passes": 5,
+          "changed_tokens": 1,
+          "seconds": 0.15310406699999746,
+          "hidden": 5
+        },
+        "topk_statement": {
+          "edit": "    return sum(test_tup)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.1400000019534673e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return sum(test_tup)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.1400000019534673e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 10,
+      "decode_seconds": 0.3055515989999975
+    },
+    {
+      "id": "Mbpp/515",
+      "source_sha256": "76f05ab896b5ae70cefebbec49abdab1aad79fe128fc3c193a92a34ff2658634",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize a 2D array with zeros\n    dp = [[False for _ in range(m)] for _ in range(n+1)]\n    # Base case: sum of an empty array is 0\n    for i in range(n+1):\n        dp[i][0] = True\n    # Fill the 2D array\n    for i in range(1, n+1):\n        for j in range(m):\n            for k in range(m):\n                if j >= arr[i-1] and dp[i-1][j-arr[i-1]]:\n                    dp[i][j] = True\n    # Check if there is a subset with sum divisible by m\n    return dp[n][0]\n",
+          "passes": 34,
+          "changed_tokens": 0,
+          "seconds": 1.167152694000002,
+          "hidden": 34
+        },
+        "specref_entropy": {
+          "edit": "    # Initialize a 2D array with False\n    dp = [[False for _ in range(m)] for _ in range(n+1)]\n    # Base case: sum of an empty subset is 0\n    for i in range(n+1):\n        dp[i][0] = True\n    # Fill the 2D array\n    for i in range(1, n+1):\n        for j in range(m):\n            for k in range(m):\n                if j >= arr[i-1] and dp[i-1][j-arr[i-1]]:\n                    dp[i][j] = True\n    # Check if there is a subset with sum divisible by m\n    return dp[n][0]\n",
+          "passes": 34,
+          "changed_tokens": 2,
+          "seconds": 1.168454194999999,
+          "hidden": 34
+        },
+        "topk_statement": {
+          "edit": "    # Initialize a 2D array with zeros\n    dp = [[False for _ in range(m)] for _ in range(n+1)]\n    # Base case: sum of an empty array is 0\n    for i in range(n+1):\n        dp[i][0] = True\n    # Fill the 2D array\n    for i in range(1, n+1):\n        for j in range(m):\n            for k in range(m):\n                if j >= arr[i-1] and dp[i-1][j-arr[i-1]]:\n                    dp[i][j] = True\n    # Check if there is a subset with sum divisible by m\n    return dp[n][0]\n",
+          "passes": 34,
+          "changed_tokens": 0,
+          "seconds": 1.167152694000002,
+          "hidden": 34
+        },
+        "topk_entropy": {
+          "edit": "    # Initialize a 2D array with False\n    dp = [[False for _ in range(m)] for _ in range(n+1)]\n    # Base case: sum of an empty subset is 0\n    for i in range(n+1):\n        dp[i][0] = True\n    # Fill the 2D array\n    for i in range(1, n+1):\n        for j in range(m):\n            for k in range(m):\n                if j >= arr[i-1] and dp[i-1][j-arr[i-1]]:\n                    dp[i][j] = True\n    # Check if there is a subset with sum divisible by m\n    return dp[n][0]\n",
+          "passes": 34,
+          "changed_tokens": 2,
+          "seconds": 1.168454194999999,
+          "hidden": 34
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 68,
+      "decode_seconds": 2.335606889000001
+    },
+    {
+      "id": "Mbpp/516",
+      "source_sha256": "45751702d6a47088c6d940a45d8c360b9a49aac307f76139cf7ed5d61abc5f46",
+      "arms": {
+        "specref_statement": {
+          "edit": "    max_num = max(nums)\n    exp = 1\n    while max_num // exp > 0:\n        nums = counting_sort(nums, exp)\n        exp *= 10\n    return nums\n",
+          "passes": 20,
+          "changed_tokens": 0,
+          "seconds": 0.6355842309999993,
+          "hidden": 20
+        },
+        "specref_entropy": {
+          "edit": "    max_num = max(nums)\n    exp = 1\n    while max_num // exp > 0:\n        nums = counting_sort(nums, exp)\n        exp *= 10\n    return nums",
+          "passes": 20,
+          "changed_tokens": 1,
+          "seconds": 0.6130992830000004,
+          "hidden": 20
+        },
+        "topk_statement": {
+          "edit": "    max_num = max(nums)\n    exp = 1\n    while max_num // exp > 0:\n        nums = counting_sort(nums, exp)\n        exp *= 10\n    return nums\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.4259240660000003,
+          "hidden": 14
+        },
+        "topk_entropy": {
+          "edit": "    max_num = max(nums)\n    exp = 1\n    while max_num // exp > 0:\n        nums = counting_sort(nums, exp)\n        exp *= 10\n    return nums\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.43966862099999915,
+          "hidden": 14
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 68,
+      "decode_seconds": 2.114276200999999
+    },
+    {
+      "id": "Mbpp/517",
+      "source_sha256": "69d214f30d764907c010f2dd6e0299a83b6a873b0b4fc7895f82a0f51f85b24a",
+      "arms": {
+        "specref_statement": {
+          "edit": "    max_pos = 0\n    for i in list1:\n        if i > max_pos and i > 0:\n            max_pos = i\n    return max_pos\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.28510189100000005,
+          "hidden": 9
+        },
+        "specref_entropy": {
+          "edit": "    max_pos = 0\n    for i in list1:\n        if i > max_pos and i > 0:\n            max_pos = i\n    return max_pos\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.28628888600000124,
+          "hidden": 9
+        },
+        "topk_statement": {
+          "edit": "    max_pos = 0\n    for i in list1:\n        if i > max_pos and i > 0:\n            max_pos = i\n    return max_pos\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.28510189100000005,
+          "hidden": 9
+        },
+        "topk_entropy": {
+          "edit": "    max_pos = 0\n    for i in list1:\n        if i > max_pos and i > 0:\n            max_pos = i\n    return max_pos\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.28628888600000124,
+          "hidden": 9
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 18,
+      "decode_seconds": 0.5713907770000013
+    },
+    {
+      "id": "Mbpp/518",
+      "source_sha256": "398a05d69a01639b6e821e0506e0e0ec11b3983e00d0651c68bc860d95d60292",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if num == 1:\n        return 1\n    else:\n        return num**0.5\n",
+          "passes": 8,
+          "changed_tokens": 5,
+          "seconds": 0.24737504300000168,
+          "hidden": 8
+        },
+        "specref_entropy": {
+          "edit": "    if num == 1:\n        return 1\n    else:\n        return num ** 0.5\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24197643799999824,
+          "hidden": 8
+        },
+        "topk_statement": {
+          "edit": "    if num == 1:\n        return 1\n    else:\n        return num**0.5\n",
+          "passes": 8,
+          "changed_tokens": 5,
+          "seconds": 0.24737504300000168,
+          "hidden": 8
+        },
+        "topk_entropy": {
+          "edit": "    if num == 1:\n        return 1\n    else:\n        return num ** 0.5\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24197643799999824,
+          "hidden": 8
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 16,
+      "decode_seconds": 0.4893514809999999
+    },
+    {
+      "id": "Mbpp/519",
+      "source_sha256": "2f05213cb76c40ab9232135c104ee4169d614a7b88c98467e95400e8056586bb",
+      "arms": {
+        "specref_statement": {
+          "edit": "    \"\"\"\n    Calculate the volume of a tetrahedron with edges of length num.\n    \"\"\"\n    # Use the formula for the volume of a tetrahedron\n    volume = (num**3) / (6 * math.sqrt(2))\n    \n    # Return the volume of the tetrahedron\n    return volume\n",
+          "passes": 42,
+          "changed_tokens": 28,
+          "seconds": 1.2878649369999984,
+          "hidden": 42
+        },
+        "specref_entropy": {
+          "edit": "    \"\"\"\n    Calculate the volume of a tetrahedron given the number of faces.\n    \"\"\"\n    # Using the formula for the volume of a tetrahedron\n    volume = (num * (num - 1) * (num - 2) * (num - 3)) / 6\n    return volume",
+          "passes": 42,
+          "changed_tokens": 5,
+          "seconds": 1.272612861999999,
+          "hidden": 42
+        },
+        "topk_statement": {
+          "edit": "    \"\"\"\n    Calculate the volume of a tetrahedron given the number of faces.\n    \"\"\"\n    # Use the formula for the volume of a tetrahedron\n    volume = (num * (num - 1) * (num - 2) * (num - 3)) / 6\n    return volume\n",
+          "passes": 15,
+          "changed_tokens": 3,
+          "seconds": 0.45531926700000014,
+          "hidden": 15
+        },
+        "topk_entropy": {
+          "edit": "    \"\"\"\n    Calculate the volume of a tetrahedron given the number of faces.\n    \"\"\"\n    # Using the formula for the volume of a tetrahedron\n    volume = (num * (num - 1) * (num - 2) * (num - 3)) / 6\n    return volume\n",
+          "passes": 15,
+          "changed_tokens": 4,
+          "seconds": 0.4567325649999958,
+          "hidden": 15
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 114,
+      "decode_seconds": 3.4725296309999933
+    },
+    {
+      "id": "Mbpp/520",
+      "source_sha256": "d98e81b704f63352893ff9cc258d3547ac3bea8c3336717a61b37c5e3c346336",
+      "arms": {
+        "specref_statement": {
+          "edit": "    lcm = 1\n    for i in l:\n        lcm = lcm * i // gcd(lcm, i)\n    return lcm\n",
+          "passes": 19,
+          "changed_tokens": 0,
+          "seconds": 0.5632105719999956,
+          "hidden": 19
+        },
+        "specref_entropy": {
+          "edit": "    lcm = 1\n    for i in l:\n        lcm = lcm * i // gcd(lcm, i)\n    return lcm",
+          "passes": 19,
+          "changed_tokens": 1,
+          "seconds": 0.5664633989999999,
+          "hidden": 19
+        },
+        "topk_statement": {
+          "edit": "    lcm = 1\n    for i in l:\n        lcm = lcm * i // gcd(lcm, i)\n    return lcm\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.17813602900000092,
+          "hidden": 6
+        },
+        "topk_entropy": {
+          "edit": "    lcm = 1\n    for i in l:\n        lcm = lcm * i // gcd(lcm, i)\n    return lcm\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.17795897599999932,
+          "hidden": 6
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 50,
+      "decode_seconds": 1.4857689759999957
+    },
+    {
+      "id": "Mbpp/521",
+      "source_sha256": "2b0456ec6049241b263f5cee1701ef08498d04f8622f69b3942ff89f358e91ea",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if x == y or y == z or x == z:\n        print(\"The triangle is isosceles.\")\n    else:\n        print(\"The triangle is scalene.\")\n",
+          "passes": 19,
+          "changed_tokens": 6,
+          "seconds": 0.5665573329999987,
+          "hidden": 19
+        },
+        "specref_entropy": {
+          "edit": "    if x == y or y == z or x == z:\n        print(\"The triangle is isosceles.\")\n    else:\n        print(\"The triangle is not isosceles.\")",
+          "passes": 19,
+          "changed_tokens": 1,
+          "seconds": 0.5672799949999998,
+          "hidden": 19
+        },
+        "topk_statement": {
+          "edit": "    if x == y or y == z or x == z:\n        print(\"The triangle is isosceles.\")\n    else:\n        print(\"The triangle is scalene.\")\n",
+          "passes": 10,
+          "changed_tokens": 6,
+          "seconds": 0.3060699549999981,
+          "hidden": 10
+        },
+        "topk_entropy": {
+          "edit": "    if x == y or y == z or x == z:\n        print(\"The triangle is isosceles.\")\n    else:\n        print(\"The triangle is not isosceles.\")\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.3059306279999987,
+          "hidden": 10
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 58,
+      "decode_seconds": 1.7458379109999953
+    },
+    {
+      "id": "Mbpp/522",
+      "source_sha256": "9ab8f683cafcee4b33e6432e5e5c7242879a98d956a2b29605547150f79b5a79",
+      "arms": {
+        "specref_statement": {
+          "edit": "    n = len(arr)\n    # Initialize the dp table\n    dp = [[0]*n for _ in range(n)]\n    # Fill the dp table\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] < arr[j]:\n                dp[i][j] = dp[i-1][j] + 1\n            elif arr[i] > arr[j]:\n                dp[i][j] = dp[i][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i:j], dp[i][j-1])\n    # Find the maximum value in the dp table\n    max_val = max(max(row) for row in dp)\n    # Find the indices of the maximum value in the dp table\n    indices = [(i, j) for i in range(n) for j in range(n) if dp[i][j] == max_val]\n    # Return the longest bitonic subsequence\n    return [arr[i] for i, j in indices]\n",
+          "passes": 64,
+          "changed_tokens": 40,
+          "seconds": 2.5278820860000053,
+          "hidden": 113
+        },
+        "specref_entropy": {
+          "edit": "    n = len(arr)\n    # Create a dp table\n    dp = [[0]*n for _ in range(n)]\n    # Fill the dp table\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] < arr[j]:\n                dp[i][j] = 1 + dp[i][j-1]\n            elif arr[i] > arr[j]:\n                dp[i][j] = 1 + dp[i-1][j]\n            else:\n                dp[i][j] = 1 + dp[i-1][j-1]\n    # Find the maximum value in the dp table\n    max_val = max(max(row) for row in dp)\n    # Find the position of the maximum value in the dp table\n    pos = [(i, j) for i in range(n) for j in range(n) if dp[i][j] == max_val]\n    # Return the longest bitonic subsequence\n    return arr[:pos[0]][pos[0][1]]",
+          "passes": 64,
+          "changed_tokens": 15,
+          "seconds": 2.521774566000005,
+          "hidden": 113
+        },
+        "topk_statement": {
+          "edit": "    n = len(arr)\n    # Initialize the dp table\n    dp = [[0]*n for _ in range(n)]\n    # Fill the dp table\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] < arr[j]:\n                dp[i][j] = dp[i-1][j] + 1\n            elif arr[i] > arr[j]:\n                dp[i][j] = dp[i][j-1] + 1\n            else:\n                dp[i][j] = max(dp[i:j], dp[i][j-1])\n    # Find the maximum value in the dp table\n    max_val = max(max(row) for row in dp)\n    # Find the indices of the maximum value in the dp table\n    indices = [(i, j) for i in range(n) for j in range(n) if dp[i][j] == max_val]\n    # Return the longest bitonic subsequence\n    return indices[0][0], indices[0][1]\n",
+          "passes": 64,
+          "changed_tokens": 28,
+          "seconds": 2.516874172999998,
+          "hidden": 69
+        },
+        "topk_entropy": {
+          "edit": "    n = len(arr)\n    # Create a dp table\n    dp = [[0]*n for _ in range(n)]\n    # Fill the dp table\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] < arr[j]:\n                dp[i][j] = 1 + dp[i][j-1]\n            elif arr[i] > arr[j]:\n                dp[i][j] = 1 + dp[i+1][j]\n            else:\n                dp[i][j] = 1 + dp[i+1][j-1]\n    # Find the maximum value in the dp table\n    max_val = max(max(row) for row in dp)\n    # Find the indices of the maximum value in the dp table\n    indices = [(i, j) for i in range(n) for j in range(n) if dp[i][j] == max_val]\n    # Find the longest bitonic subsequence\n    result = []\n    start = indices[0][1\n",
+          "passes": 64,
+          "changed_tokens": 12,
+          "seconds": 2.5200813760000003,
+          "hidden": 69
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 256,
+      "decode_seconds": 10.086612201000008
+    },
+    {
+      "id": "Mbpp/523",
+      "source_sha256": "562e5c84f2435189dc8e8565589ea775d221d8ee73ebc3a0369fdb8d8305cfba",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return (str1.isupper() and str1.islower() and str1.isdigit() and len(str1) == 5)\n",
+          "passes": 31,
+          "changed_tokens": 27,
+          "seconds": 0.9799703109999953,
+          "hidden": 31
+        },
+        "specref_entropy": {
+          "edit": "check_string = lambda str1, length: all(str1.isupper(), str1.islower(), str1.isdigit(), len(str1) == length)",
+          "passes": 31,
+          "changed_tokens": 15,
+          "seconds": 0.9866518769999999,
+          "hidden": 31
+        },
+        "topk_statement": {
+          "edit": "    return all(map(lambda x: x, [str1.isupper(), str1.islower(), str1.isdigit(), len(str1) == 5]))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.5299999986950752e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return all(map(lambda x: x, [str1.isupper(), str1.islower(), str1.isdigit(), len(str1) == 5]))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.5299999986950752e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 62,
+      "decode_seconds": 1.9666221879999952
+    },
+    {
+      "id": "Mbpp/524",
+      "source_sha256": "18ec1fb6d2bab7072543eea413ea2fea323d227d598ba2dce217b3d380d3a752",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize the dp array with 1s\n    dp = [1] * n\n    # Initialize the max_sum variable with 0\n    max_sum = 0\n    # Loop through the array\n    for i in range(1, n):\n        # Loop through the previous elements\n        for j in range(i):\n            # If the current element is greater than the previous element\n            if arr[i] > arr[j]:\n                # Update the dp array with the maximum value\n                dp[i] = max(dp[i], dp[j] + arr[i])\n                # Update the max_sum variable with the maximum value\n                max_sum = max(max_sum, dp[i])\n    # Return the max_sum variable\n    return max_sum\n",
+          "passes": 35,
+          "changed_tokens": 3,
+          "seconds": 1.2089776140000055,
+          "hidden": 35
+        },
+        "specref_entropy": {
+          "edit": "    # Initialize the dp array with 1s\n    dp = [1] * n\n    # Initialize the max_sum variable with 0\n    max_sum = 0\n    # Loop through the array\n    for i in range(1, n):\n        # Loop through the previous elements\n        for j in range(i):\n            # If the current element is greater than the previous element\n            if arr[i] > arr[j]:\n                # Update the dp array with the maximum value\n                dp[i] = max(dp[i], dp[j] + 1)\n                # Update the max_sum variable with the maximum value\n                max_sum = max(max_sum, dp[i])\n    # Return the max_sum variable\n    return max_sum\n",
+          "passes": 35,
+          "changed_tokens": 0,
+          "seconds": 1.2096768529999977,
+          "hidden": 35
+        },
+        "topk_statement": {
+          "edit": "    # Initialize the dp array with 1s\n    dp = [1] * n\n    # Initialize the max_sum variable with 0\n    max_sum = 0\n    # Loop through the array\n    for i in range(1, n):\n        # Loop through the previous elements\n        for j in range(i):\n            # If the current element is greater than the previous element\n            if arr[i] > arr[j]:\n                # Update the dp array with the maximum value\n                dp[i] = max(dp[i], dp[j] + arr[i])\n                # Update the max_sum variable with the maximum value\n                max_sum = max(max_sum, dp[i])\n    # Return the max_sum variable\n    return max_sum\n",
+          "passes": 35,
+          "changed_tokens": 3,
+          "seconds": 1.2089776140000055,
+          "hidden": 35
+        },
+        "topk_entropy": {
+          "edit": "    # Initialize the dp array with 1s\n    dp = [1] * n\n    # Initialize the max_sum variable with 0\n    max_sum = 0\n    # Loop through the array\n    for i in range(1, n):\n        # Loop through the previous elements\n        for j in range(i):\n            # If the current element is greater than the previous element\n            if arr[i] > arr[j]:\n                # Update the dp array with the maximum value\n                dp[i] = max(dp[i], dp[j] + 1)\n                # Update the max_sum variable with the maximum value\n                max_sum = max(max_sum, dp[i])\n    # Return the max_sum variable\n    return max_sum\n",
+          "passes": 35,
+          "changed_tokens": 0,
+          "seconds": 1.2096768529999977,
+          "hidden": 35
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 70,
+      "decode_seconds": 2.418654467000003
+    },
+    {
+      "id": "Mbpp/525",
+      "source_sha256": "1299c8b5464b6c93c1b327ef821924cafd29d571b2d711e40310d28b78f6cbcb",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Calculate the slopes of the two lines\n    slope1 = (line1[1] - line2[1]) / (line1[0] - line2[0])\n    slope2 = (line2[1] - line1[1]) / (line2[0] - line1[0])\n    # Check if the slopes are equal\n    if slope1 == slope2:\n        return True\n    else:\n        return False\n",
+          "passes": 56,
+          "changed_tokens": 8,
+          "seconds": 1.8966888060000002,
+          "hidden": 56
+        },
+        "specref_entropy": {
+          "edit": "    # Calculate the slopes of the two lines\n    slope1 = (line1[3] - line1[1]) / (line1[2] - line1[0])\n    slope2 = (line2[3] - line2[1]) / (line2[2] - line2[0])\n    # Check if the slopes are equal\n    if slope1 == slope2:\n        return True\n    else:\n        return False",
+          "passes": 56,
+          "changed_tokens": 1,
+          "seconds": 1.8864911499999977,
+          "hidden": 56
+        },
+        "topk_statement": {
+          "edit": "    # Calculate the slopes of the two lines\n    slope1 = (line1[3] - line1[1]) / (line1[2] - line1[0])\n    slope2 = (line2[3] - line2[1]) / (line2[2] - line2[0])\n    # Check if the slopes are equal\n    if slope1 == slope2:\n        return True\n    else:\n        return False\n",
+          "passes": 29,
+          "changed_tokens": 0,
+          "seconds": 0.9742434929999959,
+          "hidden": 29
+        },
+        "topk_entropy": {
+          "edit": "    # Calculate the slopes of the two lines\n    slope1 = (line1[3] - line1[1]) / (line1[2] - line1[0])\n    slope2 = (line2[3] - line2[1]) / (line2[2] - line2[0])\n    # Check if the slopes are equal\n    if slope1 == slope2:\n        return True\n    else:\n        return False",
+          "passes": 29,
+          "changed_tokens": 1,
+          "seconds": 0.976937054000004,
+          "hidden": 29
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 170,
+      "decode_seconds": 5.734360502999998
+    },
+    {
+      "id": "Mbpp/526",
+      "source_sha256": "87ecf3c43fe77ff9e1e376155fe81f9a4eb94c8449cd73cbaf9a56b30040867a",
+      "arms": {
+        "specref_statement": {
+          "edit": "    str1 = str1.split()\n    str1 = ' '.join([word.capwords() for word in str1])\n    return str1\n",
+          "passes": 24,
+          "changed_tokens": 15,
+          "seconds": 0.7217871249999988,
+          "hidden": 24
+        },
+        "specref_entropy": {
+          "edit": "    str1 = str1.split()\n    str1 = str1[0] + str1[1:].upper()\n    return str1",
+          "passes": 24,
+          "changed_tokens": 3,
+          "seconds": 0.7231206149999991,
+          "hidden": 24
+        },
+        "topk_statement": {
+          "edit": "    str1 = str1.split()\n    str1 = str1[0] + str1[1:].lower()\n    return str1\n",
+          "passes": 8,
+          "changed_tokens": 1,
+          "seconds": 0.241341294999998,
+          "hidden": 8
+        },
+        "topk_entropy": {
+          "edit": "    str1 = str1.split()\n    str1 = str1[0] + str1[1:].upper()\n    return str1\n",
+          "passes": 8,
+          "changed_tokens": 2,
+          "seconds": 0.24025470200000143,
+          "hidden": 8
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 64,
+      "decode_seconds": 1.9265037369999973
+    },
+    {
+      "id": "Mbpp/527",
+      "source_sha256": "a830e6ce81eda6d08b02371b9744cf392f57d9868675931556f40728fbdea4dc",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize a dictionary to store the count of each number\n    count_dict = {}\n    for i in range(n):\n        count_dict[arr[i]] = count_dict.get(arr[i],0) + 1\n\n    # Initialize a variable to store the count of pairs\n    pairs = 0\n\n    # Iterate through the array\n    for i in range(n):\n        # Check if the complement of the current number is in the dictionary\n        complement = sum - arr[i]\n        if complement in count_dict:\n            # If the complement is in the dictionary, increment the count of pairs\n            pairs += count_dict[complement]\n\n            # If the complement is the same as the current number, decrement the count of pairs\n            if complement == arr[i]:\n                pairs -= 1\n\n    # Return the count of pairs\n    return pairs\n",
+          "passes": 45,
+          "changed_tokens": 23,
+          "seconds": 1.608358507999995,
+          "hidden": 45
+        },
+        "specref_entropy": {
+          "edit": "    # Create a dictionary to store the count of each number\n    count_dict = {}\n    for i in range(n):\n        count_dict[arr[i]] = count_dict.get(arr[i], 0) + 1\n    # Initialize a variable to store the count of pairs\n    pairs_count = 0\n    # Iterate through the array\n    for i in range(n):\n        # Check if the complement of the current number is in the dictionary\n        complement = sum - arr[i]\n        if complement in count_dict:\n            # If the complement is in the dictionary, increment the count of pairs\n            pairs_count += count_dict[complement]\n            # If the complement is the same as the current number, decrement the count of pairs\n            if complement == arr[i]:\n                pairs_count -= 1\n    # Return the count of pairs\n    return pairs_count",
+          "passes": 45,
+          "changed_tokens": 2,
+          "seconds": 1.6110204969999984,
+          "hidden": 45
+        },
+        "topk_statement": {
+          "edit": "    # Initialize a dictionary to store the count of each number\n    count_dict = {}\n    for i in range(n):\n        count_dict[arr[i]] = count_dict.get(arr[i],0) + 1\n\n    # Initialize a variable to store the count of pairs\n    pairs = 0\n\n    # Iterate through the array\n    for i in range(n):\n        # Check if the complement of the current number is in the dictionary\n        complement = sum - arr[i]\n        if complement in count_dict:\n            # If the complement is in the dictionary, increment the count of pairs\n            pairs += count_dict[complement]\n\n            # If the complement is the same as the current number, decrement the count of pairs\n            if complement == arr[i]:\n                pairs -= 1\n\n    # Return the count of pairs\n    return pairs\n",
+          "passes": 45,
+          "changed_tokens": 23,
+          "seconds": 1.608358507999995,
+          "hidden": 45
+        },
+        "topk_entropy": {
+          "edit": "    # Create a dictionary to store the count of each number\n    count_dict = {}\n    for i in range(n):\n        count_dict[arr[i]] = count_dict.get(arr[i], 0) + 1\n    # Initialize a variable to store the count of pairs\n    pairs_count = 0\n    # Iterate through the array\n    for i in range(n):\n        # Check if the complement of the current number is in the dictionary\n        complement = sum - arr[i]\n        if complement in count_dict:\n            # If the complement is in the dictionary, increment the count of pairs\n            pairs_count += count_dict[complement]\n            # If the complement is the same as the current number, decrement the count of pairs\n            if complement == arr[i]:\n                pairs_count -= 1\n    # Return the count of pairs\n    return pairs_count",
+          "passes": 45,
+          "changed_tokens": 2,
+          "seconds": 1.6110204969999984,
+          "hidden": 45
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 90,
+      "decode_seconds": 3.2193790049999933
+    },
+    {
+      "id": "Mbpp/528",
+      "source_sha256": "f17d14fb73b640e71660a921f63c51434838c6f3e614e920cb1964a142ce5266",
+      "arms": {
+        "specref_statement": {
+          "edit": "    min_length = len(list1[0])\n    for i in range(len(list1)):\n        if len(list1[i]) < min_length:\n            min_length = len(list1[i])\n    return min_length\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5329447670000036,
+          "hidden": 17
+        },
+        "specref_entropy": {
+          "edit": "    min_length = len(list1[0])\n    for i in range(len(list1)):\n        if len(list1[i]) < min_length:\n            min_length = len(list1[i])\n    return min_length",
+          "passes": 17,
+          "changed_tokens": 1,
+          "seconds": 0.5129678030000022,
+          "hidden": 17
+        },
+        "topk_statement": {
+          "edit": "    min_length = len(list1[0])\n    for i in range(len(list1)):\n        if len(list1[i]) < min_length:\n            min_length = len(list1[i])\n    return min_length\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.32522485700000203,
+          "hidden": 10
+        },
+        "topk_entropy": {
+          "edit": "    min_length = len(list1[0])\n    for i in range(len(list1)):\n        if len(list1[i]) < min_length:\n            min_length = len(list1[i])\n    return min_length\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.3323511130000014,
+          "hidden": 10
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 54,
+      "decode_seconds": 1.7034885400000093
+    },
+    {
+      "id": "Mbpp/529",
+      "source_sha256": "6f4818cb63399f6c18386ba4366bb2daf97302c2afb9a82a85830e4c3d1aac09",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if n == 0:\n        return 2\n    elif n == 1:\n        return 1\n    else:\n        return jacobsthal_lucas(n-1)+jacobsthal_lucas(n-2)\n",
+          "passes": 27,
+          "changed_tokens": 14,
+          "seconds": 0.8490024249999948,
+          "hidden": 27
+        },
+        "specref_entropy": {
+          "edit": "    if n == 0:\n        return 2\n    elif n == 1:\n        return 1\n    else:\n        return jacobsthal_lucas(n-1) + jacobsthal_lucas(n-2)",
+          "passes": 27,
+          "changed_tokens": 2,
+          "seconds": 0.8196124459999936,
+          "hidden": 27
+        },
+        "topk_statement": {
+          "edit": "    if n == 0:\n        return 2\n    elif n == 1:\n        return 1\n    else:\n        return jacobsthal_lucas(n-1) + jacobsthal_lucas(n-2)\n",
+          "passes": 4,
+          "changed_tokens": 1,
+          "seconds": 0.12526545000000056,
+          "hidden": 4
+        },
+        "topk_entropy": {
+          "edit": "    if n == 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return jacobsthal_lucas(n-1) + jacobsthal_lucas(n-2)\n",
+          "passes": 4,
+          "changed_tokens": 0,
+          "seconds": 0.12348815299999671,
+          "hidden": 4
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 62,
+      "decode_seconds": 1.9173684739999857
+    },
+    {
+      "id": "Mbpp/530",
+      "source_sha256": "12e437ace266cc0bc3d9dad6a8205152f88ea207d5363887e110f3070e4208c8",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return len([num for num in nums if num < 0]) / len(nums)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.500000004436515e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return len([num for num in nums if num < 0]) / len(nums)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.500000004436515e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return len([num for num in nums if num < 0]) / len(nums)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.500000004436515e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return len([num for num in nums if num < 0]) / len(nums)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.500000004436515e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/531",
+      "source_sha256": "2ce93f9b1c97d3466ae1ecb85d693b112690f2d6a255b1bb179b335ed8313b02",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize a 2D array to store the results of subproblems\n    dp = [[0] * (V+1) for _ in range(m+1)]\n\n    # Base case: if the value is 0, we need 0 coins\n    for i in range(V+1):\n        dp[i][0] = 0\n\n    # Fill the rest of the table using dynamic programming\n    for i in range(1, m+1):\n        for j in range(1, V+1):\n            # If the coin is greater than the value, we can't use it\n            if coins[i-1] > j:\n                dp[i][j] = dp[i-1][j]\n            # Otherwise, we can either use the coin or not use it\n            else:\n                dp[i][j] = min(dp[i-1][j], dp[i-1][j-coins[i-1]])\n\n    # Return the minimum number of coins needed to make the value\n    return dp[m][V]\n",
+          "passes": 64,
+          "changed_tokens": 37,
+          "seconds": 2.540592066000002,
+          "hidden": 70
+        },
+        "specref_entropy": {
+          "edit": "    # Create a 2D table to store the results of subproblems\n    dp = [[0 for _ in range(V+1)] for _ in range(m+1)]\n    # Base case: if the value is 0, we need 0 coins\n    for i in range(V+1):\n        dp[0][i] = 0\n    # Fill the rest of the table using dynamic programming\n    for i in range(1, m+1):\n        for j in range(1, V+1):\n            # If the coin is greater than the value, we can't use it\n            if coins[i-1] > j:\n                dp[i][j] = dp[i-1][j]\n            # Otherwise, we can either use the coin or not use it\n            else:\n                dp[i][j] = min(dp[i-1][j], 1 + dp[i][j-coins[i-1]])\n    # Return the minimum number of coins needed to make the value\n    return dp[m][V]\n",
+          "passes": 64,
+          "changed_tokens": 4,
+          "seconds": 2.5415091039999993,
+          "hidden": 70
+        },
+        "topk_statement": {
+          "edit": "    # Initialize a 2D array to store the results of subproblems\n    dp = [[0] * (V+1) for _ in range(m+1)]\n\n    # Base case: if the value is 0, we need 0 coins\n    for i in range(V+1):\n        dp[i][0] = 0\n\n    # Fill the rest of the table using dynamic programming\n    for i in range(1, m+1):\n        for j in range(1, V+1):\n            # If the coin is greater than the value, we can't use it\n            if coins[i-1] > j:\n                dp[i][j] = dp[i-1][j]\n            # Otherwise, we can either use the coin or not use it\n            else:\n                dp[i][j] = min(dp[i-1][j], dp[i-1][j-coins[i-1]])\n\n    # Return the minimum number of coins needed to make the value\n    return dp[m][V]\n",
+          "passes": 64,
+          "changed_tokens": 37,
+          "seconds": 2.545360163000012,
+          "hidden": 65
+        },
+        "topk_entropy": {
+          "edit": "    # Create a 2D table to store the results of subproblems\n    dp = [[0 for _ in range(V+1)] for _ in range(m+1)]\n    # Base case: if the value is 0, we need 0 coins\n    for i in range(V+1):\n        dp[0][i] = 0\n    # Fill the rest of the table using dynamic programming\n    for i in range(1, m+1):\n        for j in range(1, V+1):\n            # If the coin is greater than the value, we can't use it\n            if coins[i-1] > j:\n                dp[i][j] = dp[i-1][j]\n            # Otherwise, we can either use the coin or not use it\n            else:\n                dp[i][j] = min(dp[i-1][j], 1 + dp[i][j-coins[i-1]])\n    # Return the minimum number of coins needed to make the value\n    return dp[m][V]\n",
+          "passes": 64,
+          "changed_tokens": 4,
+          "seconds": 2.556808494000009,
+          "hidden": 65
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 256,
+      "decode_seconds": 10.184269827000023
+    },
+    {
+      "id": "Mbpp/532",
+      "source_sha256": "d574ad7ac733e258d7a2dd34951706bdb9fc52b61e6c483444aa5f930e53e41a",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if len(str1) != len(str2):\n        return False\n    return sorted(str1) == sorted(str2)\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.3198500429999882,
+          "hidden": 10
+        },
+        "specref_entropy": {
+          "edit": "    if len(str1) != len(str2):\n        return False\n    return sorted(str1) == sorted(str2)",
+          "passes": 10,
+          "changed_tokens": 1,
+          "seconds": 0.3103948910000014,
+          "hidden": 10
+        },
+        "topk_statement": {
+          "edit": "    if len(str1) != len(str2):\n        return False\n    return sorted(str1) == sorted(str2)\n",
+          "passes": 1,
+          "changed_tokens": 0,
+          "seconds": 0.031663566999995396,
+          "hidden": 1
+        },
+        "topk_entropy": {
+          "edit": "    if len(str1) != len(str2):\n        return False\n    return sorted(str1) == sorted(str2)\n",
+          "passes": 1,
+          "changed_tokens": 0,
+          "seconds": 0.031682887000002324,
+          "hidden": 1
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 22,
+      "decode_seconds": 0.6935913879999873
+    },
+    {
+      "id": "Mbpp/533",
+      "source_sha256": "5817afcb473518fc404990ccb3c82b29118a3dc4abbd0b2140175e4d9e1677a6",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return tuple(i for i in test_tuple if type(i) != data_type)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return tuple(i for i in test_tuple if type(i) != data_type)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return tuple(i for i in test_tuple if type(i) != data_type)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return tuple(i for i in test_tuple if type(i) != data_type)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/534",
+      "source_sha256": "97ab5f0efe503f4ebad9551c2acc4d9374312d172f29a7696ac578ebcbaee832",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize the start and end indices\n    start = 0\n    end = 0\n    # Initialize the result\n    result = []\n    # Loop through the string\n    while True:\n        # Find the next occurrence of the pattern\n        index = text.find(pattern, start)\n        # If the pattern is not found, break the loop\n        if index == -1:\n            break\n        # Otherwise, add the start and end indices to the result\n        result.append((start, start + len(pattern)))\n        # Update the start and end indices\n        start = index + 1\n    # Return the result\n    return result\n",
+          "passes": 30,
+          "changed_tokens": 2,
+          "seconds": 1.0365852719999964,
+          "hidden": 30
+        },
+        "specref_entropy": {
+          "edit": "    # Initialize the start and end indices\n    start = 0\n    end = 0\n    # Initialize the result\n    result = []\n    # Loop through the text\n    while True:\n        # Find the next occurrence of the pattern\n        index = text.find(pattern, start)\n        # If the pattern is not found, break the loop\n        if index == -1:\n            break\n        # Otherwise, add the start and end indices to the result\n        result.append((index, index + len(pattern)))\n        # Update the start and end indices\n        start = index + 1\n    # Return the result\n    return result\n",
+          "passes": 30,
+          "changed_tokens": 1,
+          "seconds": 1.0380151819999952,
+          "hidden": 30
+        },
+        "topk_statement": {
+          "edit": "    # Initialize the start and end indices\n    start = 0\n    end = 0\n    # Initialize the result\n    result = []\n    # Loop through the string\n    while True:\n        # Find the next occurrence of the pattern\n        index = text.find(pattern, start)\n        # If the pattern is not found, break the loop\n        if index == -1:\n            break\n        # Otherwise, add the start and end indices to the result\n        result.append((start, start + len(pattern)))\n        # Update the start and end indices\n        start = index + 1\n    # Return the result\n    return result\n",
+          "passes": 30,
+          "changed_tokens": 2,
+          "seconds": 1.0365852719999964,
+          "hidden": 30
+        },
+        "topk_entropy": {
+          "edit": "    # Initialize the start and end indices\n    start = 0\n    end = 0\n    # Initialize the result\n    result = []\n    # Loop through the text\n    while True:\n        # Find the next occurrence of the pattern\n        index = text.find(pattern, start)\n        # If the pattern is not found, break the loop\n        if index == -1:\n            break\n        # Otherwise, add the start and end indices to the result\n        result.append((index, index + len(pattern)))\n        # Update the start and end indices\n        start = index + 1\n    # Return the result\n    return result\n",
+          "passes": 30,
+          "changed_tokens": 1,
+          "seconds": 1.0380151819999952,
+          "hidden": 30
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 60,
+      "decode_seconds": 2.0746004539999916
+    },
+    {
+      "id": "Mbpp/535",
+      "source_sha256": "54269c1bbb7c1c9595f32287a05a5efb7149a31255882c5f957f0af559c841d1",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return 2 * math.pi * r**2\n",
+          "passes": 9,
+          "changed_tokens": 2,
+          "seconds": 0.2695272770000088,
+          "hidden": 9
+        },
+        "specref_entropy": {
+          "edit": "import math\n    return math.pi * r**2",
+          "passes": 9,
+          "changed_tokens": 8,
+          "seconds": 0.26669865899999934,
+          "hidden": 9
+        },
+        "topk_statement": {
+          "edit": "    return 2 * math.pi * r * r\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.060000002439665e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return 2 * math.pi * r * r\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.060000002439665e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 18,
+      "decode_seconds": 0.5362259360000081
+    },
+    {
+      "id": "Mbpp/536",
+      "source_sha256": "7cec50401caa4e9950740b5d2f03a96210a7ce13f083298b67b5189e80671ccf",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return [item for i, item in enumerate(list) if (i+1) % n == 0]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 2.0399999982601003e-06,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return [item for i, item in enumerate(list) if (i+1) % n == 0]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 2.0399999982601003e-06,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return [item for i, item in enumerate(list) if (i+1) % n == 0]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 2.0399999982601003e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return [item for i, item in enumerate(list) if (i+1) % n == 0]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 2.0399999982601003e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/537",
+      "source_sha256": "210494d04b9d9334f742628a0154dc71df1e050b04dc2d984c46022fb24619b8",
+      "arms": {
+        "specref_statement": {
+          "edit": "    words = str1.split()\n    seen = set()\n    for word in words:\n        if word in seen:\n            return word\n        seen.add(word)\n    return None\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.39433406199999865,
+          "hidden": 13
+        },
+        "specref_entropy": {
+          "edit": "    words = str1.split()\n    seen = set()\n    for word in words:\n        if word in seen:\n            return word\n        seen.add(word)\n    return None\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.3929373789999886,
+          "hidden": 13
+        },
+        "topk_statement": {
+          "edit": "    words = str1.split()\n    seen = set()\n    for word in words:\n        if word in seen:\n            return word\n        seen.add(word)\n    return None\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.39433406199999865,
+          "hidden": 13
+        },
+        "topk_entropy": {
+          "edit": "    words = str1.split()\n    seen = set()\n    for word in words:\n        if word in seen:\n            return word\n        seen.add(word)\n    return None\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.3929373789999886,
+          "hidden": 13
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 26,
+      "decode_seconds": 0.7872714409999872
+    },
+    {
+      "id": "Mbpp/538",
+      "source_sha256": "0e0d31a6ea9e7e2d650a1a7f1cdb71f457f2cad7863e62662c03138b595b28c0",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return tuple(str1)\n",
+          "passes": 4,
+          "changed_tokens": 0,
+          "seconds": 0.12307507100000237,
+          "hidden": 4
+        },
+        "specref_entropy": {
+          "edit": "    return tuple(str1)",
+          "passes": 4,
+          "changed_tokens": 1,
+          "seconds": 0.1201183379999975,
+          "hidden": 4
+        },
+        "topk_statement": {
+          "edit": "    return tuple(str1)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.800000017572529e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return tuple(str1)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.800000017572529e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 8,
+      "decode_seconds": 0.24319340899999986
+    },
+    {
+      "id": "Mbpp/539",
+      "source_sha256": "9adb2c77c7a895bdecf320cc8c15bbf3fd73364969e7f83bf13a47e74500cc3f",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return list(map(lambda x: x**index, bases_num))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.9999999949504854e-06,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return list(map(lambda x: x**index, bases_num))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.9999999949504854e-06,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return list(map(lambda x: x**index, bases_num))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.9999999949504854e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return list(map(lambda x: x**index, bases_num))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.9999999949504854e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/540",
+      "source_sha256": "fed4796b1b2043e48c0c3e109a1a765838cb10fd599b82791820a643d557b9f4",
+      "arms": {
+        "specref_statement": {
+          "edit": "    freq = [0] * (n + 1)\n    for i in arr:\n        freq[i] += 1\n    return max(freq) - min(freq)\n",
+          "passes": 25,
+          "changed_tokens": 0,
+          "seconds": 0.7465447699999999,
+          "hidden": 25
+        },
+        "specref_entropy": {
+          "edit": "    freq = [0] * (n + 1)\n    for i in arr:\n        freq[i] += 1\n    return max(freq) - min(freq)",
+          "passes": 25,
+          "changed_tokens": 1,
+          "seconds": 0.7406689900000032,
+          "hidden": 25
+        },
+        "topk_statement": {
+          "edit": "    freq = [0] * (n + 1)\n    for i in arr:\n        freq[i] += 1\n    return max(freq) - min(freq)\n",
+          "passes": 11,
+          "changed_tokens": 0,
+          "seconds": 0.32795320900000036,
+          "hidden": 11
+        },
+        "topk_entropy": {
+          "edit": "    freq = [0] * (n + 1)\n    for i in arr:\n        freq[i] += 1\n    return max(freq) - min(freq)\n",
+          "passes": 11,
+          "changed_tokens": 0,
+          "seconds": 0.32709173900001076,
+          "hidden": 11
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 72,
+      "decode_seconds": 2.142258708000014
+    },
+    {
+      "id": "Mbpp/541",
+      "source_sha256": "afcbeb64d29a34ac11a075de7387a803505452d939268a809c1d64cff1703491",
+      "arms": {
+        "specref_statement": {
+          "edit": "    sum = 0\n    for i in range(1, n):\n        if n % i == 0:\n            sum += i\n    if sum > n:\n        return True\n    else:\n        return False\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.2095385540000052,
+          "hidden": 7
+        },
+        "specref_entropy": {
+          "edit": "    sum = 0\n    for i in range(1, n):\n        if n % i == 0:\n            sum += i\n    if sum > n:\n        return True\n    else:\n        return False\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.2089206610000076,
+          "hidden": 7
+        },
+        "topk_statement": {
+          "edit": "    sum = 0\n    for i in range(1, n):\n        if n % i == 0:\n            sum += i\n    if sum > n:\n        return True\n    else:\n        return False\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.2095385540000052,
+          "hidden": 7
+        },
+        "topk_entropy": {
+          "edit": "    sum = 0\n    for i in range(1, n):\n        if n % i == 0:\n            sum += i\n    if sum > n:\n        return True\n    else:\n        return False\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.2089206610000076,
+          "hidden": 7
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 14,
+      "decode_seconds": 0.4184592150000128
+    },
+    {
+      "id": "Mbpp/542",
+      "source_sha256": "ec598d5365b25689483dd90527e76df46203925d8f806af23897d05c7a09fc30",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return re.sub(r'[ ,.]', ':', text)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.099999971340367e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return re.sub(r'[ ,.]', ':', text)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.099999971340367e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return re.sub(r'[ ,.]', ':', text)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.099999971340367e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return re.sub(r'[ ,.]', ':', text)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.099999971340367e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/543",
+      "source_sha256": "904f23c29f1266ad7e4f5a624cca13a0ebba261fd5219d68fe420112717e58b7",
+      "arms": {
+        "specref_statement": {
+          "edit": "    sum = num1 + num2\n    print(len(str(sum)))\n",
+          "passes": 30,
+          "changed_tokens": 24,
+          "seconds": 0.9507084090000006,
+          "hidden": 30
+        },
+        "specref_entropy": {
+          "edit": "    sum = num1 + num2\n    numdigits = len(num1.str()) + len(num2.str()) + 1\n    return numdigits",
+          "passes": 30,
+          "changed_tokens": 22,
+          "seconds": 0.9632808860000068,
+          "hidden": 30
+        },
+        "topk_statement": {
+          "edit": "    sum = num1 + num2\n    print(\"Sum of\", num1, \"and\", num2, \"has\", len(str(sum)), \"digits.\")\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.1861342849999943,
+          "hidden": 6
+        },
+        "topk_entropy": {
+          "edit": "    sum = num1 + num2\n    print(\"Sum of\", num1, \"and\", num2, \"has\", len(str(sum)), \"digits.\")\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.18543697000001202,
+          "hidden": 6
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 72,
+      "decode_seconds": 2.285560550000014
+    },
+    {
+      "id": "Mbpp/544",
+      "source_sha256": "1304dc88a1a57abbaf079dffffb0422b2cb9be749d0e8631ad0dae095e04c0a3",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return ''.join(test_list)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.200000110036854e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return ''.join(test_list)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.200000110036854e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return ''.join(test_list)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.200000110036854e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return ''.join(test_list)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.200000110036854e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/545",
+      "source_sha256": "ad554cce38d2d09a7326cdf279c2ecc0dd9955375510ba5e97cb924a056a0510",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Convert the number to binary\n    binary = bin(n)[2:]\n\n    # Reverse the binary string\n    reversed_binary = binary[::-1]\n    \n    # Replace the first and last bits with 1 and 0 respectively\n    reversed_binary = reversed_binary[:-1] + '1' if reversed_binary[0] == '0' else '0' + reversed_binary[-1]\n    \n    # Convert the binary string back to an integer\n    return int(reversed_binary, 2)\n",
+          "passes": 58,
+          "changed_tokens": 52,
+          "seconds": 1.9755613119999964,
+          "hidden": 58
+        },
+        "specref_entropy": {
+          "edit": "    # Convert the number to binary\n    binary_n = bin(n)[2:]\n    # Reverse the binary string\n    reversed_binary_n = binary_n[::-1]\n    # Toggle the first and last bits to 1 and 0 respectively\n    reversed_binary_n = reversed_binary_n[0] + '1' + reversed_binary_n[1:-1] + '0' + reversed_binary_n[-1]\n    # Convert the binary string back to an integer\n    return int(reversed_binary_n, 2)\n",
+          "passes": 58,
+          "changed_tokens": 2,
+          "seconds": 1.975734978999995,
+          "hidden": 58
+        },
+        "topk_statement": {
+          "edit": "    # Convert the number to binary\n    binary_n = bin(n)[2:]\n    # Reverse the binary string\n    reversed_binary_n = binary_n[::-1]\n    # Replace the first and last bits with 1 and 0 respectively\n    reversed_binary_n = '1' + reversed_binary_n[1] + reversed_binary_n[1:-1] + reversed_binary_n[-1] + '1'\n    # Convert the binary string back to an integer\n    return int(reversed_binary_n, 2)\n",
+          "passes": 33,
+          "changed_tokens": 18,
+          "seconds": 1.1269632019999989,
+          "hidden": 33
+        },
+        "topk_entropy": {
+          "edit": "    # Convert the number to binary\n    binary_n = bin(n)[2:]\n    # Reverse the binary string\n    reversed_binary_n = binary_n[::-1]\n    # Toggle the first and last bits to 1 and 0 respectively\n    reversed_binary_n = reversed_binary_n[0] + '1' + reversed_binary_n[1:-1] + '0' + reversed_binary_n[-1]\n    # Convert the binary string back to an integer\n    return int(reversed_binary_n, 2)\n",
+          "passes": 33,
+          "changed_tokens": 2,
+          "seconds": 1.125269301000003,
+          "hidden": 33
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 182,
+      "decode_seconds": 6.203528793999993
+    },
+    {
+      "id": "Mbpp/546",
+      "source_sha256": "c98eacbf7fe772c81cbed6ee43af7b9e18c8860e8b001ee901920a6b354a615a",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return string.rfind(char)\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.15202067499998861,
+          "hidden": 5
+        },
+        "specref_entropy": {
+          "edit": "    return string.rfind(char)\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.1519937139999996,
+          "hidden": 5
+        },
+        "topk_statement": {
+          "edit": "    return string.rfind(char)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.0699999961616413e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return string.rfind(char)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.0699999961616413e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 10,
+      "decode_seconds": 0.3040143889999882
+    },
+    {
+      "id": "Mbpp/547",
+      "source_sha256": "b6a32c751aaed699dfc6b928466f9edff4b2c56e6f39f439904a88d3bc9dcc96",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize the sum of hamming distance\n    sum_hd = 0\n    # Iterate from 0 to n\n    for i in range(n):\n        # Initialize the hamming distance for the current number\n        hd = 0\n        # Iterate from 0 to i\n        for j in range(i):\n            # If the current number and the previous number have different bits, increment the hamming distance\n            if (bin(i)[2:].zfill(j+1) != bin(j)[2:].zfill(j+1)):\n                hd += 1\n        # Add the hamming distance to the sum\n        sum_hd += hd\n    # Return the sum of hamming distance\n    return sum_hd\n",
+          "passes": 15,
+          "changed_tokens": 0,
+          "seconds": 0.5188876980000003,
+          "hidden": 15
+        },
+        "specref_entropy": {
+          "edit": "    # Initialize the sum of hamming distance\n    sum_hd = 0\n    # Loop from 0 to n\n    for i in range(n):\n        # Initialize the hamming distance for the current number\n        hd = 0\n        # Loop from 0 to i\n        for j in range(i):\n            # If the current number and the previous number have different bits, increment the hamming distance\n            if (bin(i)[2:].zfill(j+1) != bin(j)[2:].zfill(j+1)):\n                hd += 1\n        # Add the hamming distance to the sum\n        sum_hd += hd\n    # Return the sum of hamming distance\n    return sum_hd\n",
+          "passes": 15,
+          "changed_tokens": 2,
+          "seconds": 0.521675977000001,
+          "hidden": 15
+        },
+        "topk_statement": {
+          "edit": "    # Initialize the sum of hamming distance\n    sum_hd = 0\n    # Iterate from 0 to n\n    for i in range(n):\n        # Initialize the hamming distance for the current number\n        hd = 0\n        # Iterate from 0 to i\n        for j in range(i):\n            # If the current number and the previous number have different bits, increment the hamming distance\n            if (bin(i)[2:].zfill(j+1) != bin(j)[2:].zfill(j+1)):\n                hd += 1\n        # Add the hamming distance to the sum\n        sum_hd += hd\n    # Return the sum of hamming distance\n    return sum_hd\n",
+          "passes": 15,
+          "changed_tokens": 0,
+          "seconds": 0.5188876980000003,
+          "hidden": 15
+        },
+        "topk_entropy": {
+          "edit": "    # Initialize the sum of hamming distance\n    sum_hd = 0\n    # Loop from 0 to n\n    for i in range(n):\n        # Initialize the hamming distance for the current number\n        hd = 0\n        # Loop from 0 to i\n        for j in range(i):\n            # If the current number and the previous number have different bits, increment the hamming distance\n            if (bin(i)[2:].zfill(j+1) != bin(j)[2:].zfill(j+1)):\n                hd += 1\n        # Add the hamming distance to the sum\n        sum_hd += hd\n    # Return the sum of hamming distance\n    return sum_hd\n",
+          "passes": 15,
+          "changed_tokens": 2,
+          "seconds": 0.521675977000001,
+          "hidden": 15
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 30,
+      "decode_seconds": 1.0405636750000014
+    },
+    {
+      "id": "Mbpp/548",
+      "source_sha256": "4fbdadbb19693bd4faef65a3b053c4252bb5fbf26e61f6ef7608dde4dbef91b6",
+      "arms": {
+        "specref_statement": {
+          "edit": "    n = len(arr)\n    lis = [1] * n\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                lis[i] = max(lis[i], lis[j] + 1)\n    return max(lis)\n",
+          "passes": 29,
+          "changed_tokens": 0,
+          "seconds": 0.8887138230000033,
+          "hidden": 29
+        },
+        "specref_entropy": {
+          "edit": "    n = len(arr)\n    lis = [1] * n\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                lis[i] = max(lis[i], lis[j] + 1)\n    return max(lis)",
+          "passes": 29,
+          "changed_tokens": 1,
+          "seconds": 0.8905538169999971,
+          "hidden": 29
+        },
+        "topk_statement": {
+          "edit": "    n = len(arr)\n    lis = [1] * n\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                lis[i] = max(lis[i], lis[j] + 1)\n    return max(lis)\n",
+          "passes": 21,
+          "changed_tokens": 0,
+          "seconds": 0.6426977029999961,
+          "hidden": 21
+        },
+        "topk_entropy": {
+          "edit": "    n = len(arr)\n    lis = [1] * n\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                lis[i] = max(lis[i], lis[j] + 1)\n    return max(lis)",
+          "passes": 21,
+          "changed_tokens": 1,
+          "seconds": 0.6425816590000011,
+          "hidden": 21
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 100,
+      "decode_seconds": 3.0645470019999976
+    },
+    {
+      "id": "Mbpp/549",
+      "source_sha256": "fad06d05e42dc7fed194bf35fee7843fbf4e85365759849144280f7ce214c6e2",
+      "arms": {
+        "specref_statement": {
+          "edit": "    sum = 0\n    for i in range(1, 2*n, 2):\n        sum += i**5\n    return sum\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24332564700000603,
+          "hidden": 8
+        },
+        "specref_entropy": {
+          "edit": "    sum = 0\n    for i in range(1, 2*n, 2):\n        sum += i**5\n    return sum\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.2429520580000002,
+          "hidden": 8
+        },
+        "topk_statement": {
+          "edit": "    sum = 0\n    for i in range(1, 2*n, 2):\n        sum += i**5\n    return sum\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24332564700000603,
+          "hidden": 8
+        },
+        "topk_entropy": {
+          "edit": "    sum = 0\n    for i in range(1, 2*n, 2):\n        sum += i**5\n    return sum\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.2429520580000002,
+          "hidden": 8
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 16,
+      "decode_seconds": 0.4862777050000062
+    },
+    {
+      "id": "Mbpp/550",
+      "source_sha256": "33669db78a43a4ba6c9a19efc2cecac21b435870652e4129896281416ecea8d7",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if high < low:\n        return -1\n    if high == low:\n        return arr[low]\n    mid = (low + high) // 2\n    if mid < high and arr[mid] > arr[mid + 1]:\n        return arr[mid]\n    if mid > low and arr[mid] < arr[mid - 1]:\n        return arr[mid]\n    if arr[low] >= arr[mid]:\n        return find_Max(arr, low, mid - 1)\n    return find_Max(arr, mid+1, high)\n",
+          "passes": 47,
+          "changed_tokens": 8,
+          "seconds": 1.615015649,
+          "hidden": 47
+        },
+        "specref_entropy": {
+          "edit": "    if low > high:\n        return -1\n    if high == low:\n        return arr[low]\n    mid = (high + low) // 2\n    if mid < high and arr[mid] > arr[mid + 1]:\n        return arr[mid]\n    if mid > low and arr[mid] > arr[mid - 1]:\n        return arr[mid]\n    if arr[low] > arr[mid]:\n        return find_Max(arr, low, mid - 1)\n    return find_Max(arr, mid + 1, high)",
+          "passes": 47,
+          "changed_tokens": 6,
+          "seconds": 1.6161108720000072,
+          "hidden": 47
+        },
+        "topk_statement": {
+          "edit": "    if high < low:\n        return -1\n    if high == low:\n        return arr[low]\n    mid = (low + high) // 2\n    if mid < high and arr[mid] > arr[mid + 1]:\n        return arr[mid]\n    if mid > low and arr[mid] < arr[mid - 1]:\n        return arr[mid]\n    if arr[low] >= arr[mid]:\n        return find_Max(arr, low, mid - 1)\n    return find_Max(arr, mid+1, high)\n",
+          "passes": 39,
+          "changed_tokens": 8,
+          "seconds": 1.3307947699999971,
+          "hidden": 39
+        },
+        "topk_entropy": {
+          "edit": "    if high < low:\n        return -1\n    if high == low:\n        return arr[low]\n    mid = (high + low) // 2\n    if mid < high and arr[mid] > arr[mid + 1]:\n        return arr[mid]\n    if mid > low and arr[mid] > arr[mid - 1]:\n        return arr[mid]\n    if arr[low] > arr[mid]:\n        return find_Max(arr, low, mid - 1)\n    return find_Max(arr, mid + 1, high)",
+          "passes": 39,
+          "changed_tokens": 3,
+          "seconds": 1.3308001340000004,
+          "hidden": 39
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 172,
+      "decode_seconds": 5.892721425000005
+    },
+    {
+      "id": "Mbpp/551",
+      "source_sha256": "921fef955bf8e71ed5edff0a2c852edae502971c0b9d1963c7a81fdc7e7e3b47",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return [row[n] for row in list1]\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.3089352270000063,
+          "hidden": 10
+        },
+        "specref_entropy": {
+          "edit": "    return [row[n] for row in list1]",
+          "passes": 10,
+          "changed_tokens": 1,
+          "seconds": 0.30354614499999855,
+          "hidden": 10
+        },
+        "topk_statement": {
+          "edit": "    return [row[n] for row in list1]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.999999974752427e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return [row[n] for row in list1]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.999999974752427e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 20,
+      "decode_seconds": 0.6124813720000049
+    },
+    {
+      "id": "Mbpp/552",
+      "source_sha256": "f39690429b6349d801aab647f91c824885fdca61f92bb29b8e319f9fcfd7f4be",
+      "arms": {
+        "specref_statement": {
+          "edit": "    for i in range(1, len(seq_nums)):\n        if seq_nums[i] - seq_nums[i-1] != seq_nums[1] - seq_nums[0]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.061856383999995046,
+          "hidden": 2
+        },
+        "specref_entropy": {
+          "edit": "    for i in range(1, len(seq_nums)):\n        if seq_nums[i] - seq_nums[i-1] != seq_nums[1] - seq_nums[0]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06207191800000089,
+          "hidden": 2
+        },
+        "topk_statement": {
+          "edit": "    for i in range(1, len(seq_nums)):\n        if seq_nums[i] - seq_nums[i-1] != seq_nums[1] - seq_nums[0]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.061856383999995046,
+          "hidden": 2
+        },
+        "topk_entropy": {
+          "edit": "    for i in range(1, len(seq_nums)):\n        if seq_nums[i] - seq_nums[i-1] != seq_nums[1] - seq_nums[0]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06207191800000089,
+          "hidden": 2
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 4,
+      "decode_seconds": 0.12392830199999594
+    },
+    {
+      "id": "Mbpp/553",
+      "source_sha256": "72e080b0b1bca6c9f042535a79ad77adeef45198c5f664cd0f504179efa0a96d",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return float(test_tup)\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.15279774000001112,
+          "hidden": 5
+        },
+        "specref_entropy": {
+          "edit": "    return float(test_tup)\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.152932363000005,
+          "hidden": 5
+        },
+        "topk_statement": {
+          "edit": "    return float(test_tup)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.2800000064316919e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return float(test_tup)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.2800000064316919e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 10,
+      "decode_seconds": 0.30573010300001613
+    },
+    {
+      "id": "Mbpp/554",
+      "source_sha256": "6967780f526a1d4c6db0384006dd94d38c934cdd71b25232d7c9dfb20aa721a8",
+      "arms": {
+        "specref_statement": {
+          "edit": "    odd = []\n    even = []\n    for i in list:\n        if i % 2 == 0:\n            even.append(i)\n        else:\n            odd.append(i)\n    return odd, even\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.40260485700000004,
+          "hidden": 13
+        },
+        "specref_entropy": {
+          "edit": "    odd = []\n    even = []\n    for i in list:\n        if i % 2 == 0:\n            even.append(i)\n        else:\n            odd.append(i)\n    return odd, even\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.4000918750000011,
+          "hidden": 13
+        },
+        "topk_statement": {
+          "edit": "    odd = []\n    even = []\n    for i in list:\n        if i % 2 == 0:\n            even.append(i)\n        else:\n            odd.append(i)\n    return odd, even\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.40260485700000004,
+          "hidden": 13
+        },
+        "topk_entropy": {
+          "edit": "    odd = []\n    even = []\n    for i in list:\n        if i % 2 == 0:\n            even.append(i)\n        else:\n            odd.append(i)\n    return odd, even\n",
+          "passes": 13,
+          "changed_tokens": 0,
+          "seconds": 0.4000918750000011,
+          "hidden": 13
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 26,
+      "decode_seconds": 0.8026967320000011
+    },
+    {
+      "id": "Mbpp/555",
+      "source_sha256": "34b9c89ffb4c00820b1efdee859a6a21a522957ae7a0c47b48c3e9dc4172a802",
+      "arms": {
+        "specref_statement": {
+          "edit": "    sum_of_cubes = sum(i**3 for i in range(1, n + 1))\n    sum_numbers = sum(i for i in range(1, n + 1))\n\n    return sum_of_cubes - sum_numbers\n",
+          "passes": 45,
+          "changed_tokens": 33,
+          "seconds": 1.370222652999999,
+          "hidden": 45
+        },
+        "specref_entropy": {
+          "edit": "    sum_of_cubes = sum([i**3 for i in range(1, n+1)])\n    sum_of_numbers = sum([i for i in range(1, n+1)])\n    return sum_of_cubes - sum_of_numbers",
+          "passes": 45,
+          "changed_tokens": 1,
+          "seconds": 1.3738365970000075,
+          "hidden": 45
+        },
+        "topk_statement": {
+          "edit": "    sum_of_cubes = sum([i**3 for i in range(1, n+1)])\n    sum_of_numbers = sum([i for i in range(1, n+1)])\n    return sum_of_cubes - sum_of_numbers\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24789515499999482,
+          "hidden": 8
+        },
+        "topk_entropy": {
+          "edit": "    sum_of_cubes = sum([i**3 for i in range(1, n+1)])\n    sum_of_numbers = sum([i for i in range(1, n+1)])\n    return sum_of_cubes - sum_of_numbers\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24845696699999564,
+          "hidden": 8
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 106,
+      "decode_seconds": 3.240411371999997
+    },
+    {
+      "id": "Mbpp/556",
+      "source_sha256": "359442b87c0841e1e7f26b435e6191e081e6be44873186b14c252d3278983c6d",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Write your code here\n    count = 0\n    for i in range(N):\n        for j in range(i+1, N):\n            if (A[i] ^ A[j]) % 2 == 1:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21633339900000692,
+          "hidden": 7
+        },
+        "specref_entropy": {
+          "edit": "    # Write your code here\n    count = 0\n    for i in range(N):\n        for j in range(i+1, N):\n            if (A[i] ^ A[j]) % 2 == 1:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21879866000000447,
+          "hidden": 7
+        },
+        "topk_statement": {
+          "edit": "    # Write your code here\n    count = 0\n    for i in range(N):\n        for j in range(i+1, N):\n            if (A[i] ^ A[j]) % 2 == 1:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21633339900000692,
+          "hidden": 7
+        },
+        "topk_entropy": {
+          "edit": "    # Write your code here\n    count = 0\n    for i in range(N):\n        for j in range(i+1, N):\n            if (A[i] ^ A[j]) % 2 == 1:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21879866000000447,
+          "hidden": 7
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 14,
+      "decode_seconds": 0.4351320590000114
+    },
+    {
+      "id": "Mbpp/557",
+      "source_sha256": "108e0e92cc02129fc51df09f1c2d355cc65f6fc658897b75faa0e3d346ad65dc",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return string.swapcase()\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.15593219499999122,
+          "hidden": 5
+        },
+        "specref_entropy": {
+          "edit": "    return string.swapcase()",
+          "passes": 5,
+          "changed_tokens": 1,
+          "seconds": 0.15429963100000066,
+          "hidden": 5
+        },
+        "topk_statement": {
+          "edit": "    return string.swapcase()\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.500000004436515e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return string.swapcase()\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 9.500000004436515e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 10,
+      "decode_seconds": 0.3102318259999919
+    },
+    {
+      "id": "Mbpp/558",
+      "source_sha256": "a74f5eaef1319050f070b02144dceed6735ec89dc2f376aa4d2b0e79fd4cb164",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Convert the integers to strings\n    str1 = str(n1)\n    str2 = str(n2)\n    # Initialize the distance to 0\n    distance = 0\n    # Loop through the digits of the two numbers\n    for i in range(min(len(str1), len(str2))):\n        # If the digits are not equal, add 1 to the distance\n        if str1[i] != str2[i]:\n            distance += 1\n    # If the two numbers have different lengths, add the difference in length to the distance\n    distance += abs(len(str1) - len(str2))\n    # Return the distance\n    return distance\n",
+          "passes": 30,
+          "changed_tokens": 0,
+          "seconds": 1.0436622539999973,
+          "hidden": 30
+        },
+        "specref_entropy": {
+          "edit": "    # Convert the numbers to strings\n    str1 = str(n1)\n    str2 = str(n2)\n    # Initialize the distance to 0\n    distance = 0\n    # Loop through the digits of the two numbers\n    for i in range(min(len(str1), len(str2))):\n        # If the digits are not equal, add 1 to the distance\n        if str1[i] != str2[i]:\n            distance += 1\n    # If the two numbers have different lengths, add the difference in length to the distance\n    distance += abs(len(str1) - len(str2))\n    # Return the distance\n    return distance\n",
+          "passes": 30,
+          "changed_tokens": 1,
+          "seconds": 1.0411171049999979,
+          "hidden": 30
+        },
+        "topk_statement": {
+          "edit": "    # Convert the integers to strings\n    str1 = str(n1)\n    str2 = str(n2)\n    # Initialize the distance to 0\n    distance = 0\n    # Loop through the digits of the two numbers\n    for i in range(min(len(str1), len(str2))):\n        # If the digits are not equal, add 1 to the distance\n        if str1[i] != str2[i]:\n            distance += 1\n    # If the two numbers have different lengths, add the difference in length to the distance\n    distance += abs(len(str1) - len(str2))\n    # Return the distance\n    return distance\n",
+          "passes": 30,
+          "changed_tokens": 0,
+          "seconds": 1.0436622539999973,
+          "hidden": 30
+        },
+        "topk_entropy": {
+          "edit": "    # Convert the numbers to strings\n    str1 = str(n1)\n    str2 = str(n2)\n    # Initialize the distance to 0\n    distance = 0\n    # Loop through the digits of the two numbers\n    for i in range(min(len(str1), len(str2))):\n        # If the digits are not equal, add 1 to the distance\n        if str1[i] != str2[i]:\n            distance += 1\n    # If the two numbers have different lengths, add the difference in length to the distance\n    distance += abs(len(str1) - len(str2))\n    # Return the distance\n    return distance\n",
+          "passes": 30,
+          "changed_tokens": 1,
+          "seconds": 1.0411171049999979,
+          "hidden": 30
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 60,
+      "decode_seconds": 2.0847793589999952
+    },
+    {
+      "id": "Mbpp/559",
+      "source_sha256": "965a6ef1e1641cbd564eb953465a2e324205bae4ccf70e3c14d5dde982990df5",
+      "arms": {
+        "specref_statement": {
+          "edit": "    max_sum = 0\n    for i in range(size):\n        for j in range(i, size):\n            sub_array_sum = sum(a[i:j+1])\n            if sub_array_sum > max_sum:\n                max_sum = sub_array_sum\n    return max_sum\n",
+          "passes": 21,
+          "changed_tokens": 0,
+          "seconds": 0.6479919460000048,
+          "hidden": 21
+        },
+        "specref_entropy": {
+          "edit": "    max_sum = 0\n    for i in range(size):\n        for j in range(i, size):\n            sub_array_sum = sum(a[i:j+1])\n            if sub_array_sum > max_sum:\n                max_sum = sub_array_sum\n    return max_sum\n",
+          "passes": 21,
+          "changed_tokens": 0,
+          "seconds": 0.6380792850000034,
+          "hidden": 21
+        },
+        "topk_statement": {
+          "edit": "    max_sum = 0\n    for i in range(size):\n        for j in range(i, size):\n            sub_array_sum = sum(a[i:j+1])\n            if sub_array_sum > max_sum:\n                max_sum = sub_array_sum\n    return max_sum\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5168608849999998,
+          "hidden": 17
+        },
+        "topk_entropy": {
+          "edit": "    max_sum = 0\n    for i in range(size):\n        for j in range(i, size):\n            sub_array_sum = sum(a[i:j+1])\n            if sub_array_sum > max_sum:\n                max_sum = sub_array_sum\n    return max_sum\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5170849790000034,
+          "hidden": 17
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 76,
+      "decode_seconds": 2.3200170950000114
+    },
+    {
+      "id": "Mbpp/560",
+      "source_sha256": "44a874734ee8371f13e7646104f722d9dd30e4623bc2ca13a443b95f5d1f449e",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return test_tup1 + test_tup2\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.2752217090000073,
+          "hidden": 9
+        },
+        "specref_entropy": {
+          "edit": "    return test_tup1 + test_tup2",
+          "passes": 9,
+          "changed_tokens": 1,
+          "seconds": 0.2733721400000064,
+          "hidden": 9
+        },
+        "topk_statement": {
+          "edit": "    return test_tup1 + test_tup2\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.3100000018084756e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return test_tup1 + test_tup2\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.3100000018084756e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 18,
+      "decode_seconds": 0.5485938490000137
+    },
+    {
+      "id": "Mbpp/561",
+      "source_sha256": "851a1918712d9d1683b60747fa1f333209cd5af6c2b7ed61130b6f3e7848d3c2",
+      "arms": {
+        "specref_statement": {
+          "edit": "    for i in range(len(test_list)):\n        for j in range(i+1, len(test_list)):\n            if test_list[i][0] == test_list[j][1] and test_list[i][1] == test_list[j][0]:\n                test_list[i] = test_list[j]\n                test_list[j] = None\n    return None\n",
+          "passes": 18,
+          "changed_tokens": 16,
+          "seconds": 0.5779125549999975,
+          "hidden": 18
+        },
+        "specref_entropy": {
+          "edit": "    for i in range(len(test_list)):\n        for j in range(i+1, len(test_list)):\n            if test_list[i][0] == test_list[j][1] and test_list[i][1] == test_list[j][0]:\n                test_list[i], test_list[j] = test_list[j], test_list[i]\n    return test_list\n",
+          "passes": 18,
+          "changed_tokens": 0,
+          "seconds": 0.5669284850000054,
+          "hidden": 18
+        },
+        "topk_statement": {
+          "edit": "    for i in range(len(test_list)):\n        for j in range(i+1, len(test_list)):\n            if test_list[i][0] == test_list[j][1] and test_list[i][1] == test_list[j][0]:\n                test_list[i] = test_list[j]\n                test_list[j] = None\n    return None\n",
+          "passes": 18,
+          "changed_tokens": 16,
+          "seconds": 0.5779125549999975,
+          "hidden": 18
+        },
+        "topk_entropy": {
+          "edit": "    for i in range(len(test_list)):\n        for j in range(i+1, len(test_list)):\n            if test_list[i][0] == test_list[j][1] and test_list[i][1] == test_list[j][0]:\n                test_list[i], test_list[j] = test_list[j], test_list[i]\n    return test_list\n",
+          "passes": 18,
+          "changed_tokens": 0,
+          "seconds": 0.5669284850000054,
+          "hidden": 18
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 36,
+      "decode_seconds": 1.1448410400000029
+    },
+    {
+      "id": "Mbpp/562",
+      "source_sha256": "abbd2b7948053bbac2fd6c3edf763b037e8af78050929866c98e99df57115cd3",
+      "arms": {
+        "specref_statement": {
+          "edit": "    max_len = 0\n    for i in range(len(lst)):\n        for j in range(i+1, len(lst)+1):\n            if len(lst[i:j]) > max_len:\n                max_len = len(lst[i:j])\n    return max_len\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.4342228280000029,
+          "hidden": 14
+        },
+        "specref_entropy": {
+          "edit": "    max_len = 0\n    for i in range(len(lst)):\n        for j in range(i+1, len(lst)+1):\n            if len(lst[i:j]) > max_len:\n                max_len = len(lst[i:j])\n    return max_len\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.43560673199999655,
+          "hidden": 14
+        },
+        "topk_statement": {
+          "edit": "    max_len = 0\n    for i in range(len(lst)):\n        for j in range(i+1, len(lst)+1):\n            if len(lst[i:j]) > max_len:\n                max_len = len(lst[i:j])\n    return max_len\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.4342228280000029,
+          "hidden": 14
+        },
+        "topk_entropy": {
+          "edit": "    max_len = 0\n    for i in range(len(lst)):\n        for j in range(i+1, len(lst)+1):\n            if len(lst[i:j]) > max_len:\n                max_len = len(lst[i:j])\n    return max_len\n",
+          "passes": 14,
+          "changed_tokens": 0,
+          "seconds": 0.43560673199999655,
+          "hidden": 14
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 28,
+      "decode_seconds": 0.8698295599999994
+    },
+    {
+      "id": "Mbpp/563",
+      "source_sha256": "0e9207e6f8ced16fffff4b322a5393f190f3e35babfb5a7f3cbea6d648b2bac0",
+      "arms": {
+        "specref_statement": {
+          "edit": "    values = []\n    for match in re.finditer(r'\"([^\"]*)\"', text):\n        values.append(match.group(1))\n    return values\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.27456061500001283,
+          "hidden": 9
+        },
+        "specref_entropy": {
+          "edit": "    values = []\n    for match in re.finditer(r'\"([^\"]*)\"', text):\n        values.append(match.group(1))\n    return values\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.27350723299998947,
+          "hidden": 9
+        },
+        "topk_statement": {
+          "edit": "    values = []\n    for match in re.finditer(r'\"([^\"]*)\"', text):\n        values.append(match.group(1))\n    return values\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.27456061500001283,
+          "hidden": 9
+        },
+        "topk_entropy": {
+          "edit": "    values = []\n    for match in re.finditer(r'\"([^\"]*)\"', text):\n        values.append(match.group(1))\n    return values\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.27350723299998947,
+          "hidden": 9
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 18,
+      "decode_seconds": 0.5480678480000023
+    },
+    {
+      "id": "Mbpp/564",
+      "source_sha256": "b3df74c926a24c05fb4f0e748e4fac1c887aeda6122679bfda022dab759a8241",
+      "arms": {
+        "specref_statement": {
+          "edit": "    count = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] != arr[j]:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21431186600000274,
+          "hidden": 7
+        },
+        "specref_entropy": {
+          "edit": "    count = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] != arr[j]:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21355805000000316,
+          "hidden": 7
+        },
+        "topk_statement": {
+          "edit": "    count = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] != arr[j]:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21431186600000274,
+          "hidden": 7
+        },
+        "topk_entropy": {
+          "edit": "    count = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] != arr[j]:\n                count += 1\n    return count\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21355805000000316,
+          "hidden": 7
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 14,
+      "decode_seconds": 0.4278699160000059
+    },
+    {
+      "id": "Mbpp/565",
+      "source_sha256": "3bede6886bc9bb7c99b031c4b7ff73d7effc380076c3e15a4587cff83f04138b",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return list(word)\n",
+          "passes": 3,
+          "changed_tokens": 0,
+          "seconds": 0.09454388300000005,
+          "hidden": 3
+        },
+        "specref_entropy": {
+          "edit": "    return list(word)\n",
+          "passes": 3,
+          "changed_tokens": 0,
+          "seconds": 0.09299459000000354,
+          "hidden": 3
+        },
+        "topk_statement": {
+          "edit": "    return list(word)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.539999999522479e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return list(word)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.539999999522479e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 6,
+      "decode_seconds": 0.1875384730000036
+    },
+    {
+      "id": "Mbpp/566",
+      "source_sha256": "ad123764e6bb7df0f84273e8246be61592295857e41b00d879cf1a35721646a6",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if n == 0:\n        return 0\n    else:\n        return n % 10 + sum_digits(n//10)\n",
+          "passes": 17,
+          "changed_tokens": 5,
+          "seconds": 0.5173360720000062,
+          "hidden": 17
+        },
+        "specref_entropy": {
+          "edit": "    if n == 0:\n        return 0\n    else:\n        return n % 10 + sum_digits(n // 10)",
+          "passes": 17,
+          "changed_tokens": 1,
+          "seconds": 0.5175304799999907,
+          "hidden": 17
+        },
+        "topk_statement": {
+          "edit": "    if n == 0:\n        return 0\n    else:\n        return n % 10 + sum_digits(n // 10)\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.061521436999996126,
+          "hidden": 2
+        },
+        "topk_entropy": {
+          "edit": "    if n == 0:\n        return 0\n    else:\n        return n % 10 + sum_digits(n // 10)\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06141593499999942,
+          "hidden": 2
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 38,
+      "decode_seconds": 1.1578039239999924
+    },
+    {
+      "id": "Mbpp/567",
+      "source_sha256": "a918776c4ad38b185b4b0b49590e3de86c83cba17e4c5bf3007baf6fc2c5c34f",
+      "arms": {
+        "specref_statement": {
+          "edit": "    for i in range(1, len(list1)):\n        if list1[i] < list1[i-1]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06531132700000342,
+          "hidden": 2
+        },
+        "specref_entropy": {
+          "edit": "    for i in range(1, len(list1)):\n        if list1[i] < list1[i-1]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06263011999999435,
+          "hidden": 2
+        },
+        "topk_statement": {
+          "edit": "    for i in range(1, len(list1)):\n        if list1[i] < list1[i-1]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06531132700000342,
+          "hidden": 2
+        },
+        "topk_entropy": {
+          "edit": "    for i in range(1, len(list1)):\n        if list1[i] < list1[i-1]:\n            return False\n    return True\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06263011999999435,
+          "hidden": 2
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 4,
+      "decode_seconds": 0.12794144699999777
+    },
+    {
+      "id": "Mbpp/568",
+      "source_sha256": "68670b8d07f061adda87023ab5ca00454410ecc1f16b3eff312d6256b5a5de16",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return [{} for _ in range(length)]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    return [{} for _ in range(length)]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    return [{} for _ in range(length)]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return [{} for _ in range(length)]\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.799999934832158e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/569",
+      "source_sha256": "ee8cf2d4821d0436866562d777bc21d31e6dcecb2a346fbbd13d34b1d8107e9b",
+      "arms": {
+        "specref_statement": {
+          "edit": "    for sublist in list1:\n        sublist.sort()\n    return list1\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.15503251600000567,
+          "hidden": 5
+        },
+        "specref_entropy": {
+          "edit": "    for sublist in list1:\n        sublist.sort()\n    return list1\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.1541666589999977,
+          "hidden": 5
+        },
+        "topk_statement": {
+          "edit": "    for sublist in list1:\n        sublist.sort()\n    return list1\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.15503251600000567,
+          "hidden": 5
+        },
+        "topk_entropy": {
+          "edit": "    for sublist in list1:\n        sublist.sort()\n    return list1\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.1541666589999977,
+          "hidden": 5
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 10,
+      "decode_seconds": 0.3091991750000034
+    },
+    {
+      "id": "Mbpp/570",
+      "source_sha256": "5b763cc4a89346a3d2d7fe2a5a634acd52b5a639ae6fd6d6d4980168dd48a775",
+      "arms": {
+        "specref_statement": {
+          "edit": "    for i in range(len(list1)):\n        for j in charlist:\n            if j in list1[i]:\n                list1.remove(list1[i])\n    return list1\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24428845699999613,
+          "hidden": 8
+        },
+        "specref_entropy": {
+          "edit": "    for i in range(len(list1)):\n        for j in charlist:\n            if j in list1[i]:\n                list1.remove(list1[i])\n    return list1\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.2525778050000014,
+          "hidden": 8
+        },
+        "topk_statement": {
+          "edit": "    for i in range(len(list1)):\n        for j in charlist:\n            if j in list1[i]:\n                list1.remove(list1[i])\n    return list1\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.24428845699999613,
+          "hidden": 8
+        },
+        "topk_entropy": {
+          "edit": "    for i in range(len(list1)):\n        for j in charlist:\n            if j in list1[i]:\n                list1.remove(list1[i])\n    return list1\n",
+          "passes": 8,
+          "changed_tokens": 0,
+          "seconds": 0.2525778050000014,
+          "hidden": 8
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 16,
+      "decode_seconds": 0.4968662619999975
+    },
+    {
+      "id": "Mbpp/571",
+      "source_sha256": "82e7627fd32e1f962b262aaf062044c79b872f6ad3bd28e1de981fd8dd71c7ee",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Sort the array\n    arr.sort()\n    # Initialize the maximum sum\n    max_sum = 0\n    # Initialize the current sum\n    curr_sum = 0\n    # Initialize the index of the last element\n    last_index = N - 1\n    # Loop through the array\n    for i in range(N):\n        # If the current sum is less than or equal to K, add the current element to the sum\n        if curr_sum <= K:\n            curr_sum += arr[i]\n        # If the current sum is greater than K, subtract the last element from the sum\n        else:\n            curr_sum -= arr[last_index]\n            # Update the maximum sum\n            max_sum = max(max_sum, curr_sum)\n            # Move the last index to the current index\n            last_index = i\n    # Return the maximum sum\n    return",
+          "passes": 42,
+          "changed_tokens": 2,
+          "seconds": 1.5279070440000027,
+          "hidden": 42
+        },
+        "specref_entropy": {
+          "edit": "    # Sort the array\n    arr.sort()\n    # Initialize the maximum sum\n    max_sum = 0\n    # Initialize the current sum\n    curr_sum = 0\n    # Initialize the index of the last element\n    last_index = N - 1\n    # Iterate through the array\n    for i in range(N):\n        # If the current sum is less than or equal to K, add the current element to the sum\n        if curr_sum <= K:\n            curr_sum += arr[i]\n        # If the current sum is greater than K, subtract the last element from the sum\n        else:\n            curr_sum -= arr[last_index]\n            # Update the maximum sum\n            max_sum = max(max_sum, curr_sum)\n            # Update the last index to the current index\n            last_index = i\n    # Return the maximum sum\n    return max_sum",
+          "passes": 42,
+          "changed_tokens": 2,
+          "seconds": 1.5274041129999887,
+          "hidden": 42
+        },
+        "topk_statement": {
+          "edit": "    # Sort the array\n    arr.sort()\n    # Initialize the maximum sum\n    max_sum = 0\n    # Initialize the current sum\n    curr_sum = 0\n    # Initialize the index of the last element\n    last_index = N - 1\n    # Loop through the array\n    for i in range(N):\n        # If the current sum is less than or equal to K, add the current element to the sum\n        if curr_sum <= K:\n            curr_sum += arr[i]\n        # If the current sum is greater than K, subtract the last element from the sum\n        else:\n            curr_sum -= arr[last_index]\n            # Update the maximum sum\n            max_sum = max(max_sum, curr_sum)\n            # Move the last index to the current index\n            last_index = i\n    # Return the maximum sum\n    return",
+          "passes": 42,
+          "changed_tokens": 2,
+          "seconds": 1.5279070440000027,
+          "hidden": 42
+        },
+        "topk_entropy": {
+          "edit": "    # Sort the array\n    arr.sort()\n    # Initialize the maximum sum\n    max_sum = 0\n    # Initialize the current sum\n    curr_sum = 0\n    # Initialize the index of the last element\n    last_index = N - 1\n    # Iterate through the array\n    for i in range(N):\n        # If the current sum is less than or equal to K, add the current element to the sum\n        if curr_sum <= K:\n            curr_sum += arr[i]\n        # If the current sum is greater than K, subtract the last element from the sum\n        else:\n            curr_sum -= arr[last_index]\n            # Update the maximum sum\n            max_sum = max(max_sum, curr_sum)\n            # Update the last index to the current index\n            last_index = i\n    # Return the maximum sum\n    return max_sum",
+          "passes": 42,
+          "changed_tokens": 2,
+          "seconds": 1.5274041129999887,
+          "hidden": 42
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 84,
+      "decode_seconds": 3.0553111569999913
+    },
+    {
+      "id": "Mbpp/572",
+      "source_sha256": "332927c6eed4ce2198684c8a00df14d0e86935f2f6f0b39aa4e7f374f83a96a6",
+      "arms": {
+        "specref_statement": {
+          "edit": "    nums = list(set(nums))\n    return nums\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.1836734909999933,
+          "hidden": 6
+        },
+        "specref_entropy": {
+          "edit": "    nums = list(set(nums))\n    return nums\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.18800041200000805,
+          "hidden": 6
+        },
+        "topk_statement": {
+          "edit": "    nums = list(set(nums))\n    return nums\n",
+          "passes": 1,
+          "changed_tokens": 0,
+          "seconds": 0.03156311499999731,
+          "hidden": 1
+        },
+        "topk_entropy": {
+          "edit": "    nums = list(set(nums))\n    return nums\n",
+          "passes": 1,
+          "changed_tokens": 0,
+          "seconds": 0.031170776999999816,
+          "hidden": 1
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 14,
+      "decode_seconds": 0.4344077949999985
+    },
+    {
+      "id": "Mbpp/573",
+      "source_sha256": "4b5c6169ea4ea2e96baa2b8e6d248889f2bb6ce4c40ee1721000a9cc2f022173",
+      "arms": {
+        "specref_statement": {
+          "edit": "    unique_numbers = set(list_data)\n    product = 1\n    for num in unique_numbers:\n        product *= num\n    return product\n",
+          "passes": 12,
+          "changed_tokens": 0,
+          "seconds": 0.36526912300000447,
+          "hidden": 12
+        },
+        "specref_entropy": {
+          "edit": "    unique_numbers = set(list_data)\n    product = 1\n    for num in unique_numbers:\n        product *= num\n    return product",
+          "passes": 12,
+          "changed_tokens": 1,
+          "seconds": 0.3711511789999946,
+          "hidden": 12
+        },
+        "topk_statement": {
+          "edit": "    unique_numbers = set(list_data)\n    product = 1\n    for num in unique_numbers:\n        product *= num\n    return product\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.31040086999999517,
+          "hidden": 10
+        },
+        "topk_entropy": {
+          "edit": "    unique_numbers = set(list_data)\n    product = 1\n    for num in unique_numbers:\n        product *= num\n    return product\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.3075579900000065,
+          "hidden": 10
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 44,
+      "decode_seconds": 1.3543791620000007
+    },
+    {
+      "id": "Mbpp/574",
+      "source_sha256": "a6118bba639225f73668f67976108b637e064bf456aaf6cd9b18ce85fc8b7113",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return 2 * math.pi * r * h + 2 * math.pi * r**2\n",
+          "passes": 19,
+          "changed_tokens": 0,
+          "seconds": 0.5895724549999954,
+          "hidden": 19
+        },
+        "specref_entropy": {
+          "edit": "    return 2 * math.pi * r * h + 2 * math.pi * r**2",
+          "passes": 19,
+          "changed_tokens": 1,
+          "seconds": 0.5875616639999919,
+          "hidden": 19
+        },
+        "topk_statement": {
+          "edit": "    return 2 * math.pi * r * h + 2 * math.pi * r**2\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.330000003463283e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return 2 * math.pi * r * h + 2 * math.pi * r**2\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.330000003463283e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 38,
+      "decode_seconds": 1.1771341189999873
+    },
+    {
+      "id": "Mbpp/575",
+      "source_sha256": "2629174dc2e5d8cce3d435213c3089b0baa335b58272f5e22e4318694c506432",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Write your code here\n    # Initialize count as 0\n    count = 0\n    # Initialize i as 0\n    i = 0\n    # Initialize j as 0\n    j = 0\n    # Initialize k as 0\n    k = 0\n    # Initialize n as 0\n    n = 0\n    # Initialize nth number as 0\n    nth_number = 0\n    # Initialize nth_number_index as 0\n    nth_number_index = 0\n    # Initialize nth_number_count as 0\n    nth_number_count = 0\n    # Initialize nth_number_found as False\n    nth_number_found = False\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_",
+          "passes": 64,
+          "changed_tokens": 0,
+          "seconds": 2.8034997799999815,
+          "hidden": 81
+        },
+        "specref_entropy": {
+          "edit": "    # Write your code here\n    # Initialize count as 0\n    count = 0\n    # Initialize i as 0\n    i = 0\n    # Initialize j as 0\n    j = 0\n    # Initialize k as 0\n    k = 0\n    # Initialize n as 0\n    n = 0\n    # Initialize nth_number as 0\n    nth_number = 0\n    # Initialize nth_number_index as 0\n    nth_number_index = 0\n    # Initialize nth_number_count as 0\n    nth_number_count = 0\n    # Initialize nth_number_found as False\n    nth_number_found = False\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_",
+          "passes": 64,
+          "changed_tokens": 1,
+          "seconds": 2.815380571999981,
+          "hidden": 81
+        },
+        "topk_statement": {
+          "edit": "    # Write your code here\n    # Initialize count as 0\n    count = 0\n    # Initialize i as 0\n    i = 0\n    # Initialize j as 0\n    j = 0\n    # Initialize k as 0\n    k = 0\n    # Initialize n as 0\n    n = 0\n    # Initialize nth number as 0\n    nth_number = 0\n    # Initialize nth_number_index as 0\n    nth_number_index = 0\n    # Initialize nth_number_count as 0\n    nth_number_count = 0\n    # Initialize nth_number_found as False\n    nth_number_found = False\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_",
+          "passes": 64,
+          "changed_tokens": 0,
+          "seconds": 2.8034997799999815,
+          "hidden": 81
+        },
+        "topk_entropy": {
+          "edit": "    # Write your code here\n    # Initialize count as 0\n    count = 0\n    # Initialize i as 0\n    i = 0\n    # Initialize j as 0\n    j = 0\n    # Initialize k as 0\n    k = 0\n    # Initialize n as 0\n    n = 0\n    # Initialize nth_number as 0\n    nth_number = 0\n    # Initialize nth_number_index as 0\n    nth_number_index = 0\n    # Initialize nth_number_count as 0\n    nth_number_count = 0\n    # Initialize nth_number_found as False\n    nth_number_found = False\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_found_index as 0\n    nth_number_found_index = 0\n    # Initialize nth_number_found_count as 0\n    nth_number_found_count = 0\n    # Initialize nth_number_",
+          "passes": 64,
+          "changed_tokens": 1,
+          "seconds": 2.815380571999981,
+          "hidden": 81
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 128,
+      "decode_seconds": 5.618880351999962
+    },
+    {
+      "id": "Mbpp/576",
+      "source_sha256": "8185c628e23ce87acba98683de5d50271bec549a6de3d259fc906a4470ac8d59",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Write your code here\n    # Initialize a boolean array of size (n+1) x (m+1)\n    # Initialize all values to False\n    # Loop through the array A\n    # For each element in A, check if it is equal to the first element of B\n    # If it is, set the corresponding value in the boolean array to True\n    # Loop through the boolean array\n    # For each True value, check if the corresponding value in B is equal to the last element of B\n    # If it is, return True\n    # If no True value is found, return False\n    return False\n",
+          "passes": 1,
+          "changed_tokens": 0,
+          "seconds": 0.036871198999989474,
+          "hidden": 1
+        },
+        "specref_entropy": {
+          "edit": "    # Write your code here\n    # Create a boolean array of size (n+1) x (m+1)\n    # Initialize all values to False\n    # Loop through the array A\n    # For each element in A, check if it is equal to the first element of B\n    # If it is, set the corresponding value in the boolean array to True\n    # Loop through the boolean array\n    # For each True value, check if the corresponding value in B is equal to the last element of B\n    # If it is, return True\n    # If no True value is found, return False\n    return False\n",
+          "passes": 1,
+          "changed_tokens": 1,
+          "seconds": 0.03645718000001352,
+          "hidden": 1
+        },
+        "topk_statement": {
+          "edit": "    # Write your code here\n    # Initialize a boolean array of size (n+1) x (m+1)\n    # Initialize all values to False\n    # Loop through the array A\n    # For each element in A, check if it is equal to the first element of B\n    # If it is, set the corresponding value in the boolean array to True\n    # Loop through the boolean array\n    # For each True value, check if the corresponding value in B is equal to the last element of B\n    # If it is, return True\n    # If no True value is found, return False\n    return False\n",
+          "passes": 1,
+          "changed_tokens": 0,
+          "seconds": 0.036871198999989474,
+          "hidden": 1
+        },
+        "topk_entropy": {
+          "edit": "    # Write your code here\n    # Create a boolean array of size (n+1) x (m+1)\n    # Initialize all values to False\n    # Loop through the array A\n    # For each element in A, check if it is equal to the first element of B\n    # If it is, set the corresponding value in the boolean array to True\n    # Loop through the boolean array\n    # For each True value, check if the corresponding value in B is equal to the last element of B\n    # If it is, return True\n    # If no True value is found, return False\n    return False\n",
+          "passes": 1,
+          "changed_tokens": 1,
+          "seconds": 0.03645718000001352,
+          "hidden": 1
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 2,
+      "decode_seconds": 0.073328379000003
+    },
+    {
+      "id": "Mbpp/577",
+      "source_sha256": "3e75eb7d412c70e36bd42da972a75a697f0f690775f72650a985063e7476b748",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Write your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.299999763039523e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    # Write your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.299999763039523e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    # Write your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.299999763039523e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    # Write your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.299999763039523e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/578",
+      "source_sha256": "95562f50d98f8ae0da91c20db9e24c16651cea475e66a7c8e5d12c4655605bb6",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.1400000232697494e-06,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    # Your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.1400000232697494e-06,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    # Your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.1400000232697494e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    # Your code here\n    pass\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.1400000232697494e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/579",
+      "source_sha256": "cb45ae1e0533ef8589152fc1f09d2de4a45c34d840434557584184fbaced63b4",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return set(test_tup1) - set(test_tup2)\n",
+          "passes": 14,
+          "changed_tokens": 14,
+          "seconds": 0.44309327999999937,
+          "hidden": 14
+        },
+        "specref_entropy": {
+          "edit": "    return list(set(test_tup1) - set(test_tup2))",
+          "passes": 14,
+          "changed_tokens": 3,
+          "seconds": 0.44826834100001633,
+          "hidden": 14
+        },
+        "topk_statement": {
+          "edit": "    return tuple(set(test_tup1) ^ set(test_tup2))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.499999996212864e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return tuple(set(test_tup1) ^ set(test_tup2))\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.499999996212864e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 28,
+      "decode_seconds": 0.8913616210000157
+    },
+    {
+      "id": "Mbpp/580",
+      "source_sha256": "350bcf0a661a3fccb05ac7bfcd5ea6aa5e863ee2d2a45dcb60bc14e079151a50",
+      "arms": {
+        "specref_statement": {
+          "edit": "    even_elements = []\n    for element in test_tuple:\n        if isinstance(element, tuple):\n            even_elements.extend(extract_even(element))\n        elif element % 2 == 0:\n            even_elements.append(element)\n    return even_elements\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5473818750000135,
+          "hidden": 17
+        },
+        "specref_entropy": {
+          "edit": "    even_elements = []\n    for element in test_tuple:\n        if isinstance(element, tuple):\n            even_elements.extend(extract_even(element))\n        elif element % 2 == 0:\n            even_elements.append(element)\n    return even_elements\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5286086809999802,
+          "hidden": 17
+        },
+        "topk_statement": {
+          "edit": "    even_elements = []\n    for element in test_tuple:\n        if isinstance(element, tuple):\n            even_elements.extend(extract_even(element))\n        elif element % 2 == 0:\n            even_elements.append(element)\n    return even_elements\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5473818750000135,
+          "hidden": 17
+        },
+        "topk_entropy": {
+          "edit": "    even_elements = []\n    for element in test_tuple:\n        if isinstance(element, tuple):\n            even_elements.extend(extract_even(element))\n        elif element % 2 == 0:\n            even_elements.append(element)\n    return even_elements\n",
+          "passes": 17,
+          "changed_tokens": 0,
+          "seconds": 0.5286086809999802,
+          "hidden": 17
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 34,
+      "decode_seconds": 1.0759905559999936
+    },
+    {
+      "id": "Mbpp/581",
+      "source_sha256": "4745a84511aeb6fdfbbca02e328bbe5c1cb9361653d7d15c2b2be619e0d9da8d",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return b**2 + 4*s\n",
+          "passes": 8,
+          "changed_tokens": 3,
+          "seconds": 0.24696436499999663,
+          "hidden": 8
+        },
+        "specref_entropy": {
+          "edit": "    return b**2 + 4*s\n",
+          "passes": 8,
+          "changed_tokens": 3,
+          "seconds": 0.24790126499999587,
+          "hidden": 8
+        },
+        "topk_statement": {
+          "edit": "    return b**2 + 2*b*s\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.099999991538425e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return b**2 + 2*b*s\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.099999991538425e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 16,
+      "decode_seconds": 0.4948656299999925
+    },
+    {
+      "id": "Mbpp/582",
+      "source_sha256": "78501b522fe5184a537615ff45c462602c38210ee7519aff50ef740b19b37eb3",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if dict1 == {}:\n        return True\n    else:\n        return False\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.0626064289999988,
+          "hidden": 2
+        },
+        "specref_entropy": {
+          "edit": "    if dict1 == {}:\n        return True\n    else:\n        return False\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06252573800000505,
+          "hidden": 2
+        },
+        "topk_statement": {
+          "edit": "    if dict1 == {}:\n        return True\n    else:\n        return False\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.0626064289999988,
+          "hidden": 2
+        },
+        "topk_entropy": {
+          "edit": "    if dict1 == {}:\n        return True\n    else:\n        return False\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06252573800000505,
+          "hidden": 2
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 4,
+      "decode_seconds": 0.12513216700000385
+    },
+    {
+      "id": "Mbpp/583",
+      "source_sha256": "3501debfec6c91a5300d102c7879eaa6c8141bf8fa3301255478129275b4437d",
+      "arms": {
+        "specref_statement": {
+          "edit": "    if num == 0:\n        return 1\n    else:\n        return catalan_number(num-1) + catalan_number(num-2)\n",
+          "passes": 26,
+          "changed_tokens": 23,
+          "seconds": 0.7964752520000218,
+          "hidden": 26
+        },
+        "specref_entropy": {
+          "edit": "    if num == 0:\n        return 1\n    else:\n        return (4**num) / int((2*num + 1) * (2*num - 1))",
+          "passes": 26,
+          "changed_tokens": 10,
+          "seconds": 0.7921267029999797,
+          "hidden": 26
+        },
+        "topk_statement": {
+          "edit": "    if num == 0:\n        return 1\n    else:\n        return (4*num*num - 2*num + 1) // (num*(num + 1))\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.0625524589999884,
+          "hidden": 2
+        },
+        "topk_entropy": {
+          "edit": "    if num == 0:\n        return 1\n    else:\n        return (4*num*num - 2*num + 1) // (num*(num + 1))\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06184115399997836,
+          "hidden": 2
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 56,
+      "decode_seconds": 1.7129955679999682
+    },
+    {
+      "id": "Mbpp/584",
+      "source_sha256": "af1e5ecb593615b6319eac535f4d862da9d41cb0818548f05d4068e455c6f92c",
+      "arms": {
+        "specref_statement": {
+          "edit": "    pattern = r'\\b(here|there|now|then|again|again|never|sometimes|often|once|anywhere)\\b'\n    matches = re.findall(pattern, text)\n    positions = [(i, match) for i, match in enumerate(matches)]\n    return matches, positions\n",
+          "passes": 45,
+          "changed_tokens": 35,
+          "seconds": 1.3888558649999823,
+          "hidden": 45
+        },
+        "specref_entropy": {
+          "edit": "    pattern = r'\\b(here|there|now|then|soon|quickly|happily|sadly|angrily)\\b'\n    matches = re.findall(pattern, text)\n    positions = [m.start() for m in re.finditer(pattern, text)]\n    return matches, positions",
+          "passes": 45,
+          "changed_tokens": 18,
+          "seconds": 1.3871506140000065,
+          "hidden": 45
+        },
+        "topk_statement": {
+          "edit": "    pattern = r'\\b(\\w+ly\\b|\\b(?:quickly|slowly|easily|hardly|often|never)\\b)'\n    matches = re.findall(pattern, text)\n    positions = [(i, match) for i, match in enumerate(matches)]\n    return positions\n",
+          "passes": 18,
+          "changed_tokens": 16,
+          "seconds": 0.5569773229999839,
+          "hidden": 18
+        },
+        "topk_entropy": {
+          "edit": "    pattern = r'\\b(\\w+ly|quickly|slowly|loudly|easily|hardly|often|sometimes)\\b'\n    matches = re.findall(pattern, text)\n    positions = [m.start() for m in re.finditer(pattern, text)]\n    return matches, positions\n",
+          "passes": 18,
+          "changed_tokens": 8,
+          "seconds": 0.5610279679999906,
+          "hidden": 18
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 126,
+      "decode_seconds": 3.8940117699999632
+    },
+    {
+      "id": "Mbpp/585",
+      "source_sha256": "d650c607d8819d70dbcc54d6da4d2e35b037993bd2c3afbe423c2e9b74b1d192",
+      "arms": {
+        "specref_statement": {
+          "edit": "    heap = []\n    for i in range(len(items)):\n        if len(heap) < n:\n            heapinsert(heap, 0, (i, items[i]))\n        else:\n            if items[i] > heap[0][0]:\n                heappop(heap, 0)\n                heapinsert(heap, 0, (i, items[i]))\n    return [item for item, price in heap]\n",
+          "passes": 45,
+          "changed_tokens": 36,
+          "seconds": 1.519323853000003,
+          "hidden": 45
+        },
+        "specref_entropy": {
+          "edit": "    heap = []\n    for i in range(len(items)):\n        if len(heap) < n:\n            heapq.heappush(heap, (items[i], i))\n        else:\n            if items[i] > heap[0][0]:\n                heapq.heappop(heap)\n                heapq.heappush(heap, (items[i], i))\n    return [item[1] for item in heap]",
+          "passes": 45,
+          "changed_tokens": 1,
+          "seconds": 1.5334817049999856,
+          "hidden": 45
+        },
+        "topk_statement": {
+          "edit": "    heap = []\n    for i in range(len(items)):\n        if len(heap) < n:\n            heapq.heappush(heap, (items[i], i))\n        else:\n            if items[i] > heap[0][0]:\n                heapq.heappop(heap)\n                heapq.heappush(heap, (items[i], i))\n    return [item[1] for item in heap]\n",
+          "passes": 28,
+          "changed_tokens": 0,
+          "seconds": 0.9519890189999956,
+          "hidden": 28
+        },
+        "topk_entropy": {
+          "edit": "    heap = []\n    for i in range(len(items)):\n        if len(heap) < n:\n            heapq.heappush(heap, (items[i], i))\n        else:\n            if items[i] > heap[0][0]:\n                heapq.heappop(heap)\n                heapq.heappush(heap, (items[i], i))\n    return [item[1] for item in heap]\n",
+          "passes": 28,
+          "changed_tokens": 0,
+          "seconds": 0.9467973000000143,
+          "hidden": 28
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 146,
+      "decode_seconds": 4.9515918769999985
+    },
+    {
+      "id": "Mbpp/586",
+      "source_sha256": "3735fc0b0eed7adff8fdc630039e643d6a9c10e3bc537327819babdecd5490a5",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Write your code here\n    return\n",
+          "passes": 1,
+          "changed_tokens": 1,
+          "seconds": 0.03155017499997825,
+          "hidden": 1
+        },
+        "specref_entropy": {
+          "edit": "    # Add your code here\n    return a\n",
+          "passes": 1,
+          "changed_tokens": 1,
+          "seconds": 0.03173775900000919,
+          "hidden": 1
+        },
+        "topk_statement": {
+          "edit": "    # Write your code here\n    return\n",
+          "passes": 1,
+          "changed_tokens": 1,
+          "seconds": 0.03155017499997825,
+          "hidden": 1
+        },
+        "topk_entropy": {
+          "edit": "    # Add your code here\n    return a\n",
+          "passes": 1,
+          "changed_tokens": 1,
+          "seconds": 0.03173775900000919,
+          "hidden": 1
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 2,
+      "decode_seconds": 0.06328793399998744
+    },
+    {
+      "id": "Mbpp/587",
+      "source_sha256": "27adb04e090aec922d54cb303b7a72f7fe6cb38b225070cffc7b526eb09bcac9",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return tuple(listx)\n",
+          "passes": 4,
+          "changed_tokens": 0,
+          "seconds": 0.12249163199999202,
+          "hidden": 4
+        },
+        "specref_entropy": {
+          "edit": "    return tuple(listx)",
+          "passes": 4,
+          "changed_tokens": 1,
+          "seconds": 0.12364771700001143,
+          "hidden": 4
+        },
+        "topk_statement": {
+          "edit": "    return tuple(listx)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.2200000014672696e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return tuple(listx)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.2200000014672696e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 8,
+      "decode_seconds": 0.24613934900000345
+    },
+    {
+      "id": "Mbpp/588",
+      "source_sha256": "01c01a0e383363a358ed25ac4f3a2f65dda0f737eed523f9625b115b1b2c12ba",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return max(nums) - min(nums)\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.21485075000001075,
+          "hidden": 7
+        },
+        "specref_entropy": {
+          "edit": "    return max(nums) - min(nums)",
+          "passes": 7,
+          "changed_tokens": 1,
+          "seconds": 0.2175609379999912,
+          "hidden": 7
+        },
+        "topk_statement": {
+          "edit": "    return max(nums) - min(nums)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.330000003463283e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return max(nums) - min(nums)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.330000003463283e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 14,
+      "decode_seconds": 0.43241168800000196
+    },
+    {
+      "id": "Mbpp/589",
+      "source_sha256": "7af11aaf7910a01f4cebf0d8c2c0d277e949bd73f1e5ac5e7ae8e3b107eb9d96",
+      "arms": {
+        "specref_statement": {
+          "edit": "    squares = []\n    for i in range(a, b+1):\n        if math.sqrt(i) == int(math.sqrt(i)):\n            squares.append(i)\n    return squares\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.18497596999998223,
+          "hidden": 6
+        },
+        "specref_entropy": {
+          "edit": "    squares = []\n    for i in range(a, b+1):\n        if math.sqrt(i) == int(math.sqrt(i)):\n            squares.append(i)\n    return squares\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.18383039099998655,
+          "hidden": 6
+        },
+        "topk_statement": {
+          "edit": "    squares = []\n    for i in range(a, b+1):\n        if math.sqrt(i) == int(math.sqrt(i)):\n            squares.append(i)\n    return squares\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.18497596999998223,
+          "hidden": 6
+        },
+        "topk_entropy": {
+          "edit": "    squares = []\n    for i in range(a, b+1):\n        if math.sqrt(i) == int(math.sqrt(i)):\n            squares.append(i)\n    return squares\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.18383039099998655,
+          "hidden": 6
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 12,
+      "decode_seconds": 0.3688063609999688
+    },
+    {
+      "id": "Mbpp/590",
+      "source_sha256": "70a31d230c58975b2ba0e45bfae3d5f5705fc9e6c60aee63d2de313cdb81883a",
+      "arms": {
+        "specref_statement": {
+          "edit": "    r = math.sqrt(x**2 + y**2)\n    theta = math.atan2(y, x)\n    return (r, theta)\n",
+          "passes": 25,
+          "changed_tokens": 0,
+          "seconds": 0.7627212620000137,
+          "hidden": 25
+        },
+        "specref_entropy": {
+          "edit": "    r = math.sqrt(x**2 + y**2)\n    theta = math.atan2(y, x)\n    return (r, theta)",
+          "passes": 25,
+          "changed_tokens": 1,
+          "seconds": 0.7756277860000012,
+          "hidden": 25
+        },
+        "topk_statement": {
+          "edit": "    r = math.sqrt(x**2 + y**2)\n    theta = math.atan2(y, x)\n    return (r, theta)\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.274866712000005,
+          "hidden": 9
+        },
+        "topk_entropy": {
+          "edit": "    r = math.sqrt(x**2 + y**2)\n    theta = math.atan2(y, x)\n    return (r, theta)\n",
+          "passes": 9,
+          "changed_tokens": 0,
+          "seconds": 0.2735248429999899,
+          "hidden": 9
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 68,
+      "decode_seconds": 2.0867406030000097
+    },
+    {
+      "id": "Mbpp/591",
+      "source_sha256": "e3656e8f1d12177a7ec8f7cf68fc18f8d051a58dfa852f4329de4f55e6ebe227",
+      "arms": {
+        "specref_statement": {
+          "edit": "    newList[0], newList[-1] = newList[-1], newList[0]\n    return newList\n",
+          "passes": 22,
+          "changed_tokens": 0,
+          "seconds": 0.6747831109999822,
+          "hidden": 22
+        },
+        "specref_entropy": {
+          "edit": "    newList[0], newList[-1] = newList[-1], newList[0]\n    return newList",
+          "passes": 22,
+          "changed_tokens": 1,
+          "seconds": 0.6678263599999923,
+          "hidden": 22
+        },
+        "topk_statement": {
+          "edit": "    newList[0], newList[-1] = newList[-1], newList[0]\n    return newList\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.06209513800001787,
+          "hidden": 2
+        },
+        "topk_entropy": {
+          "edit": "    newList[0], newList[-1] = newList[-1], newList[0]\n    return newList\n",
+          "passes": 2,
+          "changed_tokens": 0,
+          "seconds": 0.061427313999985245,
+          "hidden": 2
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 48,
+      "decode_seconds": 1.4661319229999776
+    },
+    {
+      "id": "Mbpp/592",
+      "source_sha256": "f2dd484565008637705cb67cce90f132cb7b7d9ad3f1162f70f871283176747b",
+      "arms": {
+        "specref_statement": {
+          "edit": "    sum = 0\n    for i in range(n):\n        for j in range(i+1):\n            sum += i*j*(n-i)\n    return sum\n",
+          "passes": 11,
+          "changed_tokens": 5,
+          "seconds": 0.3306722850000199,
+          "hidden": 11
+        },
+        "specref_entropy": {
+          "edit": "    sum = 0\n    for i in range(n):\n        for j in range(i+1):\n            sum += binomial_coefficient(i,j)\n    return sum\n",
+          "passes": 11,
+          "changed_tokens": 0,
+          "seconds": 0.3477229540000053,
+          "hidden": 11
+        },
+        "topk_statement": {
+          "edit": "    sum = 0\n    for i in range(n):\n        for j in range(i+1):\n            sum += i*j*(n-i)\n    return sum\n",
+          "passes": 11,
+          "changed_tokens": 5,
+          "seconds": 0.3306722850000199,
+          "hidden": 11
+        },
+        "topk_entropy": {
+          "edit": "    sum = 0\n    for i in range(n):\n        for j in range(i+1):\n            sum += binomial_coefficient(i,j)\n    return sum\n",
+          "passes": 11,
+          "changed_tokens": 0,
+          "seconds": 0.3477229540000053,
+          "hidden": 11
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 22,
+      "decode_seconds": 0.6783952390000252
+    },
+    {
+      "id": "Mbpp/593",
+      "source_sha256": "30945fc1d522404df77ae9e0c14ed773222492c075cc26262222e8c50e5e9a58",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return ip.lstrip('.')\n",
+          "passes": 6,
+          "changed_tokens": 5,
+          "seconds": 0.19218700499999386,
+          "hidden": 6
+        },
+        "specref_entropy": {
+          "edit": "    return ip.replace('0', '')\n",
+          "passes": 6,
+          "changed_tokens": 0,
+          "seconds": 0.19227245599998355,
+          "hidden": 6
+        },
+        "topk_statement": {
+          "edit": "    return ip.replace('0', '')\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.2399999889112223e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return ip.replace('0', '')\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.2399999889112223e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 12,
+      "decode_seconds": 0.3844594609999774
+    },
+    {
+      "id": "Mbpp/594",
+      "source_sha256": "7568f90b58be88e9be81a483a66c960927183ac1bb3862b4fff9a4a03ae31320",
+      "arms": {
+        "specref_statement": {
+          "edit": "    even = [i for i in list1 if i%2 == 0]\n    odd = [i for i in list1 if i%2 != 0]\n    return even[0] - odd[0]\n",
+          "passes": 44,
+          "changed_tokens": 40,
+          "seconds": 1.3149829099999977,
+          "hidden": 44
+        },
+        "specref_entropy": {
+          "edit": "    even_list = [i for i in list1 if i%2==0]\n    odd_list = [i for i in list1 if i%2!=0]\n    return (even_list[0] - odd_list[0])",
+          "passes": 44,
+          "changed_tokens": 9,
+          "seconds": 1.3692009449999887,
+          "hidden": 44
+        },
+        "topk_statement": {
+          "edit": "    even_list = [i for i in list1 if i%2==0]\n    odd_list = [i for i in list1 if i%2!=0]\n    return abs(even_list[0]-odd_list[0])\n",
+          "passes": 16,
+          "changed_tokens": 0,
+          "seconds": 0.5128886180000052,
+          "hidden": 16
+        },
+        "topk_entropy": {
+          "edit": "    even_list = [i for i in list1 if i%2==0]\n    odd_list = [i for i in list1 if i%2!=0]\n    return abs(even_list[0]-odd_list[0])",
+          "passes": 16,
+          "changed_tokens": 1,
+          "seconds": 0.5082603040000038,
+          "hidden": 16
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 120,
+      "decode_seconds": 3.7053327769999953
+    },
+    {
+      "id": "Mbpp/595",
+      "source_sha256": "b61a4bcac2ebbebbcb4af806e83e31dadb756407cb563eaf82bbac10d7c2a70a",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Write your code here\n    pass",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.800000159681076e-07,
+          "hidden": 0
+        },
+        "specref_entropy": {
+          "edit": "    # Write your code here\n    pass",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.800000159681076e-07,
+          "hidden": 0
+        },
+        "topk_statement": {
+          "edit": "    # Write your code here\n    pass",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.800000159681076e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    # Write your code here\n    pass",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 8.800000159681076e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 0,
+      "passes": 0,
+      "decode_seconds": 0
+    },
+    {
+      "id": "Mbpp/596",
+      "source_sha256": "d493e36a4f1215d872ef195cb34bec4ce81a4db446cbd8df7658000d7ca7d82b",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return len(tuple_list)\n",
+          "passes": 5,
+          "changed_tokens": 0,
+          "seconds": 0.16040628300001458,
+          "hidden": 5
+        },
+        "specref_entropy": {
+          "edit": "    return len(tuple_list)",
+          "passes": 5,
+          "changed_tokens": 1,
+          "seconds": 0.1601249160000009,
+          "hidden": 5
+        },
+        "topk_statement": {
+          "edit": "    return len(tuple_list)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.490000086818327e-07,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return len(tuple_list)\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 7.490000086818327e-07,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 10,
+      "decode_seconds": 0.3205311990000155
+    },
+    {
+      "id": "Mbpp/597",
+      "source_sha256": "730c47475b5addfc9a2107f07cd552610f02f7bc74c2391aa8b3170bedb3cee4",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Initialize two pointers\n    i = 0\n    j = 0\n    # Initialize a counter\n    count = 0\n    # Initialize a while loop\n    while count < k:\n        # If the current element in arr1 is smaller, increment the pointer\n        if arr1[i] < arr2[j]:\n            i += 1\n        # If the current element in arr2 is smaller, increment the counter\n        elif arr2[j] < arr1[i]:\n            count += 1\n        # If the current element in arr1 is equal to the current element in arr2, increment the counter\n        else:\n            count += 1\n            j += 1\n    # If the counter is equal to k, return the current element\n    if count == k:\n        return arr1[i]\n    # If the counter is greater than k, return -1\n    else:\n        return None\n",
+          "passes": 27,
+          "changed_tokens": 2,
+          "seconds": 0.9807895289999919,
+          "hidden": 27
+        },
+        "specref_entropy": {
+          "edit": "    # Initialize two pointers\n    i = 0\n    j = 0\n    # Initialize a counter\n    count = 0\n    # Start a while loop\n    while count < k:\n        # If the current element in arr1 is smaller, increment the pointer\n        if arr1[i] < arr2[j]:\n            i += 1\n        # If the current element in arr2 is smaller, increment the counter\n        elif arr2[j] < arr1[i]:\n            count += 1\n        # If the current element in arr1 is equal to the current element in arr2, increment the counter\n        else:\n            count += 1\n            j += 1\n    # If the counter is equal to k, return the current element\n    if count == k:\n        return arr1[i]\n    # If the counter is greater than k, return -1\n    else:\n        return -1\n",
+          "passes": 27,
+          "changed_tokens": 1,
+          "seconds": 0.9834977079999874,
+          "hidden": 27
+        },
+        "topk_statement": {
+          "edit": "    # Initialize two pointers\n    i = 0\n    j = 0\n    # Initialize a counter\n    count = 0\n    # Initialize a while loop\n    while count < k:\n        # If the current element in arr1 is smaller, increment the pointer\n        if arr1[i] < arr2[j]:\n            i += 1\n        # If the current element in arr2 is smaller, increment the counter\n        elif arr2[j] < arr1[i]:\n            count += 1\n        # If the current element in arr1 is equal to the current element in arr2, increment the counter\n        else:\n            count += 1\n            j += 1\n    # If the counter is equal to k, return the current element\n    if count == k:\n        return arr1[i]\n    # If the counter is greater than k, return -1\n    else:\n        return None\n",
+          "passes": 27,
+          "changed_tokens": 2,
+          "seconds": 0.9807895289999919,
+          "hidden": 27
+        },
+        "topk_entropy": {
+          "edit": "    # Initialize two pointers\n    i = 0\n    j = 0\n    # Initialize a counter\n    count = 0\n    # Start a while loop\n    while count < k:\n        # If the current element in arr1 is smaller, increment the pointer\n        if arr1[i] < arr2[j]:\n            i += 1\n        # If the current element in arr2 is smaller, increment the counter\n        elif arr2[j] < arr1[i]:\n            count += 1\n        # If the current element in arr1 is equal to the current element in arr2, increment the counter\n        else:\n            count += 1\n            j += 1\n    # If the counter is equal to k, return the current element\n    if count == k:\n        return arr1[i]\n    # If the counter is greater than k, return -1\n    else:\n        return -1\n",
+          "passes": 27,
+          "changed_tokens": 1,
+          "seconds": 0.9834977079999874,
+          "hidden": 27
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 54,
+      "decode_seconds": 1.9642872369999793
+    },
+    {
+      "id": "Mbpp/598",
+      "source_sha256": "76df26c002062a0607b15e45e74f77f55b542449e37b46ea41603bf1b3a49742",
+      "arms": {
+        "specref_statement": {
+          "edit": "    # Convert the number to a string\n    str_number = str(number)\n    # Calculate the sum of the cubes of the digits\n    sum_of_cubes = sum(int(digit)**3 for digit in str_number)\n    # Check if the sum of the cubes of the digits is equal to the original number\n    if sum_of_cubes == number:\n        return True\n    else:\n        return False\n",
+          "passes": 23,
+          "changed_tokens": 0,
+          "seconds": 0.7471279749999837,
+          "hidden": 23
+        },
+        "specref_entropy": {
+          "edit": "    # Convert the number to a string\n    str_number = str(number)\n    # Calculate the sum of the cubes of the digits\n    sum_of_cubes = sum(int(digit)**3 for digit in str_number)\n    # Check if the sum of the cubes of the digits is equal to the original number\n    if sum_of_cubes == number:\n        return True\n    else:\n        return False\n",
+          "passes": 23,
+          "changed_tokens": 0,
+          "seconds": 0.7409498389999953,
+          "hidden": 23
+        },
+        "topk_statement": {
+          "edit": "    # Convert the number to a string\n    str_number = str(number)\n    # Calculate the sum of the cubes of the digits\n    sum_of_cubes = sum(int(digit)**3 for digit in str_number)\n    # Check if the sum of the cubes of the digits is equal to the original number\n    if sum_of_cubes == number:\n        return True\n    else:\n        return False\n",
+          "passes": 23,
+          "changed_tokens": 0,
+          "seconds": 0.7471279749999837,
+          "hidden": 23
+        },
+        "topk_entropy": {
+          "edit": "    # Convert the number to a string\n    str_number = str(number)\n    # Calculate the sum of the cubes of the digits\n    sum_of_cubes = sum(int(digit)**3 for digit in str_number)\n    # Check if the sum of the cubes of the digits is equal to the original number\n    if sum_of_cubes == number:\n        return True\n    else:\n        return False\n",
+          "passes": 23,
+          "changed_tokens": 0,
+          "seconds": 0.7409498389999953,
+          "hidden": 23
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 46,
+      "decode_seconds": 1.488077813999979
+    },
+    {
+      "id": "Mbpp/599",
+      "source_sha256": "fb5e529e2225907bcca11a72fe37ec6cade002242682a08510946d6a001551f8",
+      "arms": {
+        "specref_statement": {
+          "edit": "    sum = 0\n    for i in range(1, number + 1):\n        sum += i\n    average = sum / number\n    return sum, average\n",
+          "passes": 12,
+          "changed_tokens": 0,
+          "seconds": 0.37829364399999577,
+          "hidden": 12
+        },
+        "specref_entropy": {
+          "edit": "    sum = 0\n    for i in range(1, number + 1):\n        sum += i\n    average = sum / number\n    return sum, average\n",
+          "passes": 12,
+          "changed_tokens": 0,
+          "seconds": 0.37596368900000243,
+          "hidden": 12
+        },
+        "topk_statement": {
+          "edit": "    sum = 0\n    for i in range(1, number + 1):\n        sum += i\n    average = sum / number\n    return sum, average\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.30512036300001455,
+          "hidden": 10
+        },
+        "topk_entropy": {
+          "edit": "    sum = 0\n    for i in range(1, number + 1):\n        sum += i\n    average = sum / number\n    return sum, average\n",
+          "passes": 10,
+          "changed_tokens": 0,
+          "seconds": 0.2940258210000195,
+          "hidden": 10
+        }
+      },
+      "distinct_nonempty_masks": 4,
+      "passes": 44,
+      "decode_seconds": 1.3534035170000323
+    },
+    {
+      "id": "Mbpp/600",
+      "source_sha256": "a807b157e69d13e0a59386f8dd509eaee1351b80c8f089552d7e777e9205a698",
+      "arms": {
+        "specref_statement": {
+          "edit": "    return n & 1 == 0\n",
+          "passes": 7,
+          "changed_tokens": 0,
+          "seconds": 0.2074914279999973,
+          "hidden": 7
+        },
+        "specref_entropy": {
+          "edit": "    return n & 1 == 0",
+          "passes": 7,
+          "changed_tokens": 1,
+          "seconds": 0.20780892500002324,
+          "hidden": 7
+        },
+        "topk_statement": {
+          "edit": "    return n & 1 == 0\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.7100000206937693e-06,
+          "hidden": 0
+        },
+        "topk_entropy": {
+          "edit": "    return n & 1 == 0\n",
+          "passes": 0,
+          "changed_tokens": 0,
+          "seconds": 1.7100000206937693e-06,
+          "hidden": 0
+        }
+      },
+      "distinct_nonempty_masks": 2,
+      "passes": 14,
+      "decode_seconds": 0.41530035300002055
+    }
+  ],
+  "worker_seconds": 161.617230434,
+  "gpu": "NVIDIA L40S",
+  "call_id": "fc-01M8JE7WSZH91D4Q5M5ZN268TV"
+}

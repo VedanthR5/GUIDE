@@ -168,7 +168,7 @@ The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported th
 
 ## T3-D  Syntax-aware masking on code
 
-RQ: RQ4, RQ2 (code). Status: CPU validation preflight complete. Focused follow-up, subject to team review before held-out execution.
+RQ: RQ4, RQ2 (code). Status: MBPP validation inference and base grading complete. The MBPP-first held-out comparison is ready for team review.
 Depends on: T3-B extraction v3 controls and frozen drafts. Reuse T3-C controls when their masks match. Do not delay T3-C, T5 or T7.
 
 ### Question
@@ -218,7 +218,16 @@ PYTHONPATH=src python scripts/t3d_preflight.py --config configs/t3d_validation.y
 
 The plan records the editable units, both exact-count pairs, zero-mask cases and the L40S decode estimate from the archived validation timing. On validation, all drafts used the AST route. Statement selection fell well short of the natural SpecRef and TopK targets. The intended primary comparisons use the actual statement counts. Full SpecRef and selective TopK are descriptive references at their natural budgets. Zero-mask drafts stay paired and retain their original output. [Replayable validation plan](../../results/t3d_validation/mask_plan.json)
 
-Before new inference, commit the policy, fallback, validation budget findings, configs, primary endpoint and compute estimate. The subsequent validation inference must use the normal logged launcher.
+The committed validation plan runs in Shiva's separate Modal workspace. The validation worker decodes each distinct nonempty mask once per draft and checkpoints the four outputs together. Recover a completed call after disconnection with `--call-id` and the same inputs.
+
+```sh
+MODAL_PROFILE=sksound GUIDE_COMPUTE_LOG="$PWD/docs/compute_log_t3d_modal.csv" \
+  modal run --detach modal_app.py::t3d_validation --launch
+PYTHONPATH=src python scripts/t3d_validation.py
+PYTHONPATH=src python scripts/t3d_freeze.py
+```
+
+Run the grader with the frozen macOS Python 3.12.15 environment. The freeze command uses the measured validation runtime and the archived MBPP cohort hash to prepare a held-out proposal for team review. In validation, neither statement mask repaired a failing draft. At the higher realized budget, statement masking broke one additional passing draft relative to entropy. The lower-budget arms had identical pass verdicts. [Validation grades](../../results/t3d_validation/grading.json) · [Held-out review packet](../reviews/t3d-mbpp-freeze.md)
 
 This study was motivated by code test results already seen. Record it as a post-hoc follow-up, retain all earlier results and make no choices using new held-out outcomes. Team review is required before the held-out comparison.
 

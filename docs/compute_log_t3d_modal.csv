@@ -1,1 +1,2 @@
 date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
+2026-11-28,shivasoundappan,modal,L40S,t3d_validation,configs/t3d_validation.yaml,t3d_validation,341.6,0.0949,0.185,"Worker runtime plus startup allowance, capped at reservation. fc-01M8JE7WSZH91D4Q5M5ZN268TV"
