@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-28 (Approved T3-D held-out MBPP comparison)
+
+Shiva relayed team approval for the frozen MBPP-first plan and asked to start. The approval binds the existing manifest and its 30-minute L40S reservation. Save both exact-count pairs on all 500 archived extraction-v3 drafts. Keep the validated statement rule, fallback, entropy scoring, refiner and seed. Reuse a saved SpecRef or TopK edit where its complete mask matches. Compare paired breaks on initially passing MBPP drafts as the primary endpoint. Use MBPP+ as a secondary check. HumanEval remains outside this run. [Approval receipt](../results/t3d_mbpp_test_freeze/approval.json) · [Frozen comparison](../results/t3d_mbpp_test_freeze/manifest.json)
+
 ## 2026-11-28 (T3-D syntax-aware validation preflight)
 
 Start the previously proposed post-hoc code follow-up from the archived extraction-v3 MBPP validation drafts. Choose complete editable AST statements by token coverage, with summed mean entropy and source order resolving ties. Preserve headers and indentation. Use complete logical lines recognized by the tokenizer when extraction fails. Pair every syntax-aware mask with token-level entropy at its actual count, including zero masks. The validation plan shows that protected structure and indivisible statements make the natural SpecRef and selective TopK budgets impractical as realized targets. Treat those two saved policies as descriptive references. Run the prepared validation masks on one L40S in Shiva's Modal workspace using the existing pinned refiner and a separate validation ledger. Measure runtime and grade with the frozen base harness. The primary held-out endpoint is paired break-rate difference among passing drafts. GPU validation timing and team review precede held-out execution. [Task card](tasks/T3-code.md#t3-d--syntax-aware-masking-on-code) · [CPU plan](../results/t3d_validation/mask_plan.json)

@@ -1121,3 +1121,101 @@ def t3d_validation(
         raise ValueError("Recovered T3-D result differs from the staging hash")
     save(result_path, result)
     print(f"Collected {len(result['per_problem'])} validation drafts in {result['worker_seconds']:.1f} worker seconds.")
+
+
+@t3c_app.function(
+    gpu="L40S", cpu=2, memory=8192, timeout=1620, startup_timeout=180,
+    retries=0, max_containers=1, scaledown_window=2,
+    volumes={"/t3c": t3c_volume}, env={"HF_HOME": "/t3c/hf", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"},
+)
+def run_t3d_heldout(staged_hash):
+    """Refine only the approved MBPP exact-count masks."""
+    import sys
+
+    import torch
+    from huggingface_hub import snapshot_download
+    from transformers import AutoModel, AutoTokenizer
+
+    sys.path[:0] = ["/root/guide_src", "/root/guide_scripts"]
+    from t3c import fingerprint, read
+    from t3d_heldout import execute
+
+    started = time.monotonic()
+    root = Path("/t3c/t3d_heldout")
+    staged = read(root / f"{staged_hash}.json")
+    if fingerprint(staged) != staged_hash:
+        raise ValueError("T3-D held-out staged input hash differs")
+    refine = staged["refine"]
+    snapshot = Path(snapshot_download(refine["model"], revision=refine["revision"]))
+    if snapshot.name != refine["revision"]:
+        raise ValueError("LLaDA snapshot differs from the freeze")
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+    model = AutoModel.from_pretrained(snapshot, trust_remote_code=True,
+                                      torch_dtype=torch.bfloat16, device_map="auto").eval()
+    records = execute(staged, root / staged_hash, tokenizer, model, t3c_volume.commit)
+    return {"staged_sha256": staged_hash, "per_problem": records,
+            "worker_seconds": time.monotonic() - started, "gpu": torch.cuda.get_device_name(),
+            "call_id": modal.current_function_call_id()}
+
+
+@t3c_app.local_entrypoint()
+def t3d_heldout(launch: bool = False, call_id: str = ""):
+    """Replay, launch or collect the approved MBPP T3-D experiment."""
+    import csv
+    import io
+    import subprocess
+    import sys
+
+    sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+    from guide import compute_log
+    from t3c import encode, fingerprint, read
+    from t3d_heldout import APPROVAL, FREEZE, materialize
+    from t3_grade_control import save
+
+    staged = materialize()
+    bound = fingerprint(staged)
+    directory = Path("results/t3d_mbpp_test")
+    directory.mkdir(parents=True, exist_ok=True)
+    save(directory / "mask_plan.json", {key: value for key, value in staged.items() if key != "drafts"})
+    if launch and call_id:
+        raise ValueError("Choose launch or call recovery")
+    if not launch and not call_id:
+        print(f"Replayed {len(staged['drafts'])} frozen drafts. Staging SHA-256 {bound}. No GPU submitted.")
+        return
+    output = directory / "refinement.json"
+    if call_id:
+        result = modal.FunctionCall.from_id(call_id).get()
+    else:
+        if output.exists():
+            raise FileExistsError(f"Held-out run already collected at {output}")
+        for path in (APPROVAL, FREEZE, Path("scripts/t3d_heldout.py"), Path("modal_app.py")):
+            if subprocess.check_output(["git", "show", f"HEAD:{path}"]) != path.read_bytes():
+                raise ValueError(f"Commit {path} before launching T3-D")
+        ledger = Path(read(FREEZE)["config"]["execution"]["compute_ledger"])
+        if compute_log.log_path().resolve() != ledger.resolve():
+            raise ValueError("Set GUIDE_COMPUTE_LOG to the separate T3-D ledger")
+        with ledger.open() as src:
+            spent = sum(float(row["seconds"]) for row in csv.DictReader(src) if row["job"] == "t3d_heldout")
+        reservation = read(APPROVAL)["gpu_seconds"]
+        allowance = int(reservation - spent - 180)
+        rate = compute_log.price_per_hour("modal", "L40S")
+        reserve = (allowance + 180) * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+        if allowance <= 0 or allowance > 1620 or rate <= 0 or (
+            compute_log.spent_this_month() + reserve > float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+        ):
+            raise ValueError("T3-D held-out reservation exceeds the approved or monthly allowance")
+        with t3c_volume.batch_upload(force=True) as upload:
+            upload.put_file(io.BytesIO(encode(staged).encode()), f"t3d_heldout/{bound}.json")
+        call = run_t3d_heldout.with_options(timeout=allowance).spawn(bound)
+        print(f"T3-D held-out call {call.object_id}", flush=True)
+        seconds = allowance + 180
+        try:
+            result = call.get()
+            seconds = min(seconds, result["worker_seconds"] + 180)
+        finally:
+            compute_log.append("modal", "L40S", "t3d_heldout", str(FREEZE), seconds, run_name="t3d_mbpp_test",
+                               notes=f"Worker runtime plus startup allowance, capped at reservation. {call.object_id}")
+    if result["staged_sha256"] != bound or len(result["per_problem"]) != len(staged["drafts"]):
+        raise ValueError("Recovered T3-D result differs from the frozen cohort")
+    save(output, result)
+    print(f"Collected {len(result['per_problem'])} held-out drafts in {result['worker_seconds']:.1f} seconds.")
