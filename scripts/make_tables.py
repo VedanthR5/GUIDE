@@ -48,20 +48,32 @@ def build() -> dict[str, str]:
     }
 
 
+# The final report counts every ledger. The separate Modal workspace keeps its own ledgers and billing limit.
+LEDGERS = (
+    ("Main", "compute_log.csv"),
+    ("Separate Modal, T3-C", "compute_log_t3c_modal.csv"),
+    ("Separate Modal, T3-D", "compute_log_t3d_modal.csv"),
+)
+
+
 def build_final() -> dict[str, str]:
     midway = build()
     results = ROOT / "results"
+    prices = yaml.safe_load((ROOT / "configs" / "compute_prices.yaml").read_text())
     return {
         **{name: midway[name] for name in (
             "replication.tex", "masking_dev.tex", "masking_nonmath_dev.tex", "rq2_paired_dev.tex",
-            "placement_confirmation.tex", "code_control.tex", "compute.tex",
+            "placement_confirmation.tex", "code_control.tex",
             "soft_touched.tex", "specref_decomposition_dev.tex",
         )},
+        "compute.tex": tables.compute_project([(label, ROOT / "docs" / name) for label, name in LEDGERS], prices),
         "human_oracle.tex": final_tables.oracle(results),
         "error_finders.tex": final_tables.finders(results),
         "router_development.tex": final_tables.router_dev(results),
         "router_processbench.tex": final_tables.processbench(results),
         **final_tables.held_out(results),
+        **final_tables.code_masking(results),
+        "code_statement.tex": final_tables.code_statement(results),
     }
 
 

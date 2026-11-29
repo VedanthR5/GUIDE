@@ -1,0 +1,9 @@
+Suite	Count target from	Mask	Requested share	Realized share	Empty masks	Fixed	Broken	Broken, code still compiles	Broken, syntax error	Broken, compile failure	Break change, statement minus entropy (pp)	95% CI (pp)	Exact McNemar p
+MBPP	Full SpecRef	statement	0.80	0.37	85	8/326	28/174	26	2	0	10.9	5.7 to 16.7	6.6e-05
+MBPP	Full SpecRef	entropy	0.80	0.37	85	5/326	9/174	9	0	0			
+MBPP	Selective TopK	statement	0.30	0.12	216	2/326	5/174	5	0	0	1.7	-0.6 to 4.6	0.38
+MBPP	Selective TopK	entropy	0.30	0.12	216	1/326	2/174	2	0	0			
+MBPP+	Full SpecRef	statement	0.82	0.38	36	6/138	12/83	11	1	0	7.2	0.0 to 14.5	0.11
+MBPP+	Full SpecRef	entropy	0.82	0.38	36	4/138	6/83	6	0	0			
+MBPP+	Selective TopK	statement	0.30	0.10	110	1/138	0/83	0	0	0	-2.4	-6.0 to 0.0	0.5
+MBPP+	Selective TopK	entropy	0.30	0.10	110	1/138	2/83	2	0	0			

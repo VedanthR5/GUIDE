@@ -468,6 +468,30 @@ def test_compute_table_prices_colab_at_modal_rates(tmp_path):
     assert "Total & & 2 & 3.00 & 1.10 & 5.30 \\\\" in tex
 
 
+def test_project_compute_keeps_each_ledger_and_its_budget_separate(tmp_path, monkeypatch):
+    import datetime as dt
+
+    from guide import compute_log
+
+    today = dt.date.today().isoformat()
+    head = "date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes\n"
+    (tmp_path / "docs").mkdir()
+    main, other = tmp_path / "docs" / "main.csv", tmp_path / "docs" / "other.csv"
+    main.write_text(head + f"{today},u,modal,L40S,refine,c,r,3600,1.0,2.0,\n"
+                    f"{today},u,colab,A100-40GB,refine,c,r,3600,1.0,0.0,\n")
+    other.write_text(head + f"{today},v,modal,L40S,refine,c,r,7200,2.0,4.0,\n")
+    tex = tables.compute_project([("Main", main), ("Other", other)], {"modal": {"A100-40GB": 2.10, "L40S": 2.0}})
+    assert "Main subtotal & & & 2 & 2.00 & 2.00 & 4.10 \\\\" in tex
+    assert "Other & modal & L40S & 1 & 2.00 & 4.00 & 4.00 \\\\" in tex
+    assert "Other subtotal & & & 1 & 2.00 & 4.00 & 4.00 \\\\" in tex
+    assert "Project total & & & 3 & 4.00 & 6.00 & 8.10 \\\\" in tex
+    # The Modal budget check reads only the ledger it is pointed at.
+    monkeypatch.setenv("GUIDE_COMPUTE_LOG", str(main))
+    assert compute_log.spent_this_month("modal") == 2.0
+    monkeypatch.setenv("GUIDE_COMPUTE_LOG", str(other))
+    assert compute_log.spent_this_month("modal") == 4.0
+
+
 def test_compute_log_path_can_live_elsewhere(tmp_path, monkeypatch):
     from guide import compute_log
 

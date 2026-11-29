@@ -23,7 +23,7 @@ tables:
 # Redraw the midway and final reports' shared figures from final runs.
 figures:
 	python scripts/make_figures.py
-	python scripts/make_figures.py --out reports/final/figures
+	python scripts/make_figures.py --out reports/final/figures --report final
 report-data: index tables figures
 # Bring Overleaf edits into reports/midway and commit (Overleaf is not changed).
 overleaf-pull:

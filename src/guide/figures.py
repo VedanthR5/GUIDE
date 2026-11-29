@@ -168,3 +168,66 @@ def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: f
         fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False)
         fig.tight_layout(h_pad=0.6, w_pad=1.5)
         return _save(fig, path)
+
+
+CODE_SUITE_STYLE = {  # one hue and marker per suite, the same in both panels
+    ("humaneval", "base"): ("HumanEval", "#2a78d6", "o"),
+    ("humaneval", "plus"): ("HumanEval+", "#1baf7a", "s"),
+    ("mbpp", "base"): ("MBPP", "#eb6834", "^"),
+    ("mbpp", "plus"): ("MBPP+", "#8a5cc2", "D"),
+}
+CODE_POLICY_LABELS = (("specref_tail_off", "SpecRef, tail off"), ("topk", "TopK"), ("thresh", "Thresh"),
+                      ("graded", "Graded"), ("soft", "Soft"), ("random", "Random"))
+CODE_TARGET_LABELS = (("specref", "Full SpecRef count"), ("topk", "Selective TopK count"))
+
+
+def _code_points(ax, labels, series, offsets):
+    for (suite, points), dy in zip(series, offsets):
+        name, color, marker = CODE_SUITE_STYLE[suite]
+        for y, entry in enumerate(points):
+            change, (low, high) = 100 * entry["delta"], (100 * v for v in entry["ci95"])
+            ax.errorbar(change, y + dy, xerr=[[change - low], [high - change]], fmt=marker, color=color,
+                        markersize=3.5, elinewidth=0.8, capsize=2, label=name if y == 0 else None)
+    ax.set_yticks(range(len(labels)), labels)
+    ax.set_ylim(len(labels) - 0.5, -0.5)
+    ax.axvline(0, color=INK_3, linewidth=0.7)
+    ax.grid(axis="x", color=GRID, linewidth=0.55)
+    ax.set_axisbelow(True)
+
+
+def code_breaks(masking: dict | None, statement: dict | None, path: Path) -> Path:
+    """Break-rate differences on held-out code with paired 95% intervals.
+
+    Left: T3-C complete policies minus full SpecRef, each at its own budget. Right: T3-D statement masks
+    minus token-level entropy at exactly the same count on every draft. Pass None for a study that is not
+    approved for manuscript use, and its panel stays empty with a note."""
+    with plt.rc_context(STYLE):
+        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.6), width_ratios=(1.35, 1))
+        left.set_title("Complete policies minus full SpecRef\n(each policy at its own budget)", loc="left")
+        right.set_title("Statement minus entropy\n(same count on every draft)", loc="left")
+        for ax in (left, right):
+            ax.set_xlabel("Change in break rate (percentage points)")
+        if masking is None:
+            left.text(0.5, 0.5, "Pending team approval", ha="center", va="center", transform=left.transAxes, color=INK_2)
+            left.set_yticks([])
+        else:
+            suites = [(key, [masking["benchmarks"][key[0]][key[1]]["comparisons"][f"{p}_vs_specref"]
+                             ["paired_differences"]["break_rate"] for p, _ in CODE_POLICY_LABELS])
+                      for key in CODE_SUITE_STYLE]
+            _code_points(left, [label for _, label in CODE_POLICY_LABELS], suites, (-0.27, -0.09, 0.09, 0.27))
+        if statement is None:
+            right.text(0.5, 0.5, "Pending team approval", ha="center", va="center", transform=right.transAxes, color=INK_2)
+            right.set_yticks([])
+        else:
+            suites = [(("mbpp", suite), [statement["suites"][suite][t]["paired_statement_minus_entropy"]["break_rate"]
+                                         for t, _ in CODE_TARGET_LABELS]) for suite in ("base", "plus")]
+            _code_points(right, [label for _, label in CODE_TARGET_LABELS], suites, (-0.12, 0.12))
+        handles = {}
+        for ax in (left, right):
+            for handle, label in zip(*ax.get_legend_handles_labels()):
+                handles.setdefault(label, handle)
+        if handles:
+            fig.legend(handles.values(), handles.keys(), frameon=False, ncol=4, loc="lower center",
+                       bbox_to_anchor=(0.5, -0.08))
+        fig.tight_layout(rect=(0, 0.06, 1, 1))
+        return _save(fig, path)

@@ -33,9 +33,9 @@ def pending(source: str) -> str:
     return tables.header(source, None) + r"\textit{Pending team approval for manuscript use.}" + "\n"
 
 
-def tabular(source: str, columns: tuple[str, ...], rows: list[tuple[str, ...]]) -> str:
+def tabular(source: str, columns: tuple[str, ...], rows: list[tuple[str, ...]], note: str = "") -> str:
     layout = "l" + "r" * (len(columns) - 1)
-    return tables.header(source, None) + "\n".join([
+    return tables.header(source, None, note) + "\n".join([
         f"\\begin{{tabular}}{{{layout}}}",
         r"\hline",
         " & ".join(columns) + r" \\",
@@ -161,3 +161,120 @@ def processbench(results: Path) -> str:
         wrong, correct = method["erroneous"], method["correct"]
         rows.append((label, f"{wrong['k']}/{wrong['n']}", f"{correct['k']}/{correct['n']}", f"{method['f1']:.2f}"))
     return tabular(source, ("Finder", "First errors found", "Correct left unflagged", "ProcessBench F1"), rows)
+
+
+CODE_MASKING = "t3c_comparison"
+CODE_STATEMENT = "t3d_mbpp_test"
+CODE_POLICIES = (
+    ("specref", "Full SpecRef"),
+    ("specref_tail_off", "SpecRef, tail rule off"),
+    ("topk", "TopK"),
+    ("thresh", "Thresh"),
+    ("graded", "Graded"),
+    ("soft", "Soft"),
+    ("random", "Random"),
+)
+CODE_SUITES = (
+    ("humaneval", "base", "HumanEval"),
+    ("humaneval", "plus", "HumanEval+"),
+    ("mbpp", "base", "MBPP"),
+    ("mbpp", "plus", "MBPP+"),
+)
+STATEMENT_TARGETS = (("specref", "Full SpecRef"), ("topk", "Selective TopK"))
+
+
+def seed_mean(value: float) -> str:
+    """Seed-averaged counts keep two decimals. Whole counts print without decimals."""
+    return f"{value:.0f}" if float(value).is_integer() else f"{value:.2f}"
+
+
+def ci_points(entry: dict) -> str:
+    lo, hi = entry["ci95"]
+    return f"{tables.signed_points(entry['delta'])} [{tables.signed_points(lo)}, {tables.signed_points(hi)}]"
+
+
+def code_masking_shares(summary: dict, requested: float) -> dict[str, dict[tuple[str, str], tuple[str, str, str]]]:
+    """Requested, realized and touched shares per policy and suite cohort.
+
+    The realized share is the mean hidden share for hard masks and the mean blend strength for Soft.
+    The touched share counts every token a policy altered at any strength."""
+    shares: dict[str, dict[tuple[str, str], tuple[str, str, str]]] = {}
+    for key, _ in CODE_POLICIES:
+        shares[key] = {}
+        for benchmark, suite, _ in CODE_SUITES:
+            audit = summary["benchmarks"][benchmark][suite]["policies"][key]["audit"]
+            strength = audit.get("blend_strength")
+            realized = audit["touched_share"] if strength is None else strength
+            shares[key][(benchmark, suite)] = (
+                "none" if key.startswith("specref") else f"{requested:.2f}",
+                f"{realized:.2f}", f"{audit['touched_share']:.2f}",
+            )
+    return shares
+
+
+def code_masking(results: Path) -> dict[str, str]:
+    """T3-C complete-policy comparison on the four held-out code suites."""
+    source = f"results/{CODE_MASKING}/paired_summary.json"
+    summary = read(results / CODE_MASKING / "paired_summary.json")
+    if summary.get("final") is not True:
+        return {name: pending(source) for name in ("code_masking.tex", "code_masking_paired.tex")}
+    manifest = read(results / "t3_code_freeze" / "t3c_manifest.json")
+    shares = code_masking_shares(summary, manifest["settings"]["comparison"]["target_share"])
+    suites = [summary["benchmarks"][b][s] for b, s, _ in CODE_SUITES]
+    first = [suite["policies"]["specref"] for suite in suites]
+    columns = ("Policy", "Requested", "Realized (HE)", "Realized (MBPP)", "Touched (HE)", "Touched (MBPP)",
+               *(f"{label} F/B ({p['n_wrong']}/{p['n_right']})" for (_, _, label), p in zip(CODE_SUITES, first)))
+    rows = []
+    for key, name in CODE_POLICIES:
+        cells = [f"{seed_mean(s['policies'][key]['mean_fixes'])}/{seed_mean(s['policies'][key]['mean_breaks'])}"
+                 for s in suites]
+        (requested, he, he_touched), (_, mbpp, mbpp_touched) = (shares[key][(b, "base")] for b in ("humaneval", "mbpp"))
+        rows.append((name, requested, he, mbpp, he_touched, mbpp_touched, *cells))
+    paired = []
+    for key, name in CODE_POLICIES[1:]:
+        cells = []
+        for benchmark in ("humaneval", "mbpp"):
+            comparison = summary["benchmarks"][benchmark]["base"]["comparisons"][f"{key}_vs_specref"]
+            differences = comparison["paired_differences"]
+            cells += [ci_points(differences["break_rate"]), ci_points(differences["accuracy"])]
+        paired.append((name, *cells))
+    return {
+        "code_masking.tex": tabular(source, columns, rows, (
+            "Complete policies at their own budgets. Requested = validation-calibrated target share. Realized = mean "
+            "held-out hidden share, or mean blend strength for Soft. Touched = share altered at any strength. "
+            "Suite cells are fixed/broken drafts, seed means for Graded and Random. Header counts are wrong/right drafts.")),
+        "code_masking_paired.tex": tabular(source, (
+            "Policy minus full SpecRef", r"HumanEval $\Delta$B (pp)", r"HumanEval $\Delta$A (pp)",
+            r"MBPP $\Delta$B (pp)", r"MBPP $\Delta$A (pp)"), paired, (
+            "B = break rate among initially passing drafts, A = pass rate. Paired problem bootstrap 95% intervals "
+            "after averaging seeds per problem. Budgets differ between policies.")),
+    }
+
+
+def code_statement(results: Path) -> str:
+    """T3-D statement masks against token-level entropy at exactly the same count on every draft."""
+    source = f"results/{CODE_STATEMENT}/paired_summary.json"
+    summary = read(results / CODE_STATEMENT / "paired_summary.json")
+    if summary.get("final") is not True:
+        return pending(source)
+    rows = []
+    for suite, label in (("base", "MBPP"), ("plus", "MBPP+")):
+        for target, name in STATEMENT_TARGETS:
+            entry = summary["suites"][suite][target]
+            statement, entropy, budget = entry["statement"], entry["entropy"], entry["budget"]
+            rows.append((
+                label, name, f"{budget['target_share']:.2f}", f"{budget['actual_share']:.2f}",
+                str(budget["empty_masks"]),
+                f"{statement['fixes']}/{entropy['fixes']} of {statement['n_wrong']}",
+                f"{statement['breaks']}/{entropy['breaks']} of {statement['n_right']}",
+                f"{statement['syntax']['breaks_with_valid_code']}/{entropy['syntax']['breaks_with_valid_code']}",
+                ci_points(entry["paired_statement_minus_entropy"]["break_rate"]),
+                f"{entry['mcnemar']['breaks']['p']:.2g}",
+            ))
+    return tabular(source, ("Suite", "Count target from", "Requested", "Realized", "Empty masks",
+                            "Fixed (S/E)", "Broken (S/E)", "Broken, valid code (S/E)",
+                            r"$\Delta$B (pp)", "Exact $p$"), rows, (
+        "Each statement (S) mask is paired with an entropy (E) mask of exactly the same count on every draft. "
+        "Requested = mean share implied by the reference policy's count. Realized = mean share hidden by both masks. "
+        "Valid code = the edited program still compiled. Delta B = statement minus entropy break rate, paired "
+        "bootstrap 95% interval. Exact p = McNemar on breaks."))
