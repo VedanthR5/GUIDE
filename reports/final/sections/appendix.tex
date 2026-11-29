@@ -1,19 +1,33 @@
-\section{Development masking details}
+\section{Reproducibility}
+\label{sec:repro}
+Phi-2 is \texttt{microsoft/phi-2} at revision \texttt{810d367}, loaded in 4-bit precision and decoded greedily for up to 384 tokens. LLaDA is \texttt{GSAI-ML/LLaDA-8B-Instruct} at revision \texttt{08b83a6}, run greedily for 64 steps with low-confidence remasking. GSM8K comes from \texttt{openai/gsm8k}, MBPP from \texttt{google-research-datasets/mbpp} (full configuration), HumanEval from \texttt{openai/openai\_humaneval}, and the stricter code tests from EvalPlus releases v0.1.10 (HumanEval) and v0.2.0 (MBPP). The judge is \texttt{gpt-6.1-terra} with medium reasoning effort, called through a structured-output interface. Its reply must name a status (localized, no error, or unlocalizable), the identifier of the first wrong line, an error type (arithmetic, wrong operation, misread question, or other) and a short rationale. Its fixed instructions follow.
+
+\input{tables/judge_prompt}
+
+\section{Masking budgets and placement}
 \label{sec:mask-detail}
-These tables support Section~\ref{sec:where}: fix and break rates in selective math (Table~\ref{tab:masking-dev}), paired differences from TopK (Table~\ref{tab:rq2}), Soft's touched share (Table~\ref{tab:soft}), and the parts of SpecRef's mask (Table~\ref{tab:decomp}). All use the 100 development pilot problems, where each problem moves a rate by one point or more, so differences below about ten points are not resolved.
+These tables support Section~\ref{sec:where}. Table~\ref{tab:masking-dev} gives fix and break rates in the selective setting and Table~\ref{tab:masking-nonmath} with the fixed rules on, Table~\ref{tab:rq2} gives each rule's paired difference from TopK, Table~\ref{tab:soft} gives Soft's touched share, and Table~\ref{tab:decomp} splits SpecRef's mask into its parts. All use the 100 development pilot problems, where one problem moves a rate by at least one point, so differences below about ten points are not resolved. Cells marked -- were not run.
 
 \begin{table}[!htbp]
 \centering
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/masking_dev}}
-\caption{Fix and break rates in percent for each rule in the selective math setting at each target budget. Empty cells were not run.}
+\caption{Fix and break rates in percent for each rule in the selective setting, at each target budget $\rho$.}
 \label{tab:masking-dev}
 \end{table}
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering
-\resizebox{0.9\textwidth}{!}{\input{tables/rq2_paired_dev}}
-\caption{Each rule minus TopK at the same budget and setting on the development pilot, in percentage points with paired 95\% intervals. $\Delta A$, $\Delta F$ and $\Delta B$ are differences in accuracy, fix rate and break rate. Empty rows were not run.}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/masking_nonmath_dev}}
+\caption{Fix and break rates in percent with the fixed rules on, at each target share $\rho_{\mathrm{free}}$ of the remaining tokens.}
+\label{tab:masking-nonmath}
+\end{table}
+
+\begin{table*}[!htbp]
+\centering
+\resizebox{0.85\textwidth}{!}{\input{tables/rq2_paired_dev}}
+\caption{Each rule minus TopK at the same budget and setting, in percentage points with paired 95\% intervals. $\Delta A$, $\Delta F$ and $\Delta B$ are differences in accuracy, fix rate and break rate.}
 \label{tab:rq2}
 \end{table*}
 
@@ -28,19 +42,65 @@ These tables support Section~\ref{sec:where}: fix and break rates in selective m
 \centering
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/specref_decomposition_dev}}
-\caption{The parts of SpecRef's mask on the development pilot. The fixed rules are the math window and the tail. The last two filled rows hide exactly as many tokens as the fixed rules on each draft. Empty rows were planned and not run.}
+\caption{The parts of SpecRef's mask on the development pilot. The fixed rules are the math window and the tail. The last two rows hide exactly as many tokens as the fixed rules on each draft.}
 \label{tab:decomp}
 \end{table}
 
-\section{Error finders and development refinement}
+\section{Human-identified errors and finding versus fixing}
+\label{sec:oracle-detail}
+Of the 48 wrong drafts among the 100 pilot problems, 5 had no reasoning error in the readers' judgment and 12 had an error that could not be placed on one line, which left 31 for the experiment. Table~\ref{tab:oracle-paired} gives the paired comparisons. In the blinded review (Table~\ref{tab:review}), one reviewer who did not know the mask read eight sampled drafts under all four masks. A full reasoning repair means the first error was repaired, later reasoning was consistent, and no new material error appeared.
+
+Table~\ref{tab:coverage} tests the proposal's finding-and-fixing model on every saved development mask. A draft counts as covered when every token of its human-labeled first wrong line was hidden. Fixes occurred without full coverage in most masks, so coverage times the repair rate given coverage accounts for only part of the fixes. The judge suffix, hiding from the judge's first wrong line to the end, fixed more of these 31 drafts than the human dependent-line mask, at a larger hidden share (Table~\ref{tab:proxy}), which supports editing everything downstream of the error.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/oracle_paired}}
+\caption{Human-located masks against entropy masks of exactly the same size on the 31 wrong drafts. $\Delta F$ is the paired difference in fix rate with a paired bootstrap 95\% interval, and $p$ is an exact McNemar test.}
+\label{tab:oracle-paired}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/reasoning_review}}
+\caption{Blinded reasoning review of 8 drafts under each mask.}
+\label{tab:review}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/saved_mask_coverage}}
+\caption{Finding versus fixing on the 31 wrong drafts for every saved development mask. Covered is the share of drafts whose first wrong line was fully hidden, or for Soft blended at positive strength. The fix columns count fixed drafts over covered and uncovered drafts, averaged over seeds where a rule is random.}
+\label{tab:coverage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/oracle_proxy}}
+\caption{The human dependent-line mask and the judge suffix on the same 31 wrong drafts. The two masks have different budgets.}
+\label{tab:proxy}
+\end{table}
+
+\section{Error finders and routers}
 \label{sec:finder-detail}
-The human-identified error experiment used the 48 wrong drafts among the 100 pilot problems. Drafts whose readers found no reasoning error, or could not place the first error on one line, were excluded, which left 31. The router results (Table~\ref{tab:router}) use the same labeled pilot as Table~\ref{tab:finders}, and Table~\ref{tab:processbench} gives ProcessBench. Figure~\ref{fig:judge-policy} shows how the judge-guided suffix treats each draft. On ProcessBench, a finder scores on a flawed solution when it flags the labeled first wrong step, and on a correct solution when it flags nothing. F1 is the harmonic mean of those two rates.
+Table~\ref{tab:router-labels} gives the router's actual training supervision, drawn from the 6,973-problem training pool. Judge labels were not checked by hand, so they carry the judge's own error rate. Table~\ref{tab:router} gives the routers on the human-labeled pilot, both at their development cutoff and as a ranking. Table~\ref{tab:processbench} tests transfer to ProcessBench, where a finder scores on a flawed solution when it flags the labeled first wrong step, and on a correct solution when it flags nothing. F1 is the harmonic mean of those two rates. Table~\ref{tab:transport} compares the two interfaces through which the judge was called.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/router_labels}}
+\caption{Router training supervision by label source and number of drafted training problems.}
+\label{tab:router-labels}
+\end{table}
 
 \begin{table}[!htbp]
 \centering
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/router_development}}
-\caption{Routers on the human-labeled development pilot. Exact counts drafts whose flagged line is the labeled first error, at the router's frozen cutoff and at its single highest-ranked line. Clean flagged counts false alarms on error-free drafts.}
+\caption{Routers on the human-labeled development pilot. Exact counts drafts whose flagged line is the labeled first error, at the router's development cutoff and at its single highest-ranked line. Clean flagged counts false alarms on error-free drafts.}
 \label{tab:router}
 \end{table}
 
@@ -52,27 +112,53 @@ The human-identified error experiment used the 48 wrong drafts among the 100 pil
 \label{tab:processbench}
 \end{table}
 
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/judge_transport}}
+\caption{The judge on the labeled development pilot through the Codex command-line tool, used for development, and through the OpenAI API, used on the test set, with the same instructions and output schema.}
+\label{tab:transport}
+\end{table}
+
+\section{Held-out comparison detail}
+\label{sec:heldout-detail}
+Table~\ref{tab:judge-test} gives each policy's accuracy, fixes, breaks and hidden share, Table~\ref{tab:heldout-detail} gives every held-out paired difference in accuracy, fix rate and break rate, and Table~\ref{tab:judge-dispositions} what the judge returned on the test drafts. Figure~\ref{fig:judge-dev} shows the development run that fixed the test protocol, and Figure~\ref{fig:judge-policy} how the judge-guided suffix treats each draft.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/judge_test}}
+\caption{Policies on the 1,319 GSM8K test problems. Fixed counts wrong drafts made correct and broken counts correct drafts made wrong. Share is the mean fraction of tokens hidden, counting unchanged drafts as zero.}
+\label{tab:judge-test}
+\end{table}
+
+\begin{table*}[!htbp]
+\centering
+\resizebox{0.9\textwidth}{!}{\input{tables/judge_test_detail}}
+\caption{Held-out paired differences in accuracy ($A$), fix rate among the 696 wrong drafts ($F$) and break rate among the 623 correct drafts ($B$), in percentage points with paired bootstrap 95\% intervals, and exact McNemar tests on the fix and break comparisons. The first row holds drafts and token counts fixed, the second holds edits fixed, and the last two compare complete policies at their own budgets.}
+\label{tab:heldout-detail}
+\end{table*}
+
+\begin{table}[!htbp]
+\centering
+\input{tables/judge_dispositions}
+\caption{The judge on the held-out test. Drafts without a located error were left unchanged. Empty drafts were not sent. Output tokens include reasoning tokens, and cost is estimated from reported token counts.}
+\label{tab:judge-dispositions}
+\end{table}
+
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/judge_dev}
-\caption{The judge-guided policies on the 100 development pilot problems, before the test was frozen. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses the judge suffix's mean share, which the test run reused.}
+\caption{The judge-guided policies on the 100 development pilot problems, before the test was run. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses the judge suffix's mean share, which the test run reused.}
 \label{fig:judge-dev}
 \end{figure*}
 
 \begin{figure}[!htbp]
 \centering
 \input{figures/judge-policy}
-\caption{How the judge-guided suffix treats each draft. A usable first wrong line sets where the mask starts. When the judge finds no error, cannot place one or returns nothing usable, the original draft goes to scoring unchanged.}
+\caption{How the judge-guided suffix treats each draft. A usable first wrong line sets where the mask starts. Otherwise the original draft goes to scoring unchanged.}
 \label{fig:judge-policy}
 \end{figure}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/judge_api}}
-\caption{Measured judge cost on the held-out test. Output tokens include reasoning tokens, and dollars are estimated from the reported token counts.}
-\label{tab:judge-api}
-\end{table}
 
 \section{Detailed code results}
 \label{sec:code-detail}
@@ -107,22 +193,15 @@ Table~\ref{tab:code-control} gives the draft and edited pass rates for full Spec
 \label{tab:code-statement}
 \end{table*}
 
-\section{Held-out comparison and compute detail}
-\label{sec:heldout-detail}
-Figure~\ref{fig:judge-test} plots every paired accuracy difference from the held-out comparison in Table~\ref{tab:judge-test}. Tables~\ref{tab:projection} and~\ref{tab:compute} give the additional-credit plan and the logged GPU use behind Section~\ref{sec:compute}.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/judge_test_paired}
-\caption{Paired accuracy differences on the 1,319 GSM8K test problems, in percentage points with paired problem-bootstrap 95\% intervals. The square is the primary comparison, the judge suffix against entropy masks of exactly the same size on the same drafts.}
-\label{fig:judge-test}
-\end{figure*}
+\section{Compute detail}
+\label{sec:compute-detail}
+Table~\ref{tab:compute} gives logged GPU use by compute ledger, and Table~\ref{tab:projection} prices the additional-credit plan in Section~\ref{sec:compute}.
 
 \begin{table}[!htbp]
 \centering
 \setlength{\tabcolsep}{2pt}
 \resizebox{\columnwidth}{!}{\input{tables/compute_projection}}
-\caption{Planned experiments for additional credit, in order of priority, priced from the measured L40S hours per problem of our own runs at \$1.95 per hour.}
+\caption{Planned experiments for additional credit, in order of priority. GPU hours come from the measured L40S hours per problem of our own runs. Modal USD uses Modal's on-demand L40S rate of \$1.95 per hour, checked November 17, 2026. AWS USD uses an on-demand g6e.xlarge, one L40S in us-east-1, at about \$1.86 per hour from third-party price listings checked November 29, 2026. Judge API calls are not included.}
 \label{tab:projection}
 \end{table}
 
