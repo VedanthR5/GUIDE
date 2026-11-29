@@ -1,6 +1,18 @@
 \section{Supporting analyses}
 \draftnote{Add the oracle exclusion accounting, saved-mask coverage, conditional endpoint repairs and paired test details. Treat the finding-and-fixing product as a descriptive analysis for this cohort. Preserve private reviews outside the report.}
 
+\section{SpecRef on code}
+\label{sec:code-control}
+Table~\ref{tab:code-control} gives the pass rates behind the SpecRef rows of Table~\ref{tab:code-masking}. Our HumanEval drafts pass at 45.7\%, and SpecRef lowers every suite's pass rate. The MBPP validation row comes from the tasks used to set the code prompt, stopping rule, and budgets.
+
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/code_control}}
+\caption{Full SpecRef on code, paired per problem. $\rho$ is the mean share of draft tokens hidden. Pass rates are percentages. Fixed and broken give failing drafts fixed and passing drafts broken. $p$ is an exact McNemar test. The + rows use EvalPlus tests.}
+\label{tab:code-control}
+\end{table}
+
 \section{Detailed timeline and work record}
 \label{sec:work-record}
 \draftnote{Record the dates, owners and actual hours by person and stage, covering reading, debugging, coding, running and writing. Have the team verify the entries.}

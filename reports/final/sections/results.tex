@@ -12,5 +12,37 @@
 \subsection{Held-out judge-guided refinement}
 \draftnote{Lead with the judge suffix versus entropy at the same count. Use the replay of saved SpecRef edits for the edit gate. Discuss the full SpecRef and finder-free suffix comparisons at their respective budgets, paired uncertainty and hardware differences. Include the development direction for the finder-free suffix.}
 
-\subsection{Code controls}
-\draftnote{Reuse the verified SpecRef controls and explain the extraction and grading setup. Describe the code question as partially answered while the follow-up experiments remain pending.}
+\subsection{Transfer to code}
+\label{sec:code}
+We asked whether the same tension appears in Python and whether a different mask reduces it. Phi-2 completed each function once on the 500 MBPP test tasks and the 164 HumanEval tasks \citep{austin2021mbpp,chen2021humaneval}. LLaDA edits were scored with each benchmark's unit tests and with the stricter EvalPlus tests on all 164 HumanEval tasks and the 221 MBPP tasks that EvalPlus shares \citep{liu2023evalplus}. The prompt, stopping rule, extraction of the first complete function, and masking budgets were set on the 90 MBPP validation tasks before any test outcome was read. Every policy edits the same drafts, and fixes and breaks are paired per problem. Appendix Table~\ref{tab:code-control} gives the draft and SpecRef pass rates on each suite.
+
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{tables/code_masking}}
+\caption{Complete masking policies on held-out code. Each suite column gives failing drafts fixed (F) and passing drafts broken (B), out of the failing and passing drafts shown in its header. The requested share is the hidden share each selective rule was calibrated to on MBPP validation. Full SpecRef has no requested share because its fixed rules set its size. The realized share is the mean share of draft tokens hidden on test, shown for HumanEval (HE) and MBPP. For Soft, the realized share is its mean blend strength, and the touched share counts every token it blended at nonzero strength. Graded and Random average three seeds, so their counts can be fractional.}
+\label{tab:code-masking}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/code_breaks}
+\caption{Change in break rate on held-out code, the share of initially passing programs that fail after editing. Points are paired differences in percentage points and bars are paired problem-bootstrap 95\% intervals. Left, each complete policy minus full SpecRef on the same drafts, with each policy at its own budget (Table~\ref{tab:code-masking}). Right, statement masks minus token-level entropy masks with exactly the same number of hidden tokens on every MBPP draft (Table~\ref{tab:code-statement}). Negative values mean fewer broken programs.}
+\label{fig:code-breaks}
+\end{figure*}
+
+\textbf{SpecRef damages code.} Python has operators on most lines and its programs often run past 150 tokens, so SpecRef's fixed rules hide 0.80 of each MBPP draft and 0.79 of each HumanEval draft (Table~\ref{tab:code-masking}). On MBPP, SpecRef broke 38 of 174 passing programs and fixed 6 of 326 failing ones. All four suites lost more passing programs than they gained.
+
+\textbf{Selective hard masks break far less.} TopK, Thresh, Graded, and Random each hid between 0.29 and 0.31 of each draft on test, matching their requested 0.30. On MBPP they broke between 2.67 and 6 of the 174 passing programs, and on HumanEval at most 1.33 of 75, against 38 and 10 for SpecRef. Each of the 16 paired break-rate intervals for these rules lies below zero (Figure~\ref{fig:code-breaks}, left). On MBPP they fixed between 2 and 5 of 326 failing programs, against 6 for SpecRef. Turning off SpecRef's position-150 rule kept 0.80 of each MBPP draft hidden and broke 37 programs instead of 38. Soft matched the selective budget in mean blend strength but blended every draft token, and it broke more programs than SpecRef on all four suites, 23 against 10 on HumanEval. The HumanEval increases are significant, and the MBPP intervals include zero. The selective rules differ from SpecRef in both how much and where they hide, so the next experiment holds the number of hidden tokens fixed.
+
+\begin{table*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{tables/code_statement}}
+\caption{Statement masks (S) against token-level entropy masks (E) with the same number of hidden tokens on every MBPP draft. The requested share is the size of the full SpecRef or selective TopK mask on the same draft. The realized share is the share the statement masks reached, and each entropy mask hides exactly that many tokens. Drafts without an eligible statement keep their original text and stay in every denominator. Compiled breaks counts broken programs that still compiled. $\Delta$B is the statement minus entropy break rate with a paired bootstrap 95\% interval, and $p$ is an exact McNemar test on breaks.}
+\label{tab:code-statement}
+\end{table*}
+
+\textbf{Syntax-aware placement does not help.} If SpecRef breaks code because its masks cut through Python statements, hiding whole statements should break less. We tested this on MBPP by hiding whole Python statements chosen by mean entropy while keeping function headers and indentation visible, and pairing each statement mask with an entropy mask of exactly the same size on the same draft (Table~\ref{tab:code-statement}). Whole statements could not fill the requested budgets. At the size taken from SpecRef the statement masks reached 0.37 of each draft instead of 0.80, and 85 drafts had no eligible statement. At that matched size, statement masks broke 28 of 174 passing programs and entropy masks broke 9, a paired difference of +10.9 percentage points (95\% interval +5.7 to +16.7). MBPP+ showed the same direction, 12 against 6 of 83 passing programs. At the smaller size taken from TopK, the two masks broke 5 against 2 programs on MBPP and 0 against 2 on MBPP+.
+
+Statement masks were built to keep edits parseable, and they did. Of the 28 programs they broke, 26 still compiled and then failed their tests. LLaDA filled whole hidden statements with valid Python that computed the wrong thing. Syntactic validity did not protect correctness. At the larger size, hiding complete units of program logic did more damage than spreading the same number of hidden tokens by entropy.
+
+No code policy fixed more than 8 of 326 failing MBPP programs. On code, choosing a mask means choosing how many working programs to break, and small selective masks broke the fewest. We closed the code direction with these results.
