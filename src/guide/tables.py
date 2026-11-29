@@ -572,7 +572,8 @@ def soft_touched(results_dir: Path) -> str:
     ]) + "\n"
 
 
-def compute_projection(compute_log: Path, plan: dict, prices: dict, aws: bool = False) -> str:
+def compute_projection(compute_log: Path, plan: dict, prices: dict, aws: bool = False,
+                       plan_file: str = "configs/compute_projection.yaml") -> str:
     """Projected GPU hours and cost for planned experiments, from measured per-problem costs in the compute
     log (configs/compute_projection.yaml names the source runs). Forecasts, not spending."""
     rows = list(csv.DictReader(compute_log.open())) if compute_log.exists() else []
@@ -603,7 +604,7 @@ def compute_projection(compute_log: Path, plan: dict, prices: dict, aws: bool = 
         aws_total = f" & \\textit{{{tier_h * float(prices['aws']['L40S']):.0f}}}" if aws else ""
         body.append(f"\\textit{{{tier['name']}}} & & \\textit{{{tier_h:.1f}}} & \\textit{{{tier_usd:.0f}}}{aws_total} \\\\")
         body.extend(rows_t)
-    return header("docs/compute_log.csv and configs/compute_projection.yaml", used,
+    return header(f"docs/compute_log.csv and {plan_file}", used,
                   "Projections: runs x problems x measured L40S hours per problem, priced at configs/compute_prices.yaml.") + "\n".join([
         "\\begin{tabular}{lrrr" + ("r}" if aws else "}"),
         "\\hline",

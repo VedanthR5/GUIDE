@@ -90,7 +90,8 @@ def build_final() -> dict[str, str]:
         "judge_api.tex": final_tables.judge_api(results),
         "compute_projection.tex": tables.compute_projection(
             ROOT / "docs" / "compute_log.csv",
-            yaml.safe_load((ROOT / "configs" / "compute_projection_final.yaml").read_text()), prices, aws=True),
+            yaml.safe_load((ROOT / "configs" / "compute_projection_final.yaml").read_text()), prices, aws=True,
+            plan_file="configs/compute_projection_final.yaml"),
     }
 
 
