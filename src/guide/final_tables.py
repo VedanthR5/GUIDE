@@ -33,12 +33,14 @@ def pending(source: str) -> str:
     return tables.header(source, None) + r"\textit{Pending team approval for manuscript use.}" + "\n"
 
 
-def tabular(source: str, columns: tuple[str, ...], rows: list[tuple[str, ...]], note: str = "") -> str:
+def tabular(source: str, columns: tuple[str, ...], rows: list[tuple[str, ...]], note: str = "",
+            subheader: tuple[str, ...] | None = None) -> str:
     layout = "l" + "r" * (len(columns) - 1)
     return tables.header(source, None, note) + "\n".join([
         f"\\begin{{tabular}}{{{layout}}}",
         r"\hline",
         " & ".join(columns) + r" \\",
+        *([" & ".join(subheader) + r" \\"] if subheader else []),
         r"\hline",
         *(" & ".join(row) + r" \\" for row in rows),
         r"\hline",
@@ -222,14 +224,14 @@ def code_masking(results: Path) -> dict[str, str]:
     shares = code_masking_shares(summary, manifest["settings"]["comparison"]["target_share"])
     suites = [summary["benchmarks"][b][s] for b, s, _ in CODE_SUITES]
     first = [suite["policies"]["specref"] for suite in suites]
-    columns = ("Policy", "Requested", "Realized (HE)", "Realized (MBPP)", "Touched (HE)", "Touched (MBPP)",
-               *(f"{label} F/B ({p['n_wrong']}/{p['n_right']})" for (_, _, label), p in zip(CODE_SUITES, first)))
+    columns = ("Policy", "Requested", "Realized", "Touched", *(label for _, _, label in CODE_SUITES))
+    subheader = ("", "share", "HE / MBPP", "HE / MBPP", *(f"F/B of {p['n_wrong']}/{p['n_right']}" for p in first))
     rows = []
     for key, name in CODE_POLICIES:
         cells = [f"{seed_mean(s['policies'][key]['mean_fixes'])}/{seed_mean(s['policies'][key]['mean_breaks'])}"
                  for s in suites]
         (requested, he, he_touched), (_, mbpp, mbpp_touched) = (shares[key][(b, "base")] for b in ("humaneval", "mbpp"))
-        rows.append((name, requested, he, mbpp, he_touched, mbpp_touched, *cells))
+        rows.append((name, requested, f"{he} / {mbpp}", f"{he_touched} / {mbpp_touched}", *cells))
     paired = []
     for key, name in CODE_POLICIES[1:]:
         cells = []
@@ -239,9 +241,9 @@ def code_masking(results: Path) -> dict[str, str]:
             cells += [ci_points(differences["break_rate"]), ci_points(differences["accuracy"])]
         paired.append((name, *cells))
     return {
-        "code_masking.tex": tabular(source, columns, rows, (
+        "code_masking.tex": tabular(source, columns, rows, subheader=subheader, note=(
             "Complete policies at their own budgets. Requested = validation-calibrated target share. Realized = mean "
-            "held-out hidden share, or mean blend strength for Soft. Touched = share altered at any strength. "
+            "held-out hidden share, or mean blend strength for Soft. Touched = share blended at nonzero strength. "
             "Suite cells are fixed/broken drafts, seed means for Graded and Random. Header counts are wrong/right drafts.")),
         "code_masking_paired.tex": tabular(source, (
             "Policy minus full SpecRef", r"HumanEval $\Delta$B (pp)", r"HumanEval $\Delta$A (pp)",
@@ -269,11 +271,11 @@ def code_statement(results: Path) -> str:
                 f"{statement['breaks']}/{entropy['breaks']} of {statement['n_right']}",
                 f"{statement['syntax']['breaks_with_valid_code']}/{entropy['syntax']['breaks_with_valid_code']}",
                 ci_points(entry["paired_statement_minus_entropy"]["break_rate"]),
-                f"{entry['mcnemar']['breaks']['p']:.2g}",
+                tables._p(entry["mcnemar"]["breaks"]["p"]),
             ))
-    return tabular(source, ("Suite", "Count target from", "Requested", "Realized", "Empty masks",
-                            "Fixed (S/E)", "Broken (S/E)", "Broken, valid code (S/E)",
-                            r"$\Delta$B (pp)", "Exact $p$"), rows, (
+    return tabular(source, ("Suite", "Size from", "Requested", "Realized", "Empty", "Fixed", "Broken", "Compiled",
+                            r"$\Delta$B (pp)", "Exact"), rows, subheader=(
+        "", "", "share", "share", "masks", "S/E", "S/E", "breaks S/E", "[95\\% CI]", "$p$"), note=(
         "Each statement (S) mask is paired with an entropy (E) mask of exactly the same count on every draft. "
         "Requested = mean share implied by the reference policy's count. Realized = mean share hidden by both masks. "
         "Valid code = the edited program still compiled. Delta B = statement minus entropy break rate, paired "

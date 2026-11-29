@@ -150,7 +150,10 @@ def report():
     base_rows = read(DIRECTORY / "base_outcomes.json")
     base_by_id = {row["id"]: row for row in base_rows}
     refinement = read(DIRECTORY / "refinement.json")
-    result = {"final": False, "manifest_sha256": plan["manifest_sha256"],
+    # Manuscript approval is recorded in the saved summary. Replay keeps it and recomputes everything else.
+    saved = DIRECTORY / "paired_summary.json"
+    approved = saved.exists() and read(saved).get("final") is True
+    result = {"final": approved, "manifest_sha256": plan["manifest_sha256"],
               "routes": dict(Counter(row["route"] for row in geometry.values())),
               "new_nonempty_masks": sum(row["distinct_nonempty_masks"] for row in refinement["per_problem"]),
               "new_forward_passes": sum(row["passes"] for row in refinement["per_problem"]),
