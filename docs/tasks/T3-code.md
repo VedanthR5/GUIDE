@@ -160,7 +160,7 @@ T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP valid
 
 ### T3-C results and interpretation
 
-T3-C is complete and closes the masking-rule comparison on code. No further code experiments are planned. On all four suites, the selective hard masks (TopK, Thresh, Graded and Random) broke fewer initially passing programs than full SpecRef and repaired about as few failing ones. Turning off SpecRef's position-150 rule changed little. Soft broke more programs than full SpecRef on every suite. [Results](../../results/t3c_comparison/report.md) · [Paired summary](../../results/t3c_comparison/paired_summary.json)
+T3-C is complete and closes the masking-rule comparison on code. No further code experiments are planned. On all four suites, the selective hard masks (TopK, Thresh, Graded and Random) broke fewer initially passing programs than full SpecRef, and every paired break-rate interval excludes zero. They repaired about as few failing programs. Turning off SpecRef's position-150 rule changed little. Soft broke more programs than full SpecRef on all four suites. That difference is clear on HumanEval and HumanEval+, but the paired intervals include zero on MBPP and MBPP+. [Results](../../results/t3c_comparison/report.md) · [Paired summary](../../results/t3c_comparison/paired_summary.json)
 
 Read the budgets in two parts:
 
