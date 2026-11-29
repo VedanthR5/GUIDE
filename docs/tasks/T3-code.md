@@ -1,5 +1,5 @@
 # T3-code  Refinement tension on code: SpecRef, masking rules and syntax-aware masking (RQ1 code half, RQ4)
-RQ: RQ1, RQ4, RQ2 (code)    Status: in progress    Core (`decisions.md`, 2026-11-19)
+RQ: RQ1, RQ4, RQ2 (code)    Status: T3-A, T3-B and T3-C complete. Human verification and manuscript approval pending    Core (`decisions.md`, 2026-11-19)
 Depends on: nothing for T3-A. T3-B needs T3-A. T3-C needs T3-B and the GSM8K Thresh and Soft runs (T2).
 Why: SpecRef's paper reports HumanEval falling from 44.51% to 25.61%. That collapse motivates GUIDE, but the paper gives no per-problem outcomes, so our own SpecRef run on our own frozen code drafts is the control every masking rule is compared against (F and B are paired per problem). Matching the paper's number isn't the goal. If SpecRef doesn't break code in our setup, report that. It changes the code part of objective 2.
 
@@ -157,6 +157,24 @@ PYTHONPATH=src:scripts python scripts/t3_grade_control_plus.py --run-dir results
 MBPP Plus covers 221 tasks: the 224 MBPP+ v0.2.0 tasks that are also MBPP test IDs, minus 3 whose function names differ between releases (`Mbpp/160`, `Mbpp/166`, `Mbpp/167`). Plus summaries store statuses and failing-test counts, not failing inputs.
 
 T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The baseline human spot-checks remain pending under protocol rule 8. The results are non-final pending human review. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
+
+### T3-C results and interpretation
+
+T3-C is complete and closes the masking-rule comparison on code. No further code experiments are planned. On all four suites, the selective hard masks (TopK, Thresh, Graded and Random) broke fewer initially passing programs than full SpecRef and repaired about as few failing ones. Turning off SpecRef's position-150 rule changed little. Soft broke more programs than full SpecRef on every suite. [Results](../../results/t3c_comparison/report.md) · [Paired summary](../../results/t3c_comparison/paired_summary.json)
+
+Read the budgets in two parts:
+
+- **Requested budget.** The five selective rules were calibrated to a 0.30 share on the 90 MBPP validation drafts. Full SpecRef and the tail-off diagnostic have no requested share. Their fixed rules set their own masked share. [Calibration receipt](../../results/t3_code_freeze/validation_masks_v3.json) · [Frozen settings](../../results/t3_code_freeze/t3c_manifest.json)
+- **Realized budget.** The report's budget column is the mean share measured on the held-out drafts. The selective hard rules realized shares close to the 0.30 request, and the two SpecRef arms hid about 0.8 of each draft. The paired summary records each pair's `mean_budget_difference`.
+- **Soft.** Soft's budget is its mean blend strength, which met the request. Soft still touched every editable token (touched share 1.00). Its comparisons with the hard rules hold the mean strength fixed, not the number of altered tokens. Report the strength and the touched share together, as in T2.
+
+These are comparisons of complete policies. Each rule chose its own positions and, apart from the calibration target, its own count on each draft. They show which policy broke fewer programs. They do not isolate placement at equal counts. T3-D asks that narrower question. Paired intervals average stochastic seeds per problem, and exact McNemar tests use seed 0.
+
+Outstanding before manuscript use:
+
+1. Human spot-checks of the T3-B baseline packets, 10 preselected cases each for HumanEval and MBPP, by a second person (protocol rule 8). [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
+2. A second-person check of the T3-C numbers. The independent automated replay passes (`PYTHONPATH=src python scripts/t3c_verify.py`). It recomputes the counts and exact tests from the saved grades. `human_spot_checks` in the verification file remains `pending`.
+3. Team approval for manuscript use, after which the source records can be marked `final: true`.
 
 ### Superseded: v2 controls (parser bug)
 
