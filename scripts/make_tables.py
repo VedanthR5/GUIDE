@@ -74,6 +74,10 @@ def build_final() -> dict[str, str]:
         **final_tables.held_out(results),
         **final_tables.code_masking(results),
         "code_statement.tex": final_tables.code_statement(results),
+        "judge_api.tex": final_tables.judge_api(results),
+        "compute_projection.tex": tables.compute_projection(
+            ROOT / "docs" / "compute_log.csv",
+            yaml.safe_load((ROOT / "configs" / "compute_projection_final.yaml").read_text()), prices),
     }
 
 

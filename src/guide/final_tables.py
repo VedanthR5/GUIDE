@@ -95,7 +95,7 @@ def held_out(results: Path) -> dict[str, str]:
         lo, hi = comparison["paired_ci95"]
         paired.append((label, tables.signed_points(comparison["delta_accuracy"]),
                        f"[{tables.signed_points(lo)}, {tables.signed_points(hi)}]",
-                       f"{comparison['mcnemar']['p']:.3g}"))
+                       tables._p(comparison["mcnemar"]["p"])))
     return {
         "judge_test.tex": tabular(source, (r"Policy", r"Accuracy (\%)", "Fixed", "Broken", "Share"), rows),
         "judge_test_paired.tex": tabular(source, ("Comparison", r"$\Delta$ (pp)", "95\\% CI (pp)", "Exact $p$"), paired),
@@ -280,3 +280,17 @@ def code_statement(results: Path) -> str:
         "Requested = mean share implied by the reference policy's count. Realized = mean share hidden by both masks. "
         "Valid code = the edited program still compiled. Delta B = statement minus entropy break rate, paired "
         "bootstrap 95% interval. Exact p = McNemar on breaks."))
+
+
+def judge_api(results: Path) -> str:
+    """Measured judge cost on the held-out test, from the run's metrics (API tokens priced at the run's rates)."""
+    source = f"results/{TEST}/metrics.json"
+    directory = results / TEST
+    if not run_approved(directory):
+        return pending(source)
+    judge = read(directory / "metrics.json")["judge"]
+    usage = judge["usage"]
+    rows = [(f"Judge on {judge['n']:,} test drafts", f"{usage['input_tokens']:,}", f"{usage['output_tokens']:,}",
+             f"{judge['request_seconds_mean']:.1f}", f"{judge['estimated_api_usd_from_reported_tokens']:.2f}")]
+    return tabular(source, ("Calls", "Input tokens", "Output tokens", "Mean s per call", "USD"), rows,
+                   "Output tokens include reasoning tokens. USD is estimated from the reported token counts.")

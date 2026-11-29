@@ -4,11 +4,11 @@
     text width=4cm, minimum height=9mm, inner sep=3pt},
   policy/.style={stage, minimum height=15mm},
   arrow/.style={-{Stealth[length=2mm]}, thick}]
-\node[stage] (draft) at (0,0) {\textbf{Frozen \mbox{Phi-2} drafts}};
+\node[stage] (draft) at (0,0) {\textbf{One \mbox{Phi-2} draft per problem}\\shared by every policy};
 \node[policy, anchor=north] (specref) at (-4.85,-1.25)
   {\textbf{SpecRef baseline}\\High-entropy tokens, math windows and a fixed tail};
 \node[policy, anchor=north] (development) at (0,-1.25)
-  {\textbf{GSM8K development}\\Matched-count masks and human-identified error spans};
+  {\textbf{Controlled comparisons}\\Equal-count masks, human-identified errors and code masks};
 \node[policy, anchor=north] (judge) at (4.85,-1.25)
   {\textbf{Judge-guided GSM8K editing}\\Mask the suffix from the first identified error};
 \node[stage] (refill) at (0,-3.63)

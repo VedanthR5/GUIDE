@@ -41,7 +41,20 @@ def approved(path: Path) -> dict | None:
     return summary if summary.get("final") is True else None
 
 
+def copy_generated(source: Path):
+    """Copy a figure that an evidence script already generated from results/ into the report."""
+    def draw(out: Path) -> Path:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(source.read_bytes())
+        return out
+    return draw
+
+
 FINAL_FIGURES = {
+    # scripts/t5_test_results.py and scripts/make_closeout_evidence.py draw these from the saved outcomes.
+    "judge_test_paired.pdf": copy_generated(ROOT / "results" / "rq6_refine_test_judge_d9a835d5d7ab_delta" / "paired_accuracy.pdf"),
+    "judge_dev.pdf": copy_generated(ROOT / "docs" / "reviews" / "closeout" / "judge_refinement.pdf"),
+    "human_oracle.pdf": copy_generated(ROOT / "docs" / "reviews" / "closeout" / "human_oracle.pdf"),
     "code_breaks.pdf": lambda out: figures.code_breaks(
         approved(ROOT / "results" / "t3c_comparison" / "paired_summary.json"),
         approved(ROOT / "results" / "t3d_mbpp_test" / "paired_summary.json"), out),
