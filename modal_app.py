@@ -1072,10 +1072,11 @@ def t3d_validation(
     import sys
 
     sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-    from guide import compute_log
-    from t3c import fingerprint
     from t3_grade_control import save
+    from t3c import fingerprint
     from t3d_validation import staged_inputs
+
+    from guide import compute_log
 
     config_path, plan_path = Path(config), Path(plan)
     staged = staged_inputs(config_path, plan_path)
@@ -1168,10 +1169,11 @@ def t3d_heldout(launch: bool = False, call_id: str = ""):
     import sys
 
     sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-    from guide import compute_log
+    from t3_grade_control import save
     from t3c import encode, fingerprint, read
     from t3d_heldout import APPROVAL, FREEZE, materialize
-    from t3_grade_control import save
+
+    from guide import compute_log
 
     staged = materialize()
     bound = fingerprint(staged)

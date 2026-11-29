@@ -9,9 +9,9 @@ from statistics import fmean
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from t3c import fingerprint, read
-from t3d_heldout import BASELINE, FREEZE, TOPK, materialize
 from t3_grade_control import digest, save
+from t3c import fingerprint, read
+from t3d_heldout import BASELINE, FREEZE, materialize
 
 from guide.code_data import load_code_problems
 from guide.code_execution import DEFAULT_TEST_TIMEOUT, SANDBOX_VERSION, evaluate_code
@@ -73,7 +73,7 @@ def base():
     for problem, row, item in zip(problems, rows, records, strict=True):
         cache = {}
         texts = {"draft": row["draft"], **{arm: item["arms"][arm]["edit"] for arm in ARMS}}
-        for arm, text in texts.items():
+        for text in texts.values():
             if text not in cache:
                 extracted, info = syntax(problem, text)
                 outcome = None if extracted.source is None else evaluate_code(problem, extracted.source)
@@ -87,6 +87,7 @@ def base():
 
 def plus(arm, outer_memory_mib):
     from t3_grade_control_plus import score_chunked, summarize
+
     from guide.code_evalplus import load_evalplus_tasks, write_evalplus_bundle
 
     problems, rows, records = verified()

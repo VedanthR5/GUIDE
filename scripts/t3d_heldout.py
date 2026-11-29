@@ -23,6 +23,7 @@ TOPK = Path("results/t3c_mbpp_topk_s0")
 
 def materialize():
     import json
+
     from transformers import AutoTokenizer
 
     freeze, approval = read(FREEZE), read(APPROVAL)
