@@ -1022,3 +1022,102 @@ def t3c_modal(
                            run_name=f"t3c_{plan_hash[:12]}")
     collect(t3c_volume, destination, Path(results))
     print(report)
+
+
+@t3c_app.function(
+    gpu="L40S", cpu=2, memory=8192, timeout=540, startup_timeout=180,
+    retries=0, max_containers=1, scaledown_window=2,
+    volumes={"/t3c": t3c_volume}, env={"HF_HOME": "/t3c/hf", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"},
+)
+def run_t3d_validation(staged, staged_hash):
+    """Execute only the committed T3-D MBPP validation plan on the shared model cache."""
+    import sys
+
+    import torch
+    from huggingface_hub import snapshot_download
+    from transformers import AutoModel, AutoTokenizer
+
+    sys.path[:0] = ["/root/guide_src", "/root/guide_scripts"]
+    from t3c import fingerprint
+    from t3d_validation import refine_validation
+
+    started = time.monotonic()
+    plan = staged["plan"]
+    if (fingerprint(staged) != staged_hash or plan["config"]["data"]["split"] != "validation"
+            or plan["config"]["data"]["dataset"] != "mbpp"):
+        raise ValueError("Worker requires the sealed T3-D MBPP validation inputs")
+    refine = staged["refine"]
+    snapshot = Path(snapshot_download(refine["model"], revision=refine["revision"]))
+    if snapshot.name != refine["revision"]:
+        raise ValueError("LLaDA snapshot differs from the freeze")
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+    model = AutoModel.from_pretrained(snapshot, trust_remote_code=True,
+                                      torch_dtype=torch.bfloat16, device_map="auto").eval()
+    records = refine_validation(staged, Path("/t3c/t3d_validation"), tokenizer, model, t3c_volume.commit)
+    return {"staged_sha256": staged_hash, "per_problem": records,
+            "worker_seconds": time.monotonic() - started, "gpu": torch.cuda.get_device_name(),
+            "call_id": modal.current_function_call_id()}
+
+
+@t3c_app.local_entrypoint()
+def t3d_validation(
+    config: str = "configs/t3d_validation.yaml",
+    plan: str = "results/t3d_validation/mask_plan.json",
+    launch: bool = False,
+    call_id: str = "",
+):
+    """Replay the validation plan, submit explicitly, or recover a completed call."""
+    import subprocess
+    import sys
+
+    sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+    from guide import compute_log
+    from t3c import fingerprint
+    from t3_grade_control import save
+    from t3d_validation import staged_inputs
+
+    config_path, plan_path = Path(config), Path(plan)
+    staged = staged_inputs(config_path, plan_path)
+    bound = fingerprint(staged)
+    if launch and call_id:
+        raise ValueError("Choose either launch or call recovery")
+    if not launch and not call_id:
+        print(f"Replayed T3-D validation inputs {bound}. No GPU submitted.")
+        return
+    result_path = plan_path.parent / "refinement.json"
+    if call_id:
+        result = modal.FunctionCall.from_id(call_id).get()
+    else:
+        if result_path.exists():
+            raise FileExistsError(f"Validation already collected at {result_path}")
+        for path in (config_path, plan_path, Path("modal_app.py"), Path("scripts/t3d_validation.py"),
+                     Path("docs/decisions.md"), *map(Path, staged["plan"]["sources_sha256"])):
+            committed = subprocess.check_output(["git", "show", f"HEAD:{path}"])
+            if committed != path.read_bytes():
+                raise ValueError(f"Commit {path} before submitting the T3-D validation plan")
+        limits = staged["plan"]["config"]["modal"]
+        ledger = Path(limits["compute_ledger"])
+        if compute_log.log_path().resolve() != ledger.resolve():
+            raise ValueError("Set GUIDE_COMPUTE_LOG to the separate T3-D ledger")
+        if (limits["gpu"], limits["startup_seconds"], limits["execution_seconds"]) != ("L40S", 180, 540):
+            raise ValueError("T3-D reservation must match the worker time limits")
+        reservation = limits["execution_seconds"] + limits["startup_seconds"]
+        rate = compute_log.price_per_hour("modal", limits["gpu"])
+        reserve = reservation * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+        monthly = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+        if rate <= 0 or compute_log.spent_this_month() + reserve > monthly:
+            raise ValueError("T3-D reserve exceeds the separate monthly ledger cap")
+        call = run_t3d_validation.spawn(staged, bound)
+        seconds = reservation
+        print(f"T3-D validation call {call.object_id}", flush=True)
+        try:
+            result = call.get()
+            seconds = min(reservation, result["worker_seconds"] + limits["startup_seconds"])
+        finally:
+            compute_log.append("modal", limits["gpu"], "t3d_validation", config, seconds,
+                               notes=f"Worker runtime plus startup allowance, capped at reservation. {call.object_id}",
+                               run_name="t3d_validation")
+    if result["staged_sha256"] != bound:
+        raise ValueError("Recovered T3-D result differs from the staging hash")
+    save(result_path, result)
+    print(f"Collected {len(result['per_problem'])} validation drafts in {result['worker_seconds']:.1f} worker seconds.")

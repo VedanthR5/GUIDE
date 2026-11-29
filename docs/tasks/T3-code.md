@@ -168,7 +168,7 @@ The v2 MBPP Plus grading needed three attempts. Two ended when Modal reported th
 
 ## T3-D  Syntax-aware masking on code
 
-RQ: RQ4, RQ2 (code). Status: todo. Focused follow-up, subject to team review.
+RQ: RQ4, RQ2 (code). Status: CPU validation preflight complete. Focused follow-up, subject to team review before held-out execution.
 Depends on: T3-B extraction v3 controls and frozen drafts. Reuse T3-C controls when their masks match. Do not delay T3-C, T5 or T7.
 
 ### Question
@@ -210,7 +210,15 @@ Fewer breaks at equal counts would support syntax-aware placement as a policy. T
 
 ### Execution and checks
 
-Start with CPU mask construction and MBPP validation. Before new inference, commit the policy, fallback, validation budget findings, configs, primary endpoint and compute estimate. Use the normal YAML and logged launcher once implemented. No new command exists yet.
+Replay the CPU mask plan from the repository root with the pinned tokenizers available locally:
+
+```sh
+PYTHONPATH=src python scripts/t3d_preflight.py --config configs/t3d_validation.yaml
+```
+
+The plan records the editable units, both exact-count pairs, zero-mask cases and the L40S decode estimate from the archived validation timing. On validation, all drafts used the AST route. Statement selection fell well short of the natural SpecRef and TopK targets. The intended primary comparisons use the actual statement counts. Full SpecRef and selective TopK are descriptive references at their natural budgets. Zero-mask drafts stay paired and retain their original output. [Replayable validation plan](../../results/t3d_validation/mask_plan.json)
+
+Before new inference, commit the policy, fallback, validation budget findings, configs, primary endpoint and compute estimate. The subsequent validation inference must use the normal logged launcher.
 
 This study was motivated by code test results already seen. Record it as a post-hoc follow-up, retain all earlier results and make no choices using new held-out outcomes. Team review is required before the held-out comparison.
 

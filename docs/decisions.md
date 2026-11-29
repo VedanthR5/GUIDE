@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-28 (T3-D syntax-aware validation preflight)
+
+Start the previously proposed post-hoc code follow-up from the archived extraction-v3 MBPP validation drafts. Choose complete editable AST statements by token coverage, with summed mean entropy and source order resolving ties. Preserve headers and indentation. Use complete logical lines recognized by the tokenizer when extraction fails. Pair every syntax-aware mask with token-level entropy at its actual count, including zero masks. The validation plan shows that protected structure and indivisible statements make the natural SpecRef and selective TopK budgets impractical as realized targets. Treat those two saved policies as descriptive references. Run the prepared validation masks on one L40S in Shiva's Modal workspace using the existing pinned refiner and a separate validation ledger. Measure runtime and grade with the frozen base harness. The primary held-out endpoint is paired break-rate difference among passing drafts. GPU validation timing and team review precede held-out execution. [Task card](tasks/T3-code.md#t3-d--syntax-aware-masking-on-code) · [CPU plan](../results/t3d_validation/mask_plan.json)
+
 ## 2026-11-28 (Frozen T3-C code masking and separate Modal accounting)
 
 Shiva relayed team approval for the T3-C comparison and its host. The five selective masking rules were calibrated on the 90 archived MBPP validation drafts under extraction v3 at a 0.30 target. The frozen manifest records the resolved policies, seeds, code, draft hashes, pinned 64-step greedy refiner and base and Plus grading settings. The saved SpecRef control had already been seen. No new held-out outcomes were used to select the policies or budgets. The position-150 tail-off diagnostic keeps the rest of the SpecRef mask and reports its natural masked share.
