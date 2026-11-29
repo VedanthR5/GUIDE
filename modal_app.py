@@ -974,9 +974,10 @@ def t3c_modal(
     import sys
 
     sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-    from guide import compute_log
     from t3c import encode, fingerprint, heldout, preflight, read
     from t3c_modal_support import collect
+
+    from guide import compute_log
 
     path = Path(manifest)
     plan = read(path)
