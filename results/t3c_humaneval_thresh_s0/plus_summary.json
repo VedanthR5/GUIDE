@@ -1,0 +1,2535 @@
+{
+  "metadata": {
+    "suite": "HumanEvalPlus",
+    "release": "v0.1.10",
+    "evaluator": "0.3.1",
+    "base_split_count": 164,
+    "release_count": 164,
+    "overlap_count": 164,
+    "dataset_override_env": "HUMANEVAL_OVERRIDE_PATH",
+    "entry_point_mismatches": [],
+    "id_overlap_count": 164
+  },
+  "score_suite": "plus",
+  "runtime": "gvisor",
+  "network_access": false,
+  "metrics": {
+    "n": 164,
+    "a0": 0.39634146341463417,
+    "a": 0.40853658536585363,
+    "fix_rate": 0.020202020202020204,
+    "break_rate": 0.0,
+    "n_wrong": 99,
+    "n_right": 65
+  },
+  "paired_delta_ci95": [
+    0.0,
+    0.03048780487804878
+  ],
+  "mcnemar": {
+    "n01": 2,
+    "n10": 0,
+    "p": 0.5
+  },
+  "per_problem": [
+    {
+      "id": "HumanEval/0",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/1",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 83
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 83
+      }
+    },
+    {
+      "id": "HumanEval/10",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 779
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 779
+      }
+    },
+    {
+      "id": "HumanEval/100",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 111
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 112
+      }
+    },
+    {
+      "id": "HumanEval/101",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 551
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 551
+      }
+    },
+    {
+      "id": "HumanEval/102",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 828
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 452
+      }
+    },
+    {
+      "id": "HumanEval/103",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/104",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 999
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 186
+      }
+    },
+    {
+      "id": "HumanEval/105",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 828
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 828
+      }
+    },
+    {
+      "id": "HumanEval/106",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 102
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 102
+      }
+    },
+    {
+      "id": "HumanEval/107",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/108",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 970
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 970
+      }
+    },
+    {
+      "id": "HumanEval/109",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 953
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 953
+      }
+    },
+    {
+      "id": "HumanEval/11",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/110",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 501
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 501
+      }
+    },
+    {
+      "id": "HumanEval/111",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/112",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 997
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 997
+      }
+    },
+    {
+      "id": "HumanEval/113",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 982
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 982
+      }
+    },
+    {
+      "id": "HumanEval/114",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/115",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 801
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 801
+      }
+    },
+    {
+      "id": "HumanEval/116",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/117",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/118",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 508
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 508
+      }
+    },
+    {
+      "id": "HumanEval/119",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 34
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 614
+      }
+    },
+    {
+      "id": "HumanEval/12",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/120",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 66
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 66
+      }
+    },
+    {
+      "id": "HumanEval/121",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 964
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 964
+      }
+    },
+    {
+      "id": "HumanEval/122",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 793
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 793
+      }
+    },
+    {
+      "id": "HumanEval/123",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/124",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 58
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 58
+      }
+    },
+    {
+      "id": "HumanEval/125",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 453
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 453
+      }
+    },
+    {
+      "id": "HumanEval/126",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 39
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 39
+      }
+    },
+    {
+      "id": "HumanEval/127",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 349
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 349
+      }
+    },
+    {
+      "id": "HumanEval/128",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 952
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 952
+      }
+    },
+    {
+      "id": "HumanEval/129",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 10,
+        "plus_fail_tests_count": 189
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 10,
+        "plus_fail_tests_count": 189
+      }
+    },
+    {
+      "id": "HumanEval/13",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/130",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 10,
+        "plus_fail_tests_count": 115
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 10,
+        "plus_fail_tests_count": 115
+      }
+    },
+    {
+      "id": "HumanEval/131",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 169
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 169
+      }
+    },
+    {
+      "id": "HumanEval/132",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 927
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 14,
+        "plus_fail_tests_count": 1000
+      }
+    },
+    {
+      "id": "HumanEval/133",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 845
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 12,
+        "plus_fail_tests_count": 997
+      }
+    },
+    {
+      "id": "HumanEval/134",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 586
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 586
+      }
+    },
+    {
+      "id": "HumanEval/135",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 440
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 440
+      }
+    },
+    {
+      "id": "HumanEval/136",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 1
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 1
+      }
+    },
+    {
+      "id": "HumanEval/137",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 844
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 584
+      }
+    },
+    {
+      "id": "HumanEval/138",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 25
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 27
+      }
+    },
+    {
+      "id": "HumanEval/139",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 125
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 125
+      }
+    },
+    {
+      "id": "HumanEval/14",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 903
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 903
+      }
+    },
+    {
+      "id": "HumanEval/140",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 1000
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 1000
+      }
+    },
+    {
+      "id": "HumanEval/141",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 13
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 13
+      }
+    },
+    {
+      "id": "HumanEval/142",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 978
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 978
+      }
+    },
+    {
+      "id": "HumanEval/143",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/144",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 13,
+        "plus_fail_tests_count": 998
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 13,
+        "plus_fail_tests_count": 998
+      }
+    },
+    {
+      "id": "HumanEval/145",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 978
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 978
+      }
+    },
+    {
+      "id": "HumanEval/146",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 466
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 983
+      }
+    },
+    {
+      "id": "HumanEval/147",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 113
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 113
+      }
+    },
+    {
+      "id": "HumanEval/148",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 14
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 14
+      }
+    },
+    {
+      "id": "HumanEval/149",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 972
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 972
+      }
+    },
+    {
+      "id": "HumanEval/15",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/150",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 234
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/151",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/152",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/153",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 130
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 130
+      }
+    },
+    {
+      "id": "HumanEval/154",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 3
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 3
+      }
+    },
+    {
+      "id": "HumanEval/155",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 150
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 150
+      }
+    },
+    {
+      "id": "HumanEval/156",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/157",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/158",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/159",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 950
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 950
+      }
+    },
+    {
+      "id": "HumanEval/16",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/160",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 449
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 449
+      }
+    },
+    {
+      "id": "HumanEval/161",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 25
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 25
+      }
+    },
+    {
+      "id": "HumanEval/162",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 999
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 999
+      }
+    },
+    {
+      "id": "HumanEval/163",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "timeout",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 418
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "timeout",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 418
+      }
+    },
+    {
+      "id": "HumanEval/17",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 215
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 215
+      }
+    },
+    {
+      "id": "HumanEval/18",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/19",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 110
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 110
+      }
+    },
+    {
+      "id": "HumanEval/2",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/20",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/21",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/22",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 166
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 166
+      }
+    },
+    {
+      "id": "HumanEval/23",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/24",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/25",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/26",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 839
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 839
+      }
+    },
+    {
+      "id": "HumanEval/27",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/28",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/29",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/3",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/30",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/31",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/32",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 100,
+        "plus_fail_tests_count": 788
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 98,
+        "plus_fail_tests_count": 787
+      }
+    },
+    {
+      "id": "HumanEval/33",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 10,
+        "plus_fail_tests_count": 955
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 10,
+        "plus_fail_tests_count": 955
+      }
+    },
+    {
+      "id": "HumanEval/34",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/35",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/36",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/37",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 974
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 974
+      }
+    },
+    {
+      "id": "HumanEval/38",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 100,
+        "plus_fail_tests_count": 983
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 100,
+        "plus_fail_tests_count": 983
+      }
+    },
+    {
+      "id": "HumanEval/39",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 2
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 2
+      }
+    },
+    {
+      "id": "HumanEval/4",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/40",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/41",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 78
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/42",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/43",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/44",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/45",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/46",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "timeout",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 61
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "timeout",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 61
+      }
+    },
+    {
+      "id": "HumanEval/47",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/48",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/49",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/5",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/50",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/51",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/52",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/53",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/54",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 119
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 119
+      }
+    },
+    {
+      "id": "HumanEval/55",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 20
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 20
+      }
+    },
+    {
+      "id": "HumanEval/56",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/57",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 4
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 5
+      }
+    },
+    {
+      "id": "HumanEval/58",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/59",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 174
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 174
+      }
+    },
+    {
+      "id": "HumanEval/6",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 65
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 65
+      }
+    },
+    {
+      "id": "HumanEval/60",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/61",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/62",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/63",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 36
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 36
+      }
+    },
+    {
+      "id": "HumanEval/64",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 706
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 706
+      }
+    },
+    {
+      "id": "HumanEval/65",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 982
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 982
+      }
+    },
+    {
+      "id": "HumanEval/66",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/67",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 341
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 341
+      }
+    },
+    {
+      "id": "HumanEval/68",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 1000
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 1000
+      }
+    },
+    {
+      "id": "HumanEval/69",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 25,
+        "plus_fail_tests_count": 1000
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 25,
+        "plus_fail_tests_count": 1000
+      }
+    },
+    {
+      "id": "HumanEval/7",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/70",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/71",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/72",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/73",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 939
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 939
+      }
+    },
+    {
+      "id": "HumanEval/74",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 37
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 37
+      }
+    },
+    {
+      "id": "HumanEval/75",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 62
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 31
+      }
+    },
+    {
+      "id": "HumanEval/76",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 21
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 6
+      }
+    },
+    {
+      "id": "HumanEval/77",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 18
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 18
+      }
+    },
+    {
+      "id": "HumanEval/78",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 906
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 906
+      }
+    },
+    {
+      "id": "HumanEval/79",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/8",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/80",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/81",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 972
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 972
+      }
+    },
+    {
+      "id": "HumanEval/82",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/83",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 104
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 104
+      }
+    },
+    {
+      "id": "HumanEval/84",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/85",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 908
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 908
+      }
+    },
+    {
+      "id": "HumanEval/86",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 915
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 7,
+        "plus_fail_tests_count": 1000
+      }
+    },
+    {
+      "id": "HumanEval/87",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 207
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 6,
+        "plus_fail_tests_count": 207
+      }
+    },
+    {
+      "id": "HumanEval/88",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 996
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 996
+      }
+    },
+    {
+      "id": "HumanEval/89",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 1000
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 8,
+        "plus_fail_tests_count": 1000
+      }
+    },
+    {
+      "id": "HumanEval/9",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 455
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 455
+      }
+    },
+    {
+      "id": "HumanEval/90",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 120
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 120
+      }
+    },
+    {
+      "id": "HumanEval/91",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 366
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 279
+      }
+    },
+    {
+      "id": "HumanEval/92",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "pass",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "pass",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/93",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 984
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 984
+      }
+    },
+    {
+      "id": "HumanEval/94",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 576
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 1,
+        "plus_fail_tests_count": 576
+      }
+    },
+    {
+      "id": "HumanEval/95",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 7
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 2,
+        "plus_fail_tests_count": 7
+      }
+    },
+    {
+      "id": "HumanEval/96",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 179
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 9,
+        "plus_fail_tests_count": 179
+      }
+    },
+    {
+      "id": "HumanEval/97",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 441
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 441
+      }
+    },
+    {
+      "id": "HumanEval/98",
+      "draft": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      },
+      "edit": {
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 0
+      }
+    },
+    {
+      "id": "HumanEval/99",
+      "draft": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 3,
+        "plus_fail_tests_count": 567
+      },
+      "edit": {
+        "base_status": "fail",
+        "plus_status": "fail",
+        "base_fail_tests_count": 5,
+        "plus_fail_tests_count": 710
+      }
+    }
+  ],
+  "draft_diagnostic_differences": [
+    {
+      "id": "HumanEval/163",
+      "baseline": {
+        "base_status": "fail",
+        "plus_status": "timeout",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 402
+      },
+      "replay": {
+        "base_status": "fail",
+        "plus_status": "timeout",
+        "base_fail_tests_count": 4,
+        "plus_fail_tests_count": 418
+      }
+    },
+    {
+      "id": "HumanEval/55",
+      "baseline": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 21
+      },
+      "replay": {
+        "base_status": "pass",
+        "plus_status": "fail",
+        "base_fail_tests_count": 0,
+        "plus_fail_tests_count": 20
+      }
+    }
+  ],
+  "evaluation_shard_size": 24,
+  "outer_memory_mib": 8192,
+  "plus_cases_sha256": "78ffe845b830babfdc168fb684cf38f992697bff6bc9e4cc4ea6788363619c22",
+  "samples_sha256": {
+    "draft": "6e2be8d253d17b4aae6e5eb7cfc26d38842f728a1739e7573c36ca663fa39e54",
+    "edit": "586e9d997ceaf579dd461b1f07d7c173296d32b4a450e19b78fd257d9ec52130"
+  }
+}

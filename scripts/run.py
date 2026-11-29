@@ -24,13 +24,29 @@ from guide.pipeline import run_draft, run_refine
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True)
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--config")
+    source.add_argument("--t3c-manifest", type=Path)
+    ap.add_argument("--benchmark", choices=("humaneval", "mbpp"))
+    ap.add_argument("--policy")
+    ap.add_argument("--seed", type=int)
     ap.add_argument("--platform", default="colab", help="colab | modal | local (for the compute log)")
     ap.add_argument("--gpu", default="unknown", help="GPU name as on Modal's price list (configs/compute_prices.yaml), e.g. L4, L40S, A100-40GB")
     ap.add_argument("--wandb", action="store_true", help="log this run to Weights & Biases (README)")
     ap.add_argument("--cache", help="cache folder (default: cache/). On Colab, a Google Drive path survives disconnects")
     ap.add_argument("--results", help="results folder (default: results/). Copy finished runs back into the repo's results/")
     args = ap.parse_args()
+
+    if args.t3c_manifest:
+        from t3c import run
+
+        if args.benchmark is None or args.policy is None or args.seed is None:
+            ap.error("--t3c-manifest requires --benchmark, --policy and --seed")
+        out = run(args, args.platform, args.gpu)
+        print(f"done: {out}")
+        return
+    if any(value is not None for value in (args.benchmark, args.policy, args.seed)):
+        ap.error("--benchmark, --policy and --seed require --t3c-manifest")
 
     cfg = load_config(args.config)
     if args.cache:

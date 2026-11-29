@@ -903,3 +903,123 @@ def t5_refine(plan: str, approval: str, drafts: str = "", attempt: int = 1):
         return run_t5_refine.with_options(timeout=timeout).spawn(launch, records)
 
     launch_job(spawn, plan, approval, drafts, attempt)
+
+
+_T3C_STARTUP_SECONDS = 180
+_T3C_TASK_SECONDS = 7200 - _T3C_STARTUP_SECONDS
+t3c_volume = modal.Volume.from_name("guide-t3c-data", create_if_missing=True)
+t3c_image = image.add_local_dir(ROOT / "scripts", "/root/guide_scripts")
+t3c_app = modal.App("guide-t3c", image=t3c_image)
+
+
+@t3c_app.function(
+    gpu="L40S", cpu=2, memory=8192, timeout=_T3C_TASK_SECONDS,
+    startup_timeout=_T3C_STARTUP_SECONDS, retries=0, max_containers=1, scaledown_window=2,
+    volumes={"/t3c": t3c_volume}, env={"HF_HOME": "/t3c/hf", "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1"},
+)
+def run_t3c_modal(plan_hash: str, work_seconds: int) -> dict:
+    """Run staged T3-C inputs and persist completed checkpoints on the volume."""
+    import sys
+
+    import torch
+    from huggingface_hub import snapshot_download
+    from transformers import AutoModel, AutoTokenizer
+
+    sys.path[:0] = ["/root/guide_src", "/root/guide_scripts"]
+    from t3c import fingerprint, read
+    from t3c_modal_support import complete_item, work_items
+
+    started = time.monotonic()
+    if not 1 <= work_seconds <= _T3C_TASK_SECONDS:
+        raise ValueError("Invalid T3-C task time allowance")
+    source = read(Path("/t3c/plans") / f"{plan_hash}.json")
+    manifest = source["manifest"]
+    if fingerprint(manifest) != plan_hash or source["cohorts"].keys() != manifest["cohorts"].keys():
+        raise ValueError("T3-C staged inputs differ from the requested plan")
+    destination = Path("/t3c/runs") / plan_hash
+    pending = list(work_items(manifest, source["cohorts"], destination))
+    if not pending:
+        return {"completed": True, "new_checkpoints": 0, "seconds": time.monotonic() - started}
+    refine = manifest["settings"]["refine"]
+    snapshot = Path(snapshot_download(refine["model"], revision=refine["revision"]))
+    if snapshot.name != refine["revision"]:
+        raise ValueError("LLaDA snapshot differs from the freeze")
+    tokenizer = AutoTokenizer.from_pretrained(snapshot, trust_remote_code=True)
+    model = AutoModel.from_pretrained(snapshot, trust_remote_code=True,
+                                      torch_dtype=torch.bfloat16, device_map="auto").eval()
+    finished = 0
+    for item in pending:
+        if time.monotonic() - started >= work_seconds - 20:
+            break
+        complete_item(item, model, tokenizer, refine)
+        finished += 1
+        if finished % 16 == 0:
+            t3c_volume.commit()
+    t3c_volume.commit()
+    return {"completed": finished == len(pending), "new_checkpoints": finished,
+            "seconds": time.monotonic() - started}
+
+
+@t3c_app.local_entrypoint()
+def t3c_modal(
+    manifest: str = "results/t3_code_freeze/t3c_manifest.json",
+    results: str = "results",
+    launch: bool = False,
+    collect_only: bool = False,
+    workspace_remaining_usd: float = 0.0,
+):
+    """Preflight T3-C, or explicitly launch and collect its separate Modal run."""
+    import csv
+    import io
+    import sys
+
+    sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+    from t3c import encode, fingerprint, heldout, preflight, read
+    from t3c_modal_support import collect
+
+    from guide import compute_log
+
+    path = Path(manifest)
+    plan = read(path)
+    if plan != preflight():
+        raise ValueError("T3-C manifest differs from the replayed preflight")
+    plan_hash = fingerprint(plan)
+    destination = f"runs/{plan_hash}"
+    if launch and collect_only:
+        raise ValueError("Choose either launch or collect-only")
+    if collect_only:
+        collect(t3c_volume, destination, Path(results))
+        return
+    if not launch:
+        print(f"Replayed T3-C manifest {plan_hash}. No GPU submitted.")
+        return
+
+    ledger = ROOT / "docs" / "compute_log_t3c_modal.csv"
+    if compute_log.log_path().resolve() != ledger.resolve():
+        raise ValueError("Set GUIDE_COMPUTE_LOG to the separate T3-C ledger before launch")
+    with ledger.open() as source:
+        spent_seconds = sum(float(row["seconds"]) for row in csv.DictReader(source)
+                            if row["job"] == "t3c_refine" and row["platform"] == "modal")
+    allowance = 7200 - int(spent_seconds) - _T3C_STARTUP_SECONDS
+    if allowance <= 20:
+        raise ValueError("The 2.00 GPU-hour T3-C allowance is exhausted")
+    rate = compute_log.price_per_hour("modal", "L40S")
+    ceiling = float(os.environ.get("GUIDE_MONTHLY_BUDGET_USD", "30"))
+    reserve = (allowance + _T3C_STARTUP_SECONDS) * (rate / 3600 + 2 * 0.0000131 + 8 * 0.00000222)
+    if rate <= 0 or not reserve <= min(ceiling - compute_log.spent_this_month(), workspace_remaining_usd):
+        raise ValueError(f"T3-C requires a USD {reserve:.2f} reservation within the ledger and workspace balances")
+    staged = {"manifest": plan, "cohorts": {name: heldout(name, plan["settings"])[0] for name in plan["cohorts"]}}
+    with t3c_volume.batch_upload(force=True) as upload:
+        upload.put_file(io.BytesIO(encode(staged).encode()), f"plans/{plan_hash}.json")
+    call = run_t3c_modal.with_options(timeout=allowance).spawn(plan_hash, allowance)
+    print(f"T3-C Modal call {call.object_id}", flush=True)
+    seconds = allowance + _T3C_STARTUP_SECONDS
+    try:
+        report = call.get()
+        seconds = min(seconds, report["seconds"] + _T3C_STARTUP_SECONDS)
+    finally:
+        compute_log.append("modal", "L40S", "t3c_refine", str(path), seconds,
+                           notes=f"T3-C reservation accounting, including startup allowance. {call.object_id}",
+                           run_name=f"t3c_{plan_hash[:12]}")
+    collect(t3c_volume, destination, Path(results))
+    print(report)

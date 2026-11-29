@@ -1,0 +1,27 @@
+{
+  "paired_summary_sha256": "a3e912dab799814de047a14715f88939bb77c26cacdb81654f6be2a0a09b41db",
+  "method": "Independent exact counts and rational binomial McNemar from grading files",
+  "verified": {
+    "humaneval_base": {
+      "cases": 164,
+      "policies": 7,
+      "paired_tests": 16
+    },
+    "humaneval_plus": {
+      "cases": 164,
+      "policies": 7,
+      "paired_tests": 16
+    },
+    "mbpp_base": {
+      "cases": 500,
+      "policies": 7,
+      "paired_tests": 16
+    },
+    "mbpp_plus": {
+      "cases": 221,
+      "policies": 7,
+      "paired_tests": 16
+    }
+  },
+  "human_spot_checks": "pending"
+}

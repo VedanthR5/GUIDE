@@ -21,7 +21,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(freeze_path, run_path):
+def build(freeze_path, run_path, *, extraction_v3=False):
     from transformers import AutoTokenizer
 
     freeze = yaml.safe_load(freeze_path.read_text())
@@ -37,6 +37,15 @@ def build(freeze_path, run_path):
         raise ValueError("Calibration draft provenance differs from the frozen control")
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=cfg["assets"]["llada"],
                                              local_files_only=True, trust_remote_code=True)
+    cut_drafts = 0
+    if extraction_v3:
+        from guide.code_draft import cut_cached_draft
+        from guide.code_prompt import EXTRACTION_VERSION
+
+        if freeze["draft"]["extraction"] != EXTRACTION_VERSION:
+            raise ValueError("Frozen extraction differs from the cached draft cutter")
+        phi = AutoTokenizer.from_pretrained(freeze["draft"]["model"], revision=cfg["assets"]["phi2"],
+                                            local_files_only=True)
     validation, ids, shard_hashes = [], [], {}
     for idx in range(cfg["validation"]["shards"]):
         path = run_path / f"shard_{idx}.json"
@@ -47,6 +56,12 @@ def build(freeze_path, run_path):
         if [row["id"] for row in shard["drafts"]] != launch["ids"][idx::cfg["validation"]["shards"]]:
             raise ValueError("Unexpected MBPP validation IDs")
         for row in shard["drafts"]:
+            if extraction_v3:
+                archived_text = row["draft"]
+                row = cut_cached_draft(row, phi)
+                cut_drafts += row["draft"] != archived_text
+                if len(row["token_spans"]) != len(row["entropy_norm"]):
+                    raise ValueError(f"Misaligned Phi-2 entropy on {row['id']}")
             text = row["draft"]
             _, _, spans = tokenize_draft(tokenizer, row["prompt"], text)
             scores = transfer_scores(row["token_spans"], row["entropy_norm"], spans)
@@ -85,7 +100,9 @@ def build(freeze_path, run_path):
                 float((soft(d.scores, frozen_rule[param], rule["w"]) > 0).mean()) for d in validation if len(d.scores)
             )
 
-    return {"split": "mbpp-validation", "n": len(ids), "empty_drafts": sum(not len(d.scores) for d in validation),
+    extraction = {"extraction": EXTRACTION_VERSION, "cut_drafts": cut_drafts} if extraction_v3 else {}
+    return {"split": "mbpp-validation", "n": len(ids), **extraction,
+            "empty_drafts": sum(not len(d.scores) for d in validation),
             "freeze_config_sha256": sha(freeze_path), "validation_launch_sha256": sha(launch_path),
             "validation_shards_sha256": shard_hashes, "policies": resolved,
             "arena": comparison["arena"], "target": target,
@@ -98,9 +115,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--freeze", type=Path, default=Path("configs/t3_code_freeze.yaml"))
     parser.add_argument("--run-dir", type=Path, default=Path("results/t3b_mbpp_validation"))
-    parser.add_argument("--out", type=Path, default=Path("results/t3_code_freeze/validation_masks.json"))
+    parser.add_argument("--extraction-v3", action="store_true", help="Cut archived drafts before calibration")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    result = build(args.freeze, args.run_dir)
+    if args.out is None:
+        filename = "validation_masks_v3.json" if args.extraction_v3 else "validation_masks.json"
+        args.out = Path("results/t3_code_freeze") / filename
+    result = build(args.freeze, args.run_dir, extraction_v3=args.extraction_v3)
     content = json.dumps(result, indent=2, allow_nan=False) + "\n"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     if args.out.exists():

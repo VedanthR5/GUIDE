@@ -1,5 +1,5 @@
 # T3-code  Refinement tension on code: SpecRef, masking rules and syntax-aware masking (RQ1 code half, RQ4)
-RQ: RQ1, RQ4, RQ2 (code)    Status: in progress    Core (`decisions.md`, 2026-11-19)
+RQ: RQ1, RQ4, RQ2 (code)    Status: T3-A, T3-B and T3-C complete. Human verification and manuscript approval pending    Core (`decisions.md`, 2026-11-19)
 Depends on: nothing for T3-A. T3-B needs T3-A. T3-C needs T3-B and the GSM8K Thresh and Soft runs (T2).
 Why: SpecRef's paper reports HumanEval falling from 44.51% to 25.61%. That collapse motivates GUIDE, but the paper gives no per-problem outcomes, so our own SpecRef run on our own frozen code drafts is the control every masking rule is compared against (F and B are paired per problem). Matching the paper's number isn't the goal. If SpecRef doesn't break code in our setup, report that. It changes the code part of objective 2.
 
@@ -54,6 +54,68 @@ Acceptance: settings frozen before test (protocol rule 9), every comparison pair
 Outputs: `cache/<benchmark>_<tag>/`, `results/code_*`, `reports/<report>/tables/code_*.tex`
 Feeds: Table: code A, F, and B (RQ4). The code row of the replication table (RQ1).
 
+### T3-C preflight and resume
+
+From the repository root, make the pinned Phi-2 and LLaDA tokenizers available in the local Hugging Face cache, then run:
+
+```sh
+PYTHONPATH=src python scripts/t3c.py --out results/t3_code_freeze/t3c_manifest.json
+```
+
+The manifest binds the v3 validation receipt, the implementation and both archived test cohorts. It includes all ten policy and seed combinations, realized validation budgets, Soft coverage and a decode-only L40S estimate based on saved MBPP validation timing. Replay by running the same command again. The freeze packet is ready for review. [Freeze packet](../reviews/t3c-freeze.md)
+
+After approval, run each manifest arm on a CUDA host through the logged launcher. For example:
+
+```sh
+python scripts/run.py --t3c-manifest results/t3_code_freeze/t3c_manifest.json --benchmark humaneval \
+  --policy topk --seed 0 --platform local --gpu L40S
+```
+
+Each arm saves one atomic checkpoint per draft under `results/t3c_<benchmark>_<policy>_s<seed>/`. Rerun the same command with the same result directory to resume. On Colab, use `--results` to select a persistent destination. Checkpoint identity includes the manifest, draft, policy, seed, platform and GPU label. Grade the completed edits with the frozen base and Plus harnesses in the evaluation step.
+
+For each completed arm, run base grading on the frozen macOS Python runtime and Plus grading with the existing offline EvalPlus sandbox. For example:
+
+```sh
+manifest=results/t3_code_freeze/t3c_manifest.json
+arm=results/t3c_mbpp_topk_s0
+PYTHONPATH=src python scripts/t3_grade_control.py --run-dir "$arm" --t3c-manifest "$manifest"
+PYTHONPATH=src python scripts/t3_grade_control_plus.py --run-dir "$arm" --t3c-manifest "$manifest" \
+  --shard-size 24 --outer-memory-mib 8192 --checkpoint "$arm/plus_checkpoints"
+```
+
+Both commands verify checkpoint coverage, draft hashes, policy and mask counts before evaluating edits. Base scoring checks the pre-edit pass outcomes against the saved baseline. Plus scoring checks the frozen test-case and draft-sample hashes before sandbox execution, then checks the pre-edit outcomes against the baseline.
+
+After all arms finish grading, replay the paired report from their outcome files:
+
+```sh
+mkdir -p results/t3c_comparison
+PYTHONPATH=src python scripts/t3c_report.py --out results/t3c_comparison/paired_summary.json \
+  --table results/t3c_comparison/report.md
+```
+
+The report averages stochastic seeds per problem before the paired bootstrap and uses seed 0 for exact McNemar tests. Check realized masked shares before interpreting the selective comparisons. The tail-off and full SpecRef arms have their own masked shares.
+
+### T3-C on Modal
+
+With the pinned tokenizers available locally, run the Modal preflight first:
+
+```sh
+MODAL_PROFILE=sksound modal run modal_app.py::t3c_modal
+```
+
+To launch, set the separate ledger and provide the workspace balance available at launch:
+
+```sh
+MODAL_PROFILE=sksound GUIDE_COMPUTE_LOG="$PWD/docs/compute_log_t3c_modal.csv" \
+  modal run --detach modal_app.py::t3c_modal --launch --workspace-remaining-usd 29.35
+```
+
+The launcher stages the frozen drafts, then runs the arms sequentially on one L40S. It commits checkpoints in groups of 16 to the dedicated volume. Detached mode keeps the worker running through a client disconnect. Run one launch at a time. If the worker stops, collect the committed files with the command below and reconcile the logged allowance with the stopped app's provider timestamps before relaunching. The worker skips compatible checkpoints.
+
+```sh
+MODAL_PROFILE=sksound modal run modal_app.py::t3c_modal --collect-only
+```
+
 ### T3-B validation preflight
 
 The recorded MBPP validation continuations now replay through the code token-retention path before teacher-forced readback. The [fixed-mask geometry](../../results/t3b_mbpp_validation_preflight/fixed_mask_geometry.json) measures the strict math window and tail on the retained text and the pinned LLaDA tokenizer. It measures the fixed portion of SpecRef only. The pilot saved text, so this check re-encodes the text and makes no claim about the original Phi-2 token IDs.
@@ -94,7 +156,25 @@ PYTHONPATH=src:scripts python scripts/t3_grade_control_plus.py --run-dir results
 
 MBPP Plus covers 221 tasks: the 224 MBPP+ v0.2.0 tasks that are also MBPP test IDs, minus 3 whose function names differ between releases (`Mbpp/160`, `Mbpp/166`, `Mbpp/167`). Plus summaries store statuses and failing-test counts, not failing inputs.
 
-The cut drafts and their features are the caches for T3-C. The MBPP validation mask receipt was calibrated on v2 validation drafts, so T3-C budgets must be recalibrated under v3 before T3-C runs. On validation, v3 changes only 2 of 90 drafts ([check](../../results/t3_code_freeze/extraction_v3_validation.json)). The ten-case human spot-checks are pending (protocol rule 8). T3-C and the tail-off diagnostic wait for the team.
+T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The baseline human spot-checks remain pending under protocol rule 8. The results are non-final pending human review. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
+
+### T3-C results and interpretation
+
+T3-C is complete and closes the masking-rule comparison on code. No further code experiments are planned. On all four suites, the selective hard masks (TopK, Thresh, Graded and Random) broke fewer initially passing programs than full SpecRef, and every paired break-rate interval excludes zero. They repaired about as few failing programs. Turning off SpecRef's position-150 rule changed little. Soft broke more programs than full SpecRef on all four suites. That difference is clear on HumanEval and HumanEval+, but the paired intervals include zero on MBPP and MBPP+. [Results](../../results/t3c_comparison/report.md) · [Paired summary](../../results/t3c_comparison/paired_summary.json)
+
+Read the budgets in two parts:
+
+- **Requested budget.** The five selective rules were calibrated to a 0.30 share on the 90 MBPP validation drafts. Full SpecRef and the tail-off diagnostic have no requested share. Their fixed rules set their own masked share. [Calibration receipt](../../results/t3_code_freeze/validation_masks_v3.json) · [Frozen settings](../../results/t3_code_freeze/t3c_manifest.json)
+- **Realized budget.** The report's budget column is the mean share measured on the held-out drafts. The selective hard rules realized shares close to the 0.30 request, and the two SpecRef arms hid about 0.8 of each draft. The paired summary records each pair's `mean_budget_difference`.
+- **Soft.** Soft's budget is its mean blend strength, which met the request. Soft still touched every editable token (touched share 1.00). Its comparisons with the hard rules hold the mean strength fixed, not the number of altered tokens. Report the strength and the touched share together, as in T2.
+
+These are comparisons of complete policies. Each rule chose its own positions and, apart from the calibration target, its own count on each draft. They show which policy broke fewer programs. They do not isolate placement at equal counts. T3-D asks that narrower question. Paired intervals average stochastic seeds per problem, and exact McNemar tests use seed 0.
+
+Outstanding before manuscript use:
+
+1. Human spot-checks of the T3-B baseline packets, 10 preselected cases each for HumanEval and MBPP, by a second person (protocol rule 8). [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
+2. A second-person check of the T3-C numbers. The independent automated replay passes (`PYTHONPATH=src python scripts/t3c_verify.py`). It recomputes the counts and exact tests from the saved grades. `human_spot_checks` in the verification file remains `pending`.
+3. Team approval for manuscript use, after which the source records can be marked `final: true`.
 
 ### Superseded: v2 controls (parser bug)
 

@@ -2,6 +2,12 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-28 (Frozen T3-C code masking and separate Modal accounting)
+
+Shiva relayed team approval for the T3-C comparison and its host. The five selective masking rules were calibrated on the 90 archived MBPP validation drafts under extraction v3 at a 0.30 target. The frozen manifest records the resolved policies, seeds, code, draft hashes, pinned 64-step greedy refiner and base and Plus grading settings. The saved SpecRef control had already been seen. No new held-out outcomes were used to select the policies or budgets. The position-150 tail-off diagnostic keeps the rest of the SpecRef mask and reports its natural masked share.
+
+Run on one Modal L40S in Shiva's separate workspace, with a two-hour allowance and a separate compute ledger. The saved extraction-v3 SpecRef controls remain the baseline. Keep the new arms non-final pending verification and team review. [Manifest](../results/t3_code_freeze/t3c_manifest.json) · [Freeze and approval record](reviews/t3c-freeze.md) · [Separate compute ledger](compute_log_t3c_modal.csv)
+
 ## 2026-11-28 (Completed and verified the frozen T5 GSM8K test)
 
 The standard Delta queue was several days out. Two one-hour interactive A100 allocations completed the original sealed mask plan through checkpoint resume. The fallback batch job was cancelled before it accrued GPU time. The first interactive job reached its time limit after saving 768 drafts. The second reused those drafts and completed the remaining 551. The original Delta result, local copy and all 21 checkpoints match. Slurm recorded 1.75 A100 GPU-hours across both jobs, or 3.50 allocation service units at the interactive charge factor. The decoder, scorer, model and mask hashes follow the original freeze. [Execution receipt](../results/rq6_refine_test_judge_d9a835d5d7ab_delta/execution.json) · [Frozen protocol](tasks/T5-test-confirmation.md)

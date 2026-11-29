@@ -65,15 +65,33 @@ def verified_inputs(run_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--t3c-manifest", type=Path)
     args = parser.parse_args()
     run_dir = args.run_dir
-    launch, problems, drafts, edits, evidence = verified_inputs(run_dir)
+    baseline = run_dir
+    if args.t3c_manifest:
+        from t3c_grade_inputs import baseline_directory, verified_t3c_inputs
+
+        launch, problems, drafts, edits, evidence = verified_t3c_inputs(run_dir, args.t3c_manifest)
+        baseline = baseline_directory(launch["benchmark"])
+        freeze = yaml.safe_load(Path("configs/t3_code_freeze.yaml").read_text())
+        if (freeze["evaluation"]["base"] != SANDBOX_VERSION
+                or freeze["evaluation"]["per_test_timeout_seconds"] != DEFAULT_TEST_TIMEOUT
+                or freeze["evaluation"]["worker_python"] != platform.python_version()):
+            raise ValueError("Base grading runtime differs from the frozen harness")
+    else:
+        launch, problems, drafts, edits, evidence = verified_inputs(run_dir)
     result = evaluate_code_pairs(problems, {key: d["draft"] for key, d in drafts.items()},
                                  {key: e["edit"] for key, e in edits.items()})
     outcomes = add_summary(result, drafts, edits)
-    canonical_path = run_dir / "canonical.json"
+    if args.t3c_manifest:
+        original = json.loads((baseline / "base_outcomes.json").read_text())
+        if [(row["id"], row["draft"]["correct"]) for row in outcomes] != [
+                (row["id"], row["draft"]["correct"]) for row in original]:
+            raise ValueError("Base draft outcomes differ from the frozen SpecRef baseline")
+    canonical_path = baseline / "canonical.json"
     canonical = json.loads(canonical_path.read_text())
-    if [row["id"] for row in canonical["rows"]] != launch["ids"]:
+    if [row["id"] for row in canonical["rows"]] != [p.id for p in problems]:
         raise ValueError("Canonical check did not cover the frozen cohort")
     result.update(benchmark=launch["benchmark"], split="test", score_suite="base",
                   launch_sha256=digest(run_dir / "launch.json"), canonical_sha256=digest(canonical_path),

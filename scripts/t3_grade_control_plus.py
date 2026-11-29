@@ -171,6 +171,7 @@ def summarize(results, arm_metadata):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--t3c-manifest", type=Path)
     parser.add_argument("--shard-size", type=int, help="Split evaluator execution into independent task batches")
     parser.add_argument("--outer-memory-mib", type=int, default=4096,
                         help="Outer sandbox memory envelope for chunked runs, with the evaluator cap fixed at 4 GiB")
@@ -183,7 +184,14 @@ def main():
     out = args.run_dir / "plus_summary.json"
     if out.exists():
         raise FileExistsError(f"Plus outcomes already exist at {out}")
-    launch, problems, drafts, edits, _ = verified_inputs(args.run_dir)
+    baseline = None
+    if args.t3c_manifest:
+        from t3c_grade_inputs import baseline_directory, verified_t3c_inputs
+
+        launch, problems, drafts, edits, _ = verified_t3c_inputs(args.run_dir, args.t3c_manifest)
+        baseline = json.loads((baseline_directory(launch["benchmark"]) / "plus_summary.json").read_text())
+    else:
+        launch, problems, drafts, edits, _ = verified_inputs(args.run_dir)
     benchmark = launch["benchmark"]
     tasks = load_evalplus_tasks(benchmark, settings_frozen=True)
     mismatched = [{"id": p.id, "base_entry_point": p.entry_point, "plus_entry_point": tasks[p.id]["entry_point"]}
@@ -200,11 +208,29 @@ def main():
                                  id_overlap_count=metadata[arm]["overlap_count"] + len(mismatched))
         if metadata["draft"] != metadata["edit"] or digest(folder / "draft/cases.jsonl") != digest(folder / "edit/cases.jsonl"):
             raise ValueError("EvalPlus test inputs differ across the two arms")
+        if baseline is not None and (
+            digest(folder / "draft/cases.jsonl") != baseline["plus_cases_sha256"]
+            or digest(folder / "draft/samples.jsonl") != baseline["samples_sha256"]["draft"]
+        ):
+            raise ValueError("EvalPlus cases or draft samples differ from the frozen SpecRef baseline")
         if args.shard_size:
             results = score_chunked(benchmark, folder, args.shard_size, args.outer_memory_mib, args.checkpoint)
         else:
             results = score(benchmark, metadata, folder)
         result = summarize(results, metadata["draft"])
+        if baseline is not None:
+            reference = {row["id"]: row["draft"] for row in baseline["per_problem"]}
+            actual = {row["id"]: row["draft"] for row in result["per_problem"]}
+            statuses = ("base_status", "plus_status")
+            if actual.keys() != reference.keys() or any(
+                (actual[key][status] == "pass") != (reference[key][status] == "pass")
+                for key in actual for status in statuses
+            ):
+                raise ValueError("EvalPlus draft pass outcomes differ from the frozen SpecRef baseline")
+            result["draft_diagnostic_differences"] = [
+                {"id": key, "baseline": reference[key], "replay": actual[key]}
+                for key in sorted(actual) if actual[key] != reference[key]
+            ]
         result["evaluation_shard_size"] = args.shard_size
         result["outer_memory_mib"] = args.outer_memory_mib
         result["plus_cases_sha256"] = digest(folder / "draft/cases.jsonl")
