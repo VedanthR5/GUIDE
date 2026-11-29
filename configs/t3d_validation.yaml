@@ -1,0 +1,17 @@
+task: T3-D
+rq: RQ4
+score: entropy
+final: false
+tune_on: mbpp-validation
+data: {dataset: mbpp, split: validation, limit: 90}
+source_freeze: configs/t3_code_freeze.yaml
+calibration_receipt: results/t3_code_freeze/validation_masks_v3.json
+source_run: results/t3b_mbpp_validation
+targets: [specref, topk]
+target_share: 0.30
+seed: 0
+modal:
+  gpu: L40S
+  startup_seconds: 180
+  execution_seconds: 540
+  compute_ledger: docs/compute_log_t3d_modal.csv

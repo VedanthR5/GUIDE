@@ -1,0 +1,10 @@
+{
+  "paired_summary_sha256": "673374923eaf22ed38f0a358ee6491fcef0b43badc2bb9d12be9f47488b9eeb2",
+  "verified_cohort_sizes": {
+    "base": 500,
+    "plus": 221
+  },
+  "verified_matched_pairs": 1000,
+  "verified_break_comparisons": 4,
+  "human_review": "pending"
+}

@@ -2,6 +2,20 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-29 (Closed the code research direction)
+
+Vedanth directed that the T3-C and T3-D results are sufficient to answer RQ4 and close the code direction. Team approval is the merge of PR #37. Launch no further code experiments, including the optional HumanEval extension of T3-D. A new code experiment would need a new entry.
+
+Report the evidence as it stands. T3-C compares complete policies, each at its own budget. T3-D compares placement at exactly the same count on every draft. Keep the two in separate tables. Report requested and realized budgets separately, and report Soft's mean blend strength beside its touched share. Keep the negative syntax-aware result. Statement masks broke more working MBPP programs than equal-count entropy at the higher count, and most of those programs still compiled. The final compute table counts the main ledger and both separate Modal ledgers in separate blocks. Each ledger keeps its own budget check, and the separate workspace keeps its own billing limit. Human verification under protocol rule 8 and manuscript approval remain open. A proposal to meet the numerical part of rule 8 with independent automated replay awaits a team decision and changes nothing until adopted. [T3 card](tasks/T3-code.md#t3-d-results-and-interpretation) · [Verification proposal](reviews/code-verification.md)
+
+## 2026-11-28 (Approved T3-D held-out MBPP comparison)
+
+Shiva relayed team approval for the frozen MBPP-first plan and asked to start. The approval binds the existing manifest and its 30-minute L40S reservation. Save both exact-count pairs on all 500 archived extraction-v3 drafts. Keep the validated statement rule, fallback, entropy scoring, refiner and seed. Reuse a saved SpecRef or TopK edit where its complete mask matches. Compare paired breaks on initially passing MBPP drafts as the primary endpoint. Use MBPP+ as a secondary check. HumanEval remains outside this run. [Approval receipt](../results/t3d_mbpp_test_freeze/approval.json) · [Frozen comparison](../results/t3d_mbpp_test_freeze/manifest.json)
+
+## 2026-11-28 (T3-D syntax-aware validation preflight)
+
+Start the previously proposed post-hoc code follow-up from the archived extraction-v3 MBPP validation drafts. Choose complete editable AST statements by token coverage, with summed mean entropy and source order resolving ties. Preserve headers and indentation. Use complete logical lines recognized by the tokenizer when extraction fails. Pair every syntax-aware mask with token-level entropy at its actual count, including zero masks. The validation plan shows that protected structure and indivisible statements make the natural SpecRef and selective TopK budgets impractical as realized targets. Treat those two saved policies as descriptive references. Run the prepared validation masks on one L40S in Shiva's Modal workspace using the existing pinned refiner and a separate validation ledger. Measure runtime and grade with the frozen base harness. The primary held-out endpoint is paired break-rate difference among passing drafts. GPU validation timing and team review precede held-out execution. [Task card](tasks/T3-code.md#t3-d--syntax-aware-masking-on-code) · [CPU plan](../results/t3d_validation/mask_plan.json)
+
 ## 2026-11-28 (Frozen T3-C code masking and separate Modal accounting)
 
 Shiva relayed team approval for the T3-C comparison and its host. The five selective masking rules were calibrated on the 90 archived MBPP validation drafts under extraction v3 at a 0.30 target. The frozen manifest records the resolved policies, seeds, code, draft hashes, pinned 64-step greedy refiner and base and Plus grading settings. The saved SpecRef control had already been seen. No new held-out outcomes were used to select the policies or budgets. The position-150 tail-off diagnostic keeps the rest of the SpecRef mask and reports its natural masked share.

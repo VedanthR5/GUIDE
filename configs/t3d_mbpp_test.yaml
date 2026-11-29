@@ -1,0 +1,26 @@
+task: T3-D
+rq: RQ4
+score: entropy
+final: false
+tune_on: mbpp-validation
+data: {dataset: mbpp, split: test, limit: 500}
+source_freeze: configs/t3_code_freeze.yaml
+source_manifest: results/t3_code_freeze/t3c_manifest.json
+source_validation: results/t3d_validation/mask_plan.json
+targets: [specref, topk]
+policies: [statement, entropy]
+seed: 0
+primary:
+  suite: base
+  outcome: paired_break_rate_difference
+  denominator: initially_passing_drafts
+  contrast: statement_minus_entropy_at_each_actual_count
+  confidence_level: 0.95
+secondary:
+  suites: [base, plus]
+  outcomes: [fix_rate, accuracy, parse_success, compile_success, extraction_failure, forward_passes, runtime]
+execution:
+  platform: modal
+  gpu: L40S
+  compute_ledger: docs/compute_log_t3d_modal.csv
+  approval: pending

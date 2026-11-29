@@ -35,15 +35,35 @@ FIGURES = {
 }
 
 
+def approved(path: Path) -> dict | None:
+    """A study summary approved for manuscript use (`final: true`), or None while approval is pending."""
+    summary = json.loads(path.read_text())
+    return summary if summary.get("final") is True else None
+
+
+FINAL_FIGURES = {
+    "code_breaks.pdf": lambda out: figures.code_breaks(
+        approved(ROOT / "results" / "t3c_comparison" / "paired_summary.json"),
+        approved(ROOT / "results" / "t3d_mbpp_test" / "paired_summary.json"), out),
+}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="reports/midway/figures")
+    ap.add_argument("--report", choices=("midway", "final"), default="midway",
+                    help="final also draws the post-midway figures, gated on manuscript approval")
     args = ap.parse_args()
     rows = load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv")
     out = ROOT / args.out
     for name, draw in FIGURES.items():
         draw(rows, out / name)
-    print(f"Wrote {len(FIGURES)} figures to {args.out}: {', '.join(FIGURES)}")
+    names = list(FIGURES)
+    if args.report == "final":
+        for name, draw in FINAL_FIGURES.items():
+            draw(out / name)
+        names += list(FINAL_FIGURES)
+    print(f"Wrote {len(names)} figures to {args.out}: {', '.join(names)}")
     return 0
 
 

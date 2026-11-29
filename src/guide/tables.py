@@ -140,11 +140,8 @@ def masking(rows: list[dict], split: str) -> str:
     ]) + "\n"
 
 
-def compute(compute_log: Path, prices: dict | None = None) -> str:
-    """GPU time and cost by platform and GPU, from docs/compute_log.csv. "At Modal rates" prices every
-    job at Modal's on-demand rate for the same GPU (configs/compute_prices.yaml), which gives Colab hours a
-    dollar equivalent for the report."""
-    modal_rates = (prices or {}).get("modal", {})
+def _compute_groups(compute_log: Path) -> dict[tuple[str, str], list[float]]:
+    """Jobs, GPU hours and estimated USD for each platform and GPU in one ledger."""
     groups: dict[tuple[str, str], list[float]] = defaultdict(lambda: [0, 0.0, 0.0])
     if compute_log.exists():
         with compute_log.open() as f:
@@ -153,6 +150,11 @@ def compute(compute_log: Path, prices: dict | None = None) -> str:
                 g[0] += 1
                 g[1] += float(r["gpu_hours"] or 0)
                 g[2] += float(r["usd_estimate"] or 0)
+    return groups
+
+
+def _compute_rows(groups: dict, prices: dict | None, prefix: str = "") -> tuple[list[str], float, bool]:
+    modal_rates = (prices or {}).get("modal", {})
     body, eq_total, eq_known = [], 0.0, True
     for (p, gpu), (j, h, usd) in sorted(groups.items()):
         rate = modal_rates.get(gpu)
@@ -163,7 +165,52 @@ def compute(compute_log: Path, prices: dict | None = None) -> str:
         eq_known &= eq_value is not None
         eq_total += eq_value or 0.0
         eq = f"{eq_value:.2f}" if eq_value is not None else MISSING
-        body.append(f"{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} & {eq} \\\\")
+        body.append(f"{prefix}{p} & {gpu} & {int(j)} & {h:.2f} & {usd:.2f} & {eq} \\\\")
+    return body, eq_total, eq_known
+
+
+def compute_project(ledgers: list[tuple[str, Path]], prices: dict | None = None) -> str:
+    """GPU time and cost for the whole project, one block per compute ledger.
+
+    Each ledger keeps its own Modal budget check (compute_log.check_budget reads one ledger), so the table
+    gives a subtotal per ledger. The project total sums spending across workspaces. It is not a shared limit."""
+    body, sources = [], []
+    totals, eq_total, eq_known = [0, 0.0, 0.0], 0.0, True
+    for label, path in ledgers:
+        sources.append(path.relative_to(path.parents[1]).as_posix())
+        groups = _compute_groups(path)
+        rows, eq, known = _compute_rows(groups, prices, prefix=f"{label} & ")
+        sub = [sum(g[i] for g in groups.values()) for i in range(3)]
+        totals = [a + b for a, b in zip(totals, sub)]
+        eq_total, eq_known = eq_total + eq, eq_known and known
+        eq_cell = f"{eq:.2f}" if known else f"{eq:.2f}+"
+        body += rows + [f"{label} subtotal & & & {int(sub[0])} & {sub[1]:.2f} & {sub[2]:.2f} & {eq_cell} \\\\",
+                        "\\hline"]
+    eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
+    return header(", ".join(sources), None,
+                  "One block per ledger, each with its own subtotal and its own Modal budget check. The main ledger "
+                  "covers the project Modal workspace, Colab and Delta. The T3-C and T3-D ledgers cover a separate Modal "
+                  "workspace with its own billing limit. The project total sums spending across workspaces and is not a "
+                  "shared limit. Paid = estimate at the platform's own rate "
+                  "(Colab and Delta allocation count as 0). At Modal rates = GPU hours times Modal's on-demand price "
+                  "for that GPU (configs/compute_prices.yaml).") + "\n".join([
+        "\\begin{tabular}{lllrrrr}",
+        "\\hline",
+        "Ledger & Platform & GPU & Jobs & GPU hours & USD paid (est.) & USD at Modal rates \\\\",
+        "\\hline",
+        *body,
+        f"Project total & & & {int(totals[0])} & {totals[1]:.2f} & {totals[2]:.2f} & {eq_cell} \\\\",
+        "\\hline",
+        "\\end{tabular}",
+    ]) + "\n"
+
+
+def compute(compute_log: Path, prices: dict | None = None) -> str:
+    """GPU time and cost by platform and GPU, from docs/compute_log.csv. "At Modal rates" prices every
+    job at Modal's on-demand rate for the same GPU (configs/compute_prices.yaml), which gives Colab hours a
+    dollar equivalent for the report."""
+    groups = _compute_groups(compute_log)
+    body, eq_total, eq_known = _compute_rows(groups, prices)
     tj, th, tu = (sum(g[i] for g in groups.values()) for i in range(3))
     eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
     return header("docs/compute_log.csv", None,

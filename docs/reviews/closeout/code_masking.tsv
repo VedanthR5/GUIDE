@@ -1,0 +1,29 @@
+Suite	Policy	Requested share	Realized share	Touched share	Fixed	Broken	Pass rate (%)	Break change vs SpecRef (pp)	Break change 95% CI (pp)	Pass change vs SpecRef (pp)	Pass change 95% CI (pp)
+HumanEval	Full SpecRef	none	0.79	0.79	3/89	10/75	41.5				
+HumanEval	SpecRef, tail rule off	none	0.77	0.77	4/89	10/75	42.1	0.0	0.0 to 0.0	0.6	-1.2 to 2.4
+HumanEval	TopK	0.30	0.30	0.30	3/89	0/75	47.6	-13.3	-21.4 to -5.3	6.1	2.4 to 9.8
+HumanEval	Thresh	0.30	0.29	0.29	3/89	0/75	47.6	-13.3	-21.4 to -5.3	6.1	2.4 to 9.8
+HumanEval	Graded	0.30	0.30	0.30	2.67/89	0/75	47.4	-13.3	-21.4 to -5.3	5.9	2.2 to 9.8
+HumanEval	Soft	0.30	0.29	1.00	2/89	23/75	32.9	17.3	4.0 to 29.3	-8.5	-14.6 to -2.4
+HumanEval	Random	0.30	0.30	0.30	0.33/89	1.33/75	45.1	-11.6	-20.0 to -3.6	3.7	-0.4 to 7.9
+HumanEval+	Full SpecRef	none	0.79	0.79	3/99	8/65	36.6				
+HumanEval+	SpecRef, tail rule off	none	0.77	0.77	4/99	8/65	37.2	0.0	0.0 to 0.0	0.6	-1.2 to 2.4
+HumanEval+	TopK	0.30	0.30	0.30	2/99	0/65	40.9	-12.3	-20.0 to -4.6	4.3	1.2 to 7.9
+HumanEval+	Thresh	0.30	0.29	0.29	2/99	0/65	40.9	-12.3	-20.0 to -4.6	4.3	1.2 to 7.9
+HumanEval+	Graded	0.30	0.30	0.30	2/99	0/65	40.9	-12.3	-20.0 to -4.6	4.3	1.2 to 7.9
+HumanEval+	Soft	0.30	0.29	1.00	1/99	20/65	28.0	18.5	4.6 to 32.3	-8.5	-14.0 to -2.4
+HumanEval+	Random	0.30	0.30	0.30	0/99	1.33/65	38.8	-10.3	-19.0 to -2.6	2.2	-1.6 to 6.1
+MBPP	Full SpecRef	none	0.80	0.80	6/326	38/174	28.4				
+MBPP	SpecRef, tail rule off	none	0.80	0.80	5/326	37/174	28.4	-0.6	-2.3 to 1.1	0.0	-0.8 to 0.8
+MBPP	TopK	0.30	0.30	0.30	4/326	6/174	34.4	-18.4	-24.7 to -12.6	6.0	3.8 to 8.4
+MBPP	Thresh	0.30	0.31	0.31	5/326	5/174	34.8	-19.0	-24.7 to -13.8	6.4	4.2 to 8.8
+MBPP	Graded	0.30	0.30	0.30	3.67/326	4.33/174	34.7	-19.3	-25.3 to -13.8	6.3	4.0 to 8.7
+MBPP	Soft	0.30	0.31	1.00	3/326	51/174	25.2	7.5	-0.6 to 15.5	-3.2	-6.0 to 0.0
+MBPP	Random	0.30	0.30	0.30	2/326	2.67/174	34.7	-20.3	-26.4 to -14.8	6.3	3.9 to 8.8
+MBPP+	Full SpecRef	none	0.82	0.82	6/138	16/83	33.0				
+MBPP+	SpecRef, tail rule off	none	0.81	0.81	6/138	15/83	33.5	-1.2	-3.6 to 0.0	0.5	0.0 to 1.4
+MBPP+	TopK	0.30	0.30	0.30	3/138	4/83	37.1	-14.5	-22.9 to -7.2	4.1	0.5 to 8.1
+MBPP+	Thresh	0.30	0.30	0.30	5/138	3/83	38.5	-15.7	-24.1 to -8.4	5.4	1.8 to 9.0
+MBPP+	Graded	0.30	0.30	0.30	3/138	3/83	37.6	-15.7	-23.7 to -8.0	4.5	0.9 to 8.3
+MBPP+	Soft	0.30	0.30	1.00	3/138	19/83	30.3	3.6	-8.4 to 14.5	-2.7	-7.7 to 1.8
+MBPP+	Random	0.30	0.30	0.30	1.33/138	1/83	37.7	-18.1	-26.5 to -10.4	4.7	0.9 to 8.7
