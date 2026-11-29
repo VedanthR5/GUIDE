@@ -1,11 +1,84 @@
-\section{Supporting analyses}
-\draftnote{Add the oracle exclusion accounting, saved-mask coverage, conditional endpoint repairs and paired test details. Treat the finding-and-fixing product as a descriptive analysis for this cohort. Preserve private reviews outside the report.}
+\section{Development masking details}
+\label{sec:mask-detail}
+These tables support Section~\ref{sec:where}. All use the 100 development pilot problems, where each problem moves a rate by one point or more, so differences below about ten points are not resolved.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/masking_dev}}
+\caption{Fix and break rates in percent for each rule in the selective math setting at each target budget. Empty cells were not run.}
+\label{tab:masking-dev}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\resizebox{0.9\textwidth}{!}{\input{tables/rq2_paired_dev}}
+\caption{Each rule minus TopK at the same budget and setting on the development pilot, in percentage points with paired 95\% intervals. $\Delta A$, $\Delta F$ and $\Delta B$ are differences in accuracy, fix rate and break rate. Empty rows were not run.}
+\label{tab:rq2}
+\end{table*}
+
+\begin{table}[!htbp]
+\centering
+\input{tables/soft_touched}
+\caption{Soft at each setting's main budget. Strength is the mean blend strength, matched to the hard rules' hidden share. Touched is the share of tokens with nonzero strength, all of which LLaDA regenerates.}
+\label{tab:soft}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/specref_decomposition_dev}}
+\caption{The parts of SpecRef's mask on the development pilot. The fixed rules are the math window and the tail. The last two filled rows hide exactly as many tokens as the fixed rules on each draft. Empty rows were planned and not run.}
+\label{tab:decomp}
+\end{table}
+
+\section{Error finders and development refinement}
+\label{sec:finder-detail}
+The human-identified error experiment used the 48 wrong drafts among the 100 pilot problems. Drafts whose readers found no reasoning error, or could not place the first error on one line, were excluded, which left 31. The router tables use the same labeled pilot as Table~\ref{tab:finders}. On ProcessBench, a finder scores on a flawed solution when it flags the labeled first wrong step, and on a correct solution when it flags nothing. F1 is the harmonic mean of those two rates.
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/router_development}}
+\caption{Routers on the human-labeled development pilot. Exact counts drafts whose flagged line is the labeled first error, at the router's frozen cutoff and at its single highest-ranked line. Clean flagged counts false alarms on error-free drafts.}
+\label{tab:router}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/router_processbench}}
+\caption{Finders on the 400 ProcessBench GSM8K solutions written by other models, 207 with a labeled first error and 193 correct. A finder that always flags its top line leaves no correct solution unflagged.}
+\label{tab:processbench}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/judge_dev}
+\caption{The judge-guided policies on the 100 development pilot problems, before the test was frozen. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses the judge suffix's mean share, which the test run reused.}
+\label{fig:judge-dev}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/judge-policy}
+\caption{How the judge-guided suffix treats each draft. A usable first wrong line sets where the mask starts. When the judge finds no error, cannot place one or returns nothing usable, the original draft goes to scoring unchanged.}
+\label{fig:judge-policy}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\input{tables/judge_api}}
+\caption{Measured judge cost on the held-out test. Output tokens include reasoning tokens, and dollars are estimated from the reported token counts.}
+\label{tab:judge-api}
+\end{table}
 
 \section{Detailed code results}
 \label{sec:code-detail}
 Table~\ref{tab:code-control} gives the draft and edited pass rates for full SpecRef on each suite. The MBPP validation row comes from the tasks used to set the code prompt and budgets. Table~\ref{tab:code-masking} gives fixes, breaks, and budgets for every complete masking policy, and Table~\ref{tab:code-masking-paired} gives their paired differences from SpecRef. Table~\ref{tab:code-statement} gives the exact-count comparison of statement and entropy masks.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\input{tables/code_control}}
@@ -34,10 +107,45 @@ Table~\ref{tab:code-control} gives the draft and edited pass rates for full Spec
 \label{tab:code-statement}
 \end{table*}
 
+\section{Held-out comparison and compute detail}
+\label{sec:heldout-detail}
+Figure~\ref{fig:judge-test} plots every paired accuracy difference from the held-out comparison in Table~\ref{tab:judge-test}. Tables~\ref{tab:projection} and~\ref{tab:compute} give the additional-credit plan and the logged GPU use behind Section~\ref{sec:compute}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/judge_test_paired}
+\caption{Paired accuracy differences on the 1,319 GSM8K test problems, in percentage points with paired problem-bootstrap 95\% intervals. The square is the primary comparison, the judge suffix against entropy masks of exactly the same size on the same drafts.}
+\label{fig:judge-test}
+\end{figure*}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\input{tables/compute_projection}}
+\caption{Planned experiments for additional credit, in order of priority, priced from the measured L40S hours per problem of our own runs at \$1.95 per hour.}
+\label{tab:projection}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\input{tables/compute}}
+\caption{Logged GPU use by compute ledger. The main ledger covers our Modal workspace and the NCSA Delta allocation. The code comparisons ran in a separate Modal workspace with its own billing limit. Paid is the estimate at each platform's own rate, and Delta's allocation is not billed in dollars. At Modal rates prices every GPU-hour at Modal's on-demand rate.}
+\label{tab:compute}
+\end{table}
+
 \section{Detailed timeline and work record}
 \label{sec:work-record}
-\draftnote{Record the dates, owners and actual hours by person and stage, covering reading, debugging, coding, running and writing. Have the team verify the entries.}
+\draftnote{Team: record dates, owners and actual hours by person and stage (reading, debugging, coding, running, labeling and writing). The repository holds no hours record.}
 
 \section{Research log detail}
 \label{sec:log-detail}
-\draftnote{Record the major setbacks and decisions with dates, including the failed launch and resumed Delta run. Connect each change to the question it affected.}
+\begin{itemize}\setlength\itemsep{0pt}
+\item November 17 to 18: built drafting, masking, refinement and scoring, revised GSM8K answer scoring three times against blind human reads, and replicated SpecRef on the full test set.
+\item November 18: found that early refinement runs loaded LLaDA without a pinned revision, identified the revision used and pinned it for later runs.
+\item November 19: reset the plan after the masking pilot, confirmed the placement result on the 400 development problems outside the pilot, froze code settings on MBPP validation, and corrected the code stopping rule after held-out results exposed a parsing bug.
+\item November 20 to 24: submitted the midway report and planned the statement-mask follow-up for code.
+\item November 27: completed error labels, the finder comparison, the router study, the human-identified error experiment and development judge-guided refinement, then froze the held-out comparison. The first test run on Modal stopped at the workspace billing limit before saving any edits.
+\item November 28: completed the held-out comparison on an NCSA Delta A100 through checkpoint resume, and ran the selective-mask and statement-mask code comparisons.
+\item November 29: replayed every reported number automatically and approved the results for this report.
+\end{itemize}

@@ -1,16 +1,11 @@
-\section{Approach}
-\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Introduce the study with Figure~\ref{fig:pipeline} and explain the judge's decision with Figure~\ref{fig:judge-policy}. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside the judge policy.}
+\section{Methods}
+\label{sec:approach}
+\textbf{Baseline.} Phi-2 rereads its draft to score each token by entropy, normalized by the log of the vocabulary size, and each LLaDA token takes the highest score among the Phi-2 tokens it overlaps. SpecRef hides the union of the 60\% highest-entropy tokens, every token within two positions of a digit or operator (the math window), and every token from position 150 onward (the tail). We call the math window and the tail the fixed rules. LLaDA fills the hidden positions over $S = 64$ steps, committing its most confident predictions at each step and never changing visible tokens.
 
-\begin{figure*}[t]
-  \centering
-  \input{figures/pipeline}
-  \caption{Study overview. Within each comparison, policies start from the same \mbox{Phi-2} drafts. LLaDA fills the masked positions on edited drafts. Scoring checks final answers on GSM8K and runs unit tests on code. We assess first-error localization separately using human-labeled drafts and ProcessBench.}
-  \label{fig:pipeline}
-\end{figure*}
+\textbf{Masking rules at a matched budget.} Each rule maps a token score $s_i$ to a strength $m_i \in [0,1]$, and its budget $\rho$ is the mean strength. TopK hides the highest-scoring tokens, Thresh hides tokens above a cutoff $\tau$, Random hides a uniform sample, and Graded hides each token with probability $p_i = \mathrm{clip}((s_i-\tau)/w, 0, 1)$ for a ramp of width $w = 0.2$. Soft instead feeds LLaDA the blend $(1-p_i)\,e_i + p_i\,e_{\mathrm{mask}}$ of each token's embedding and the mask embedding, so its budget is the mean blend strength, and LLaDA regenerates every position with $p_i > 0$. Cutoffs are set on development drafts, either with every token a candidate (\emph{selective math}) or with the fixed rules on and the rule choosing among the remaining tokens (\emph{all math hidden}, matched on their share $\rho_{\mathrm{free}}$). To separate where tokens are hidden from how many, we also compare the fixed rules with masks hiding exactly the same number of tokens on each draft, chosen by entropy or at random.
 
-\begin{figure}[t]
-  \centering
-  \input{figures/judge-policy}
-  \caption{Judge-guided suffix policy on GSM8K. A usable line determines where the mask starts. The dashed path carries the original draft straight to scoring when the judge supplies no usable line.}
-  \label{fig:judge-policy}
-\end{figure}
+\textbf{Editing human-identified errors.} For drafts with a labeled first error, readers also marked the later lines that depend on it. We hid the first wrong line alone, or the line plus its dependent lines, and paired each with an entropy mask of exactly the same size. A reviewer who did not know the mask read a sample of edits and judged whether the reasoning, and not only the answer, was repaired.
+
+\textbf{Finding the first error.} The arithmetic checker recomputes each equation in a draft and flags the first one that does not hold. The entropy finder flags the line that Phi-2's token entropies rank highest. The judge is a GPT model (gpt-6.1-terra, medium reasoning effort) with a fixed prompt and output schema. It sees the question and the numbered draft lines, never the reference answer, and returns the first wrong line or no error. The router, a cheap alternative to the judge, is an L2-regularized logistic regression on line features: Phi-2 hidden states reduced by principal components, entropy and log-probability statistics, token and number counts, position and the checker's flag. It was trained on 200 or 500 GSM8K training drafts labeled by verified arithmetic errors or by the judge, with its cutoff set on separate development drafts.
+
+\textbf{Judge-guided editing.} The judge suffix hides everything from the start of the judge's first wrong line to the end of the draft, and leaves the draft unchanged when the judge finds no error or no usable line. On the test set we compared it with five policies on the same drafts. \emph{Same-count entropy} hides exactly as many tokens on the same drafts, so it fixes the decision to edit and the edit's size and tests where to edit. \emph{Judge-gated SpecRef} keeps a saved SpecRef edit only where the judge found an error, so it fixes the edit and tests whether to edit. The \emph{finder-free suffix} hides the same final fraction of every draft, the mean share from development, without the judge. Full SpecRef and the unedited draft complete the set. Judge suffix against same-count entropy was fixed as the primary comparison before any test prediction.

@@ -1,2 +1,14 @@
-\section{Data and evaluation}
-\draftnote{Reuse the descriptions of GSM8K, the code suites, frozen drafts, pairing and scoring. Add the human first-error reference, the narrower oracle cohort, ProcessBench and the frozen GSM8K test split. Define fix and break rates with their distinct denominators. Document how judge abstentions and failures enter the test denominator.}
+\section{Data, task and evaluation}
+\label{sec:data}
+The task is to improve a finished draft by masked rewriting. Phi-2 drafts in 4-bit precision, greedily, for up to 384 tokens, and LLaDA-8B-Instruct edits. Every policy edits the same draft of each problem, so outcomes are paired.
+
+\textbf{Math.} GSM8K has 7,473 training and 1,319 test problems \citep{cobbe2021gsm8k}. We split the training problems into 6,973 for training the router and 500 for development. A fixed sample of 100 development problems is the pilot for development comparisons, and the other 400 confirm the placement result under a plan fixed before scoring. A draft is correct when its final numeric answer matches the reference. Team members marked the first wrong line of development drafts without seeing any finder's output, and a second reader labeled an overlapping sample before adjudication. Drafts are split into lines at line breaks and sentence ends. We also use ProcessBench's 400 GSM8K solutions written by other models \citep{zheng2025processbench}.
+
+\textbf{Code.} We use the 500 MBPP and 164 HumanEval test tasks \citep{austin2021mbpp,chen2021humaneval}, with their unit tests and EvalPlus's stricter tests on all 164 HumanEval tasks and the 221 MBPP tasks it includes \citep{liu2023evalplus}. Code runs in a sandbox without network access.
+
+\textbf{Metrics.} With draft accuracy $A_0$ and edited accuracy $A$,
+\begin{equation}
+A = A_0 + (1-A_0)\,F - A_0\,B,
+\label{eq:acc}
+\end{equation}
+where $F$ is measured among initially wrong drafts and $B$ among initially correct ones. The hidden share $\rho$ is the mean fraction of a draft's tokens hidden. Differences between policies have paired problem-bootstrap 95\% intervals and exact McNemar tests. A draft a policy leaves unchanged stays in every denominator.
