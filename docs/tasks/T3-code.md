@@ -156,7 +156,7 @@ PYTHONPATH=src:scripts python scripts/t3_grade_control_plus.py --run-dir results
 
 MBPP Plus covers 221 tasks: the 224 MBPP+ v0.2.0 tasks that are also MBPP test IDs, minus 3 whose function names differ between releases (`Mbpp/160`, `Mbpp/166`, `Mbpp/167`). Plus summaries store statuses and failing-test counts, not failing inputs.
 
-T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The baseline human spot-checks remain pending under protocol rule 8. The results are non-final pending human review. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
+T3-C reused the extraction-v3 caches and recalibrated on the archived MBPP validation drafts. The held-out comparison and tail-off diagnostic are complete. Selective hard masks broke fewer working programs than full SpecRef. Tail-off had little effect, and Soft touched every token and increased breaks. The results are verified by automated replay and final. [Results](../../results/t3c_comparison/report.md) · [Paired replay](../../results/t3c_comparison/verification.json)
 
 ### T3-C results and interpretation
 
@@ -170,7 +170,7 @@ Read the budgets in two parts:
 
 These are comparisons of complete policies. Each rule chose its own positions and, apart from the calibration target, its own count on each draft. They show which policy broke fewer programs. They do not isolate placement at equal counts. T3-D asks that narrower question. Paired intervals average stochastic seeds per problem, and exact McNemar tests use seed 0.
 
-**Manuscript status.** The team approved the T3-C and T3-D results for manuscript use on 2026-11-29 and both paired summaries are marked `final: true`. The final report uses them in its code section. The independent automated replay passes (`PYTHONPATH=src python scripts/t3c_verify.py`). It recomputes the counts and exact tests from the saved grades. No separate second-person record exists for the T3-B packets or the T3-C numbers, so `human_spot_checks` in the receipt stays `pending`. [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
+**Manuscript status.** The team approved the T3-C and T3-D results for manuscript use on 2026-11-29 and both paired summaries are marked `final: true`. The final report uses them in its code section. The independent automated replay passes (`PYTHONPATH=src python scripts/t3c_verify.py`). It recomputes the counts and exact tests from the saved grades. The team accepted this replay as verification under protocol rule 8 (`decisions.md`, 2026-11-29). [HumanEval packet](../../results/t3b_humaneval_specref_cut_test/spot_check_packet.json) · [MBPP packet](../../results/t3b_mbpp_specref_cut_test/spot_check_packet.json)
 
 ### Superseded: v2 controls (parser bug)
 
@@ -255,7 +255,7 @@ PYTHONPATH=src python scripts/t3d_grade.py report
 
 The freeze command uses the measured validation runtime and the archived MBPP cohort hash to prepare a held-out proposal for team review. In validation, neither statement mask repaired a failing draft. At the higher realized budget, statement masking broke one additional passing draft relative to entropy. The lower-budget arms had identical pass verdicts. [Validation grades](../../results/t3d_validation/grading.json) · [Held-out review packet](../reviews/t3d-mbpp-freeze.md)
 
-This post-hoc study was motivated by the earlier code results. The team approved the frozen MBPP-first comparison before the run. On MBPP, the higher-budget statement mask broke more working drafts than equal-count entropy, and most of those edited drafts still compiled. At the lower matched budget, neither suite showed a detectable break-rate difference. The results remain non-final pending human verification. [Held-out report](../../results/t3d_mbpp_test/report.md) · [Verification](../../results/t3d_mbpp_test/verification.json)
+This post-hoc study was motivated by the earlier code results. The team approved the frozen MBPP-first comparison before the run. On MBPP, the higher-budget statement mask broke more working drafts than equal-count entropy, and most of those edited drafts still compiled. At the lower matched budget, neither suite showed a detectable break-rate difference. The results are verified by automated replay and final. [Held-out report](../../results/t3d_mbpp_test/report.md) · [Verification](../../results/t3d_mbpp_test/verification.json)
 
 ### T3-D results and interpretation
 
@@ -269,7 +269,7 @@ Syntax-aware placement did not help on held-out MBPP. Keep this negative result 
 
 **Scope.** The run covered MBPP and MBPP+ only. Eight MBPP drafts took the logical-line fallback. All eight were initially failing, and none was fixed. HumanEval was outside the approved MBPP-first plan and will not be run, because the code direction is closed (`decisions.md`, 2026-11-29).
 
-**Manuscript status.** The team approved the T3-C and T3-D results for manuscript use on 2026-11-29 and both paired summaries are marked `final: true`. The independent automated replay passes (`python scripts/t3d_verify.py`). It recomputes the cohort sizes, exact-count pairing, counts, valid-code breaks and exact break tests from the saved grades. No separate second-person record exists, so `human_review` in the receipt stays `pending`. [Verification](../../results/t3d_mbpp_test/verification.json) · [Verification proposal](../reviews/code-verification.md)
+**Manuscript status.** The team approved the T3-C and T3-D results for manuscript use on 2026-11-29 and both paired summaries are marked `final: true`. The independent automated replay passes (`python scripts/t3d_verify.py`). It recomputes the cohort sizes, exact-count pairing, counts, valid-code breaks and exact break tests from the saved grades. The team accepted this replay as verification under protocol rule 8 (`decisions.md`, 2026-11-29). [Verification](../../results/t3d_mbpp_test/verification.json) · [Verification record](../reviews/code-verification.md)
 
 Acceptance:
 - Test spans and protected tokens on nested blocks, multiline statements, Unicode, malformed drafts and empty masks.

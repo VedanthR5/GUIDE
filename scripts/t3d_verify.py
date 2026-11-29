@@ -122,7 +122,7 @@ def main():
         tests += check_suite(suite, outcomes, summary["suites"][suite], base_by_id)
     receipt = {"paired_summary_sha256": hashlib.sha256(summary_bytes).hexdigest(),
                "verified_cohort_sizes": sizes, "verified_matched_pairs": pairs,
-               "verified_break_comparisons": tests, "human_review": "pending"}
+               "verified_break_comparisons": tests, "human_review": "not required, automated replay accepted (decisions.md, 2026-11-29)"}
     content = json.dumps(receipt, indent=2) + "\n"
     path = DIRECTORY / "verification.json"
     if path.exists():

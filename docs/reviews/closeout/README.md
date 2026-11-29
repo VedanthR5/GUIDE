@@ -1,6 +1,6 @@
 # GUIDE experimental evidence for review
 
-These figures and tables are prepared for team review. The oracle and judge-refinement development runs retain their non-final status. Team approval is required before adding this evidence to the manuscript under the project reporting rules. The held-out test confirmation is complete and independently verified. Its review figures and tables are available below. The held-out code comparisons are complete and independently replayed, and they await human verification and team approval. [Reporting protocol](../../report_quality_protocol.md) · [Test protocol](../../tasks/T5-test-confirmation.md)
+These figures and tables are prepared for team review. The oracle and judge-refinement development runs retain their non-final status. Team approval is required before adding this evidence to the manuscript under the project reporting rules. The held-out test confirmation is complete and independently verified. Its review figures and tables are available below. The held-out code comparisons are verified by independent replay and approved for the final report. [Reporting protocol](../../report_quality_protocol.md) · [Test protocol](../../tasks/T5-test-confirmation.md)
 
 | Question | Figure and table | Evidence and interpretation |
 | --- | --- | --- |
