@@ -51,8 +51,8 @@ def build() -> dict[str, str]:
 # The final report counts every ledger. The separate Modal workspace keeps its own ledgers and billing limit.
 LEDGERS = (
     ("Main", "compute_log.csv"),
-    ("Separate Modal, T3-C", "compute_log_t3c_modal.csv"),
-    ("Separate Modal, T3-D", "compute_log_t3d_modal.csv"),
+    ("Separate Modal, code policies", "compute_log_t3c_modal.csv"),
+    ("Separate Modal, statement masks", "compute_log_t3d_modal.csv"),
 )
 
 

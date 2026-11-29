@@ -1,6 +1,6 @@
 \section{Development masking details}
 \label{sec:mask-detail}
-These tables support Section~\ref{sec:where}. All use the 100 development pilot problems, where each problem moves a rate by one point or more, so differences below about ten points are not resolved.
+These tables support Section~\ref{sec:where}: fix and break rates in selective math (Table~\ref{tab:masking-dev}), paired differences from TopK (Table~\ref{tab:rq2}), Soft's touched share (Table~\ref{tab:soft}), and the parts of SpecRef's mask (Table~\ref{tab:decomp}). All use the 100 development pilot problems, where each problem moves a rate by one point or more, so differences below about ten points are not resolved.
 
 \begin{table}[!htbp]
 \centering
@@ -34,7 +34,7 @@ These tables support Section~\ref{sec:where}. All use the 100 development pilot 
 
 \section{Error finders and development refinement}
 \label{sec:finder-detail}
-The human-identified error experiment used the 48 wrong drafts among the 100 pilot problems. Drafts whose readers found no reasoning error, or could not place the first error on one line, were excluded, which left 31. The router tables use the same labeled pilot as Table~\ref{tab:finders}. On ProcessBench, a finder scores on a flawed solution when it flags the labeled first wrong step, and on a correct solution when it flags nothing. F1 is the harmonic mean of those two rates.
+The human-identified error experiment used the 48 wrong drafts among the 100 pilot problems. Drafts whose readers found no reasoning error, or could not place the first error on one line, were excluded, which left 31. The router results (Table~\ref{tab:router}) use the same labeled pilot as Table~\ref{tab:finders}, and Table~\ref{tab:processbench} gives ProcessBench. Figure~\ref{fig:judge-policy} shows how the judge-guided suffix treats each draft. On ProcessBench, a finder scores on a flawed solution when it flags the labeled first wrong step, and on a correct solution when it flags nothing. F1 is the harmonic mean of those two rates.
 
 \begin{table}[!htbp]
 \centering
@@ -52,12 +52,12 @@ The human-identified error experiment used the 48 wrong drafts among the 100 pil
 \label{tab:processbench}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure*}[!htbp]
 \centering
-\includegraphics[width=\columnwidth]{figures/judge_dev}
+\includegraphics[width=0.8\textwidth]{figures/judge_dev}
 \caption{The judge-guided policies on the 100 development pilot problems, before the test was frozen. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses the judge suffix's mean share, which the test run reused.}
 \label{fig:judge-dev}
-\end{figure}
+\end{figure*}
 
 \begin{figure}[!htbp]
 \centering
@@ -141,11 +141,11 @@ Figure~\ref{fig:judge-test} plots every paired accuracy difference from the held
 \section{Research log detail}
 \label{sec:log-detail}
 \begin{itemize}\setlength\itemsep{0pt}
-\item November 17 to 18: built drafting, masking, refinement and scoring, revised GSM8K answer scoring three times against blind human reads, and replicated SpecRef on the full test set.
-\item November 18: found that early refinement runs loaded LLaDA without a pinned revision, identified the revision used and pinned it for later runs.
+\item November 17 to 18: built drafting, masking, refinement and scoring, revised GSM8K answer scoring three times against blind readings by a separate model, with people adjudicating disagreements, and replicated SpecRef on the full test set.
+\item November 18: found that early refinement runs loaded LLaDA without a pinned revision, inferred the revision used and pinned it for later runs.
 \item November 19: reset the plan after the masking pilot, confirmed the placement result on the 400 development problems outside the pilot, froze code settings on MBPP validation, and corrected the code stopping rule after held-out results exposed a parsing bug.
 \item November 20 to 24: submitted the midway report and planned the statement-mask follow-up for code.
 \item November 27: completed error labels, the finder comparison, the router study, the human-identified error experiment and development judge-guided refinement, then froze the held-out comparison. The first test run on Modal stopped at the workspace billing limit before saving any edits.
 \item November 28: completed the held-out comparison on an NCSA Delta A100 through checkpoint resume, and ran the selective-mask and statement-mask code comparisons.
-\item November 29: replayed every reported number automatically and approved the results for this report.
+\item November 29: replayed the held-out and code numbers with independent scripts and approved the results for this report.
 \end{itemize}

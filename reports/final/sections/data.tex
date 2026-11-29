@@ -4,7 +4,7 @@ The task is to improve a finished draft by masked rewriting. Phi-2 drafts in 4-b
 
 \textbf{Math.} GSM8K has 7,473 training and 1,319 test problems \citep{cobbe2021gsm8k}. We split the training problems into 6,973 for training the router and 500 for development. A fixed sample of 100 development problems is the pilot for development comparisons, and the other 400 confirm the placement result under a plan fixed before scoring. A draft is correct when its final numeric answer matches the reference. Team members marked the first wrong line of development drafts without seeing any finder's output, and a second reader labeled an overlapping sample before adjudication. Drafts are split into lines at line breaks and sentence ends. We also use ProcessBench's 400 GSM8K solutions written by other models \citep{zheng2025processbench}.
 
-\textbf{Code.} We use the 500 MBPP and 164 HumanEval test tasks \citep{austin2021mbpp,chen2021humaneval}, with their unit tests and EvalPlus's stricter tests on all 164 HumanEval tasks and the 221 MBPP tasks it includes \citep{liu2023evalplus}. Code runs in a sandbox without network access.
+\textbf{Code.} We use the 500 MBPP and 164 HumanEval test tasks \citep{austin2021mbpp,chen2021humaneval}, with their unit tests and EvalPlus's stricter tests on all 164 HumanEval tasks and the 221 MBPP test tasks it covers with matching function names \citep{liu2023evalplus}.
 
 \textbf{Metrics.} With draft accuracy $A_0$ and edited accuracy $A$,
 \begin{equation}
