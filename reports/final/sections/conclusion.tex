@@ -1,3 +1,5 @@
 \section{Conclusion}
 \label{sec:conclusion}
-On held-out GSM8K, editing from the judge's first wrong line repaired more drafts than an equal-count entropy mask. The judge also cut breaks by deciding which saved SpecRef edits to apply.
+Deciding what to hide can turn diffusion refinement's tradeoff into a gain. On held-out GSM8K, rewriting from the judge's first wrong line reached 62.3\% accuracy and broke about a quarter as many correct drafts as SpecRef. At equal counts, the judge's mask added far more repairs than breaks relative to entropy. Using the judge to select among saved SpecRef edits prevented 87 breaks and gave up 24 fixes.
+
+On development drafts, rewriting dependent steps fixed answers the first-line mask left wrong. The next test is GUIDE against the judge's own answers.

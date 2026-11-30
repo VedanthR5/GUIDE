@@ -18,7 +18,7 @@ We reproduced the published draft accuracy within 0.2 points and reached 55.0\% 
 \label{sec:where}
 With all tokens eligible, no rule repaired more than 6.2\% of wrong drafts, even at the largest budget. Adding the fixed rules brought repairs to about one third, but no alternative rule produced a detectable reduction in breaks relative to TopK at any tested budget (Figure~\ref{fig:budget}, Appendix~\ref{sec:mask-detail}).
 
-On the other 400 development drafts, we held the number of masked tokens fixed \emph{on each draft}. The fixed rules repaired 52 of 199 wrong drafts and broke 15 of 201 correct ones, compared with 26 repairs and 5 breaks for exact-count entropy (Appendix Table~\ref{tab:confirm}). The net gain was 4.0 points and its paired interval reached zero. Placement changed the tradeoff even at identical counts. Whether a mask covers the final answer may explain some of that effect (Appendix~\ref{sec:repro}).
+On the other 400 development drafts, we held the number of masked tokens fixed \emph{on each draft}. The fixed rules repaired 52 of 199 wrong drafts and broke 15 of 201 correct ones, compared with 26 repairs and 5 breaks for exact-count entropy (Appendix Table~\ref{tab:confirm}). The net gain was 4.0 points and its paired interval reached zero. Placement changed the tradeoff at identical counts. We next asked how much of a draft the editor needs to rewrite once the error is known.
 
 \subsection{Editing human-identified errors}
 \label{sec:oracle}
@@ -27,20 +27,20 @@ On the other 400 development drafts, we held the number of masked tokens fixed \
 \small
 \setlength{\tabcolsep}{4pt}
 \input{tables/human_error_summary}
-\caption{Masks on 31 initially wrong development drafts with a labeled first error. Each entropy control uses the same token count per draft as the preceding mask. Share is the realized mean.}
+\caption{Masks on 31 wrong drafts with human-labeled first errors. Each entropy mask hides as many tokens as the mask above it on every draft. Share is the mean fraction hidden.}
 \label{tab:oracle-summary}
 \end{table}
 
 Masking the first wrong line fixed 0 of 31 drafts, as did its equal-count entropy control. Including dependent lines fixed 11 of 31, versus 1 for entropy at the larger count (Table~\ref{tab:oracle-summary}). A full reasoning repair fixes the first error, keeps subsequent reasoning consistent and introduces no new material errors (Appendix~\ref{sec:oracle-detail}).
 
-We also tested whether fix rates could be explained by full coverage of the first wrong line and the probability of repair given coverage. Nineteen of 20 saved hard masks fixed some drafts without full coverage. The data could not identify a per-token break probability, and we did not independently validate the model as a predictor (Appendix~\ref{sec:oracle-detail}).
+We also asked whether repair requires hiding the entire first wrong line. In 19 of 20 settings that fully hid selected tokens, the editor fixed some drafts with part of that line still visible. The data could not tell us the chance that hiding a correct token would break a correct draft, and we did not test the proposed model on independent data (Appendix~\ref{sec:oracle-detail}).
 
 \subsection{Finding the first error}
 \label{sec:finders}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/heldout}
-\caption{All 1,319 GSM8K test problems share the same initial Phi-2 drafts. Left, paired accuracy differences with problem-bootstrap 95\% intervals. The square marks the prespecified comparison at the same token count on the same drafts. The second row holds SpecRef edits fixed. The last two rows compare complete policies at their own budgets. Right, each policy's accuracy and rates of fixing 696 wrong drafts or breaking 623 correct drafts. Bar labels give counts.}
+\caption{Each of 1,319 GSM8K test problems uses the same Phi-2 draft across policies. Left, paired accuracy differences with 95\% bootstrap intervals. The square marks the primary comparison at the same count on the same drafts. The second row holds SpecRef edits fixed. The last two compare policies at their own budgets. Right, accuracy and rates of fixing 696 wrong drafts and breaking 623 correct drafts. Bars are labeled with counts.}
 \label{fig:heldout}
 \end{figure*}
 \begin{table}[!ht]
@@ -54,7 +54,7 @@ We also tested whether fix rates could be explained by full coverage of the firs
 
 The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). We used the Codex command line in development and the OpenAI API on held-out drafts. On the same labeled development sample, the command line located 33 of 34 first errors and the API located 32. Each flagged 1 of 16 clean drafts (Appendix Table~\ref{tab:transport}).
 
-With limited labeled error lines, routers found at most 9 of 34 first errors at their development cutoffs and 17 of 34 when always flagging the top line. More drafts, judge labels and hidden states produced no detectable gain. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's cutoff transferred poorly and left only 9 correct solutions unflagged (Appendix~\ref{sec:finder-detail}). A location ranking and a decision to leave a solution alone measure different capabilities.
+At score thresholds chosen on development drafts, the best router found 9 of 34 first errors. Always flagging the top line raised the best result to 17 of 34. More drafts, judge labels and hidden states produced no detectable gain. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's threshold left only 9 of 193 correct solutions unflagged (Appendix~\ref{sec:finder-detail}). Picking a likely error line and deciding whether there is an error are different tasks.
 
 \subsection{Held-out judge-guided refinement}
 \label{sec:heldout}
@@ -62,7 +62,7 @@ On development, the judge suffix repaired 19 of 48 wrong drafts and broke 1 of 5
 
 \textbf{Where to edit.} Placing a suffix at the judge's first wrong line gained 10.7 accuracy points over entropy on the same drafts at exactly the same token counts (95\% interval 8.6 to 12.9). The suffix added substantially more repairs and also caused a small increase in breaks relative to equal-count entropy. The control tests the placement of the judge-led suffix as a whole, including whether it covers the final answer.
 
-\textbf{Whether to edit.} Gating SpecRef with the judge gained 4.8 points over applying all saved SpecRef edits. The gate prevented 87 breaks and forfeited 24 fixes while keeping each retained edit identical.
+\textbf{Whether to edit.} Applying saved SpecRef edits only to drafts where the judge found an error gained 4.8 points over applying all the edits. This prevented 87 breaks and gave up 24 fixes. The edits that went through were identical.
 
 \textbf{Complete policies.} The judge suffix broke 26 of 623 correct drafts, compared with 112 for full SpecRef. Its fix rate was 1.6 points higher (95\% interval $-2.3$ to 5.6). The finder-free suffix also broke fewer drafts than full SpecRef (28 versus 112) and reached similar accuracy (55.2\% versus 55.0\%). The judge suffix repaired more drafts than the finder-free suffix, and the two policies masked different shares (Appendix~\ref{sec:heldout-detail}).
 
