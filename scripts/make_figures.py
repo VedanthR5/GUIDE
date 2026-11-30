@@ -67,6 +67,10 @@ FINAL_FIGURES = {
     "fb_vs_budget_dev.pdf": lambda out: figures.fb_vs_budget(
         load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv"), "dev", out, specref_free_share_dev(),
         titles=FINAL_ARENAS),
+    "fb_vs_budget_main.pdf": lambda out: figures.fb_vs_budget(
+        load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv"), "dev", out, specref_free_share_dev(),
+        titles=[("Selective masks", "Share of all tokens"), ("Fixed rules on", "Share of remaining tokens")],
+        compact=True),
     # scripts/t5_test_results.py and scripts/make_closeout_evidence.py draw these from the saved outcomes.
     "judge_test_paired.pdf": copy_generated(ROOT / "results" / "rq6_refine_test_judge_d9a835d5d7ab_delta" / "paired_accuracy.pdf"),
     "judge_dev.pdf": copy_generated(ROOT / "docs" / "reviews" / "closeout" / "judge_refinement.pdf"),
@@ -74,6 +78,9 @@ FINAL_FIGURES = {
     "code_breaks.pdf": lambda out: figures.code_breaks(
         approved(ROOT / "results" / "t3c_comparison" / "paired_summary.json"),
         approved(ROOT / "results" / "t3d_mbpp_test" / "paired_summary.json"), out, stacked=True),
+    "code_breaks_appendix.pdf": lambda out: figures.code_breaks(
+        approved(ROOT / "results" / "t3c_comparison" / "paired_summary.json"),
+        approved(ROOT / "results" / "t3d_mbpp_test" / "paired_summary.json"), out, report_layout=True),
 }
 
 

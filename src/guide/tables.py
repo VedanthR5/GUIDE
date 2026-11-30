@@ -67,7 +67,7 @@ def _same_share(target, want) -> bool:
         return False
 
 
-def replication(rows: list[dict], ref: dict) -> str:
+def replication(rows: list[dict], ref: dict, *, compact: bool = False) -> str:
     """RQ1: SpecRef replication on GSM8K test, ours vs the paper."""
     final = [r for r in rows if r["final"] and r["rq"] == "RQ1" and r["split"] == "test"
              and r["rule"] == "topk" and r["specref_expand"] and r["choose_from"] == "all"]
@@ -81,6 +81,27 @@ def replication(rows: list[dict], ref: dict) -> str:
 
     def paper_pct(key: str) -> str:
         return MISSING if paper.get(key) is None else f"{paper[key]:.1f}"
+
+    if compact:
+        def compact_line(label: str, r: dict | None, published: str, *, draft: bool = False) -> str:
+            accuracy = pct(r["a0" if draft else "a"]) if r else MISSING
+            fixes = pct(r["fix_rate"]) if r and not draft else MISSING
+            breaks = pct(r["break_rate"]) if r and not draft else MISSING
+            return " & ".join((label, published, accuracy, fixes, breaks)) + r" \\"
+
+        return header("results/ (final RQ1 test runs) and docs/reference_results.yaml",
+                      [r["run_name"] for r in used]) + "\n".join([
+            r"\begin{tabular}{@{}lrrrr@{}}",
+            r"\hline",
+            r"Method & Paper $A$ & Our $A$ & $F$ & $B$ \\",
+            r"\hline",
+            compact_line("Phi-2", base, paper_pct("phi2_draft_a"), draft=True),
+            compact_line("SpecRef (64)", s64, paper_pct("specref_s64_a")),
+            compact_line("SpecRef (8)", s8, MISSING),
+            r"\hline",
+            r"\end{tabular}",
+            "",
+        ])
 
     def line(label: str, r: dict | None, paper_a: str) -> str:
         if r is None:

@@ -1,223 +1,272 @@
-\section{Reproducibility}
+\raggedbottom
+\section{Reproducibility and judge specification}
 \label{sec:repro}
-Phi-2 is \texttt{microsoft/phi-2} at revision \texttt{810d367}, loaded in 4-bit precision and decoded greedily for up to 384 tokens. LLaDA is \texttt{GSAI-ML/LLaDA-8B-Instruct} at revision \texttt{08b83a6}, run greedily for 64 steps with low-confidence remasking. GSM8K comes from \texttt{openai/gsm8k}, MBPP from \texttt{google-research-datasets/mbpp} (full configuration), HumanEval from \texttt{openai/openai\_humaneval}, and the stricter code tests from EvalPlus releases v0.1.10 (HumanEval) and v0.2.0 (MBPP). The judge is \texttt{gpt-6.1-terra} with medium reasoning effort, called through a structured-output interface. Its reply must name a status (localized, no error, or unlocalizable), the identifier of the first wrong line, an error type (arithmetic, wrong operation, misread question, or other) and a short rationale. Its fixed instructions follow.
+\textbf{Model and data versions.} Phi-2 is \texttt{microsoft/phi-2} at revision \texttt{810d367}, loaded in 4-bit precision and decoded greedily for up to 384 tokens. LLaDA is \texttt{GSAI-ML/LLaDA-8B-Instruct} at revision \texttt{08b83a6}. We decode greedily for 64 steps with low-confidence remasking except in the 8-step replication arm. We use the \texttt{main} configuration of \texttt{openai/gsm8k}, full \texttt{google-research-datasets/mbpp}, \texttt{openai/openai\_humaneval} and EvalPlus v0.1.10 for HumanEval and v0.2.0 for MBPP. Phi-2's GSM8K draft prompt starts with \texttt{Question:} followed by the question and \texttt{Answer: Let's think step by step.}
+
+\textbf{Scoring and comparability.} GSM8K's numeric scorer reads an explicitly stated answer, then falls back to the first quantity in the final sentence. It can misread quantities expressed in words, mixed units or sentences that restate the inputs. Because LLaDA keeps visible tokens fixed, answer coverage can favor suffix masks or SpecRef's tail and math window over scattered masks and the first-line mask. The held-out math results measure final answers on one benchmark with one drafter and one refiner. They do not measure reasoning repair. The saved SpecRef edits ran on an L40S before LLaDA's revision was pinned. We inferred the revision from the cached model snapshot. The new held-out policies shared an A100. Appendix~\ref{sec:code-detail} describes the separate code scoring and extraction checks.
+
+\textbf{Judge input, output and interface.} The judge is \texttt{gpt-6.1-terra} at medium reasoning effort. Its structured response contains a status, the identifier of the first wrong line when available, an error type and a brief rationale. Its instructions ask it to solve the problem independently, so it acts as both a solver and a verifier. We used the Codex command line in development and the OpenAI API for the held-out comparison (Table~\ref{tab:transport}). An external judge adds latency and cost, and its training exposure to GSM8K is unknown. The complete instructions follow.
 
 \input{tables/judge_prompt}
 
+\Needspace{10\baselineskip}
 \section{Masking budgets and placement}
 \label{sec:mask-detail}
-These tables support Section~\ref{sec:where}. Table~\ref{tab:masking-dev} gives fix and break rates in the selective setting and Table~\ref{tab:masking-nonmath} with the fixed rules on, Table~\ref{tab:rq2} gives each rule's paired difference from TopK, Table~\ref{tab:soft} gives Soft's touched share, and Table~\ref{tab:decomp} splits SpecRef's mask into its parts. All use the 100 development pilot problems, where one problem moves a rate by at least one point, so differences below about ten points are not resolved. Cells marked -- were not run.
+\textbf{Token scores and rules.} Phi-2 rereads the draft and scores tokens by entropy normalized by the log of the vocabulary size. Each LLaDA token takes the maximum score among the overlapping Phi-2 tokens. The fixed rules include all tokens from zero-based index 150 and the tokens within two positions of any token containing a digit or one of $+$, $-$, $*$, $/$, $=$, $\times$ and $\div$.
 
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/masking_dev}}
+TopK hides the highest-scoring fraction, Thresh hides scores above a cutoff $\tau$ and Random draws a uniform subset. Graded samples each token with probability $p_i = \mathrm{clip}((s_i-\tau)/w, 0, 1)$, where $s_i$ is its score and $w=0.2$ is the ramp width. Soft feeds $(1-p_i)e_i + p_i e_{\mathrm{mask}}$, blending token embedding $e_i$ with the mask embedding $e_{\mathrm{mask}}$. LLaDA regenerates all positions with positive blend strength. We calibrate cutoffs on development drafts. The target is the mean masked share $\rho$ with all tokens eligible, or $\rho_{\mathrm{free}}$, the mean share of remaining tokens, with the fixed rules on. For Soft the target is mean blend strength.
+
+Table~\ref{tab:replication} gives the full replication. Tables~\ref{tab:masking-dev} to \ref{tab:decomp} report the pilot outcomes, paired comparisons with TopK and diagnostics. A dash marks an unrun comparison. The separately tested placement comparison changes positions at identical counts (Table~\ref{tab:confirm}).
+
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/replication}
+\caption{Full SpecRef replication on 1,319 GSM8K test problems. $\rho$ is the hidden share and $S$ the number of steps. Accuracy $A$, fix rate $F$ and break rate $B$ are percentages with 95\% bootstrap intervals. Timing is LLaDA seconds per problem on an NVIDIA L40S.}
+\label{tab:replication}
+\end{appendixasset}
+\par\noindent\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/masking_dev}
 \caption{Fix and break rates in percent for each rule in the selective setting, at each target budget $\rho$.}
 \label{tab:masking-dev}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/masking_nonmath_dev}}
-\caption{Fix and break rates in percent with the fixed rules on, at each target share $\rho_{\mathrm{free}}$ of the remaining tokens.}
-\label{tab:masking-nonmath}
-\end{table}
-
-\begin{table*}[!htbp]
-\centering
-\resizebox{0.85\textwidth}{!}{\input{tables/rq2_paired_dev}}
-\caption{Each rule minus TopK at the same budget and setting, in percentage points with paired 95\% intervals. $\Delta A$, $\Delta F$ and $\Delta B$ are differences in accuracy, fix rate and break rate.}
-\label{tab:rq2}
-\end{table*}
-
-\begin{table}[!htbp]
-\centering
+\end{appendixasset}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
 \input{tables/soft_touched}
 \caption{Soft at each setting's main budget. Strength is the mean blend strength, matched to the hard rules' hidden share. Touched is the share of tokens with nonzero strength, all of which LLaDA regenerates.}
 \label{tab:soft}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/specref_decomposition_dev}}
+\end{appendixasset}
+\end{minipage}\par
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/masking_nonmath_dev}
+\caption{Fix and break rates in percent with the fixed rules on, at each target share $\rho_{\mathrm{free}}$ of the remaining tokens.}
+\label{tab:masking-nonmath}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/rq2_paired_dev}
+\caption{Each rule minus TopK at the same budget and setting, in percentage points with paired 95\% intervals. $\Delta A$, $\Delta F$ and $\Delta B$ are differences in accuracy, fix rate and break rate.}
+\label{tab:rq2}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/specref_decomposition_dev}
 \caption{The parts of SpecRef's mask on the development pilot. The fixed rules are the math window and the tail. The last two rows hide exactly as many tokens as the fixed rules on each draft.}
 \label{tab:decomp}
-\end{table}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/placement_confirmation}
+\caption{SpecRef fixed rules versus highest-entropy tokens at an identical count per draft, on 400 development problems outside the pilot. Rates are percentages. Differences are in points with paired 95\% intervals. $p$ is the exact McNemar test.}
+\label{tab:confirm}
+\end{appendixasset}
 
-\section{Human-identified errors and finding versus fixing}
+\Needspace{9\baselineskip}
+\section{Human-identified errors and reasoning repair}
 \label{sec:oracle-detail}
-Of the 48 wrong drafts among the 100 pilot problems, 5 had no reasoning error in the readers' judgment and 12 had an error that could not be placed on one line, which left 31 for the experiment. Table~\ref{tab:oracle-paired} gives the paired comparisons. In the blinded review (Table~\ref{tab:review}), one reviewer who did not know the mask read eight sampled drafts under all four masks. A full reasoning repair means the first error was repaired, later reasoning was consistent, and no new material error appeared.
+Of the 48 wrong drafts among the 100 pilot problems, readers found no reasoning error in 5 and could not place the first error on one line in 12, leaving 31. Table~\ref{tab:oracle} summarizes final answers and reviewed reasoning. The paired comparison in Table~\ref{tab:oracle-paired} uses equal token counts on every draft. One reviewer, blind to the mask, examined the same eight sampled drafts under each condition (Table~\ref{tab:review}).
 
-Table~\ref{tab:coverage} tests the proposal's finding-and-fixing model on every saved development mask. A draft counts as covered when every token of its human-labeled first wrong line was hidden. Fixes occurred without full coverage in most masks, so coverage times the repair rate given coverage accounts for only part of the fixes. The judge suffix, hiding from the judge's first wrong line to the end, fixed more of these 31 drafts than the human dependent-line mask, at a larger hidden share (Table~\ref{tab:proxy}), which supports editing everything downstream of the error.
+The proposal's model used the probability of fully covering the first wrong line times the probability of repair given coverage. Table~\ref{tab:coverage} shows why this product accounts for only part of the fixes. A per-token break probability was also proposed, but aggregate outcomes cannot identify it here. The exploratory human-versus-judge comparison in Table~\ref{tab:proxy} uses different mask patterns and shares, even when both masks start at the same line.
 
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/oracle_paired}}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/human_oracle}
+\caption{Endpoint fixes out of 31 and correct answers and full reasoning repairs on the eight drafts read blind under each mask. Share is the realized mean.}
+\label{tab:oracle}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/oracle_paired}
 \caption{Human-located masks against entropy masks of exactly the same size on the 31 wrong drafts. $\Delta F$ is the paired difference in fix rate with a paired bootstrap 95\% interval, and $p$ is an exact McNemar test.}
 \label{tab:oracle-paired}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/reasoning_review}}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/reasoning_review}
 \caption{Blinded reasoning review of 8 drafts under each mask.}
 \label{tab:review}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/saved_mask_coverage}}
-\caption{Finding versus fixing on the 31 wrong drafts for every saved development mask. Covered is the share of drafts whose first wrong line was fully hidden, or for Soft blended at positive strength. The fix columns count fixed drafts over covered and uncovered drafts, averaged over seeds where a rule is random.}
-\label{tab:coverage}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/oracle_proxy}}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/oracle_proxy}
 \caption{The human dependent-line mask and the judge suffix on the same 31 wrong drafts. The two masks have different budgets. Shares are averaged over the 30 drafts where both masks start at the same line.}
 \label{tab:proxy}
-\end{table}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/saved_mask_coverage}
+\caption{Finding versus fixing on the 31 wrong drafts for every saved development mask. Covered is the share of drafts whose first wrong line was fully hidden, or for Soft blended at positive strength. The fix columns count fixed drafts over covered and uncovered drafts, averaged over seeds where a rule is random.}
+\label{tab:coverage}
+\end{appendixasset}
 
-\section{Error finders and routers}
+\Needspace{9\baselineskip}
+\section{Error localization and routers}
 \label{sec:finder-detail}
-Table~\ref{tab:router-labels} gives the router's actual training supervision, drawn from the 6,973-problem training pool. Judge labels were not checked by hand, so they carry the judge's own error rate. Table~\ref{tab:router} gives the routers on the human-labeled pilot, both at their development cutoff and as a ranking. Table~\ref{tab:processbench} tests transfer to ProcessBench, where a finder scores on a flawed solution when it flags the labeled first wrong step, and on a correct solution when it flags nothing. F1 is the harmonic mean of those two rates. Table~\ref{tab:transport} compares the two interfaces through which the judge was called.
+\textbf{Training supervision.} We fitted L2-regularized logistic models to line features from 200 or 500 drafts sampled from the 6,973-problem training pool. Features included entropy and log-probability summaries, position, token and number counts and the arithmetic flag. One feature set added pooled Phi-2 hidden states reduced by principal components. Supervision came from verified arithmetic errors or judge predictions. Checker-passing lines in wrong-answer drafts were not treated as correct merely because they passed the checker. Judge training labels retain the judge's own errors (Table~\ref{tab:router-labels}).
 
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/router_labels}}
+\textbf{Evaluation.} We evaluated routers at cutoffs set on development drafts and by always proposing the top-ranked line (Tables~\ref{tab:router} and \ref{tab:router-features}). On ProcessBench a finder succeeds on a flawed solution by naming the exact first wrong step and on a correct solution by abstaining. The reported F1 is the harmonic mean of these two rates. The judge-trained router ranked the first wrong step highest on 89 of 207 flawed solutions (Table~\ref{tab:processbench}). Table~\ref{tab:transport} shows the interface check on the same human-labeled development drafts. It does not measure error localization on held-out test drafts.
+
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/router_labels}
 \caption{Router training supervision by label source and number of drafted training problems.}
 \label{tab:router-labels}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/router_development}}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/router_development}
 \caption{Routers on the human-labeled development pilot. Exact counts drafts whose flagged line is the labeled first error, at the router's development cutoff and at its single highest-ranked line. Clean flagged counts false alarms on error-free drafts.}
 \label{tab:router}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/router_processbench}}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/router_features}
+\caption{Router feature comparison on the labeled pilot. Cells give exact first errors at the development cutoff and at top rank, both out of 34, followed by false alarms at the cutoff out of 16 clean drafts. Column labels give the training label source and number of drafts.}
+\label{tab:router-features}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/router_processbench}
 \caption{Finders on the 400 ProcessBench GSM8K solutions written by other models, 207 with a labeled first error and 193 correct. A finder that always flags its top line leaves no correct solution unflagged.}
 \label{tab:processbench}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/judge_transport}}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/judge_transport}
 \caption{The judge on the labeled development pilot through the Codex command-line tool, used for development, and through the OpenAI API, used on the test set, with the same instructions and output schema.}
 \label{tab:transport}
-\end{table}
+\end{appendixasset}
 
-\section{Held-out comparison detail}
+\Needspace{9\baselineskip}
+\section{Held-out refinement}
 \label{sec:heldout-detail}
-Table~\ref{tab:judge-test} gives each policy's accuracy, fixes, breaks and hidden share, Table~\ref{tab:heldout-detail} gives every held-out paired difference in accuracy, fix rate and break rate, and Table~\ref{tab:judge-dispositions} what the judge returned on the test drafts. Figure~\ref{fig:judge-dev} shows the development run that fixed the test protocol, and Figure~\ref{fig:judge-policy} how the judge-guided suffix treats each draft.
+Table~\ref{tab:judge-test} summarizes each policy's outcomes, and Table~\ref{tab:heldout-detail} gives paired effects and tests. Table~\ref{tab:judge-dispositions} reports draft dispositions and the cost and timing of requests. Figure~\ref{fig:judge-dev} gives the development comparison used to freeze the test plan, and Figure~\ref{fig:judge-policy} shows the edit and abstention branches.
 
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/judge_test}}
-\caption{Policies on the 1,319 GSM8K test problems. Fixed counts wrong drafts made correct and broken counts correct drafts made wrong. Share is the mean fraction of tokens hidden, counting unchanged drafts as zero.}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/judge_test}
+\caption{Policies on the 1,319 GSM8K test problems. Fixed counts wrong drafts made correct and broken counts correct drafts made wrong. Share is the mean fraction of tokens hidden, counting drafts with empty masks as zero.}
 \label{tab:judge-test}
-\end{table}
-
-\begin{table*}[!htbp]
-\centering
-\resizebox{0.9\textwidth}{!}{\input{tables/judge_test_detail}}
-\caption{Held-out paired differences in accuracy ($A$), fix rate among the 696 wrong drafts ($F$) and break rate among the 623 correct drafts ($B$), in percentage points with paired bootstrap 95\% intervals, and exact McNemar tests on the fix and break comparisons. The first row holds drafts and token counts fixed, the second holds edits fixed, and the last two compare complete policies at their own budgets.}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\input{tables/judge_test_detail}
+\caption{Held-out differences in accuracy ($A$), fix rate among 696 wrong drafts ($F$) and break rate among 623 correct drafts ($B$), in points with paired bootstrap 95\% intervals. The $p$-values are exact McNemar tests. Suffix denotes the judge-guided suffix, and gate denotes judge-gated SpecRef. The first row matches token counts per draft, the second holds edits fixed and the others compare complete policies or unedited drafts.}
 \label{tab:heldout-detail}
-\end{table*}
-
-\begin{table}[!htbp]
-\centering
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
 \input{tables/judge_dispositions}
 \caption{The judge on the held-out test. Drafts without a located error were left unchanged. Empty drafts were not sent. Output tokens include reasoning tokens, and cost is estimated from reported token counts.}
 \label{tab:judge-dispositions}
-\end{table}
-
-\begin{figure*}[!htbp]
-\centering
-\includegraphics[width=0.8\textwidth]{figures/judge_dev}
+\end{appendixasset}
+\begin{appendixasset}{figure}
+\includegraphics[width=0.76\linewidth]{figures/judge_dev}
 \caption{The judge-guided policies on the 100 development pilot problems, before the test was run. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses the judge suffix's mean share, which the test run reused.}
 \label{fig:judge-dev}
-\end{figure*}
-
-\begin{figure}[!htbp]
-\centering
+\end{appendixasset}
+\begin{appendixasset}{figure}
 \input{figures/judge-policy}
 \caption{How the judge-guided suffix treats each draft. A usable first wrong line sets where the mask starts. Otherwise the original draft goes to scoring unchanged.}
 \label{fig:judge-policy}
-\end{figure}
+\end{appendixasset}
 
-\section{Detailed code results}
+\Needspace{10\baselineskip}
+\section{Code experiments}
 \label{sec:code-detail}
-Table~\ref{tab:code-control} gives the draft and edited pass rates for full SpecRef on each suite. The MBPP validation row comes from the tasks used to set the code prompt and budgets. Table~\ref{tab:code-masking} gives fixes, breaks, and budgets for every complete masking policy, and Table~\ref{tab:code-masking-paired} gives their paired differences from SpecRef. Table~\ref{tab:code-statement} gives the exact-count comparison of statement and entropy masks.
+The base benchmark tests and EvalPlus tests overlap, with the latter covering all 164 HumanEval tasks and 221 MBPP test tasks with matching function names. The post-hoc HumanEval stopping-rule correction retained the first complete function after early held-out grading exposed extra-function parsing failures. It changed no MBPP validation outcome and applies consistently to the reported controls and comparisons. The selective budgets were calibrated on 90 MBPP validation tasks after the full SpecRef test controls were seen and before evaluating the selective policies.
 
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/code_control}}
+\textbf{Complete policies and exact counts.} The selective policies change both the number and placement of masked tokens. The statement-mask comparisons instead select editable syntax-tree statements for maximum token coverage up to the target count, breaking ties by entropy and keeping headers and indentation visible. If a draft does not parse, the selector uses complete logical lines. The entropy controls match the \emph{achieved} count on every draft, including zero-mask drafts. Statements often cannot fill the requested count because edits are indivisible and some positions are protected.
+
+Figure~\ref{fig:code-breaks} shows both comparisons. Tables~\ref{tab:code-control} and \ref{tab:code-masking} report outcomes, Tables~\ref{tab:code-masking-paired} and \ref{tab:code-masking-paired-plus} give complete-policy contrasts and Table~\ref{tab:code-statement} gives the exact-count pairs.
+
+\begin{appendixasset}{figure}
+\includegraphics[width=\linewidth]{figures/code_breaks_appendix}
+\caption{Paired break-rate differences on held-out code with 95\% intervals. Left, each policy minus full SpecRef at its own budget. Right, statement masks minus entropy at the same token count on each MBPP draft. Negative values mean fewer broken programs.}
+\label{fig:code-breaks}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/code_control}
 \caption{Full SpecRef on code, paired per problem. $\rho$ is the mean share of draft tokens hidden. Pass rates are percentages. Fixed and broken give failing drafts fixed and passing drafts broken. $p$ is an exact McNemar test. The + rows use EvalPlus tests.}
 \label{tab:code-control}
-\end{table}
-
-\begin{table*}[t]
-\centering
-\resizebox{\textwidth}{!}{\input{tables/code_masking}}
-\caption{Complete masking policies on held-out code. Each suite column gives failing drafts fixed (F) and passing drafts broken (B), out of the failing and passing drafts shown in its header. The requested share is the hidden share each selective rule was calibrated to on MBPP validation. Full SpecRef has no requested share because its fixed rules set its size. The realized share is the mean share of draft tokens hidden on test, shown for HumanEval (HE) and MBPP. For Soft, the realized share is its mean blend strength, and the touched share counts every token it blended at nonzero strength. Graded and Random average three seeds, so their counts can be fractional.}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/code_masking}
+\caption{Complete masking policies on held-out code. F/B counts failing drafts fixed and passing drafts broken out of the denominators in each header. Requested shares come from MBPP validation. Realized shares are test means for HumanEval (HE) and MBPP. Soft reports mean blend strength and the share with positive strength. Graded and Random average three seeds.}
 \label{tab:code-masking}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\resizebox{\textwidth}{!}{\input{tables/code_masking_paired}}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/code_masking_paired}
 \caption{Each complete policy minus full SpecRef on the same drafts. B is the break rate among initially passing programs and A is the pass rate, both in percentage points with paired problem-bootstrap 95\% intervals after averaging seeds per problem. The policies hide different shares, so these are comparisons of whole policies.}
 \label{tab:code-masking-paired}
-\end{table*}
-
-\begin{table*}[t]
-\centering
-\resizebox{\textwidth}{!}{\input{tables/code_statement}}
-\caption{Statement masks (S) against token-level entropy masks (E) with the same number of hidden tokens on every MBPP draft. The requested share is the size of the full SpecRef or selective TopK mask on the same draft. The realized share is the share the statement masks reached, and each entropy mask hides exactly that many tokens. Empty masks count drafts with no selected statement, which keep their original text and stay in every denominator. Compiled breaks counts broken programs that still compiled. $\Delta$B is the statement minus entropy break rate with a paired bootstrap 95\% interval, and $p$ is an exact McNemar test on breaks.}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/code_masking_paired_plus}
+\caption{Differences from full SpecRef on the EvalPlus suites. $\Delta B$ and $\Delta A$ are changes in break rate and pass rate in percentage points with paired problem-bootstrap 95\% intervals.}
+\label{tab:code-masking-paired-plus}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/code_statement}
+\caption{Statement masks (S) against token-level entropy masks (E) with the same number of hidden tokens on every MBPP draft. The requested share is the size of the full SpecRef or selective TopK mask on the same draft. The realized share is the share the statement masks reached, and each entropy mask hides exactly that many tokens. Empty masks count drafts with no selected statement, which keep their original text and stay in every denominator. Compiled breaks counts broken programs that still compiled. $\Delta B$ is the statement minus entropy break rate with a paired bootstrap 95\% interval, and $p$ is an exact McNemar test on breaks.}
 \label{tab:code-statement}
-\end{table*}
+\end{appendixasset}
 
-\section{Compute detail}
+\Needspace{9\baselineskip}
+\section{Compute, contributions and research record}
 \label{sec:compute-detail}
-Table~\ref{tab:compute} gives logged GPU use by compute ledger, and Table~\ref{tab:projection} prices the additional-credit plan in Section~\ref{sec:compute}.
+Table~\ref{tab:compute} breaks down logged GPU and CPU-sandbox activity. Table~\ref{tab:projection} projects additional GPU costs for the \$450 credit plan. Section~\ref{sec:work} records the team's contributions and total hours, and Table~\ref{tab:implementation} maps the implementation to the research stages.
 
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{2pt}
-\resizebox{\columnwidth}{!}{\input{tables/compute_projection}}
-\caption{Planned experiments for additional credit, in order of priority. GPU hours come from the measured L40S hours per problem of our own runs. Modal USD uses Modal's on-demand L40S rate of \$1.95 per hour, checked November 17, 2026. AWS USD uses an on-demand g6e.xlarge, one L40S in us-east-1, at about \$1.86 per hour from third-party price listings checked November 29, 2026. Judge API calls are not included.}
-\label{tab:projection}
-\end{table}
-
-\begin{table}[!htbp]
-\centering
-\setlength{\tabcolsep}{2pt}
-\resizebox{\columnwidth}{!}{\input{tables/compute}}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/compute}
 \caption{Logged GPU use by compute ledger. The main ledger covers our Modal workspace and the NCSA Delta allocation. The code comparisons ran in a separate Modal workspace with its own billing limit. Paid is the estimate at each platform's own rate, and Delta's allocation is not billed in dollars. At Modal rates prices every GPU-hour at Modal's on-demand rate.}
 \label{tab:compute}
-\end{table}
+\end{appendixasset}
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/compute_projection}
+\caption{Planned experiments for additional credit, in order of priority. GPU hours come from the measured L40S hours per problem of our own runs. Modal USD uses Modal's on-demand L40S rate of \$1.95 per hour, checked November 17, 2026. AWS USD uses an on-demand g6e.xlarge, one L40S in us-east-1, at about \$1.86 per hour from \href{https://www.economize.cloud/resources/aws/pricing/ec2/g6e.xlarge/}{third-party price listings} recorded November 29, 2026. Judge API calls are not included.}
+\label{tab:projection}
+\end{appendixasset}
 
-\section{Detailed timeline and work record}
-\label{sec:work-record}
-\draftnote{Team: record dates, owners and actual hours by person and stage (reading, debugging, coding, running, labeling and writing). The repository holds no hours record.}
-
-\section{Research log detail}
+\Needspace{8\baselineskip}
+\subsection{Project chronology}
 \label{sec:log-detail}
 \begin{itemize}\setlength\itemsep{0pt}
 \item November 17 to 18: built drafting, masking, refinement and scoring, revised GSM8K answer scoring three times against blind readings by a separate model, with people adjudicating disagreements, and replicated SpecRef on the full test set.
@@ -228,3 +277,25 @@ Table~\ref{tab:compute} gives logged GPU use by compute ledger, and Table~\ref{t
 \item November 28: completed the held-out comparison on an NCSA Delta A100 through checkpoint resume, and ran the selective-mask and statement-mask code comparisons.
 \item November 29: replayed the held-out and code numbers with independent scripts and approved the results for this report.
 \end{itemize}
+
+\Needspace{8\baselineskip}
+\subsection{Implementation and verification}
+Configuration files run through \texttt{scripts/run.py} or \texttt{modal\_app.py}, which record GPU time. The separately implemented score replays recompute counts and paired tests from stored outcomes. The held-out check also confirmed that the two Delta jobs' checkpointed outputs matched the final local copy. Code verification replays compare saved grades and recompute the paired statistics. The grader applies benchmark unit tests to the extracted completion and records syntax, runtime and assertion failures separately.
+
+\begin{appendixasset}{table}
+\small
+\begin{tabular}{@{}ll@{}}
+\hline
+Stage & Implementation and line ranges \\
+\hline
+Draft and score transfer & \texttt{draft.py} 114--160, \texttt{align.py} 15--34 \\
+Masking and calibration & \texttt{mask.py} 27--148, \texttt{budgets.py} 88--127 \\
+Refill and evaluation & \texttt{refine.py} 38--98, \texttt{evaluate.py} 29--67 \\
+Checker and router & \texttt{checker.py} 127--166, \texttt{router.py} 34--121 \\
+Judge-suffix and statement masks & \texttt{t5\_refine.py} 33--55, \texttt{code\_statement\_mask.py} 67--116 \\
+Held-out judge calls and mask plan & \texttt{scripts/t5\_test\_confirmation.py} 276--343 \\
+\hline
+\end{tabular}
+\caption{Project code by stage. Paths are relative to \texttt{src/guide/} unless prefixed with \texttt{scripts/}.}
+\label{tab:implementation}
+\end{appendixasset}

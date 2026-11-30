@@ -1,93 +1,75 @@
 \section{Results}
 \label{sec:experiments}
 
-\subsection{Replication and the repair and break tradeoff}
+\subsection{SpecRef replication}
 \label{sec:baseline}
-\begin{table*}[t]
+\begin{table}[!ht]
 \centering
-\resizebox{0.72\textwidth}{!}{\input{tables/replication}}
-\caption{SpecRef on the 1,319 GSM8K test problems, ours and as published. $\rho$ is the hidden share, $S$ the number of diffusion steps, $A$ accuracy, $F$ the fix rate and $B$ the break rate, in percent with 95\% bootstrap intervals. Time is LLaDA seconds per problem on one NVIDIA L40S.}
-\label{tab:replication}
-\end{table*}
-
-Our drafts match the published draft accuracy, and SpecRef at 64 steps lands within one point of the published edited accuracy (Table~\ref{tab:replication}). Its gain is the balance of two large effects, fixing 30.7\% of wrong drafts and breaking 18.0\% of correct ones. At 8 steps it broke more drafts than it fixed. Reducing breaks without losing repairs became the goal of the study.
-
-\subsection{Where to edit, and how much}
-\label{sec:where}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.82\textwidth]{figures/fb_vs_budget_dev}
-\caption{Fix rate $F$ (top) and break rate $B$ (bottom) against the realized hidden share on the 100 development pilot problems. Left, the selective setting, where every token is a candidate. Right, the fixed rules on, where SpecRef's math window and tail are always hidden and the budget is the share of the remaining tokens. Bars are 95\% intervals, gray lines mark target budgets and the star is full SpecRef.}
-\label{fig:budget}
-\end{figure*}
-
-We first tested whether a better mapping from uncertainty to masks could keep SpecRef's repairs with fewer breaks. On the 100-problem development pilot it could not (Figure~\ref{fig:budget}). In the selective setting, no rule repaired more than 6.2\% of wrong drafts at any budget. With the fixed rules on, every rule repaired about a third, and no rule broke detectably fewer drafts than TopK at any budget (Appendix~\ref{sec:mask-detail}). Larger budgets did not recover SpecRef's repairs in the selective setting, while the fixed rules did, which suggested that position mattered more than amount.
-
-\begin{table}[t]
-\centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/placement_confirmation}}
-\caption{SpecRef's fixed rules against highest-entropy tokens at exactly the same count on each draft, on the 400 development problems outside the pilot. Differences are in percentage points with paired 95\% intervals, and $p$ is an exact McNemar test.}
-\label{tab:confirm}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/replication_summary}
+\caption{SpecRef on all 1,319 GSM8K test problems. Parentheses give diffusion steps. Accuracy, fix rate and break rate are percentages. Appendix Table~\ref{tab:replication} gives intervals and timing.}
+\label{tab:replication-summary}
 \end{table}
 
-A confirmation on the 400 development problems outside the pilot held the count fixed and changed only where tokens were hidden (Table~\ref{tab:confirm}). Part of any such placement effect can come from whether the final answer is hidden, which Section~\ref{sec:limits} discusses. The fixed rules fixed 52 of 199 wrong drafts against 26 for the same number of highest-entropy tokens, and broke 15 of 201 correct drafts against 5. Their 4.0-point net accuracy gain has a paired interval reaching zero, so placement shifted the tradeoff toward more repairs at the cost of more breaks without a clear net benefit. The fixed rules choose positions by rule, not by any evidence of an error, which raised the question of what in those positions made repair possible.
+We reproduced the published draft accuracy within 0.2 points and reached 55.0\% with 64 diffusion steps, within one point of the published result (Table~\ref{tab:replication-summary}). The 64-step edit repaired 30.7\% of wrong drafts and broke 18.0\% of correct ones. At eight steps the editor broke more drafts than it fixed. We tested whether selective masking could preserve repairs while reducing breaks.
+
+\subsection{Masking budgets and placement}
+\label{sec:where}
+With all tokens eligible, no rule repaired more than 6.2\% of wrong drafts, even at the largest budget. Adding the fixed rules brought repairs to about one third, but no alternative rule produced a detectable reduction in breaks relative to TopK at any tested budget (Figure~\ref{fig:budget}, Appendix~\ref{sec:mask-detail}).
+
+On the other 400 development drafts, we held the number of masked tokens fixed \emph{on each draft}. The fixed rules repaired 52 of 199 wrong drafts and broke 15 of 201 correct ones, compared with 26 repairs and 5 breaks for exact-count entropy (Appendix Table~\ref{tab:confirm}). The net gain was 4.0 points and its paired interval reached zero. Placement changed the tradeoff even at identical counts. Whether a mask covers the final answer may explain some of that effect (Appendix~\ref{sec:repro}).
 
 \subsection{Editing human-identified errors}
 \label{sec:oracle}
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{\input{tables/human_oracle}}
-\caption{Editing errors that people located, on the 31 of the pilot's 48 wrong drafts with one adjudicated first wrong line. Each entropy mask hides exactly as many tokens as the mask above it. Endpoint fixes count correct final answers among the 31. A blinded reviewer read 8 edits per mask and counted correct answers and full reasoning repairs.}
-\label{tab:oracle}
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/human_error_summary}
+\caption{Masks on 31 initially wrong development drafts with a labeled first error. Each entropy control uses the same token count per draft as the preceding mask. Share is the realized mean.}
+\label{tab:oracle-summary}
 \end{table}
 
-We gave the editor errors that people had located. Hiding the first wrong line repaired 0 of 31 wrong drafts, as did entropy at that count (Table~\ref{tab:oracle}). Hiding the line and the later lines that depend on it repaired 11, against 1 for entropy at the same larger count, a paired gain of 32.3 percentage points (95\% interval 16.1 to 48.4, $p = 0.002$, Appendix Table~\ref{tab:oracle-paired}). On this cohort, editing the dependent reasoning helped where editing the error alone did not, though the experiment does not show that it is necessary for every repair. The blinded review separates answers from reasoning. Of 8 reviewed edits from the dependent-line mask, 3 had correct answers, 3 repaired the first error, and 2 were full reasoning repairs, while 3 introduced a new error (Appendix Table~\ref{tab:review}).
+Neither the first-line mask nor its entropy control repaired any of the 31 drafts. Including dependent lines repaired 11, compared with 1 for equal-count entropy (Table~\ref{tab:oracle-summary}). For this cohort, making dependent steps editable opened a path to repair that the first-line mask did not. The blinded review identified two full reasoning repairs among eight edits with dependent lines masked. A full reasoning repair fixes the first error, keeps subsequent reasoning consistent and introduces no new material errors (Appendix~\ref{sec:oracle-detail}).
 
-Our original model wrote the fix rate as the probability that a mask covers the first wrong line, meaning it hides every token of that line, times the probability of repair once covered, and the break rate through a per-token probability that hiding a correct token breaks a correct draft. In 19 of 20 hard masks from the development runs, some drafts were fixed without the first wrong line fully hidden (Appendix Table~\ref{tab:coverage}), so coverage times conditional repair describes only part of the fixes. The per-token break probability could not be identified from these data, and no independent predictive test was run. The lesson for the method was that repairs depend on context downstream of the error.
+We also tested whether fix rates could be explained by full coverage of the first wrong line and the probability of repair given coverage. Nineteen of 20 saved hard masks fixed some drafts without full coverage. The data could not identify a per-token break probability, and we did not independently validate the model as a predictor (Appendix~\ref{sec:oracle-detail}).
 
 \subsection{Finding the first error}
 \label{sec:finders}
-\begin{table}[t]
-\centering
-\resizebox{\columnwidth}{!}{\input{tables/error_finders}}
-\caption{First-error finders on the human-labeled development pilot. Exact first error counts drafts whose flagged line is the labeled first wrong line, among drafts with a located error. Clean drafts flagged counts false alarms on drafts judged error-free.}
-\label{tab:finders}
-\end{table}
-
-A policy that edits from the first error needs a finder that works without people. Among the human-labeled pilot drafts, 34 had a located first error and 16 were judged error-free. The judge found the exact first wrong line in 33 of the 34 and flagged 1 of the 16 (Table~\ref{tab:finders}). Through the API used on the test set it found 32 of the 34 (Appendix Table~\ref{tab:transport}). The arithmetic checker found 5, and the highest-entropy line found 6 while flagging every clean draft.
-
-The learned routers had few labeled error lines to learn from (Appendix Table~\ref{tab:router-labels}). They found at most 9 of 34 first errors at their development cutoffs and at most 16 of 34 when always proposing their top line, and neither judge labels, hidden-state features, nor the larger training set made a detectable difference. On ProcessBench's solutions from other models, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's development cutoff did not transfer to these solutions, because it left only 9 of 193 correct solutions unflagged. As a ranking it still placed the first wrong step at its top line in 89 of 207 (Appendix Table~\ref{tab:processbench}). These results concern our feature sets and training sizes, not hidden-state methods in general.
-
-\subsection{Held-out judge-guided refinement}
-\label{sec:heldout}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/heldout}
-\caption{GUIDE on the 1,319 GSM8K test problems, with every policy editing the same Phi-2 drafts. Left, paired accuracy differences with paired problem-bootstrap 95\% intervals. The square is the primary comparison, specified before testing, which holds the drafts and the number of hidden tokens fixed. Judge-gated SpecRef holds SpecRef's edits fixed and changes only which drafts receive them. The last two rows compare complete policies at their own budgets. Right, fix rates among the 696 wrong drafts and break rates among the 623 correct drafts, labeled with counts.}
+\caption{All 1,319 GSM8K test problems share the same initial Phi-2 drafts. Left, paired accuracy differences with problem-bootstrap 95\% intervals. The square marks the prespecified comparison at the same token count on the same drafts. The second row holds SpecRef edits fixed. The last two rows compare complete policies at their own budgets. Right, each policy's accuracy and rates of fixing 696 wrong drafts or breaking 623 correct drafts. Bar labels give counts.}
 \label{fig:heldout}
 \end{figure*}
+\begin{table}[!ht]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{tables/error_finders}
+\caption{Exact first errors and false alarms on human-labeled development drafts. The judge here used the development interface.}
+\label{tab:finders}
+\end{table}
 
-We froze the judge suffix and its controls on development data, where it fixed 19 of 48 wrong drafts and broke 1 of 52 (Appendix Figure~\ref{fig:judge-dev}), and ran them once on the test set. The judge suffix reached 62.3\% accuracy, the highest of any policy (Figure~\ref{fig:heldout}, Appendix Table~\ref{tab:judge-test}).
+The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). The judge used the Codex command line here and the OpenAI API on held-out drafts. On the same labeled development sample, the API located 32 of 34 first errors, compared with 33 of 34 through the command line. The small interface check has limited power to detect a difference (Appendix Table~\ref{tab:transport}).
 
-\textbf{Where to edit.} Against the same number of tokens on the same drafts placed by entropy instead of as a suffix from the judge's line, the judge suffix gained 10.7 percentage points of accuracy (95\% interval 8.6 to 12.9). Its fix rate was 21.8 points higher, with 225 fixes against 73, and its break rate was 1.8 points higher (95\% interval 0.5 to 3.0), with 26 breaks against 15 (Appendix Table~\ref{tab:heldout-detail}). Placing the edit at the judge's error added far more repairs than breaks.
+With limited labeled error lines, routers found at most 9 of 34 first errors at their development cutoffs and 17 of 34 when always flagging the top line. More drafts, judge labels and hidden states produced no detectable gain. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's cutoff transferred poorly and left only 9 correct solutions unflagged (Appendix~\ref{sec:finder-detail}). A location ranking and a decision to leave a solution alone measure different capabilities.
 
-\textbf{Whether to edit.} Judge-gated SpecRef reuses SpecRef's own edits and applies them only where the judge located an error. It fixed 190 drafts instead of 214 and broke 25 instead of 112, a net gain of 4.8 points (95\% interval 3.3 to 6.3). The judge's decision to leave drafts alone prevented many more breaks than the fixes it gave up.
+\subsection{Held-out judge-guided refinement}
+\label{sec:heldout}
+On development, the judge suffix repaired 19 of 48 wrong drafts and broke 1 of 52 (Appendix Figure~\ref{fig:judge-dev}). We froze the policy and controls before testing. The judge suffix reached the highest held-out accuracy, 62.3\% (Figure~\ref{fig:heldout}).
 
-\textbf{Complete policies.} Against full SpecRef, the judge suffix gained 7.4 points. It broke 26 correct drafts against 112, a clear difference, while its 225 fixes against 214 are within chance (Appendix Table~\ref{tab:heldout-detail}). The finder-free suffix, which hides the end of every draft without a judge, matched SpecRef's test accuracy (55.2\% against 55.0\%) with 28 breaks instead of 112 and 133 fixes instead of 214, and on development it also broke and fixed fewer drafts than SpecRef. It broke about as few drafts as the judge suffix, so much of the drop in breaks relative to SpecRef comes from hiding a modest suffix. The judge's location added the fixes, 13.2 points more of them than the finder-free suffix, for a 7.1-point accuracy gain. These policies hide different shares, so these are comparisons of whole policies.
+\textbf{Where to edit.} Placing a suffix at the judge's first wrong line gained 10.7 accuracy points over entropy on the same drafts at exactly the same token counts (95\% interval 8.6 to 12.9). The suffix added substantially more repairs and also caused a small increase in breaks relative to equal-count entropy. The control tests the placement of the judge-led suffix as a whole, including whether it covers the final answer.
+
+\textbf{Whether to edit.} Gating SpecRef with the judge gained 4.8 points over applying all saved SpecRef edits. The gate prevented 87 breaks and forfeited 24 fixes while keeping each retained edit identical.
+
+\textbf{Complete policies.} The judge suffix broke fewer drafts than full SpecRef. The paired fix-rate interval for judge suffix versus full SpecRef included zero. The finder-free suffix also broke fewer drafts than SpecRef, while its accuracy was close to SpecRef's. Thus a suffix policy without a judge can reduce breaks relative to SpecRef. The judge suffix repaired more drafts than the finder-free suffix, a comparison at different realized shares that does not isolate localization (Appendix~\ref{sec:heldout-detail}).
 
 \subsection{Transfer to code}
 \label{sec:code}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/code_breaks}
-\caption{Change in break rate on held-out code, the share of initially passing programs that fail after editing, in percentage points with paired bootstrap 95\% intervals. Top, each complete policy minus full SpecRef on the same drafts, each at its own budget. Bottom, whole-statement masks minus entropy masks that hide exactly the same number of tokens on every MBPP draft, at sizes set by the SpecRef and TopK masks. Negative values mean fewer broken programs.}
-\label{fig:code-breaks}
-\end{figure}
+After the first held-out results exposed HumanEval parsing failures from extra functions, we corrected the stopping rule to keep the first complete function. The correction changed no validation outcome and applies consistently to the reported code results. We calibrated the selective mask budgets on MBPP validation after seeing the SpecRef test results and before evaluating the selective policies.
 
-Code tests the placement findings, without the judge, where one wrong token can break a program. After reading the first held-out results we found that our stopping rule, which decides where a completion ends, let HumanEval completions run into extra functions that failed to parse, and we revised it to keep only the first complete function. The revision changed no validation outcome and applies to every code result here. The selective budgets were calibrated on validation drafts after the SpecRef test results were known, and neither change chose a policy or budget from the comparisons reported below.
+On MBPP, SpecRef lowered pass rate from 34.8\% to 28.4\% by breaking 38 of 174 passing programs and fixing 6 of 326 failing ones. At a target share of 0.30, TopK, Thresh, Graded and Random broke fewer programs than full SpecRef on every suite. Soft broke more on HumanEval while matching the target in mean blend strength and touching every token. Turning off SpecRef's tail changed little. On MBPP, the selective hard masks broke at least as many programs as they fixed. These complete policies differ in their realized budgets (Appendix Figure~\ref{fig:code-breaks}).
 
-SpecRef lowered the MBPP pass rate from 34.8\% to 28.4\%, breaking 38 of 174 passing programs and fixing 6 of 326 failing ones (Appendix~\ref{sec:code-detail}). TopK, Thresh, Graded, and Random at a 0.30 share broke far fewer passing programs on every suite, with every paired interval below zero, while turning off only SpecRef's tail changed little (Figure~\ref{fig:code-breaks}, top). On MBPP these rules broke at least as many programs as they fixed, so they protected working programs without improving on the unedited drafts. Soft matched the 0.30 budget in mean blend strength but blended every token, and it broke more programs than SpecRef, by 17.3 points on HumanEval (95\% interval 4.0 to 29.3). These rules change both how many tokens are hidden and which ones.
-
-To test placement at an equal count, we hid whole Python statements chosen from the syntax tree to cover as many tokens as possible under a target count, breaking ties by entropy and keeping function headers and indentation visible. Drafts that did not parse used complete lines. Each statement mask was paired with an entropy mask of exactly the same size, with targets set by the SpecRef and TopK masks on each draft. Whole statements seldom reached those targets. They hid 0.37 and 0.12 of each draft instead of 0.80 and 0.30, and 85 and 216 of the 500 drafts received no mask and kept their text in both arms. At the larger size, statement masks broke 28 of 174 passing MBPP programs against 9 for entropy (difference 10.9 points, 95\% interval 5.7 to 16.7), and fixed 8 failing programs against 5. At the smaller size they broke 5 against 2, with no detectable difference. Of the 28 programs broken by statement masks, 26 still compiled and failed their tests. Hiding whole statements removed complete units of logic, and LLaDA rebuilt them as valid Python that computed the wrong result. No tested code policy repaired more than 8 of 326 failing MBPP programs.
+At identical per-draft counts, masking whole statements from the syntax tree broke 28 of 174 passing MBPP programs at the higher budget, versus 9 for entropy (paired difference 10.9 points, 95\% interval 5.7 to 16.7). Of those 28, 26 still compiled. At the lower count, the break rates were not statistically distinguishable. The statement selector reached mean shares of 0.37 and 0.12 against requested shares of 0.80 and 0.30. No tested code policy repaired more than 8 of 326 failing MBPP programs (Appendix~\ref{sec:code-detail}).

@@ -1,16 +1,23 @@
 \section{Timeline, human work and AI use}
 \label{sec:work}
-\textbf{Timeline.} We replicated SpecRef by November 18, confirmed placement and froze the code settings on November 19, ran the error-finding experiments through November 27, and finished the held-out and code runs on November 28 (Table~\ref{tab:hours}, Appendix~\ref{sec:log-detail}).
+We replicated SpecRef by November 18, confirmed placement and froze code settings on November 19, completed development finder studies by November 27 and finished held-out refinement and code runs on November 28 (Appendix~\ref{sec:log-detail}).
 
-\begin{table}[t]
+\begin{table}[!ht]
 \centering
 \small
-\draftnote{Insert the team's recorded hours by person and stage (reading, coding, debugging, running, labeling, writing). The repository holds no hours record.}
-\caption{Hours spent by each team member on each stage of the project.}
+\begin{tabular}{lr}
+\hline
+Team member & Total hours \\
+\hline
+Vedanth Ramanathan & 22 \\
+Shiva Soundappan & 7 \\
+Shyamak Singh & 3 \\
+\hline
+\end{tabular}
+\caption{Team-reported project hours by person.}
 \label{tab:hours}
 \end{table}
 
-\textbf{Human work.} Vedanth Ramanathan led the research design, wrote most of the pipeline and ran the replication, placement, judge-guided and held-out experiments. Shiva Soundappan ran the Modal infrastructure, labeled the agreement sample, checked the human-identified error results and designed and ran both code comparisons. Shyamak Singh built Modal infrastructure, labeled first errors, reviewed the judge workflow and led the router work. People wrote every human error label, dependency mark and reasoning review, chose every experiment and made every design and stopping decision.
-\draftnote{Team: confirm each member's role statement before submission.}
+\textbf{Human work.} Vedanth Ramanathan led the research design, wrote most of the pipeline and ran the replication, placement, judge-guided and held-out experiments. Shiva Soundappan ran the Modal infrastructure, labeled the agreement sample, checked the human-identified error results and designed and ran both code comparisons. Shyamak Singh built Modal infrastructure, labeled first errors, reviewed the judge workflow and led the router work. Team members set the experimental design and stopping rules, labeled errors and dependencies, reviewed reasoning and interpreted the results (Table~\ref{tab:hours}).
 
-\textbf{AI use.} Claude Code and OpenAI Codex wrote and tested code, ran jobs, wrote analysis scripts and drafted text. ChatGPT supported literature search and plan reviews, GPT-6.2 Sol read scorer outputs blind, GPT-6.2 Astra reviewed code, and Google Antigravity gave one cold-reader review of a draft. A GPT model is also the error judge inside the method. People did the research design, the human labels and reviews, the interpretation of results and the final editing. Numbers were verified automatically, by CPU tests and by separately written replay scripts that recompute the reported held-out, finder and code counts and tests from saved outcomes, which the team accepted in place of a second person's recheck. People checked outputs by reading sampled drafts, edits and judge responses and through the blinded reasoning review.
+\textbf{AI use.} Claude Code and OpenAI Codex assisted with code, tests, job execution, analysis and writing. ChatGPT helped find literature and review plans. GPT-6.2 Sol independently read scorer outputs, GPT-6.2 Astra reviewed code and Google Antigravity reviewed a draft. A GPT model also served as the experimental judge. The team checked sampled drafts, edits and judge responses, adjudicated scorer disagreements and reviewed reasoning blind to the mask. CPU tests checked implementation and separate scripts replayed reported results from saved outcomes.

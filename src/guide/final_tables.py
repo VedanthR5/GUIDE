@@ -53,12 +53,19 @@ def run_approved(directory: Path) -> bool:
     return read(directory / "manifest.json")["config"].get("final") is True
 
 
-def oracle(results: Path) -> str:
-    source = f"results/{ORACLE}/{{closeout,reasoning_review_summary}}.json"
+def oracle(results: Path, *, compact: bool = False) -> str:
+    filenames = "closeout" if compact else "{closeout,reasoning_review_summary}"
+    source = f"results/{ORACLE}/{filenames}.json"
     directory = results / ORACLE
     if not run_approved(directory):
         return pending(source)
     arms = read(directory / "closeout.json")["oracle_metrics"]["arms"]
+    if compact:
+        names = ("First wrong line", "Entropy (line count)", "Line + dependents", "Entropy (expanded count)")
+        return tabular(source, ("Mask", "Share", "Fixes"), [
+            (name, f"{arms[key]['masked_share_mean']:.2f}", f"{arms[key]['fixes']}/{arms[key]['n']}")
+            for (key, _), name in zip(ORACLE_ARMS, names, strict=True)
+        ])
     review = read(directory / "reasoning_review_summary.json")["by_arm"]
     rows = []
     for key, name in ORACLE_ARMS:
@@ -120,16 +127,35 @@ def finders(results: Path) -> str:
             ("judge", "Language model judge"),
         )
     ]
-    return tabular(source, ("Finder", "Exact first error", "Clean drafts flagged"), rows)
+    return tabular(source, ("Finder", "Exact error", "False alarms"), rows)
 
 
-def router_dev(results: Path) -> str:
+def router_dev(results: Path, *, by_feature: bool = False) -> str:
     source = "results/rq6_router_dev/summary_{arithmetic,judge}.json"
     directory = results / "rq6_router_dev"
     arithmetic = read(directory / "summary_arithmetic.json")
     judge = read(directory / "summary_judge.json")
     if any(summary.get("final") is not True for summary in (arithmetic, judge)):
         return pending(source)
+    if by_feature:
+        rows = []
+        for feature, label in (
+            ("entropy", "Entropy only"),
+            ("tokens", "Token and position features"),
+            ("tokens_checker", "Token features + checker"),
+            ("hidden", "Token features + hidden states"),
+            ("hidden_checker", "Token features + hidden states + checker"),
+        ):
+            counts = []
+            for summary, cohort in ((arithmetic, "arith"), (judge, "judge200"), (judge, "judge500")):
+                methods = summary["strata"]["pilot"]["methods"]
+                key = f"{cohort}_{feature}"
+                gated, ranked = methods[f"{key}@0.10"], methods[f"{key}_top1"]
+                counts.append(" / ".join(str(value["numerator"]) for value in (
+                    gated["exact_first"], ranked["exact_first"], gated["clean_draft_fire"],
+                )))
+            rows.append((label, *counts))
+        return tabular(source, ("Router features", "Arithmetic (200)", "Judge (200)", "Judge (500)"), rows)
     rows = []
     for label, summary, key in (
         ("Arithmetic labels, 200 drafts", arithmetic, "arith_hidden_checker"),
@@ -215,43 +241,50 @@ def code_masking_shares(summary: dict, requested: float) -> dict[str, dict[tuple
     return shares
 
 
-def code_masking(results: Path) -> dict[str, str]:
+def code_masking(results: Path, *, include_plus: bool = False) -> dict[str, str]:
     """T3-C complete-policy comparison on the four held-out code suites."""
     source = f"results/{CODE_MASKING}/paired_summary.json"
     summary = read(results / CODE_MASKING / "paired_summary.json")
+    paired_suites = [("base", "", "")]
+    if include_plus:
+        paired_suites.append(("plus", "_plus", "+"))
     if summary.get("final") is not True:
-        return {name: pending(source) for name in ("code_masking.tex", "code_masking_paired.tex")}
+        return {"code_masking.tex": pending(source), **{
+            f"code_masking_paired{suffix}.tex": pending(source) for _, suffix, _ in paired_suites
+        }}
     manifest = read(results / "t3_code_freeze" / "t3c_manifest.json")
     shares = code_masking_shares(summary, manifest["settings"]["comparison"]["target_share"])
     suites = [summary["benchmarks"][b][s] for b, s, _ in CODE_SUITES]
     first = [suite["policies"]["specref"] for suite in suites]
     columns = ("Policy", "Requested", "Realized", "Touched", *(label for _, _, label in CODE_SUITES))
-    subheader = ("", "share", "HE / MBPP", "HE / MBPP", *(f"F/B of {p['n_wrong']}/{p['n_right']}" for p in first))
+    subheader = ("", "share", "HE / MBPP", "HE / MBPP", *(f"{p['n_wrong']}/{p['n_right']}" for p in first))
     rows = []
     for key, name in CODE_POLICIES:
         cells = [f"{seed_mean(s['policies'][key]['mean_fixes'])}/{seed_mean(s['policies'][key]['mean_breaks'])}"
                  for s in suites]
         (requested, he, he_touched), (_, mbpp, mbpp_touched) = (shares[key][(b, "base")] for b in ("humaneval", "mbpp"))
         rows.append((name, requested, f"{he} / {mbpp}", f"{he_touched} / {mbpp_touched}", *cells))
-    paired = []
-    for key, name in CODE_POLICIES[1:]:
-        cells = []
-        for benchmark in ("humaneval", "mbpp"):
-            comparison = summary["benchmarks"][benchmark]["base"]["comparisons"][f"{key}_vs_specref"]
-            differences = comparison["paired_differences"]
-            cells += [ci_points(differences["break_rate"]), ci_points(differences["accuracy"])]
-        paired.append((name, *cells))
-    return {
+    outputs = {
         "code_masking.tex": tabular(source, columns, rows, subheader=subheader, note=(
             "Complete policies at their own budgets. Requested = validation-calibrated target share. Realized = mean "
             "held-out hidden share, or mean blend strength for Soft. Touched = share blended at nonzero strength. "
             "Suite cells are fixed/broken drafts, seed means for Graded and Random. Header counts are wrong/right drafts.")),
-        "code_masking_paired.tex": tabular(source, (
-            "Policy minus full SpecRef", r"HumanEval $\Delta$B (pp)", r"HumanEval $\Delta$A (pp)",
-            r"MBPP $\Delta$B (pp)", r"MBPP $\Delta$A (pp)"), paired, (
-            "B = break rate among initially passing drafts, A = pass rate. Paired problem bootstrap 95% intervals "
-            "after averaging seeds per problem. Budgets differ between policies.")),
     }
+    for suite, suffix, marker in paired_suites:
+        paired = []
+        for key, name in CODE_POLICIES[1:]:
+            cells = []
+            for benchmark in ("humaneval", "mbpp"):
+                comparison = summary["benchmarks"][benchmark][suite]["comparisons"][f"{key}_vs_specref"]
+                differences = comparison["paired_differences"]
+                cells += [ci_points(differences["break_rate"]), ci_points(differences["accuracy"])]
+            paired.append((name, *cells))
+        outputs[f"code_masking_paired{suffix}.tex"] = tabular(source, (
+            "Policy", rf"HumanEval{marker} $\Delta B$", rf"HumanEval{marker} $\Delta A$",
+            rf"MBPP{marker} $\Delta B$", rf"MBPP{marker} $\Delta A$"), paired, (
+            "B = break rate among initially passing drafts, A = pass rate. Differences are in percentage points "
+            "with paired problem-bootstrap 95% intervals after averaging seeds per problem. Budgets differ between policies."))
+    return outputs
 
 
 def code_statement(results: Path) -> str:
@@ -274,7 +307,7 @@ def code_statement(results: Path) -> str:
                 ci_points(entry["paired_statement_minus_entropy"]["break_rate"]),
                 tables._p(entry["mcnemar"]["breaks"]["p"]),
             ))
-    return tabular(source, ("Suite", "Size from", "Requested", "Realized", "Empty", "Fixed", "Broken", "Compiled",
+    return tabular(source, ("Suite", "Target", "Req.", "Real.", "Empty", "Fixed", "Broken", "Compiled",
                             r"$\Delta$B (pp)", "Exact"), rows, subheader=(
         "", "", "share", "share", "masks", "S/E", "S/E", "breaks S/E", "[95\\% CI]", "$p$"), note=(
         "Each statement (S) mask is paired with an entropy (E) mask of exactly the same count on every draft. "
@@ -291,9 +324,10 @@ def judge_api(results: Path) -> str:
         return pending(source)
     judge = read(directory / "metrics.json")["judge"]
     usage = judge["usage"]
-    rows = [(f"Judge on {judge['n']:,} test drafts", f"{usage['input_tokens']:,}", f"{usage['output_tokens']:,}",
+    sent = judge["n"] - judge["status_counts"]["empty"]
+    rows = [(f"{sent:,}", f"{judge['timed_requests']:,}", f"{usage['input_tokens']:,}", f"{usage['output_tokens']:,}",
              f"{judge['request_seconds_mean']:.1f}", f"{judge['estimated_api_usd_from_reported_tokens']:.2f}")]
-    return tabular(source, ("Calls", "Input tokens", "Output tokens", "Mean s per call", "USD"), rows,
+    return tabular(source, ("Sent", "Timed", "Input tokens", "Output tokens", "Mean s", "USD"), rows,
                    "Output tokens include reasoning tokens. USD is estimated from the reported token counts.")
 
 
@@ -386,19 +420,21 @@ def heldout_paired(results: Path) -> str:
     metrics = read(results / TEST / "metrics.json")
     paired, base = metrics["paired"], metrics["arms"]["no_edit"]
     rows = []
-    for key, label in (("judge_tail__vs__judge_tail_entropy", "Judge suffix vs same-count entropy"),
-                       ("judge_gated_specref__vs__specref", "Judge-gated vs full SpecRef"),
-                       ("judge_tail__vs__specref", "Judge suffix vs full SpecRef"),
-                       ("judge_tail__vs__fixed_suffix", "Judge suffix vs finder-free suffix")):
+    for key, label in (("judge_tail__vs__judge_tail_entropy", "Suffix vs matched entropy"),
+                       ("judge_gated_specref__vs__specref", "Judge gate vs full SpecRef"),
+                       ("judge_tail__vs__specref", "Suffix vs full SpecRef"),
+                       ("judge_tail__vs__fixed_suffix", "Suffix vs finder-free suffix"),
+                       ("judge_tail__vs__judge_gated_specref", "Suffix vs judge gate"),
+                       ("judge_tail__vs__no_edit", "Suffix vs unedited Phi-2")):
         c = paired[key]
         wrong, right = base["initially_wrong"], base["initially_right"]
         d_fix = (c["fixes_a"] - c["fixes_b"]) / wrong
         d_break = (c["breaks_a"] - c["breaks_b"]) / right
-        rows.append((label, f"{pp(c['delta_accuracy'])} {interval(*c['paired_ci95'])}",
+        rows.append((label, f"{pp(c['delta_accuracy'])} {interval(*c['paired_ci95'])}", tables._p(c["mcnemar"]["p"]),
                      f"{pp(d_fix)} {interval(*c['paired_fix_ci95'])}", tables._p(c["fix_mcnemar"]["p"]),
                      f"{pp(d_break)} {interval(*c['paired_break_ci95'])}", tables._p(c["break_mcnemar"]["p"])))
-    return tabular(source, ("Comparison", r"$\Delta A$ (pp)", r"$\Delta F$ (pp)", "$p_F$", r"$\Delta B$ (pp)", "$p_B$"),
-                   rows, "Paired bootstrap 95% intervals. p = exact McNemar on the fix or break discordant drafts.")
+    return tabular(source, ("Comparison", r"$\Delta A$", "$p_A$", r"$\Delta F$", "$p_F$", r"$\Delta B$", "$p_B$"),
+                   rows, "Differences in percentage points with paired bootstrap 95% intervals. p = exact McNemar.")
 
 
 def transport(results: Path) -> str:
@@ -430,7 +466,9 @@ def judge_dispositions(results: Path) -> str:
         return pending(source)
     judge = read(results / TEST / "metrics.json")["judge"]
     status, usage = judge["status_counts"], judge["usage"]
-    rows = [("Test drafts judged", f"{judge['n']:,}"), ("First wrong line located", f"{status['localized']:,}"),
+    rows = [("Test drafts evaluated", f"{judge['n']:,}"),
+            ("Nonempty drafts sent", f"{judge['n'] - status['empty']:,}"),
+            ("First wrong line located", f"{status['localized']:,}"),
             ("No error found", f"{status['no_error']:,}"), ("Error not placeable on one line", f"{status['unlocalizable']:,}"),
             ("Empty draft, not sent", f"{status['empty']:,}"), ("Requests with timing", f"{judge['timed_requests']:,}"),
             ("Mean seconds per request", f"{judge['request_seconds_mean']:.1f}"),

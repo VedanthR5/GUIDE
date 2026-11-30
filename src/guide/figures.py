@@ -111,7 +111,7 @@ def _specref_point(rows: list[dict], split: str) -> dict | None:
 
 
 def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: float | None = None,
-                 titles: list[tuple[str, str]] | None = None) -> Path:
+                 titles: list[tuple[str, str]] | None = None, *, compact: bool = False) -> Path:
     """RQ2: fix rate F and break rate B against the masked share, one line per rule, one column per arena.
 
     Each point sits at the run's realized share, nudged left or right by rule so points at one budget don't
@@ -125,7 +125,8 @@ def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: f
     spec = _specref_point(rows, split)
     metrics = [("fix_rate", "f_lo", "f_hi", "Fix rate $F$ (%)"), ("break_rate", "b_lo", "b_hi", "Break rate $B$ (%)")]
     with plt.rc_context(STYLE):
-        fig, axes = plt.subplots(2, 2, figsize=(PAGE_IN, 3.3), sharex="col")
+        fig, axes = plt.subplots(2, 2, figsize=(PAGE_IN, 2.45 if compact else 3.3),
+                                 sharex="col", sharey="row" if compact else False)
         arenas = ARENAS if titles is None else [(t, f, k, p, x) for (_, f, k, p, _), (t, x) in zip(ARENAS, titles)]
         for col, (title, in_arena, share_key, planned, xlabel) in enumerate(arenas):
             arena = [r for r in final if in_arena(r) and r[share_key] is not None]
@@ -148,12 +149,18 @@ def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: f
                     plotted = True
                 spec_x = None if spec is None else (spec["masked_share"] if col == 0 else specref_free_share)
                 if spec is not None and spec_x is not None and spec[key] is not None:
-                    ax.plot([spec_x], [100 * spec[key]], marker="*", markersize=8, color=INK, linestyle="none",
+                    point = 100 * spec[key]
+                    if compact and spec[lo] is not None and spec[hi] is not None:
+                        ax.errorbar([spec_x], [point], yerr=[[point - 100 * spec[lo]], [100 * spec[hi] - point]],
+                                    fmt="none", ecolor=INK, elinewidth=0.7)
+                    ax.plot([spec_x], [point], marker="*", markersize=8, color=INK, linestyle="none",
                             markeredgecolor="white", markeredgewidth=0.5, label="Full SpecRef")
                     plotted = True
                 ax.set_xlim(0, 1)
-                ax.set_ylim(0, None if plotted else 50)
-                ax.set_ylabel(ylabel)
+                if not compact:
+                    ax.set_ylim(0, None if plotted else 50)
+                if not compact or col == 0:
+                    ax.set_ylabel(ylabel)
                 ax.grid(axis="y", color=GRID, linewidth=0.5)
                 ax.set_axisbelow(True)
                 if row_i == 0:
@@ -167,8 +174,16 @@ def fb_vs_budget(rows: list[dict], split: str, path: Path, specref_free_share: f
                                            linewidth=1.2, label=label) for label, rule in MASK_RULES]
         handles.append(matplotlib.lines.Line2D([], [], color=INK, marker="*", markersize=8, linestyle="none",
                                                label="Full SpecRef"))
-        fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False)
-        fig.tight_layout(h_pad=0.6, w_pad=1.5)
+        legend_y = 0.99 if compact else 1.0
+        fig.legend(handles=handles, loc="upper center" if compact else "lower center",
+                   bbox_to_anchor=(0.5, legend_y), ncol=len(handles), frameon=False)
+        if compact:
+            # Set the shared limits after all panels have contributed their interval extents.
+            for left, _ in axes:
+                left.set_ylim(bottom=-1)
+            fig.subplots_adjust(left=0.08, right=0.975, top=0.79, bottom=0.17, hspace=0.16, wspace=0.09)
+        else:
+            fig.tight_layout(h_pad=0.6, w_pad=1.5)
         return _save(fig, path)
 
 
@@ -197,7 +212,8 @@ def _code_points(ax, labels, series, offsets):
     ax.set_axisbelow(True)
 
 
-def code_breaks(masking: dict | None, statement: dict | None, path: Path, stacked: bool = False) -> Path:
+def code_breaks(masking: dict | None, statement: dict | None, path: Path, stacked: bool = False,
+                *, report_layout: bool = False) -> Path:
     """Break-rate differences on held-out code with paired 95% intervals.
 
     Left: T3-C complete policies minus full SpecRef, each at its own budget. Right: T3-D statement masks
@@ -206,12 +222,19 @@ def code_breaks(masking: dict | None, statement: dict | None, path: Path, stacke
     with plt.rc_context(STYLE):
         if stacked:  # one column of the report: complete policies on top, exact-count pairs below
             fig, (left, right) = plt.subplots(2, 1, figsize=(COLUMN_IN, 2.85), height_ratios=(2.1, 1))
+        elif report_layout:
+            fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.1), width_ratios=(1.15, 1))
         else:
             fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.6), width_ratios=(1.35, 1))
         left.set_title("Complete policies minus full SpecRef\n(each policy at its own budget)", loc="left")
         right.set_title("Statement minus entropy\n(same count on every draft)", loc="left")
-        for ax in (left, right):
-            ax.set_xlabel("Change in break rate (percentage points)")
+        if report_layout:
+            left.set_title("Complete policy vs full SpecRef", loc="left")
+            right.set_title("Statement vs equal-count entropy", loc="left")
+            fig.supxlabel("Break-rate difference (percentage points)", y=0.15, fontsize=8)
+        else:
+            for ax in (left, right):
+                ax.set_xlabel("Change in break rate (percentage points)")
         if masking is None:
             left.text(0.5, 0.5, "Pending team approval", ha="center", va="center", transform=left.transAxes, color=INK_2)
             left.set_yticks([])
@@ -233,8 +256,8 @@ def code_breaks(masking: dict | None, statement: dict | None, path: Path, stacke
                 handles.setdefault(label, handle)
         if handles:
             fig.legend(handles.values(), handles.keys(), frameon=False, ncol=4 if not stacked else 2,
-                       loc="lower center", bbox_to_anchor=(0.5, -0.08 if not stacked else -0.04))
-        fig.tight_layout(rect=(0, 0.06 if not stacked else 0.07, 1, 1))
+                       loc="lower center", bbox_to_anchor=(0.5, 0 if report_layout else (-0.04 if stacked else -0.08)))
+        fig.tight_layout(rect=(0, 0.20 if report_layout else (0.07 if stacked else 0.06), 1, 1))
         return _save(fig, path)
 
 
@@ -252,7 +275,7 @@ HELDOUT_POLICIES = (("judge_tail", "Judge suffix"), ("judge_gated_specref", "Jud
 def heldout(metrics: dict, path: Path) -> Path:
     """Held-out GSM8K test: paired accuracy differences (left) and fix and break rates by policy (right)."""
     with plt.rc_context(STYLE):
-        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.25), width_ratios=(1.25, 1))
+        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.45), width_ratios=(1.18, 1))
         labels = []
         for y, (key, label, held) in enumerate(HELDOUT_COMPARISONS):
             entry = metrics["paired"][key]
@@ -269,27 +292,34 @@ def heldout(metrics: dict, path: Path) -> Path:
         left.axvline(0, color=INK_3, linewidth=0.8)
         left.set_xlim(-1, 15)
         left.set_xlabel("Accuracy difference (percentage points)")
-        left.set_title("Paired differences, 95% intervals (square: primary)", loc="left")
+        left.set_title("Paired accuracy differences", loc="left", fontweight="bold")
         left.grid(axis="x", color=GRID, linewidth=0.55)
         left.set_axisbelow(True)
         arms = metrics["arms"]
         ys = range(len(HELDOUT_POLICIES))
         fix = [100 * arms[k]["fixes"] / arms[k]["initially_wrong"] for k, _ in HELDOUT_POLICIES]
         brk = [100 * arms[k]["breaks"] / arms[k]["initially_right"] for k, _ in HELDOUT_POLICIES]
-        bars_f = right.barh([y - 0.19 for y in ys], fix, 0.36, color=FIX_COLOR, label="Wrong drafts fixed")
+        bars_f = right.barh([y - 0.19 for y in ys], fix, 0.36, color=FIX_COLOR, label="Fixed")
         bars_b = right.barh([y + 0.19 for y in ys], brk, 0.36, color=BREAK_COLOR, hatch="////", edgecolor="white",
-                            linewidth=0, label="Correct drafts broken")
+                            linewidth=0, label="Broken")
         for bars, key in ((bars_f, "fixes"), (bars_b, "breaks")):
             for bar, (k, _) in zip(bars, HELDOUT_POLICIES):
                 right.annotate(str(arms[k][key]), (bar.get_width(), bar.get_y() + bar.get_height() / 2),
-                               xytext=(3, 0), textcoords="offset points", va="center", fontsize=6.5, color=INK_2)
+                               xytext=(3, 0), textcoords="offset points", va="center", fontsize=7.2, color=INK_2)
         right.set_yticks(list(ys), [name for _, name in HELDOUT_POLICIES])
         right.set_ylim(len(HELDOUT_POLICIES) - 0.5, -0.5)
-        right.set_xlim(0, 40)
-        right.set_xlabel("Rate (%): fixes of wrong drafts, breaks of correct drafts")
-        right.set_title("Fix and break rates", loc="left")
+        right.set_xlim(0, 45)
+        right.set_xticks([0, 10, 20, 30])
+        right.set_xlabel("Fix and break rate (%)")
+        right.set_title("Outcomes by policy", loc="left", fontweight="bold")
+        right.text(44.5, 1.015, "Accuracy", transform=right.get_xaxis_transform(),
+                   ha="right", va="bottom", fontsize=7)
+        for y, (key, _) in enumerate(HELDOUT_POLICIES):
+            right.text(44.5, y, f"{100 * arms[key]['accuracy']:.1f}%", ha="right", va="center",
+                       fontsize=8, fontweight="bold" if y == 0 else "normal")
         right.grid(axis="x", color=GRID, linewidth=0.55)
         right.set_axisbelow(True)
-        right.legend(frameon=False, loc="lower right", fontsize=6.5)
+        right.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.23), ncol=2,
+                     handlelength=1, columnspacing=1, fontsize=7)
         fig.tight_layout()
         return _save(fig, path)

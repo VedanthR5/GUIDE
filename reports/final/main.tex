@@ -1,11 +1,18 @@
 \documentclass[twocolumn,11pt]{article}
 \usepackage{10x23project}
 \usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{flushend}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \hypersetup{hidelinks}
 
-\newcommand{\draftnote}[1]{\par\noindent\textcolor{red}{\textit{Draft note. #1}}\par}
+\makeatletter
+\newenvironment{appendixasset}[1]{%
+  \par\addvspace{\medskipamount}\noindent\begin{minipage}{\linewidth}%
+  \def\@captype{#1}\centering
+}{\end{minipage}\par\addvspace{\medskipamount}}
+\makeatother
 
 \begin{document}
 \title{GUIDE: Error-Guided Masking for Diffusion Refinement\\of Autoregressive Drafts}
@@ -25,14 +32,16 @@
 \input{sections/code-overview}
 \input{sections/contributions}
 \input{sections/research-log}
+\flushcolsend
 \input{sections/compute}
-\input{sections/limitations}
 \input{sections/conclusion}
 
-\bibliographystyle{plainnat}
-\bibliography{references}
-
 \clearpage
+\raggedcolsend
+\bibliographystyle{plainnat}
+{\raggedright\flushcolsend\bibliography{references}}
+
+\onecolumn
 \appendix
 \input{sections/appendix}
 \end{document}
