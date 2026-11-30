@@ -4,7 +4,7 @@ Newest first. Each entry: date, decision, why. Protocol changes must be recorded
 
 ## 2026-11-30 (Proposed: T5 draft gates, line routers, S=8 vote and Soft hints on the 500 router drafts)
 
-Proposed for team approval in the PR that adds the [card](tasks/T5-draft-gates.md). No GPU job runs before approval.
+Proposed for team approval in the PR that adds the [card](tasks/T5-draft-gates.md). The card owner approved the runs on 2026-11-30, after the card and this entry were committed and before team review. The team reviews the entry and the results together in the PR.
 
 **What.** This extends RQ6 from finding the first wrong line to deciding, for each draft, whether to edit it at all.
 - **Draft gates.** Four gates (logistic regression, gradient-boosted trees, GRU, transformer) are trained on the 500 train drafts of the 500-draft judge router. Each predicts whether a draft is wrong, and full SpecRef S=64 edits the draft only when the prediction is above a cutoff.

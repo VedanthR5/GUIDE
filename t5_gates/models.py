@@ -43,13 +43,17 @@ class LineFeatures:
         self.errors: dict[str, str] = {}
 
     def screen(self, drafts) -> dict[str, str]:
+        import threading
+
         from guide.router_data import line_features
-        previous = signal.signal(signal.SIGALRM, _alarm)
+        timed = threading.current_thread() is threading.main_thread()  # alarms only work in the main thread
+        previous = signal.signal(signal.SIGALRM, _alarm) if timed else None
         try:
             for r in drafts:
                 if r["id"] in self.feats:
                     continue
-                signal.alarm(FEATURE_SECONDS)
+                if timed:
+                    signal.alarm(FEATURE_SECONDS)
                 try:
                     self.feats[r["id"]] = line_features(r)
                 except _Stall:
@@ -57,9 +61,11 @@ class LineFeatures:
                 except Exception as e:  # noqa: BLE001
                     self.feats[r["id"]], self.errors[r["id"]] = None, f"{type(e).__name__}: {e}"[:200]
                 finally:
-                    signal.alarm(0)
+                    if timed:
+                        signal.alarm(0)
         finally:
-            signal.signal(signal.SIGALRM, previous)
+            if timed:
+                signal.signal(signal.SIGALRM, previous)
         return {r["id"]: self.errors[r["id"]] for r in drafts if self.feats[r["id"]] is None}
 
     def __call__(self, row):
