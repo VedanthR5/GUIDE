@@ -1,0 +1,16 @@
+# T5 draft gates (docs/tasks/T5-draft-gates.md). Written by `python -m t5_gates.cli write-configs`.
+stage: refine
+run_name: t5g_specref_s8_dev500
+rq: RQ6
+score: entropy
+final: false
+data:
+  split: dev
+  cache_tag: t5g
+mask:
+  name: topk
+  k: 0.6
+  specref_expand: true
+  math_chars: strict
+refine:
+  steps: 8

@@ -2,7 +2,7 @@
 
 RQ: RQ6 (draft gates, line routers), RQ5 (S=8 answer vote), RQ7 (Soft hints)          Status: in progress
 Depends on: T1 (frozen dev and test drafts, saved SpecRef test runs), T5 (500-draft router cohort and judge labels)
-Command: added with the code in `t5_gates/README.md`. Every GPU launch also needs a plan, a cost file and an approval file (see Launch).
+Command: `python -m t5_gates.launch plan <kind> --run-name <name> ...`, then `modal run t5_gates/modal_app.py::launch --run-name <name>` after an approval file is written. Local steps use `python -m t5_gates.cli` (see `t5_gates/README.md`).
 Outputs: `results/t5g_*/` (see Runs)
 Acceptance checks: see Checks
 Compute estimate: one Modal L40S, about 2.6 GPU-hours (about $5) before test. Test adds $0 to $6, depending on the setups chosen after dev.
@@ -19,8 +19,8 @@ SpecRef repairs wrong drafts but also breaks correct ones, because it edits ever
 - **Train.** The 500 GSM8K train drafts of the 500-draft judge router (`data/labels/rq6_train/judge_requests_pilot200.jsonl` and `judge_requests_ext300.jsonl`). Each draft is verified against its recorded `draft_sha256`. Line labels are the GPT judge predictions in `judge_predictions_train500.jsonl`, turned into training labels by `guide.router_data.judge_training_labels`, as for the 500-draft judge router. Draft correctness uses scorer `gsm8k-v3`.
 - **Dev.** The 500 frozen T1 dev drafts. Dev 100 is the shared development set of `results/decomp_specref_dev`. Dev 400 is the set of the two `results/t2_confirm400_*_dev` runs. Every text is verified against the `masked_view` of those saved runs.
 - **Test.** The 1,319 frozen T1 test drafts, verified against the `masked_view` of `results/specref_topk_s64_test` and `results/specref_topk_s8_test`.
-- **Token IDs.** Each draft's Phi-2 token IDs were regenerated under the frozen T1 drafting settings (Phi-2 revision `810d367871c1d460086d9f82db8696f2e0a0fcd0`, prompt `current`, 4-bit, 384-token cap, six stop strings). Features are computed from these IDs, not from re-tokenized text, by a teacher-forced pass in `t5_gates/` that reproduces the feature step of `guide.draft.generate_features` for given IDs. A CPU test checks the two agree on the same IDs. The feature run stops if any IDs fail to decode to the frozen text.
-- **LLaDA.** `GSAI-ML/LLaDA-8B-Instruct` at revision `08b83a6feb34df1a6011b80c3c00c7563e963b07`. Runs through `modal_app.py`, which loads the latest Hub revision, first check that the latest still resolves to `08b83a6`. The new entry points load that revision directly.
+- **Token IDs.** Each draft's Phi-2 token IDs were regenerated under the frozen T1 drafting settings (Phi-2 revision `810d367871c1d460086d9f82db8696f2e0a0fcd0`, prompt `current`, 4-bit, 384-token cap, six stop strings). Features are computed from these IDs, not from re-tokenized text, by calling upstream's `guide.draft.generate_features` with a stand-in model whose `generate` returns the saved IDs. The reread, feature arithmetic and alignment checks are therefore upstream's own code. A CPU test checks that the result equals the features from generation. The feature run stops if any IDs fail to decode to the frozen text.
+- **LLaDA.** `GSAI-ML/LLaDA-8B-Instruct` at revision `08b83a6feb34df1a6011b80c3c00c7563e963b07`. Every LLaDA run loads this revision by name, including SpecRef runs, which call `guide.pipeline.run_refine` unchanged with the pinned loader.
 - **Reused saved runs.** SpecRef S=64 on dev 100 (`results/decomp_specref_dev`), and SpecRef S=64 and S=8 on test (`results/specref_topk_s64_test`, `results/specref_topk_s8_test`). They are reused as saved, not rerun.
 
 ## Models
@@ -46,7 +46,7 @@ All models train on the 500 train drafts only. One fixed split of the 500 drafts
 
   The logistic regression penalty is chosen from {0.0001, 0.001, 0.01, 0.1, 1}. The trees (`HistGradientBoostingClassifier`) try 100, 200 or 400 iterations with 7, 15 or 31 leaves. Both choose by out-of-fold log loss, then refit on all 500.
 - **GRU and transformer gates** use the line routers' per-line inputs and architectures with a draft-level output. Four settings are tried: learning rate {0.001, 0.003} by auxiliary judge-line-label weight {0, 0.5}. Early stopping is the same as for the line routers. Dev and test scores average the 5 fold copies.
-- **Unscorable drafts.** A draft whose features cannot be computed (for example an empty draft) is always edited.
+- **Unscorable drafts.** A draft whose line features fail or take more than 60 seconds (the arithmetic checker can hang on a degenerate draft) is always edited. Empty drafts have features and are scored.
 - **Fits** run on one L40S. `results/t5g_fit/frozen.json` records the SHA-256 of every fitted model file.
 
 ## Cutoffs
@@ -97,7 +97,7 @@ All LLaDA runs use greedy S=64 (S=8 for SpecRef S=8), seed `problem_seed(0, id)`
 
 | # | Run | Data | Output | Estimated cost |
 |---|---|---|---|---|
-| 1 | Download Phi-2 into the volume (`modal_app.py` asset function) | – | volume | cents |
+| 1 | Download Phi-2, LLaDA and GSM8K at the pinned revisions into the volume | – | volume | cents |
 | 2–4 | Features and draft caches from the token IDs, with the decode check | train 500, dev 500, test 1,319 | volume cache | ~$0.30 |
 | 5 | Mask check: rebuilt SpecRef masks must equal the saved masks | dev 100, test | `results/t5g_mask_check/` | cents |
 | 6 | SpecRef S=64 | train 500 | `results/t5g_specref_train500/` | ~$0.70 |
@@ -120,15 +120,15 @@ Test setups are chosen after dev 400 is scored, from train and dev results only,
 ## Launch, compute and code
 
 - **Workspace and ledger.** Runs use a separate Modal workspace and the separate ledger `docs/compute_log_t5_gates_modal.csv`, which has its own budget check, as for T3-C and T3-D (`decisions.md`, 2026-11-28). The final compute table lists it as its own block.
-- **Approval.** Every GPU launch writes a plan and a cost file and needs an approval file that names the approver, binds the plan's SHA-256 and states a dollar cap, copying the `t5_refine` launch flow.
-- **Code.** It lives in the top-level `t5_gates/` folder, and tests live in `tests/`. Shared core files (`mask.py`, `pipeline.py`, `refine.py`, `modal_app.py`) are not edited, because frozen runs on both the math and code sides record their hashes.
+- **Approval.** Every launch, GPU or CPU, writes a plan and a cost file and needs an approval file that names the approver, binds the plan's and cost's SHA-256 and states a dollar cap, copying the `t5_refine` launch flow (`t5_gates/launch.py`). A launch also refuses uncommitted code, config or data changes, or changes since the plan was written.
+- **Code.** It lives in the top-level `t5_gates/` folder, with its own Modal app (`t5_gates/modal_app.py`), and tests live in `tests/`. Shared core files (`mask.py`, `pipeline.py`, `refine.py`, `modal_app.py`) are not edited, because frozen runs on both the math and code sides record their hashes. The `Makefile` and CI lint `t5_gates/`, and pytest's path includes the repository root.
 
 ## Checks
 
 - All 500, 500 and 1,319 IDs are present exactly once, and every text matches its frozen reference.
 - Every draft's token IDs decode to its frozen text.
 - Rebuilt SpecRef masks equal the saved masks on dev 100 and test. If any differ, no LLaDA run starts.
-- LLaDA resolves to `08b83a6` before each launch through `modal_app.py`.
+- Every LLaDA load names revision `08b83a6`.
 - `frozen.json` is committed, with model hashes, before any dev 400 scoring.
 - No partial evaluation: a failed GPU job yields no reported numbers.
 - An automated replay reproduces every reported number from the saved outcomes (protocol rule 8), and the PR names the command.

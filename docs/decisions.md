@@ -16,13 +16,13 @@ Proposed for team approval in the PR that adds the [card](tasks/T5-draft-gates.m
 - **Rule 1.** Every fitted setting and cutoff comes from the 500 train drafts only: penalties and training settings by 5-fold cross-validation, break-even from SpecRef S=64's fix and break rates on those drafts, and 25% line cutoffs from out-of-fold scores of correct train drafts. Dev 400 is the evaluation set, and dev 100 is a descriptive side table. This entry records that train-only tuning satisfies rule 1: nothing is tuned on test, and nothing evaluated is tuned on.
 - **Rule 2.** Gates, the vote and Soft hints build on SpecRef's own mask and edits. They are compared with full SpecRef as complete policies at their own budgets, as in T3-C, with a random gate editing the same number of drafts as the matched control. Each line plus tail arm is compared with exact-count entropy on the same drafts, as in the T5 development and test comparisons.
 - **Rule 3.** The drafts are the frozen T1 dev and test drafts and the RQ6 train cohort. Nothing is redrafted for a comparison. Each draft's Phi-2 token IDs were regenerated under the frozen drafting settings, and the feature run stops unless they decode to the frozen text. Features then come from the generated tokens rather than re-tokenized text.
-- **LLaDA.** It is pinned to `08b83a6`. Runs through `modal_app.py` check that the Hub's latest revision still resolves to it.
+- **LLaDA.** Every LLaDA load names revision `08b83a6`, including SpecRef runs, which call `guide.pipeline.run_refine` unchanged with a pinned loader.
 - **Test.** Test setups are chosen after dev 400 is scored, from train and dev results only, and recorded in a test plan committed before any test job. Gate and vote test arms reuse the saved SpecRef S=64 and S=8 test edits.
 - **Rule 8.** An automated replay reproduces every reported number, and the PR names it. All runs start with `final: false`.
 
 **Compute and code.**
 - **Workspace and ledger.** Runs use a separate Modal workspace with the separate ledger `compute_log_t5_gates_modal.csv` and its own budget check, as for T3-C and T3-D. The final compute table lists it as its own block. Every GPU launch needs a plan, a cost file and an approval file, copying the `t5_refine` flow.
-- **Placement.** The code lives in a new top-level folder, `t5_gates/`, and the ruff line in the `Makefile` and CI adds that folder.
+- **Placement.** The code lives in a new top-level folder, `t5_gates/`, with its own Modal app. The ruff line in the `Makefile` and CI adds that folder, and pytest's path includes the repository root.
 - **Shared files.** The shared core files `mask.py`, `pipeline.py`, `refine.py` and `modal_app.py` are not edited, because frozen math and code runs record their hashes. The existing `t5_refine` launcher is not reused: its frozen-source check no longer passes on main, and it covers only dev 100 and judge test runs.
 
 [Card](tasks/T5-draft-gates.md)
