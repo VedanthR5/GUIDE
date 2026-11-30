@@ -24,8 +24,8 @@ This checklist backs the final report. It maps each main claim to the record tha
 | 5.4 | ProcessBench judge 172/207 and 187/193. Router cutoff 9/193 unflagged, top rank 89/207 | `tables/router_processbench.tex` | `results/rq6_processbench/` |
 | 5.6 | SpecRef on code, selective masks, Soft, statement masks with requested vs realized share, empty masks, compiled breaks | `figures/code_breaks.pdf`, appendix F tables | `results/t3c_comparison/`, `results/t3d_mbpp_test/` |
 | 5.6 | Extraction fix after held-out results, no validation change | prose | `docs/decisions.md` 2026-11-19 |
-| 9 | 18.03 GPU-hours, $33.74, Delta 1.75 A100 h, judge $1.71 estimated and 2.4 s per timed request | `tables/compute.tex`, `tables/judge_dispositions.tex` | compute ledgers, test metrics |
-| 9 | Credit tiers at Modal and AWS rates | `tables/compute_projection.tex` | `configs/compute_projection_final.yaml`, `configs/compute_prices.yaml` (AWS from third-party listings) |
+| 10 | 18.03 GPU-hours, $33.74, Delta 1.75 A100 h, judge $1.71 estimated and 2.4 s per timed request | `tables/compute.tex`, `tables/judge_dispositions.tex` | compute ledgers, test metrics |
+| 10 | Credit tiers at Modal and AWS rates | `tables/compute_projection.tex` | `configs/compute_projection_final.yaml`, `configs/compute_prices.yaml` (AWS from third-party listings) |
 
 ## Rubric assessment
 
@@ -36,10 +36,10 @@ This checklist backs the final report. It maps each main claim to the record tha
 | 3. Methods | Section 4, Appendix A | Baseline and method are specified to replication level, including the judge prompt |
 | 4. Experiment choice | Sections 1 and 5 | Three research questions, with each experiment motivated by the previous result |
 | 5. Execution and discussion | Section 5, appendix | Every comparison has intervals and tests, plus hardware, timing and limitations |
-| 6. Code overview | Section 6 | The pipeline is described with files and line ranges, and external code is credited |
-| 7. Timeline, human work, AI use | Section 7 | Team-reported totals and confirmed roles are recorded, along with all five AI disclosure items. Stage-level hours are unavailable |
-| 8. Research log | Section 8, Appendix G | Plan against execution, pivots and missing work |
-| 9. Compute | Section 9, Appendix G | Measured GPU use, API cost separate, and a $450 AWS credit plan with priced tiers |
+| 6. Code overview | Section 7 | The pipeline is described with files and line ranges, and external code is credited |
+| 7. Timeline, human work, AI use | Section 8 | Team-reported totals and confirmed roles are recorded, along with all five AI disclosure items. Stage-level hours are unavailable |
+| 8. Research log | Section 9, Appendix G | Plan against execution, pivots and missing work |
+| 9. Compute | Section 10, Appendix G | Measured GPU use, API cost separate, and a $450 AWS credit plan with priced tiers |
 | 10. Presentation | Whole paper | Overview figure marks the main method and bypass, the held-out result is the main figure, every float is referenced. |
 
 ## Editorial closeout

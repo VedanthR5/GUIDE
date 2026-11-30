@@ -2,7 +2,6 @@
 \usepackage{10x23project}
 \usepackage{xcolor}
 \usepackage{needspace}
-\usepackage{flushend}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \hypersetup{hidelinks}
@@ -29,17 +28,16 @@
 \input{sections/data}
 \input{sections/methods}
 \input{sections/results}
+\input{sections/discussion}
 \input{sections/code-overview}
 \input{sections/contributions}
 \input{sections/research-log}
-\flushcolsend
 \input{sections/compute}
 \input{sections/conclusion}
 
 \clearpage
-\raggedcolsend
 \bibliographystyle{plainnat}
-{\raggedright\flushcolsend\bibliography{references}}
+{\raggedright\interlinepenalty=10000\bibliography{references}}
 
 \onecolumn
 \appendix
