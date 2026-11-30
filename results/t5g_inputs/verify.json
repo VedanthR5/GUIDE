@@ -1,0 +1,20 @@
+{
+  "train": {
+    "file": "train500_drafts.jsonl",
+    "sha256": "0b4305d22481c32980641fe1b36a871e03fb8996dc05af5541ec340f02475eb1",
+    "drafts": 500,
+    "empty_drafts": 7
+  },
+  "dev": {
+    "file": "dev500_drafts.jsonl",
+    "sha256": "facc65935533424601314b738e80767b34ce258bc549bf040b9b9bc5d8123f47",
+    "drafts": 500,
+    "empty_drafts": 14
+  },
+  "test": {
+    "file": "test1319_drafts.jsonl",
+    "sha256": "0182e50eb11cc3f0af97a60b35172f0b4db2d0440fd5dab2ea7ae4f7d94885f7",
+    "drafts": 1319,
+    "empty_drafts": 46
+  }
+}
