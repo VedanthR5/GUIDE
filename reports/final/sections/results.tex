@@ -31,7 +31,7 @@ On the other 400 development drafts, we held the number of masked tokens fixed \
 \label{tab:oracle-summary}
 \end{table}
 
-Neither the first-line mask nor its entropy control repaired any of the 31 drafts. Including dependent lines repaired 11, compared with 1 for equal-count entropy (Table~\ref{tab:oracle-summary}). For this cohort, making dependent steps editable opened a path to repair that the first-line mask did not. The blinded review identified two full reasoning repairs among eight edits with dependent lines masked. A full reasoning repair fixes the first error, keeps subsequent reasoning consistent and introduces no new material errors (Appendix~\ref{sec:oracle-detail}).
+Masking the first wrong line fixed 0 of 31 drafts, as did its equal-count entropy control. Including dependent lines fixed 11 of 31, versus 1 for entropy at the larger count (Table~\ref{tab:oracle-summary}). The blinded review identified two full reasoning repairs among eight edits with dependent lines masked. A full reasoning repair fixes the first error, keeps subsequent reasoning consistent and introduces no new material errors (Appendix~\ref{sec:oracle-detail}).
 
 We also tested whether fix rates could be explained by full coverage of the first wrong line and the probability of repair given coverage. Nineteen of 20 saved hard masks fixed some drafts without full coverage. The data could not identify a per-token break probability, and we did not independently validate the model as a predictor (Appendix~\ref{sec:oracle-detail}).
 
@@ -52,7 +52,7 @@ We also tested whether fix rates could be explained by full coverage of the firs
 \label{tab:finders}
 \end{table}
 
-The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). The judge used the Codex command line here and the OpenAI API on held-out drafts. On the same labeled development sample, the API located 32 of 34 first errors, compared with 33 of 34 through the command line. The small interface check has limited power to detect a difference (Appendix Table~\ref{tab:transport}).
+The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). We used the Codex command line in development and the OpenAI API on held-out drafts. On the same labeled development sample, the command line located 33 of 34 first errors and the API located 32. Each flagged 1 of 16 clean drafts (Appendix Table~\ref{tab:transport}).
 
 With limited labeled error lines, routers found at most 9 of 34 first errors at their development cutoffs and 17 of 34 when always flagging the top line. More drafts, judge labels and hidden states produced no detectable gain. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's cutoff transferred poorly and left only 9 correct solutions unflagged (Appendix~\ref{sec:finder-detail}). A location ranking and a decision to leave a solution alone measure different capabilities.
 
@@ -64,7 +64,7 @@ On development, the judge suffix repaired 19 of 48 wrong drafts and broke 1 of 5
 
 \textbf{Whether to edit.} Gating SpecRef with the judge gained 4.8 points over applying all saved SpecRef edits. The gate prevented 87 breaks and forfeited 24 fixes while keeping each retained edit identical.
 
-\textbf{Complete policies.} The judge suffix broke fewer drafts than full SpecRef. The paired fix-rate interval for judge suffix versus full SpecRef included zero. The finder-free suffix also broke fewer drafts than SpecRef, while its accuracy was close to SpecRef's. Thus a suffix policy without a judge can reduce breaks relative to SpecRef. The judge suffix repaired more drafts than the finder-free suffix, a comparison at different realized shares that does not isolate localization (Appendix~\ref{sec:heldout-detail}).
+\textbf{Complete policies.} The judge suffix broke 26 of 623 correct drafts, compared with 112 for full SpecRef. Its fix rate was 1.6 points higher (95\% interval $-2.3$ to 5.6). The finder-free suffix also broke fewer drafts than full SpecRef (28 versus 112) and reached similar accuracy (55.2\% versus 55.0\%). The judge suffix repaired more drafts than the finder-free suffix, and the two policies masked different shares (Appendix~\ref{sec:heldout-detail}).
 
 \subsection{Transfer to code}
 \label{sec:code}
