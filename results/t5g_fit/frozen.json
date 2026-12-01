@@ -1,0 +1,48 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "code_commit": "64c87bfa40543d0274c27bf570719dc1f5c8e28a",
+  "phi2_revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "inputs_sha256": {
+    "train": "0b4305d22481c32980641fe1b36a871e03fb8996dc05af5541ec340f02475eb1",
+    "dev": "facc65935533424601314b738e80767b34ce258bc549bf040b9b9bc5d8123f47",
+    "test": "0182e50eb11cc3f0af97a60b35172f0b4db2d0440fd5dab2ea7ae4f7d94885f7"
+  },
+  "specref_train": {
+    "n": 500,
+    "fix_rate": 0.3852813852813853,
+    "break_rate": 0.15241635687732347,
+    "cutoff": 0.2834610319645637
+  },
+  "gate_cutoffs": {
+    "break_even": 0.2834610319645637,
+    "0.5": 0.5
+  },
+  "primary_gate": "gru",
+  "line_cutoffs_0.25": {
+    "router": 0.27342254055318926,
+    "entropy_router": 0.18898079178650887,
+    "gru_line": 0.37665435671806335,
+    "transformer_line": 0.31004172563552856
+  },
+  "gate_oof_auroc": {
+    "logreg": 0.7984035790727241,
+    "trees": 0.7846923832053944,
+    "gru": 0.841548785786704,
+    "transformer": 0.8319573858607315
+  },
+  "unscored_train": {},
+  "vote_rule": "majority of the extracted answers of the draft, SpecRef S=64 and SpecRef S=8, ignoring missing answers. Without a majority, SpecRef S=64's answer, or the draft's if that is missing",
+  "model_sha256": {
+    "router.pkl": "6df70d4c80846fd289337fe4b54f587ec6aee17c12258e8b9eedd1ec355c9d49",
+    "entropy_router.pkl": "73c40aa7af6cfcdce7dae706d800417a81f148d19e953e03f5ddf9c998255238",
+    "gru_line.pt": "eee62845a5589b3a6da219fda9da945c8278fa01f996df6439dce3b239ed0d80",
+    "transformer_line.pt": "1eb32c9e52d63242b43124d65ece205288a87e7504fffc166fe6aa5e89591de1",
+    "logreg.pkl": "cd2d15fe3e6bec0090b84a74371b7d28189cc16103a5123b241773ab9a18d6e2",
+    "trees.pkl": "b6440b9c4e642c4c6207e58508a18e64796fe16c73286c118e288913440bbcf6",
+    "gru.pt": "0024971f0a1b354521ddf3945706b454cfe2d9c7ea83fdfdbad3547799ec899b",
+    "transformer.pt": "1c87c333291d8660bfb49dff526d4145d4ac657c998afd301c570b9b128a28e2"
+  },
+  "fit_json_sha256": "dedcd0a009135416e3567f9a829e02c5e3507990ae7424c2999b61c8c971a8bc",
+  "specref_train_per_problem_sha256": "8a03b87e2378de70c2b8be6ac663c351f9db4410e28d796161728b974b7492cf"
+}
