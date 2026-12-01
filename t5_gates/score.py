@@ -151,3 +151,12 @@ def _soft_detail(rows_: dict, ids: list[str]) -> dict:
             "touched_share": float(np.mean([c["touched_share"] for c in cells])),
             "forward_passes_mean": float(np.mean([c["forward_passes"] for c in cells])),
             "changed_token_share": (sum(c["changed_tokens"] for c in cells) / tokens) if tokens else None}
+
+
+def compare_edits(pinned: dict, saved: dict, ids: list[str]) -> dict:
+    """Two SpecRef runs on the same drafts, field by field: the mask, the edited text, the answer and its score."""
+    fields = ("masked_view", "edited", "extracted_answer", "after")
+    differ = {f: [p for p in ids if str(pinned[p][f]) != str(saved[p][f])] for f in fields}
+    return {"n": len(ids), "identical_edits": len(ids) - len(differ["edited"]),
+            "pinned_correct": int(sum(round(float(pinned[p]["after"])) for p in ids)),
+            "saved_correct": int(sum(round(float(saved[p]["after"])) for p in ids)), "differ": differ}

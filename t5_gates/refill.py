@@ -111,7 +111,7 @@ def run_linetail(plan: dict, plan_sha256: str, drafts: dict, out_dir: Path, mode
 
 # ---------------------------------------------------------------- Soft hints on SpecRef's mask
 def run_soft_hint(drafts: list[dict], strength_value: float, out_dir: Path, model, tok, run_name: str,
-                  persist=lambda: None) -> dict:
+                  persist=lambda: None, split: str = "dev") -> dict:
     """SpecRef S=64's mask on every draft, each hidden position fed `strength_value` [M] blended with the draft
     token. Writes per_problem.jsonl, outcomes.csv, metrics.json and manifest.json like `guide.pipeline.run_refine`."""
     from guide.answers import SCORER_VERSION, extract_with_method, normalize_number
@@ -175,7 +175,7 @@ def run_soft_hint(drafts: list[dict], strength_value: float, out_dir: Path, mode
     dump_json(out_dir / "manifest.json", {"scorer_version": SCORER_VERSION, "n": len(per_problem), "seeds": 1,
                                           "config": {"stage": "soft_hint", "run_name": run_name, "rq": "RQ7",
                                                      "final": False, "score": "entropy",
-                                                     "data": {"split": "dev"}, "mask": {**rule, "hint_strength": strength_value},
+                                                     "data": {"split": split}, "mask": {**rule, "hint_strength": strength_value},
                                                      "refine": REF},
                                           "llada_revision": LLADA_REVISION, "wall_seconds": time.time() - started})
     return metrics

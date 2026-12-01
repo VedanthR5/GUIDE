@@ -70,23 +70,35 @@ def _mcnemar(a, b):
     return wins, losses, p
 
 
+def _saved(summary: dict):
+    """The saved sources behind a dev or test summary, read directly from results/."""
+    from .cli import FIT, LINETAIL_DEV, LINETAIL_TEST, SOFT_DEV, SPECREF_DEV400, SPECREF_S8_DEV
+    from .common import DEV100_RUN, TEST_RUNS
+    from .inputs import dev100_ids, dev400_ids, saved_test_ids
+    pp = lambda run: {r["id"]: r for r in rows(RESULTS / run / "per_problem.jsonl")}  # noqa: E731
+    lt = lambda run: {r["id"]: r for r in json.loads((RESULTS / run / "rows.json").read_text())}  # noqa: E731
+    if set(summary["sets"]) == {"test"}:
+        preds = json.loads((FIT / "predictions_test.json").read_text())
+        return [("test", saved_test_ids())], preds, pp(TEST_RUNS[0]), pp(TEST_RUNS[1]), lt(LINETAIL_TEST), None
+    preds = json.loads((FIT / "predictions_dev.json").read_text())
+    soft = {level: pp(run) for level, run in SOFT_DEV.items()}
+    return ([("dev400", dev400_ids()), ("dev100", dev100_ids())], preds, {**pp(DEV100_RUN), **pp(SPECREF_DEV400)},
+            pp(SPECREF_S8_DEV), lt(LINETAIL_DEV), soft)
+
+
 def replay(summary_path: Path) -> dict:
-    from .cli import FIT, LINETAIL_DEV, SOFT_DEV, SPECREF_DEV400, SPECREF_S8_DEV
-    from .common import DEV100_RUN
-    from .inputs import dev100_ids, dev400_ids
+    from .cli import FIT
     summary = json.loads(Path(summary_path).read_text())
     frozen = json.loads((FIT / "frozen.json").read_text())
-    preds = json.loads((FIT / "predictions_dev.json").read_text())
-    pp = lambda run: {r["id"]: r for r in rows(RESULTS / run / "per_problem.jsonl")}  # noqa: E731
-    s64 = {**pp(DEV100_RUN), **pp(SPECREF_DEV400)}
-    s8 = pp(SPECREF_S8_DEV)
-    linetail = {r["id"]: r for r in json.loads((RESULTS / LINETAIL_DEV / "rows.json").read_text())}
-    soft = {level: pp(run) for level, run in SOFT_DEV.items()}
+    sets, preds, s64, s8, linetail, soft = _saved(summary)
     report, problems = {}, []
-    for name, ids in (("dev400", dev400_ids()), ("dev100", dev100_ids())):
+    for name, ids in sets:
         ids = sorted(ids)
         arms = _arms(ids, preds["gold"], s64, s8, preds, frozen, linetail, soft if name == "dev400" else None)
         saved = summary["sets"][name]["arms"]
+        if set(saved) != set(arms):
+            problems.append(f"{name}: summary arms {sorted(set(saved) ^ set(arms))} differ from the replay's")
+            continue
         before = arms["draft"]
         checked = 0
         for arm, values in arms.items():

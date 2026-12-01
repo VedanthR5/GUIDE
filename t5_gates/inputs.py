@@ -8,7 +8,20 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .common import DEV100_RUN, DEV400_RUNS, LABELS, RESULTS, SPLIT_SIZES, TEST_RUNS, rows, sha256_text
+import numpy as np
+
+from .common import (
+    DEV100_RUN,
+    DEV400_RUNS,
+    LABELS,
+    PIN_CHECK_N,
+    RESULTS,
+    SEED,
+    SPLIT_SIZES,
+    TEST_RUNS,
+    rows,
+    sha256_text,
+)
 
 REQUEST_FILES = ("judge_requests_pilot200.jsonl", "judge_requests_ext300.jsonl")
 INPUT_FIELDS = ("id", "question", "draft", "draft_sha256", "token_ids", "stop_reason")
@@ -75,6 +88,19 @@ def dev400_ids() -> list[str]:
     if set(ids) & set(dev100_ids()):
         raise ValueError("Dev 100 and dev 400 overlap")
     return ids
+
+
+def saved_test_ids() -> list[str]:
+    sets = [set(saved_texts(run)) for run in TEST_RUNS]
+    if any(s != sets[0] for s in sets):
+        raise ValueError("The two saved test runs cover different drafts")
+    return sorted(sets[0])
+
+
+def pin_check_ids(n: int = PIN_CHECK_N) -> list[str]:
+    """The test drafts for the pinned SpecRef check: n drawn with seed 10423 from the sorted test IDs."""
+    ids = saved_test_ids()
+    return sorted(ids[i] for i in np.random.default_rng(SEED).choice(len(ids), n, replace=False))
 
 
 def reference(split: str) -> tuple[dict[str, str], str]:

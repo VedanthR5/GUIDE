@@ -27,6 +27,7 @@ SPLIT_SIZES = {"train": 500, "dev": 500, "test": 1319}
 DEV100_RUN = "decomp_specref_dev"
 DEV400_RUNS = ("t2_confirm400_fixed_only_dev", "t2_confirm400_count_entropy_dev")
 TEST_RUNS = ("specref_topk_s64_test", "specref_topk_s8_test")
+PIN_CHECK_N = 100  # test drafts rerun with the pinned LLaDA revision and compared with the saved test run
 
 GATES = ("logreg", "trees", "gru", "transformer")
 LINE_ROUTERS = ("router", "gru_line", "transformer_line")  # line plus tail arms

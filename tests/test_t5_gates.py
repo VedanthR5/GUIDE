@@ -231,3 +231,31 @@ def test_features_from_ids_match_upstream_generation():
         features_from_ids(model, tok, question, want["token_ids"], "max_tokens", want["draft"] + "x")
     empty = features_from_ids(model, tok, question, [], "stop_string", "")
     assert empty["draft"] == "" and empty["entropy_norm"] == [] and empty["_line_hidden"].shape[0] == 0
+
+
+# ---------------------------------------------------------------- test plan helpers
+def test_pin_check_ids_are_fixed_and_drawn_from_the_saved_test_drafts():
+    ids = inputs.pin_check_ids()
+    assert ids == inputs.pin_check_ids() == sorted(ids)
+    assert len(ids) == len(set(ids)) == common.PIN_CHECK_N
+    assert set(ids) <= set(inputs.saved_test_ids())
+    assert len(inputs.saved_test_ids()) == common.SPLIT_SIZES["test"]
+
+
+def test_compare_edits_counts_identical_edits():
+    row = lambda edited, after: {"masked_view": "m", "edited": edited, "extracted_answer": "3", "after": after}  # noqa: E731
+    pinned = {"a": row("x", 1.0), "b": row("y", 0.0)}
+    saved = {"a": row("x", 1.0), "b": row("z", 1.0)}
+    out = score.compare_edits(pinned, saved, ["a", "b"])
+    assert out["identical_edits"] == 1 and out["differ"]["edited"] == ["b"] and out["differ"]["after"] == ["b"]
+    assert (out["pinned_correct"], out["saved_correct"]) == (1, 2)
+
+
+def test_dev_summary_replays_and_scores_identically():
+    from t5_gates import cli
+    saved = json.loads((common.RESULTS / "t5g_dev_eval/summary.json").read_text())
+    assert cli.cmd_replay("dev")["agrees"]
+    sets, preds, s64, s8, linetail, soft = cli.sources("dev")
+    frozen = json.loads((cli.FIT / "frozen.json").read_text())
+    again = score.score_set(sets["dev100"], preds["gold"], s64, s8, preds, frozen, linetail)
+    assert again["arms"] == saved["sets"]["dev100"]["arms"]

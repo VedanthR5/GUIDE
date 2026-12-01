@@ -186,7 +186,7 @@ def soft_hint(args: dict) -> dict:
     ids = set(args["ids"])
     model, tok = load_llada()
     metrics = run_soft_hint([d for d in drafts if d["id"] in ids], SOFT_LEVELS[args["level"]], OUT / args["run_name"],
-                            model, tok, args["run_name"], persist=volume.commit)
+                            model, tok, args["run_name"], persist=volume.commit, split=args["split"])
     volume.commit()
     return metrics
 

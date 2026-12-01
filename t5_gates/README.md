@@ -33,9 +33,13 @@ modal volume get guide-data results/<name> results/   # for steps that write to 
 3. `features` with `{"split": ..., "input_sha256": ...}` once per split builds the draft caches.
 4. `mask_check` with `{"saved_runs": {"dev": "decomp_specref_dev", "test": "specref_topk_s64_test"}}` (bind both `per_problem.jsonl` files with `--input`) must report no mismatches before any LLaDA run.
 5. `specref` with `{"config": "configs/t5g_specref_train500.yaml"}` (bind the config with `--input`). The run name equals the config's.
-6. `fit` fits every model and scores the dev drafts. Then copy `results/t5g_fit` and run `python -m t5_gates.cli freeze`. Commit `frozen.json` before any dev 400 scoring.
+6. `fit` fits every model and scores the dev drafts. Then copy `results/t5g_fit` and run `python -m t5_gates.cli freeze`. Commit `frozen.json` before any dev 400 scoring, and copy it back to the volume (`modal volume put guide-data results/t5g_fit/frozen.json results/t5g_fit/frozen.json`), because `predict` and `plan_linetail` check it there.
 7. `specref` for `t5g_specref_dev400` and `t5g_specref_s8_dev500`, `soft_hint` with `{"split": "dev", "level": "20" or "50", "ids": [...dev 400...]}`, `plan_linetail` then `linetail` with `{"split": "dev", "plan_file": ...}`.
 8. `python -m t5_gates.cli score --set dev`, then `python -m t5_gates.cli replay --set dev`.
 9. Commit the test plan in the card before any test step.
+10. `predict` with `{"split": "test", "frozen_sha256": ...}`, then copy `results/t5g_fit/predictions_test.json` from the volume.
+11. `specref` for `t5g_specref_pin_test100`, then `python -m t5_gates.cli pin-check`.
+12. `plan_linetail` then `linetail` with `{"split": "test", ...}` as for dev.
+13. `python -m t5_gates.cli score --set test`, then `python -m t5_gates.cli replay --set test`.
 
 Compute rows go to `docs/compute_log_t5_gates_modal.csv`, which has its own monthly budget check.
