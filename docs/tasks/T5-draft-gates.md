@@ -167,7 +167,7 @@ Estimates scale the Modal timings of `decomp_specref_dev` and `t2_confirm400_fix
 
 ## Test
 
-Test setups are chosen after dev 400 is scored, from train and dev results only, and recorded here in a test plan committed before any test job runs. No test outcome informs the choice. Gate, vote and gate + vote arms reuse the saved SpecRef S=64 and S=8 test edits, so they need no new GPU work. Line plus tail and Soft arms need new LLaDA runs on test.
+Test setups are chosen after dev 400 is scored, from train and dev results only, and recorded here in a test plan committed before any test job runs. Gate, vote and gate + vote arms reuse the saved SpecRef S=64 and S=8 test edits, so they need no new GPU work. Line plus tail and Soft arms need new LLaDA runs on test.
 
 **Test plan (committed November 30, 2026, after dev 400 scoring and before any test job).**
 
