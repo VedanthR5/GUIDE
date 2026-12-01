@@ -1,0 +1,10 @@
+{
+  "kind": "features",
+  "gpu": "L40S",
+  "cpu": 4,
+  "memory_gib": 32,
+  "estimated_seconds": 420.0,
+  "budget_check_seconds": 1080.0,
+  "usd_per_second": 0.0006651066666666666,
+  "budget_check_usd": 0.7183
+}

@@ -1,0 +1,8 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "kind": "prepare_assets",
+  "run_name": "t5g_assets",
+  "args": {},
+  "inputs_sha256": {},
+  "code_commit": "13b7669b73b6cb0405355c15bf7fc86c098edbee"
+}

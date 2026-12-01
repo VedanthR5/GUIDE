@@ -1,0 +1,10 @@
+{
+  "microsoft/phi-2": {
+    "revision": "810d367871c1d460086d9f82db8696f2e0a0fcd0",
+    "bytes": 5562851137
+  },
+  "GSAI-ML/LLaDA-8B-Instruct": {
+    "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+    "bytes": 16037450386
+  }
+}
