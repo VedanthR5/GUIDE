@@ -12,3 +12,4 @@ date,user,platform,gpu,job,config,run_name,seconds,gpu_hours,usd_estimate,notes
 2026-11-30,shyamaks,modal,L40S,soft_hint,docs/tasks/T5-draft-gates.md,t5g_soft_hint20_dev400,1363.5,0.3787,0.7385,
 2026-11-30,shyamaks,modal,cpu,plan_linetail,docs/tasks/T5-draft-gates.md,t5g_linetail_plan_dev500,15.8,0.0044,0.0,
 2026-11-30,shyamaks,modal,L40S,soft_hint,docs/tasks/T5-draft-gates.md,t5g_soft_hint50_dev400,1338.7,0.3719,0.7251,
+2026-11-30,shyamaks,modal,L40S,linetail,docs/tasks/T5-draft-gates.md,t5g_linetail_dev500,1954.8,0.543,1.0588,
