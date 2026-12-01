@@ -163,7 +163,7 @@ All LLaDA runs use greedy S=64 (S=8 for SpecRef S=8), seed `problem_seed(0, id)`
 | 27 | Commit the test plan | – | this card | $0 |
 | 28 | Test runs for the chosen setups (see Test) | test 1,319 | see Test | ~$3.30 |
 
-Estimates scale the team's Modal timings (`decomp_specref_dev`, `t2_confirm400_fixed_only_dev`). Every run starts with `final: false`.
+Estimates scale the Modal timings of `decomp_specref_dev` and `t2_confirm400_fixed_only_dev`. Every run starts with `final: false`.
 
 ## Test
 
