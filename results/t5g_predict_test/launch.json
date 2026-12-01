@@ -1,0 +1,9 @@
+{
+  "run_name": "t5g_predict_test",
+  "kind": "predict",
+  "plan_sha256": "d03ffe1b95e8b566c7143aae473fdc4d9f10e2dfbf2caaae383241957919e27f",
+  "cost_sha256": "2797f7d2a1277a6ec8b8a239e8da784a87babbf3fc7314765ca5712f295121c5",
+  "approval_sha256": "8b6f628a765c0c1ce0d2e790d3d09dd0135c2d5d49d71f17522e1c2dc8b4c3d2",
+  "approver": "Shyamak (approved the T5 draft-gates runs in session, 2026-11-30)",
+  "spent_before_usd": 4.3411
+}

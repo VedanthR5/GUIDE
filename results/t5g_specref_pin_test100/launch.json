@@ -1,0 +1,9 @@
+{
+  "run_name": "t5g_specref_pin_test100",
+  "kind": "specref",
+  "plan_sha256": "bd77cf9e3a6a4a237e44027d2a90368c35f4f9f18bc3f0af3ceb589b322681b8",
+  "cost_sha256": "de4a5806bfab24911b7115097f1a5d540a4bb0fb77bb2669e730053af0c7dba1",
+  "approval_sha256": "9987985378457c317a398f3b6a5d7734bae5764a0304282c2fafcc809f5333bf",
+  "approver": "Shyamak (approved the T5 draft-gates runs in session, 2026-11-30)",
+  "spent_before_usd": 4.3514
+}
