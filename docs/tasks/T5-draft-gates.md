@@ -5,7 +5,7 @@ Depends on: T1 (frozen dev and test drafts, saved SpecRef test runs), T5 (500-dr
 Command: `python -m t5_gates.launch plan <kind> --run-name <name> ...`, then `modal run t5_gates/modal_app.py::launch --run-name <name>` after an approval file is written. Local steps use `python -m t5_gates.cli` (see `t5_gates/README.md`).
 Outputs: `results/t5g_*/` (see Runs)
 Acceptance checks: see Checks
-Compute estimate: one Modal L40S, about 2.6 GPU-hours (about $5) before test. Test adds $0 to $6, depending on the setups chosen after dev.
+Compute estimate: one Modal L40S, about 2.6 GPU-hours (about $5) before test. The test plan adds about $3.30 (see Test).
 Feeds: Table: draft gates and line routers against full SpecRef. Figure: GRU gate accuracy against share of drafts edited.
 
 **Pre-registered November 30, 2026, before any of the runs below.** Models, inputs, cutoff rules, setups and statistics are fixed here. Numbers that come from train (cutoffs, fix and break rates, chosen settings) are computed by the runs below and frozen in `results/t5g_fit/frozen.json` before any dev 400 scoring. Test setups are chosen after dev (see Test).
@@ -109,13 +109,39 @@ All LLaDA runs use greedy S=64 (S=8 for SpecRef S=8), seed `problem_seed(0, id)`
 | 20–25 | Line plus tail and exact-count entropy for 3 routers | dev 500 | `results/t5g_linetail_dev500/` | ~$2.10 |
 | 26 | Score every dev setup and replay | dev 400, dev 100 | `results/t5g_dev_eval/` | cents |
 | 27 | Commit the test plan | – | this card | $0 |
-| 28 | Test runs for the chosen setups | test 1,319 | `results/t5g_test_*/` | $0–6 |
+| 28 | Test runs for the chosen setups (see Test) | test 1,319 | see Test | ~$3.30 |
 
 Estimates scale the team's Modal timings (`decomp_specref_dev`, `t2_confirm400_fixed_only_dev`). Every run starts with `final: false`.
 
 ## Test
 
 Test setups are chosen after dev 400 is scored, from train and dev results only, and recorded here in a test plan committed before any test job runs. No test outcome informs the choice. Gate, vote and gate + vote arms reuse the saved SpecRef S=64 and S=8 test edits, so they need no new GPU work. Line plus tail and Soft arms need new LLaDA runs on test.
+
+**Test plan (committed November 30, 2026, after dev 400 scoring and before any test job).**
+
+- **Rule.** Every setup that needs no new LLaDA run goes to test. A setup that needs a new LLaDA run goes to test only if its dev 400 accuracy is at or above its comparison: full SpecRef S=64 for the Soft hints, and its exact-count entropy arm for line plus tail. Setups that do not go are reported with their dev results and marked dev only.
+- **Applied to dev 400** (`results/t5g_dev_eval/summary.json`):
+  - These need no new LLaDA run, so they go to test:
+    - the four gates at break-even and at 0.5
+    - the entropy gate and the current router as a gate
+    - the random and perfect gates
+    - the S=8 vote and GRU gate + vote
+    - the Phi-2 draft, SpecRef S=64 and SpecRef S=8 baselines
+  - Line plus tail goes to test for all three routers, each with its exact-count entropy arm. On dev 400 the current router scored 237 against 224, GRU line 232 against 217, and transformer line 234 against 224.
+  - Soft hint 20% (243) and Soft hint 50% (219) are below SpecRef S=64 (251), so both are dev only.
+- **Statistics.**
+  - The primary is unchanged: the GRU gate at break-even against full SpecRef S=64 on all 1,319 test drafts, with a two-sided exact McNemar test. It is reported with the share of random gates, at the same edit count, that score at or above it.
+  - Every other test comparison is secondary and unadjusted, as on dev. The S=8 vote and GRU gate + vote are also labeled exploratory.
+  - Every test setup is reported, including those below SpecRef.
+- **Pinned LLaDA check.** The saved test SpecRef runs record no LLaDA revision. SpecRef S=64 is rerun with the pinned revision on 100 test drafts, drawn with seed 10423 from the sorted test IDs. Each edit is compared with the saved run's, and the result is reported as the number of identical edits. The gate and vote arms use the saved test runs, as pre-registered, whatever the count.
+
+| # | Test run | Data | Output | Estimated cost |
+|---|---|---|---|---|
+| 28a | Gate and line router scores from the frozen fit | test 1,319 | `results/t5g_fit/predictions_test.json` (launch record in `results/t5g_predict_test/`) | ~$0.10 |
+| 28b | Pinned SpecRef S=64 check | test 100 | `results/t5g_specref_pin_test100/` | ~$0.20 |
+| 28c | Line plus tail mask plan | test 1,319 | `results/t5g_linetail_plan_test1319/` | cents |
+| 28d | Line plus tail and exact-count entropy for 3 routers | test 1,319 | `results/t5g_linetail_test1319/` | ~$3 |
+| 28e | Score every test setup and replay | test 1,319 | `results/t5g_test_eval/` | $0 |
 
 ## Launch, compute and code
 
