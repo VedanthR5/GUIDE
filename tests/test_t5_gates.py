@@ -259,3 +259,19 @@ def test_dev_summary_replays_and_scores_identically():
     frozen = json.loads((cli.FIT / "frozen.json").read_text())
     again = score.score_set(sets["dev100"], preds["gold"], s64, s8, preds, frozen, linetail)
     assert again["arms"] == saved["sets"]["dev100"]["arms"]
+
+
+def test_reports_are_written_from_the_saved_summaries(tmp_path):
+    from t5_gates import report
+    for which in ("dev", "test"):
+        src = common.RESULTS / f"t5g_{which}_eval/summary.json"
+        if not src.exists():
+            continue
+        (tmp_path / which).mkdir()
+        dst = tmp_path / which / "summary.json"
+        dst.write_text(src.read_text())
+        text = report.write_report(dst, which).read_text()
+        assert "GRU gate at break-even (primary)" in text and "-0.0" not in text and "+0.0" not in text
+        assert text == (src.parent / "report.md").read_text()
+    assert report.p_text(0.00009) == "< 0.001" and report.p_text(0.046) == "0.046" and report.p_text(0.51) == "0.51"
+    assert report.points(-0.0004) == "0.0" and report.points(0.0175) == "+1.8"

@@ -8,6 +8,7 @@
     python -m t5_gates.cli pin-check
     python -m t5_gates.cli score --set test
     python -m t5_gates.cli replay --set test
+    python -m t5_gates.cli report --set dev|test
 
 Remote outputs are copied into results/ first, for example
     modal volume get guide-data results/t5g_fit results/
@@ -118,6 +119,11 @@ def cmd_replay(which: str) -> dict:
     return replay(RESULTS / EVAL[which] / "summary.json")
 
 
+def cmd_report(which: str) -> dict:
+    from .report import write_report
+    return {"written": str(write_report(RESULTS / EVAL[which] / "summary.json", which).relative_to(ROOT))}
+
+
 def cmd_pin_check() -> dict:
     """The pinned SpecRef S=64 check against the saved test run, draft by draft (see the card's Test plan)."""
     from .common import TEST_RUNS
@@ -140,7 +146,7 @@ def main() -> None:
     sub.add_parser("write-configs")
     sub.add_parser("freeze")
     sub.add_parser("pin-check")
-    for name in ("score", "replay"):
+    for name in ("score", "replay", "report"):
         p = sub.add_parser(name)
         p.add_argument("--set", choices=["dev", "test"], required=True)
     a = ap.parse_args()
@@ -152,6 +158,8 @@ def main() -> None:
         result = cmd_freeze()
     elif a.cmd == "pin-check":
         result = cmd_pin_check()
+    elif a.cmd == "report":
+        result = cmd_report(a.set)
     elif a.cmd == "score":
         result = {k: v for k, v in cmd_score(a.set).items() if k != "sets"} | {"written": True}
     else:

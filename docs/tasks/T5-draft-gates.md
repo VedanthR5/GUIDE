@@ -1,6 +1,6 @@
 # T5 draft gates, line routers, S=8 vote and Soft hints
 
-RQ: RQ6 (draft gates, line routers), RQ5 (S=8 answer vote), RQ7 (Soft hints)          Status: in progress
+RQ: RQ6 (draft gates, line routers), RQ5 (S=8 answer vote), RQ7 (Soft hints)          Status: done, results pending team review
 Depends on: T1 (frozen dev and test drafts, saved SpecRef test runs), T5 (500-draft router cohort and judge labels)
 Command: `python -m t5_gates.launch plan <kind> --run-name <name> ...`, then `modal run t5_gates/modal_app.py::launch --run-name <name>` after an approval file is written. Local steps use `python -m t5_gates.cli` (see `t5_gates/README.md`).
 Outputs: `results/t5g_*/` (see Runs)
@@ -13,6 +13,58 @@ Feeds: Table: draft gates and line routers against full SpecRef. Figure: GRU gat
 ## Question
 
 SpecRef repairs wrong drafts but also breaks correct ones, because it edits every draft. The T5 judge gate showed that editing only drafts a finder flags can keep most repairs while preventing breaks. This card asks whether a cheap model trained on Phi-2's own signals can make that decision without a judge call at inference, and whether better-placed line plus tail masks or a second refinement opinion help further.
+
+## Results
+
+Added December 1, 2026, after every planned run. Full tables: [test](../../results/t5g_test_eval/report.md), [dev 400 and dev 100](../../results/t5g_dev_eval/report.md).
+
+**No draft gate improved accuracy significantly over full SpecRef. The pre-registered GRU gate matched SpecRef while editing two-thirds of the test drafts and breaking 68 correct drafts instead of 112. Line plus tail from each of the three line routers fixed 2.6 to 3.0 times as many wrong drafts as entropy at the same per-draft token count, a clear difference on test for all three.**
+
+| Test setup (1,319 problems) | Correct | Fixes (of 696 wrong) | Breaks (of 623 right) | Share edited | Against its comparison |
+|---|---|---|---|---|---|
+| GRU gate at break-even (primary) | 732 (55.5%) | 177 | 68 | 0.67 | SpecRef: 44 wins, 37 losses, p = 0.51 |
+| Full SpecRef S=64 | 725 (55.0%) | 214 | 112 | 1.00 | |
+| Random gate, same 884 drafts | 691.5 (mean) | | | 0.67 | 0 of 10,000 draws reach 732 |
+| Perfect gate (ceiling) | 837 (63.5%) | 214 | 0 | 0.53 | |
+| Line plus tail, current router | 736 (55.8%) | 159 | 46 | 0.46 | Entropy, same count (662): 131 wins, 57 losses, p < 0.001 |
+| Line plus tail, GRU line router | 729 (55.3%) | 148 | 42 | 0.45 | Entropy, same count (655): 130 wins, 56 losses, p < 0.001 |
+| Line plus tail, transformer line router | 730 (55.3%) | 156 | 49 | 0.47 | Entropy, same count (664): 129 wins, 63 losses, p < 0.001 |
+| Phi-2 draft | 623 (47.2%) | | | 0 | |
+
+- **Primary.**
+  - **Test:** the GRU gate at break-even scored 732 against 725 for full SpecRef S=64. The paired difference is +0.5 points (95% interval -0.8 to +1.9). It skipped LLaDA on a third of the drafts, kept 177 of SpecRef's 214 fixes and avoided 44 of its 112 breaks.
+  - **Random control:** none of 10,000 random gates of the same size reached 732. They averaged 691.5.
+  - **Dev 400:** the gate scored 258 against 251 (14 wins, 7 losses, p = 0.19).
+  - **Dev 100 side table:** it scored 63 against 65 (2 wins, 4 losses).
+- **Other gates (secondary, unadjusted).**
+  - **At break-even:** logistic regression scored 743 (38 wins, 20 losses, p = 0.025, interval +0.2 to +2.5). The transformer scored 735 and trees 729, neither detectably different from SpecRef.
+  - **Below SpecRef, none significantly:** every gate at 0.5 (705 to 716), the entropy gate at the GRU gate's count (719), and the current router as a gate (714).
+  - **Multiple comparisons:** test has 14 secondary comparisons. The logistic regression result would not pass a Bonferroni cutoff across them (0.05 / 14 = 0.0036).
+- **Votes (exploratory).**
+  - The S=8 vote scored 755 (38 wins, 8 losses, p < 0.001, interval +1.3 to +3.3).
+  - GRU gate + vote scored 746 (61 wins, 40 losses, p = 0.046).
+- **Line plus tail.**
+  - **Against entropy at the same count:** the three routers led by +5.6, +5.6 and +5.0 points, and all three would pass the Bonferroni cutoff. Entropy at the same per-draft count fixed 50 to 61 wrong drafts, where line plus tail fixed 148 to 159.
+  - **Dev 400:** the same comparisons pointed the same way but were not significant (p = 0.15, 0.067 and 0.26).
+  - **Beside full SpecRef:** line plus tail was level (p = 0.57 to 0.86). It hid 0.28 to 0.30 of tokens against SpecRef's 0.86 and broke 42 to 49 correct drafts against 112.
+  - **Abstentions:** the routers flagged no line in 710, 722 and 695 drafts, which kept Phi-2's text.
+- **Soft hints (dev only, per the test plan).** On dev 400, Soft hint 20% scored 243 and Soft hint 50% scored 219, against SpecRef's 251 (p = 0.32 and 0.001). The 50% hint changed 4% of draft tokens.
+- **GRU curve (descriptive).** On test, GRU gate accuracy rose with the share of drafts edited to 740 at 70% and fell to 725 at 100%. The break-even cutoff edited 67%.
+
+**What this means.**
+- **Selection.** Phi-2's own signals carry real information about which drafts are wrong. A gate trained on 500 drafts, with no LLM call, is far above chance and matches SpecRef with fewer breaks and less LLaDA work. It recovers a small part of what selection can gain, though: 7 of the 112 problems a perfect gate gains over SpecRef.
+- **Placement.** This is the clearer result. A cheap line router starts the mask where errors are often enough to beat entropy at the same count by about 5 points on test. The judge's line plus tail in the [T5 held-out confirmation](../../results/rq6_refine_test_judge_d9a835d5d7ab_delta/report.md) points the same way at about twice the gain (+10.7 points), on the same drafts with a different finder.
+
+**Checks.**
+- **Inputs:** all 2,319 drafts matched their frozen references, and every draft's token IDs decoded to its text (`results/t5g_inputs/verify.json`).
+- **Masks:** the rebuilt SpecRef masks matched the saved masks on 1,419 of 1,419 drafts (`results/t5g_mask_check/`).
+- **No unscored drafts:** every dev and test draft received gate and line scores.
+- **Order:**
+  - `frozen.json` (SHA-256 `bf55f63e0764`) was committed before any dev 400 scoring.
+  - The test plan was committed before any test job.
+- **Pinned LLaDA:** every LLaDA load named revision `08b83a6`. The pinned SpecRef S=64 check reproduced 100 of 100 saved test edits exactly (`results/t5g_specref_pin_test100/compare.json`).
+- **Replay:** `python -m t5_gates.cli replay --set dev` and `--set test` agree on every reported count and McNemar result: 24 setups on dev 400, 22 on dev 100 and 22 on test.
+- **Compute:** 3.74 L40S GPU-hours and $7.30 at the ledger's GPU-only rate, in `docs/compute_log_t5_gates_modal.csv`.
 
 ## Frozen inputs
 
