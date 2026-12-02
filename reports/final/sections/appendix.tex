@@ -195,6 +195,39 @@ Table~\ref{tab:judge-test} summarizes each policy's outcomes, and Table~\ref{tab
 \label{fig:judge-policy}
 \end{appendixasset}
 
+\Needspace{9\baselineskip}
+\subsection{Learned placement and draft selection}
+\label{sec:learned-detail}
+The follow-up uses the same 1,319 test drafts and the same final-answer scorer as the judge-guided evaluation. We fit the models on 500 training drafts and selected model settings by five-fold cross-validation within those drafts. The line models use Phi-2 features and learn from judge labels and verified arithmetic errors. The recurrent and transformer models also use Phi-2's internal line representations. To set the cutoffs, we used predictions on correct training drafts left out of each fit and allowed at most one quarter of them to have a line flagged. At test time the first line above the cutoff that maps to editable tokens determines the suffix. The comparison uses an entropy mask of the same size on that exact draft, including an empty mask when the router abstains. Table~\ref{tab:learned-placement} gives the three pairs.
+
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/followup_placement}
+\caption{Secondary placement comparisons on 1,319 test drafts. Each line router is paired with the entropy control immediately below it. Fixes and breaks count outcomes among 696 wrong and 623 correct drafts, respectively. Selected is the share of drafts flagged for editing. Masked is the mean share of tokens hidden across all drafts, including zeros. Accuracy differences are in points with paired 95\% bootstrap intervals and exact McNemar tests.}
+\label{tab:learned-placement}
+\end{appendixasset}
+
+The draft gate predicts whether the whole draft is wrong. The primary GRU cutoff uses SpecRef's repair and break rates on training drafts: if $q$ is the probability that a draft is wrong, an edit breaks even when its estimated chance of a fix, $qF$, equals its estimated chance of a break, $(1-q)B$. We used that cutoff on held-out drafts without changing it. The gate keeps the original draft for unselected problems and uses the saved SpecRef edit for selected ones. The random control selected the same number of drafts. None of its 10,000 draws reached the GRU gate's 732 correct answers. We also checked the saved SpecRef baseline against the pinned LLaDA revision. All 100 checked test edits matched exactly.
+
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/followup_gates}
+\caption{Draft gates and exploratory voting on the 1,319 test drafts. Differences are against full SpecRef at 64 diffusion steps. The break-even GRU is the primary comparison for this follow-up. Other learned gates are secondary, and $p$-values are unadjusted. The perfect gate uses ground-truth draft correctness to show the best outcome possible by selecting among the saved SpecRef edits. Selected counts policy decisions, which can include drafts with empty masks. A single masked share is undefined for a vote over several answers.}
+\label{tab:learned-gates}
+\end{appendixasset}
+
+The exploratory vote takes the majority answer among the original draft and the 8- and 64-step SpecRef edits. If no two answers agree, it uses the 64-step answer when available and otherwise the original answer. On test, it reached 57.2\% versus 55.0\% for full SpecRef (Table~\ref{tab:learned-gates}). Soft hints used the same positions as SpecRef but supplied some of the original token embedding at each masked position. We tested them only on development drafts. The stronger hint cut SpecRef's breaks from 23 to 1 while giving up 54 of 73 fixes, which lowered accuracy by 8.0 points (Table~\ref{tab:learned-dev}).
+
+\begin{appendixasset}{table}
+\small
+\setlength{\tabcolsep}{3pt}
+\input{tables/followup_dev}
+\caption{Follow-up on 400 development drafts, with 199 initially wrong and 201 correct. Router differences use the corresponding entropy control. Gate, vote and Soft differences use full SpecRef. For Soft, the masked column is mean blend strength rather than the share of positions touched. The complete development and test comparisons, including the descriptive sweep over the share of drafts selected, are in the saved study summaries.}
+\label{tab:learned-dev}
+\end{appendixasset}
+
 \Needspace{10\baselineskip}
 \section{Code experiments}
 \label{sec:code-detail}
@@ -254,7 +287,7 @@ Table~\ref{tab:compute} breaks down logged GPU and CPU-sandbox activity. Table~\
 \small
 \setlength{\tabcolsep}{4pt}
 \input{tables/compute}
-\caption{Logged GPU use by compute ledger. The main ledger covers our Modal workspace and the NCSA Delta allocation. The code comparisons ran in a separate Modal workspace with its own billing limit. Paid is the estimate at each platform's own rate, and Delta's allocation is not billed in dollars. At Modal rates prices every GPU-hour at Modal's on-demand rate.}
+\caption{Logged GPU use by compute ledger. The main ledger covers our Modal workspace and the NCSA Delta allocation. The code comparisons and the learned-gate and router follow-up have separate Modal ledgers. CPU jobs are counted as jobs and contribute no GPU time. Paid is the estimate at each platform's own rate. The Delta allocation was unbilled. The last column values GPU time at Modal's on-demand rates.}
 \label{tab:compute}
 \end{appendixasset}
 \begin{appendixasset}{table}
@@ -276,6 +309,7 @@ Table~\ref{tab:compute} breaks down logged GPU and CPU-sandbox activity. Table~\
 \item November 27: completed error labels, the finder comparison, the router study, the human-identified error experiment and development judge-guided refinement, then froze the held-out comparison. The first test run on Modal stopped at the workspace billing limit before saving any edits.
 \item November 28: completed the held-out comparison on an NCSA Delta A100 through checkpoint resume, and ran the selective-mask and statement-mask code comparisons.
 \item November 29: replayed the held-out and code numbers with independent scripts and approved the results for this report.
+\item November 30 to December 1: froze thresholds on training drafts, ran the learned draft gates and line routers, checked that pinned SpecRef reproduced the saved edits and replayed the development and held-out comparisons from the saved outcomes.
 \end{itemize}
 
 \Needspace{8\baselineskip}
@@ -294,8 +328,10 @@ Refill and evaluation & \texttt{refine.py} 38--98, \texttt{evaluate.py} 29--67 \
 Checker and router & \texttt{checker.py} 127--166, \texttt{router.py} 34--121 \\
 Judge-suffix and statement masks & \texttt{t5\_refine.py} 33--55, \texttt{code\_statement\_mask.py} 67--116 \\
 Held-out judge calls and mask plan & \texttt{scripts/t5\_test\_confirmation.py} 276--343 \\
+Learned models and cutoffs & \texttt{t5\_gates/fit.py} 95--198, 224--267 \\
+Router masks and gate evaluation & \texttt{t5\_gates/refill.py} 67--110, \texttt{t5\_gates/score.py} 65--144 \\
 \hline
 \end{tabular}
-\caption{Project code by stage. Paths are relative to \texttt{src/guide/} unless prefixed with \texttt{scripts/}.}
+\caption{Project code by stage. Paths are relative to \texttt{src/guide/} unless prefixed with \texttt{scripts/} or \texttt{t5\_gates/}.}
 \label{tab:implementation}
 \end{appendixasset}

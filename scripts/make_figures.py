@@ -55,15 +55,22 @@ FINAL_ARENAS = [("Selective ($\\rho$ over all tokens)", "Masked share $\\rho$"),
 TEST_RUN = ROOT / "results" / "rq6_refine_test_judge_d9a835d5d7ab_delta"
 
 
-def heldout(out: Path) -> Path:
+def heldout(out: Path, *, include_followup: bool = False) -> Path:
     manifest = json.loads((TEST_RUN / "manifest.json").read_text())
     if manifest["config"].get("final") is not True:
         raise SystemExit("The held-out comparison is not approved for the report")
-    return figures.heldout(json.loads((TEST_RUN / "metrics.json").read_text()), out)
+    followup = None
+    if include_followup:
+        summary = approved(ROOT / "results" / "t5g_test_eval" / "summary.json")
+        if summary is None:
+            raise SystemExit("The held-out router follow-up is not approved for the report")
+        followup = summary["sets"]["test"]["arms"]
+    return figures.heldout(json.loads((TEST_RUN / "metrics.json").read_text()), out, followup)
 
 
 FINAL_FIGURES = {
     "heldout.pdf": heldout,
+    "heldout_followup.pdf": lambda out: heldout(out, include_followup=True),
     "fb_vs_budget_dev.pdf": lambda out: figures.fb_vs_budget(
         load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv"), "dev", out, specref_free_share_dev(),
         titles=FINAL_ARENAS),

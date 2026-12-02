@@ -1,4 +1,4 @@
 \Needspace{6\baselineskip}
 \section{Code overview}
 \label{sec:code-overview}
-We wrote a configuration-driven Python pipeline that caches drafts and token scores, generates masks, refills them with LLaDA and scores paired outcomes. Table~\ref{tab:implementation} maps stages to code. We reused Transformers, Datasets and bitsandbytes for models and data, SciPy for router optimization, EvalPlus for stricter tests and the OpenAI API for judging. The infiller follows LLaDA's low-confidence remasking schedule.
+We wrote a configuration-driven Python pipeline that caches drafts and token scores, generates masks, refills them with LLaDA and scores paired outcomes. The follow-up fits line routers and draft gates on stored Phi-2 features. It uses the same infiller for new masks and selects among cached SpecRef edits when the gate changes only which drafts to edit. Table~\ref{tab:implementation} maps both workflows to code. We reused Transformers, Datasets and bitsandbytes for models and data, SciPy and PyTorch for learned finders, EvalPlus for stricter tests and the OpenAI API for judging. The infiller follows LLaDA's low-confidence remasking schedule.

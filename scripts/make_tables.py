@@ -61,6 +61,7 @@ LEDGERS = (
     ("Main", "compute_log.csv"),
     ("Code policies", "compute_log_t3c_modal.csv"),
     ("Statement masks", "compute_log_t3d_modal.csv"),
+    ("Learned refinement", "compute_log_t5_gates_modal.csv"),
 )
 
 
@@ -97,6 +98,7 @@ def build_final() -> dict[str, str]:
         "router_features.tex": final_tables.router_dev(results, by_feature=True),
         "router_processbench.tex": final_tables.processbench(results),
         **final_tables.held_out(results),
+        **final_tables.followup(results),
         **final_tables.code_masking(results, include_plus=True),
         "code_statement.tex": final_tables.code_statement(results),
         "judge_api.tex": final_tables.judge_api(results),
