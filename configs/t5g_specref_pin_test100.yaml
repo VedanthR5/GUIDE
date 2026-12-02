@@ -1,0 +1,117 @@
+# T5 draft gates (docs/tasks/T5-draft-gates.md). Written by `python -m t5_gates.cli write-configs`.
+stage: refine
+run_name: t5g_specref_pin_test100
+rq: RQ6
+score: entropy
+final: false
+data:
+  split: test
+  cache_tag: t5g
+  ids:
+  - gsm8k-test-1004
+  - gsm8k-test-1033
+  - gsm8k-test-1097
+  - gsm8k-test-1116
+  - gsm8k-test-1124
+  - gsm8k-test-1126
+  - gsm8k-test-1132
+  - gsm8k-test-114
+  - gsm8k-test-1141
+  - gsm8k-test-115
+  - gsm8k-test-1172
+  - gsm8k-test-1187
+  - gsm8k-test-1188
+  - gsm8k-test-1195
+  - gsm8k-test-1210
+  - gsm8k-test-1227
+  - gsm8k-test-1259
+  - gsm8k-test-1274
+  - gsm8k-test-1275
+  - gsm8k-test-1295
+  - gsm8k-test-1305
+  - gsm8k-test-1313
+  - gsm8k-test-138
+  - gsm8k-test-146
+  - gsm8k-test-15
+  - gsm8k-test-185
+  - gsm8k-test-194
+  - gsm8k-test-212
+  - gsm8k-test-215
+  - gsm8k-test-249
+  - gsm8k-test-286
+  - gsm8k-test-287
+  - gsm8k-test-288
+  - gsm8k-test-304
+  - gsm8k-test-306
+  - gsm8k-test-312
+  - gsm8k-test-327
+  - gsm8k-test-331
+  - gsm8k-test-34
+  - gsm8k-test-37
+  - gsm8k-test-385
+  - gsm8k-test-388
+  - gsm8k-test-393
+  - gsm8k-test-407
+  - gsm8k-test-416
+  - gsm8k-test-434
+  - gsm8k-test-436
+  - gsm8k-test-441
+  - gsm8k-test-45
+  - gsm8k-test-458
+  - gsm8k-test-46
+  - gsm8k-test-463
+  - gsm8k-test-478
+  - gsm8k-test-491
+  - gsm8k-test-515
+  - gsm8k-test-518
+  - gsm8k-test-544
+  - gsm8k-test-554
+  - gsm8k-test-567
+  - gsm8k-test-573
+  - gsm8k-test-578
+  - gsm8k-test-586
+  - gsm8k-test-595
+  - gsm8k-test-613
+  - gsm8k-test-621
+  - gsm8k-test-630
+  - gsm8k-test-633
+  - gsm8k-test-652
+  - gsm8k-test-671
+  - gsm8k-test-680
+  - gsm8k-test-689
+  - gsm8k-test-711
+  - gsm8k-test-727
+  - gsm8k-test-745
+  - gsm8k-test-754
+  - gsm8k-test-780
+  - gsm8k-test-783
+  - gsm8k-test-787
+  - gsm8k-test-804
+  - gsm8k-test-805
+  - gsm8k-test-808
+  - gsm8k-test-831
+  - gsm8k-test-849
+  - gsm8k-test-85
+  - gsm8k-test-859
+  - gsm8k-test-862
+  - gsm8k-test-864
+  - gsm8k-test-88
+  - gsm8k-test-886
+  - gsm8k-test-889
+  - gsm8k-test-89
+  - gsm8k-test-90
+  - gsm8k-test-900
+  - gsm8k-test-932
+  - gsm8k-test-934
+  - gsm8k-test-945
+  - gsm8k-test-95
+  - gsm8k-test-954
+  - gsm8k-test-958
+  - gsm8k-test-973
+mask:
+  name: topk
+  k: 0.6
+  specref_expand: true
+  math_chars: strict
+refine:
+  steps: 64

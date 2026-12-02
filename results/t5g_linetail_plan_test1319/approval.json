@@ -1,0 +1,7 @@
+{
+  "approver": "Shyamak (approved the T5 draft-gates runs in session, 2026-11-30)",
+  "plan_sha256": "e66240d3d08123bc783a8d36bf16fa21852df54ca388aab23b0ab9ab0346a082",
+  "cost_sha256": "16bfd8b54cb2ed01995cadaa7a4e305fe927e161a8af6cd4b770ae780e43cb7b",
+  "max_usd": 0.0475,
+  "monthly_ceiling_usd": 30.0
+}

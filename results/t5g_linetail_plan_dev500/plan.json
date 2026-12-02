@@ -1,0 +1,11 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "kind": "plan_linetail",
+  "run_name": "t5g_linetail_plan_dev500",
+  "args": {
+    "split": "dev",
+    "frozen_sha256": "bf55f63e076452cf5b7f5b7ad5659d3aa34e5f6ee80827a0114cf4751d557b37"
+  },
+  "inputs_sha256": {},
+  "code_commit": "2d62158b127d836653b259bb2853e404e710271e"
+}

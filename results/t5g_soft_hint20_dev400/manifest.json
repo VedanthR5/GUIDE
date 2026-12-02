@@ -1,0 +1,35 @@
+{
+  "scorer_version": "gsm8k-v3",
+  "n": 400,
+  "seeds": 1,
+  "config": {
+    "stage": "soft_hint",
+    "run_name": "t5g_soft_hint20_dev400",
+    "rq": "RQ7",
+    "final": false,
+    "score": "entropy",
+    "data": {
+      "split": "dev"
+    },
+    "mask": {
+      "name": "topk",
+      "k": 0.6,
+      "specref_expand": true,
+      "choose_from": "all",
+      "math_expand": true,
+      "math_chars": "strict",
+      "window": 2,
+      "position_cutoff": 150,
+      "hint_strength": 0.8
+    },
+    "refine": {
+      "steps": 64,
+      "temperature": 0.0,
+      "seeds": [
+        0
+      ]
+    }
+  },
+  "llada_revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+  "wall_seconds": 1340.253984451294
+}

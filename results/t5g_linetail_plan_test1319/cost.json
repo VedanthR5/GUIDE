@@ -1,0 +1,10 @@
+{
+  "kind": "plan_linetail",
+  "gpu": null,
+  "cpu": 4,
+  "memory_gib": 16,
+  "estimated_seconds": 60.0,
+  "budget_check_seconds": 540.0,
+  "usd_per_second": 8.792e-05,
+  "budget_check_usd": 0.0475
+}

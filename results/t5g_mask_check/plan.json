@@ -1,0 +1,16 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "kind": "mask_check",
+  "run_name": "t5g_mask_check",
+  "args": {
+    "saved_runs": {
+      "dev": "decomp_specref_dev",
+      "test": "specref_topk_s64_test"
+    }
+  },
+  "inputs_sha256": {
+    "results/decomp_specref_dev/per_problem.jsonl": "05b350e58739b049890b0b7dd22ac32aa7a3aa4dfce854fc1a0196a033d188d2",
+    "results/specref_topk_s64_test/per_problem.jsonl": "e8b16503fe7c71f380c1cfc5b1c7129f389599dd4123f80f292163865a5cbb7f"
+  },
+  "code_commit": "13b7669b73b6cb0405355c15bf7fc86c098edbee"
+}
