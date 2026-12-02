@@ -1,2 +1,5 @@
 \section{Conclusion}
-\draftnote{Write the findings for placement, localization and repair. Include the tested router limits, the small blinded reasoning review and the code results: small selective masks protected working programs, and whole-statement masks broke more programs than equal-count entropy while keeping them compilable. Explain the scope of the finding-and-fixing analysis.}
+\label{sec:conclusion}
+Deciding what to hide can turn diffusion refinement's tradeoff into a gain. On held-out GSM8K, rewriting from the judge's first wrong line reached 62.3\% accuracy and broke about a quarter as many correct drafts as SpecRef. At equal counts, the judge's mask added far more repairs than breaks relative to entropy. Using the judge to select among saved SpecRef edits prevented 87 breaks and gave up 24 fixes.
+
+On development drafts, rewriting dependent steps fixed answers the first-line mask left wrong. The next test is GUIDE against the judge's own answers.

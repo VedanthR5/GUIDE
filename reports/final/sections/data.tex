@@ -1,2 +1,14 @@
-\section{Data and evaluation}
-\draftnote{Reuse the descriptions of GSM8K, the code suites, frozen drafts, pairing and scoring. Add the human first-error reference, the narrower oracle cohort, ProcessBench and the frozen GSM8K test split. Define fix and break rates with their distinct denominators. Document how judge abstentions and failures enter the test denominator.}
+\section{Data, models and evaluation}
+\label{sec:data}
+The task is to improve a finished draft by masked rewriting. We keep SpecRef's models, Phi-2 in 4-bit precision decoding greedily for up to 384 tokens and LLaDA-8B-Instruct refilling over 64 steps, so the replication anchors every comparison. Every policy edits the same draft of each problem, so outcomes are paired.
+
+\textbf{Math.} GSM8K suits this study because each problem has one numeric answer and Phi-2 solves about half of them, so both repairs and breaks occur often enough to measure \citep{cobbe2021gsm8k}. We split the 7,473 training problems into 6,973 to train a line-scoring model called a router and 500 for development, and keep the 1,319 test problems for the replication and the final comparison. A fixed sample of 100 development problems is the pilot for exploratory comparisons, and the other 400 confirm the placement result under an analysis plan fixed before scoring. A draft is correct when its final numeric answer matches the reference. The scorer reads an explicitly stated answer, or else the first quantity in the final sentence, and lines split at line breaks and sentence ends. Team members marked the first wrong line of development drafts without seeing any finder's output, and a second reader labeled some of the same drafts before we resolved disagreements. ProcessBench adds 400 GSM8K solutions written by other models, each labeled with its first wrong step or as correct \citep{zheng2025processbench}.
+
+\textbf{Code.} Code is a stricter test of breaking, because one changed line can make a working program fail its unit tests. We use the 500 MBPP and 164 HumanEval test tasks \citep{austin2021mbpp,chen2021humaneval}, their unit tests, and EvalPlus's stricter tests on all 164 HumanEval tasks and on the 221 MBPP test tasks it covers with matching function names \citep{liu2023evalplus}. The 90 MBPP validation tasks set code prompts and budgets.
+
+\textbf{Metrics.} The fix rate $F$ is the fraction of wrong drafts repaired, and the break rate $B$ is the fraction of correct drafts spoiled. Draft accuracy $A_0$ and edited accuracy $A$ satisfy
+\begin{equation}
+A = A_0 + (1-A_0)\,F - A_0\,B,
+\label{eq:acc}
+\end{equation}
+The hidden share $\rho$ is the mean fraction of draft tokens masked, counting empty masks as zero. We resample problems to estimate paired 95\% intervals. Exact McNemar tests count problems that only one policy got right. Model revisions and decoding settings are in Appendix~\ref{sec:repro}.

@@ -1,4 +1,5 @@
 {
+  "final": true,
   "rq": "RQ6",
   "benchmark": "ProcessBench GSM8K",
   "n": 400,

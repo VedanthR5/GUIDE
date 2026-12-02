@@ -2,7 +2,7 @@
   "rq": "RQ6",
   "stage": "finder_comparison",
   "split": "dev",
-  "final": false,
+  "final": true,
   "reference": {
     "provenance": "human_adjudicated",
     "freeze_date": "2026-11-27",

@@ -2,6 +2,10 @@
 
 Newest first. Each entry: date, decision, why. Protocol changes must be recorded here.
 
+## 2026-11-29 (Math results approved for the final report)
+
+Vedanth relayed the team's approval to use the completed and independently verified math results in the final report. Marked `final: true`: the human-identified error experiment (`rq9_oracle_07303cd70596af8f`), the held-out GSM8K test confirmation (`rq6_refine_test_judge_d9a835d5d7ab_delta`), development judge-guided refinement (`rq6_refine_judge_cb969a7c1efe`), the finder comparison (`rq6_finders_dev/summary.json`), both router summaries and the three ProcessBench summaries. No verification receipt hashes these files, so the receipts stand. `scripts/t5_reproduce.py` now ignores the `final` flag when it compares a rerun with the committed file. Superseded runs and diagnostic fits stay non-final. Approval for the manuscript does not mean the deferred checker audit or any other deferred review was done. The exploratory and held-out distinctions, negative results, cohort exclusions and limitations stay as recorded. [Final report](../reports/final/main.tex)
+
 ## 2026-11-29 (Automated replay satisfies protocol rule 8, and the code results are final)
 
 Vedanth relayed the team's decision that human verification is not required. An independent automated replay that reproduces a number from the saved outcomes now satisfies protocol rule 8, and the PR names the replay command. A second-person check remains an accepted alternative. The rule text in `protocol.md` is updated to match.

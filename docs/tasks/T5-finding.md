@@ -75,7 +75,7 @@ On the 79 adjudicated drafts, the judge found the first wrong line in 33 of 34 p
 | Judge-label router audit (20 train drafts) | **Not required.** Replaced by measured first-line precision of the judge: 32 of 42 (API) and 33 of 40 (Codex) on the human reference, 172 of 206 on ProcessBench. Not performed |
 | Numerical verification (protocol rule 8) | **Replaced for T5** by independent automated reproduction ([verification.json](../../results/rq6_verification.json)) and ChatGPT's reported recalculation at `3045a9f`. No human numerical review was performed |
 
-None of these runs is `final: true`. Marking them final for a report table is a separate team decision.
+On 2026-11-29 the team approved the finder comparison, router summaries, ProcessBench summaries and the development refinement run for the final report and marked them `final: true` (`decisions.md`). Superseded runs and diagnostic fits stay non-final.
 
 ### Compute and cost
 
