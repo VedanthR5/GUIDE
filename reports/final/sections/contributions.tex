@@ -5,20 +5,24 @@ We replicated SpecRef by November 18, confirmed placement and froze code setting
 \begin{table}[!ht]
 \centering
 \small
-\begin{tabular}{lr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
 \hline
-Team member & Total hours \\
+Project stage & Vedanth & Shiva & Shyamak \\
 \hline
-Vedanth Ramanathan & 22 \\
-Shiva Soundappan & 7 \\
-Shyamak Singh & 3 \\
+\shortstack[l]{Reading, research design\\and discussion} & 7.5 & 2.5 & 2.5 \\
+Implementation and debugging & 15 & 4 & 1.5 \\
+\shortstack[l]{Experiments, labeling\\and verification} & 10 & 5 & 4 \\
+Writing and review & 8 & 1.5 & 1.5 \\
+\hline
+\textbf{Total} & \textbf{40.5} & \textbf{13} & \textbf{9.5} \\
 \hline
 \end{tabular}
-\caption{Team-reported project hours by person.}
+\caption{Estimated person-hours by project stage, confirmed by the team.}
 \label{tab:hours}
 \end{table}
 
-\textbf{Human work.} Vedanth Ramanathan led the research design, wrote most of the pipeline and ran the replication, placement, judge-guided and held-out experiments. Shiva Soundappan ran the Modal infrastructure, labeled the agreement sample, checked the human-identified error results and designed and ran both code comparisons. Shyamak Singh built Modal infrastructure, labeled first errors, reviewed the judge workflow and led the router work. Team members set the experimental design and stopping rules, labeled errors and dependencies, reviewed reasoning and interpreted the results (Table~\ref{tab:hours}).
+\textbf{Human work.} Vedanth Ramanathan led the research design and development of the main pipeline and ran the replication, placement and judge-guided refinement experiments. Shiva Soundappan set up cloud runs, designed and ran both code comparisons, labeled the agreement sample and checked the human-identified error results. Shyamak Singh helped set up cloud runs, labeled first errors and led the follow-up study on which drafts to edit and where to start the rewrite. He chose the experiments, set the rule for selecting held-out comparisons, approved the runs and reviewed the code and results. Table~\ref{tab:hours} gives each team member's estimated effort by stage.
 
 \Needspace{6\baselineskip}
-\textbf{AI use.} Claude Code and OpenAI Codex assisted with code, tests, job execution, analysis and writing. ChatGPT helped find literature and review plans. GPT-6.2 Sol independently read scorer outputs, GPT-6.2 Astra reviewed code and Google Antigravity reviewed a draft. A GPT model also served as the experimental judge. The team checked sampled drafts, edits and judge responses, adjudicated scorer disagreements and reviewed reasoning blind to the mask. CPU tests checked implementation and separate scripts replayed reported results from saved outcomes.
+\textbf{AI use.} Claude and ChatGPT were used for literature review synthesis and initial code scaffolding. We used Claude Code and OpenAI Codex to help with coding and with formatting and revising the manuscripts. For the draft-selection and error-location follow-up, Claude Code also ran the approved jobs and generated the tables. We checked the code with tests and recomputed the reported results from saved outputs.
