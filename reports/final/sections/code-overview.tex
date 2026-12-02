@@ -1,2 +1,4 @@
+\Needspace{6\baselineskip}
 \section{Code overview}
-\draftnote{Add the shared drafting, alignment, masking, refinement and scoring stages. Point readers to the launchers, CPU verification and commands for generating the tables.}
+\label{sec:code-overview}
+We wrote a configuration-driven Python pipeline that caches drafts and token scores, generates masks, refills them with LLaDA and scores paired outcomes. Table~\ref{tab:implementation} maps stages to code. We reused Transformers, Datasets and bitsandbytes for models and data, SciPy for router optimization, EvalPlus for stricter tests and the OpenAI API for judging. The infiller follows LLaDA's low-confidence remasking schedule.

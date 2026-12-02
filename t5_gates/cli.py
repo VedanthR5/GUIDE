@@ -110,7 +110,12 @@ def cmd_score(which: str) -> dict:
     for name, ids in sets.items():
         out["sets"][name] = score_set(ids, preds["gold"], s64, s8, preds, frozen, linetail,
                                       soft if name == "dev400" else None)
-    dump_json(RESULTS / EVAL[which] / "summary.json", out)
+    summary_path = RESULTS / EVAL[which] / "summary.json"
+    if summary_path.exists():
+        previous = json.loads(summary_path.read_text())
+        if previous.pop("final", False) is True and previous == out:
+            out = {"final": True, **out}
+    dump_json(summary_path, out)
     return out
 
 

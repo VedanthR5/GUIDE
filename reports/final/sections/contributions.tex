@@ -1,2 +1,24 @@
 \section{Timeline, human work and AI use}
-\draftnote{Summarize the dated milestones and who led each stage. Include a compact hours-by-stage table from the team's records. Separate human work from AI-assisted work and describe how the team checked the outputs. Put the detailed record in Appendix~\ref{sec:work-record}.}
+\label{sec:work}
+We replicated SpecRef by November 18, confirmed placement and froze code settings on November 19, completed development finder studies by November 27 and finished held-out refinement and code runs on November 28 (Appendix~\ref{sec:log-detail}).
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{lr}
+\hline
+Team member & Total hours \\
+\hline
+Vedanth Ramanathan & 22 \\
+Shiva Soundappan & 7 \\
+Shyamak Singh & 3 \\
+\hline
+\end{tabular}
+\caption{Team-reported project hours by person.}
+\label{tab:hours}
+\end{table}
+
+\textbf{Human work.} Vedanth Ramanathan led the research design, wrote most of the pipeline and ran the replication, placement, judge-guided and held-out experiments. Shiva Soundappan ran the Modal infrastructure, labeled the agreement sample, checked the human-identified error results and designed and ran both code comparisons. Shyamak Singh built Modal infrastructure, labeled first errors, reviewed the judge workflow and led the router work. Team members set the experimental design and stopping rules, labeled errors and dependencies, reviewed reasoning and interpreted the results (Table~\ref{tab:hours}).
+
+\Needspace{6\baselineskip}
+\textbf{AI use.} Claude Code and OpenAI Codex assisted with code, tests, job execution, analysis and writing. ChatGPT helped find literature and review plans. GPT-6.2 Sol independently read scorer outputs, GPT-6.2 Astra reviewed code and Google Antigravity reviewed a draft. A GPT model also served as the experimental judge. The team checked sampled drafts, edits and judge responses, adjudicated scorer disagreements and reviewed reasoning blind to the mask. CPU tests checked implementation and separate scripts replayed reported results from saved outcomes.

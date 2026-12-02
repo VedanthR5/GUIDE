@@ -1,6 +1,6 @@
 # T5 draft gates, line routers, S=8 vote and Soft hints
 
-RQ: RQ6 (draft gates, line routers), RQ5 (S=8 answer vote), RQ7 (Soft hints)          Status: done, results pending team review
+RQ: RQ6 (draft gates, line routers), RQ5 (S=8 answer vote), RQ7 (Soft hints)          Status: done, results approved for the final report (2026-12-02)
 Depends on: T1 (frozen dev and test drafts, saved SpecRef test runs), T5 (500-draft router cohort and judge labels)
 Command: `python -m t5_gates.launch plan <kind> --run-name <name> ...`, then `modal run t5_gates/modal_app.py::launch --run-name <name>` after an approval file is written. Local steps use `python -m t5_gates.cli` (see `t5_gates/README.md`).
 Outputs: `results/t5g_*/` (see Runs)

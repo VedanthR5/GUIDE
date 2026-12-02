@@ -10,6 +10,10 @@ modal:
   A100-80GB: 2.50
   H100: 3.95      # Modal may run it on an H200 at the same price
   H200: 4.54
+aws:
+  # g6e.xlarge (one L40S), on-demand, us-east-1. Third-party listings checked 2026-11-29:
+  # https://compute.doit.com/spot/us-east-1/g6e.xlarge and https://www.economize.cloud/resources/aws/pricing/ec2/g6e.xlarge/
+  L40S: 1.861
 colab:
   T4: 0.0        # free tier; report the equivalent cloud price in the paper
   L4: 0.0

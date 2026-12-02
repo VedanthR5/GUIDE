@@ -1,16 +1,16 @@
-\section{Approach}
-\draftnote{Carry over the revised midway's SpecRef replication, selective and all-math rules, Soft blending and the definitions of total and free-token masked share. Introduce the study with Figure~\ref{fig:pipeline} and explain the judge's decision with Figure~\ref{fig:judge-policy}. Describe the saved-edit gate, the same-count entropy control and the finder-free suffix alongside the judge policy.}
+\section{Methods}
+\label{sec:approach}
+\textbf{SpecRef and masking controls.} Phi-2 uses entropy to measure its uncertainty about each token. SpecRef hides the most uncertain 60\% of tokens, a window around digits and arithmetic operators and the tail starting at zero-based index 150. We call the window and tail the fixed rules. LLaDA fills the hidden positions and leaves visible tokens in place.
+
+TopK hides a fixed share of the most uncertain tokens, Thresh hides tokens above a threshold and Random chooses uniformly. Graded hides more uncertain tokens with higher probability. Soft mixes token and mask representations and regenerates every position with a nonzero mask weight. We set budgets on development drafts. With the fixed rules on, budgets apply to the remaining tokens. We match Soft's mean blend strength to the other rules' hidden share. Exact-count comparisons match the number of tokens hidden on \emph{each} draft (Appendix~\ref{sec:mask-detail}).
 
 \begin{figure*}[t]
-  \centering
-  \input{figures/pipeline}
-  \caption{Study overview. Within each comparison, policies start from the same \mbox{Phi-2} drafts. LLaDA fills the masked positions on edited drafts. Scoring checks final answers on GSM8K and runs unit tests on code. We assess first-error localization separately using human-labeled drafts and ProcessBench.}
-  \label{fig:pipeline}
+\centering
+\includegraphics[width=\textwidth]{figures/fb_vs_budget_main}
+\caption{Fix and break rates on 100 development problems. Left, all tokens are eligible. Right, the math window and tail are hidden first, and the axis gives the hidden share of the remaining tokens. Points show realized shares (mean blend strength for Soft), offset by rule. Bars show 95\% intervals. Gray lines mark target shares and stars mark full SpecRef.}
+\label{fig:budget}
 \end{figure*}
 
-\begin{figure}[t]
-  \centering
-  \input{figures/judge-policy}
-  \caption{Judge-guided suffix policy on GSM8K. A usable line determines where the mask starts. The dashed path carries the original draft straight to scoring when the judge supplies no usable line.}
-  \label{fig:judge-policy}
-\end{figure}
+\textbf{Human locations and automatic finders.} We hide the first wrong line human readers identified, either alone or with its dependent lines. Each entropy control hides the same number of tokens on that draft. A blinded reviewer examined eight drafts under all four masks (Appendix~\ref{sec:oracle-detail}). To find errors automatically, an arithmetic checker flags the first incorrect equation. Entropy flags the most uncertain line. A third finder, the router, learns to score lines using Phi-2 features and the checker's flags. A language model judge reads the question and numbered draft without the answer key and returns a first wrong line or abstains (Appendix~\ref{sec:repro}).
+
+\textbf{Judge-guided editing.} The judge suffix hides from the first wrong line through the end. Drafts without a usable location stay unchanged. The entropy control masks exactly as many tokens on each of the same drafts. Judge-gated SpecRef applies saved SpecRef edits only where the judge found an error. The finder-free suffix masks a fixed final fraction of every draft, set to the judge suffix's mean hidden share on development. Before testing, we chose the judge suffix versus same-count entropy as the primary comparison.

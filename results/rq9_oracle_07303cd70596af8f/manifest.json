@@ -16,7 +16,7 @@
     "rq": "RQ9",
     "score": "human_oracle",
     "target_share": null,
-    "final": false,
+    "final": true,
     "data": {
       "dataset": "gsm8k",
       "split": "dev",

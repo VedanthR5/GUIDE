@@ -1,28 +1,22 @@
-% Study overview. Include inside a two-column figure.
+% GUIDE overview for a two-column figure.
 \begin{tikzpicture}[
-  stage/.style={draw, rounded corners=2pt, align=center, font=\small,
-    text width=4cm, minimum height=9mm, inner sep=3pt},
-  policy/.style={stage, minimum height=15mm},
-  arrow/.style={-{Stealth[length=2mm]}, thick}]
-\node[stage] (draft) at (0,0) {\textbf{Frozen \mbox{Phi-2} drafts}};
-\node[policy, anchor=north] (specref) at (-4.85,-1.25)
-  {\textbf{SpecRef baseline}\\High-entropy tokens, math windows and a fixed tail};
-\node[policy, anchor=north] (development) at (0,-1.25)
-  {\textbf{GSM8K development}\\Matched-count masks and human-identified error spans};
-\node[policy, anchor=north] (judge) at (4.85,-1.25)
-  {\textbf{Judge-guided GSM8K editing}\\Mask the suffix from the first identified error};
-\node[stage] (refill) at (0,-3.63)
-  {\textbf{LLaDA refill}\\Fill the masked tokens};
-\node[stage] (score) at (0,-4.9)
-  {\textbf{Offline scoring}\\Check answers or run code unit tests};
+  stage/.style={draw=black!65, rounded corners=2pt, align=center,
+    font=\small, minimum height=8mm, inner xsep=1pt, inner ysep=2pt},
+  arrow/.style={-{Stealth[length=1.8mm]}, semithick},
+  node distance=4mm]
+\node[stage, minimum width=18mm] (question) {Question};
+\node[stage, minimum width=22mm, right=of question] (draft) {Phi-2 draft};
+\node[stage, minimum width=29mm, right=of draft, fill=blue!7] (judge)
+  {Judge\\Find first error};
+\node[stage, minimum width=21mm, right=of judge] (mask) {Suffix mask};
+\node[stage, minimum width=23mm, right=of mask] (refill) {LLaDA refill};
+\node[stage, minimum width=21mm, right=of refill] (score) {Score answer};
 
-\coordinate (fork) at ([yshift=-3.5mm]draft.south);
-\draw[thick] (draft.south) -- (fork);
-\draw[arrow] (fork) -| (specref.north);
-\draw[arrow] (fork) -- (development.north);
-\draw[arrow] (fork) -| (judge.north);
-\draw[arrow] (specref.south) |- (refill.west);
-\draw[arrow] (development) -- (refill);
-\draw[arrow] (judge.south) |- (refill.east);
+\draw[arrow] (question) -- (draft);
+\draw[arrow] (draft) -- (judge);
+\draw[arrow] (judge) -- (mask);
+\draw[arrow] (mask) -- (refill);
 \draw[arrow] (refill) -- (score);
+\draw[arrow, dashed] (judge.south) -- ++(0,-5mm) -|
+  node[pos=0.26, below, font=\small] {No usable line (keep draft)} (score.south);
 \end{tikzpicture}

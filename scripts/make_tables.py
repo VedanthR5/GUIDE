@@ -24,9 +24,17 @@ from guide.results_index import load_runs  # noqa: E402
 
 
 def build() -> dict[str, str]:
-    log = ROOT / "docs" / "compute_log.csv"
-    rows = load_runs(ROOT / "results", log)
+    return build_midway(*experiment_inputs())
+
+
+def experiment_inputs() -> tuple[list[dict], dict]:
+    rows = load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv")
     ref = yaml.safe_load((ROOT / "docs" / "reference_results.yaml").read_text())
+    return rows, ref
+
+
+def build_midway(rows: list[dict], ref: dict) -> dict[str, str]:
+    log = ROOT / "docs" / "compute_log.csv"
     return {
         "replication.tex": tables.replication(rows, ref),
         "masking_test.tex": tables.masking(rows, "test"),
@@ -51,29 +59,51 @@ def build() -> dict[str, str]:
 # The final report counts every ledger. The separate Modal workspace keeps its own ledgers and billing limit.
 LEDGERS = (
     ("Main", "compute_log.csv"),
-    ("Separate Modal, T3-C", "compute_log_t3c_modal.csv"),
-    ("Separate Modal, T3-D", "compute_log_t3d_modal.csv"),
+    ("Code policies", "compute_log_t3c_modal.csv"),
+    ("Statement masks", "compute_log_t3d_modal.csv"),
 )
 
 
 def build_final() -> dict[str, str]:
-    midway = build()
+    rows, ref = experiment_inputs()
+    midway = build_midway(rows, ref)
     results = ROOT / "results"
     prices = yaml.safe_load((ROOT / "configs" / "compute_prices.yaml").read_text())
     return {
         **{name: midway[name] for name in (
-            "replication.tex", "masking_dev.tex", "masking_nonmath_dev.tex", "rq2_paired_dev.tex",
-            "placement_confirmation.tex", "code_control.tex",
-            "soft_touched.tex", "specref_decomposition_dev.tex",
+            "replication.tex", "masking_dev.tex", "placement_confirmation.tex", "code_control.tex",
         )},
+        "replication_summary.tex": tables.replication(rows, ref, compact=True),
+        # Final-report versions: planned rows that were never run are dropped, and the arena is named for
+        # what it does. The archived midway tables keep their original form.
+        "masking_nonmath_dev.tex": final_tables.relabel(final_tables.drop_skeleton_rows(midway["masking_nonmath_dev.tex"], 1)),
+        "rq2_paired_dev.tex": final_tables.relabel(final_tables.drop_skeleton_rows(midway["rq2_paired_dev.tex"], 3)),
+        "soft_touched.tex": final_tables.relabel(midway["soft_touched.tex"]),
+        "specref_decomposition_dev.tex": final_tables.drop_skeleton_rows(midway["specref_decomposition_dev.tex"], 1),
+        "oracle_paired.tex": final_tables.oracle_paired(results),
+        "reasoning_review.tex": final_tables.reasoning_review(results),
+        "saved_mask_coverage.tex": final_tables.coverage(results),
+        "judge_test_detail.tex": final_tables.heldout_paired(results),
+        "judge_transport.tex": final_tables.transport(results),
+        "router_labels.tex": final_tables.router_labels(results),
+        "judge_dispositions.tex": final_tables.judge_dispositions(results),
+        "oracle_proxy.tex": final_tables.oracle_proxy(results),
+        "judge_prompt.tex": final_tables.judge_prompt(results),
         "compute.tex": tables.compute_project([(label, ROOT / "docs" / name) for label, name in LEDGERS], prices),
         "human_oracle.tex": final_tables.oracle(results),
+        "human_error_summary.tex": final_tables.oracle(results, compact=True),
         "error_finders.tex": final_tables.finders(results),
         "router_development.tex": final_tables.router_dev(results),
+        "router_features.tex": final_tables.router_dev(results, by_feature=True),
         "router_processbench.tex": final_tables.processbench(results),
         **final_tables.held_out(results),
-        **final_tables.code_masking(results),
+        **final_tables.code_masking(results, include_plus=True),
         "code_statement.tex": final_tables.code_statement(results),
+        "judge_api.tex": final_tables.judge_api(results),
+        "compute_projection.tex": tables.compute_projection(
+            ROOT / "docs" / "compute_log.csv",
+            yaml.safe_load((ROOT / "configs" / "compute_projection_final.yaml").read_text()), prices, aws=True,
+            plan_file="configs/compute_projection_final.yaml"),
     }
 
 

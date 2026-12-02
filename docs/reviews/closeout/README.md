@@ -1,6 +1,6 @@
 # GUIDE experimental evidence for review
 
-These figures and tables are prepared for team review. The oracle and judge-refinement development runs retain their non-final status. Team approval is required before adding this evidence to the manuscript under the project reporting rules. The held-out test confirmation is complete and independently verified. Its review figures and tables are available below. The held-out code comparisons are verified by independent replay and approved for the final report. [Reporting protocol](../../report_quality_protocol.md) · [Test protocol](../../tasks/T5-test-confirmation.md)
+These figures and tables support the final report. On 2026-11-29 the team approved the human-identified error experiment, the finder and router comparisons, ProcessBench, development judge-guided refinement, the held-out test confirmation and the code comparisons for the manuscript, and their source records are marked `final: true`. Each is verified by independent automated replay. [Reporting protocol](../../report_quality_protocol.md) · [Test protocol](../../tasks/T5-test-confirmation.md)
 
 | Question | Figure and table | Evidence and interpretation |
 | --- | --- | --- |

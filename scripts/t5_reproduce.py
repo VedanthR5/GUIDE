@@ -97,7 +97,11 @@ def run(cmd: list[str]) -> None:
 
 
 def same_json(a: Path, b: Path) -> bool:
-    return json.loads(a.read_text()) == json.loads(b.read_text())
+    """Compare a committed result with its rerun. `final` records manuscript approval, not a computed value."""
+    def load(path):
+        data = json.loads(path.read_text())
+        return {k: v for k, v in data.items() if k != "final"} if isinstance(data, dict) else data
+    return load(a) == load(b)
 
 
 def part_b(args, tmp: Path) -> list[dict]:
