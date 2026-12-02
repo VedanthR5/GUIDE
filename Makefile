@@ -7,7 +7,7 @@ export OVERLEAF_PROJECT
 test:
 	python -m pytest -q
 lint:
-	ruff check src tests scripts modal_app.py
+	ruff check src tests scripts modal_app.py t5_gates
 check-configs:
 	python scripts/check_configs.py
 # Calibrate every `auto` mask parameter on the cached dev drafts (CPU) -> configs/budgets_dev.yaml.

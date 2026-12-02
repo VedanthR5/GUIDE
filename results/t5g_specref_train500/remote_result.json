@@ -1,0 +1,35 @@
+{
+  "results": "/vol/results/t5g_specref_train500",
+  "metrics": {
+    "n": 500,
+    "a0": 0.538,
+    "a": 0.634,
+    "fix_rate": 0.3852813852813853,
+    "break_rate": 0.1524163568773234,
+    "n_wrong": 231,
+    "n_right": 269,
+    "a0_ci95": [
+      0.492,
+      0.582
+    ],
+    "a_ci95": [
+      0.592,
+      0.674
+    ],
+    "f_ci95": [
+      0.32456709956709956,
+      0.4458874458874459
+    ],
+    "b_ci95": [
+      0.11152416356877323,
+      0.1970260223048327
+    ],
+    "masked_share": 0.8788842054999616,
+    "touched_share": 0.8788842054999616,
+    "free_masked_share": null,
+    "drafts_without_free_tokens": null,
+    "forward_passes_mean": 62.916,
+    "seconds": 1297.9780886173248,
+    "seconds_per_problem": 2.5959561772346498
+  }
+}

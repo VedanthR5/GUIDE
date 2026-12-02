@@ -20,6 +20,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # the top-level t5_gates package (docs/tasks/T5-draft-gates.md)
 
 [tool.ruff]
 line-length = 120

@@ -1,0 +1,12 @@
+{
+  "n": 100,
+  "identical_edits": 100,
+  "pinned_correct": 51,
+  "saved_correct": 51,
+  "differ": {
+    "masked_view": [],
+    "edited": [],
+    "extracted_answer": [],
+    "after": []
+  }
+}

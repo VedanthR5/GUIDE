@@ -1,0 +1,9 @@
+{
+  "run_name": "t5g_features_test",
+  "kind": "features",
+  "plan_sha256": "61cf1dad10e7262d798dedd8961d6e396b29313ca6fc1b1d263342d130b44394",
+  "cost_sha256": "f478a8d8ce45d7f5632a2c79ada852ae9cc476e5021aa3a456b3704f315e0e2a",
+  "approval_sha256": "3b9edff14732a776212829a4d4fe08e3597c327c1f966188096048c88dfcfe59",
+  "approver": "Shyamak (approved the T5 draft-gates runs in session, 2026-11-30)",
+  "spent_before_usd": 0.0
+}

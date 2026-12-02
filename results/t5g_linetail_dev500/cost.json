@@ -1,0 +1,10 @@
+{
+  "kind": "linetail",
+  "gpu": "L40S",
+  "cpu": 4,
+  "memory_gib": 32,
+  "estimated_seconds": 2909.0,
+  "budget_check_seconds": 4813.5,
+  "usd_per_second": 0.0006651066666666666,
+  "budget_check_usd": 3.2015
+}

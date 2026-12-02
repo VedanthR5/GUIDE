@@ -1,0 +1,8 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "kind": "fit",
+  "run_name": "t5g_fit",
+  "args": {},
+  "inputs_sha256": {},
+  "code_commit": "64c87bfa40543d0274c27bf570719dc1f5c8e28a"
+}

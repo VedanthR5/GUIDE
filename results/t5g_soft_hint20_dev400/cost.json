@@ -1,0 +1,10 @@
+{
+  "kind": "soft_hint",
+  "gpu": "L40S",
+  "cpu": 4,
+  "memory_gib": 32,
+  "estimated_seconds": 1200.0,
+  "budget_check_seconds": 2250.0,
+  "usd_per_second": 0.0006651066666666666,
+  "budget_check_usd": 1.4965
+}

@@ -1,0 +1,9 @@
+{
+  "run_name": "t5g_linetail_plan_dev500",
+  "kind": "plan_linetail",
+  "plan_sha256": "15e764e10331193f381534e98f00f14c22dc1f75c9f2c7e2c45bd69e4c62211e",
+  "cost_sha256": "ecb290e0c6f3b4f5a98e37a861c37ddfba9e86905f820ee61aa16a2d9d7a34fb",
+  "approval_sha256": "77c89d45aa458863d119d2426eba67d7f6b7d660dd686d3f73d53f309beecf52",
+  "approver": "Shyamak (approved the T5 draft-gates runs in session, 2026-11-30)",
+  "spent_before_usd": 2.5572
+}

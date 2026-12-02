@@ -1,0 +1,12 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "kind": "specref",
+  "run_name": "t5g_specref_dev400",
+  "args": {
+    "config": "configs/t5g_specref_dev400.yaml"
+  },
+  "inputs_sha256": {
+    "configs/t5g_specref_dev400.yaml": "930c01965fb9fbc3e081b3b1115a0012b2962ad8d34bae2c989ab24c92644df0"
+  },
+  "code_commit": "2d62158b127d836653b259bb2853e404e710271e"
+}

@@ -1,0 +1,13 @@
+{
+  "card": "docs/tasks/T5-draft-gates.md",
+  "kind": "features",
+  "run_name": "t5g_features_train",
+  "args": {
+    "split": "train",
+    "input_sha256": "0b4305d22481c32980641fe1b36a871e03fb8996dc05af5541ec340f02475eb1"
+  },
+  "inputs_sha256": {
+    "results/t5g_inputs/verify.json": "2bd0a8efc58060d028d2d57037d60a21aa12ee2d34a6c1f90ab28c0bba7c2314"
+  },
+  "code_commit": "13b7669b73b6cb0405355c15bf7fc86c098edbee"
+}

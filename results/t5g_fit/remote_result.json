@@ -1,0 +1,15 @@
+{
+  "n_train": 500,
+  "train_wrong": 231,
+  "judge_targets": 199,
+  "unscored": {},
+  "label_errors": {},
+  "gate_oof_auroc": {
+    "logreg": 0.7984035790727241,
+    "trees": 0.7846923832053944,
+    "gru": 0.841548785786704,
+    "transformer": 0.8319573858607315
+  },
+  "device": "cuda",
+  "seconds": 217.8
+}
