@@ -27,7 +27,7 @@ Proposed for team approval in the PR that adds the [card](tasks/T5-draft-gates.m
 - **Rule 8.** An automated replay reproduces every reported number, and the PR names it. All runs start with `final: false`.
 
 **Compute and code.**
-- **Workspace and ledger.** Runs use a separate Modal workspace with the separate ledger `compute_log_t5_gates_modal.csv` and its own budget check, as for T3-C and T3-D. It has its own block in the final compute table. Every GPU launch needs a plan, a cost file and an approval file, copying the `t5_refine` flow.
+- **Workspace and ledger.** Runs use a separate Modal workspace with the separate ledger `compute_log_t5_gates_modal.csv` and its own budget check, as for T3-C and T3-D. It is tracked separately for the final compute table. Every GPU launch needs a plan, a cost file and an approval file, copying the `t5_refine` flow.
 - **Placement.** The code lives in a new top-level folder, `t5_gates/`, with its own Modal app. The ruff line in the `Makefile` and CI adds that folder, and pytest's path includes the repository root.
 - **Shared files.** The shared core files `mask.py`, `pipeline.py`, `refine.py` and `modal_app.py` are not edited, because frozen math and code runs record their hashes. The existing `t5_refine` launcher is not reused: its frozen-source check no longer passes on main, and it covers only dev 100 and judge test runs.
 
