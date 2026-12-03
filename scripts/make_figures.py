@@ -55,22 +55,25 @@ FINAL_ARENAS = [("Selective ($\\rho$ over all tokens)", "Masked share $\\rho$"),
 TEST_RUN = ROOT / "results" / "rq6_refine_test_judge_d9a835d5d7ab_delta"
 
 
+def learned_gate_test() -> dict:
+    summary = approved(ROOT / "results" / "t5g_test_eval" / "summary.json")
+    if summary is None:
+        raise SystemExit("The held-out learned gate and router follow-up is not approved for the report")
+    return summary["sets"]["test"]
+
+
 def heldout(out: Path, *, include_followup: bool = False) -> Path:
     manifest = json.loads((TEST_RUN / "manifest.json").read_text())
     if manifest["config"].get("final") is not True:
         raise SystemExit("The held-out comparison is not approved for the report")
-    followup = None
-    if include_followup:
-        summary = approved(ROOT / "results" / "t5g_test_eval" / "summary.json")
-        if summary is None:
-            raise SystemExit("The held-out router follow-up is not approved for the report")
-        followup = summary["sets"]["test"]["arms"]
+    followup = learned_gate_test()["arms"] if include_followup else None
     return figures.heldout(json.loads((TEST_RUN / "metrics.json").read_text()), out, followup)
 
 
 FINAL_FIGURES = {
     "heldout.pdf": heldout,
     "heldout_followup.pdf": lambda out: heldout(out, include_followup=True),
+    "gru_gate_sweep.pdf": lambda out: figures.gru_gate_sweep(learned_gate_test(), out),
     "fb_vs_budget_dev.pdf": lambda out: figures.fb_vs_budget(
         load_runs(ROOT / "results", ROOT / "docs" / "compute_log.csv"), "dev", out, specref_free_share_dev(),
         titles=FINAL_ARENAS),

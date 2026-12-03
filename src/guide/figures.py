@@ -273,6 +273,30 @@ HELDOUT_POLICIES = (("judge_tail", "Judge suffix"), ("judge_gated_specref", "Jud
                     ("judge_tail_entropy", "Entropy, same count"))
 
 
+def gru_gate_sweep(test: dict, path: Path) -> Path:
+    """Plot the saved test sweep and mark the operating point chosen on training drafts."""
+    sweep = sorted((int(share), 100 * correct / test["n"]) for share, correct in test["curves"]["gru"].items())
+    shares, accuracies = zip(*sweep, strict=True)
+    gate = test["arms"]["gru_gate@break_even"]
+    baseline = test["arms"]["specref_s64"]
+
+    with plt.rc_context(STYLE):
+        fig, ax = plt.subplots(figsize=(4.45, 2.15))
+        ax.plot(shares, accuracies, "o-", color=FIX_COLOR, markersize=3.7, linewidth=1,
+                label="Held-out sweep")
+        ax.axhline(100 * baseline["accuracy"], color=INK_3, linestyle="--", linewidth=1,
+                   label="Full SpecRef")
+        ax.scatter(100 * gate["share_edited"], 100 * gate["accuracy"], marker="D", color=INK,
+                   s=32, zorder=4, label="Training-derived cutoff")
+        ax.set(xlabel="Drafts selected for editing (%)", ylabel="Final-answer accuracy (%)",
+               xlim=(7, 103), xticks=(10, 25, 50, 75, 100))
+        ax.grid(axis="y", color=GRID, linewidth=0.55)
+        ax.set_axisbelow(True)
+        ax.legend(loc="lower right", frameon=False)
+        fig.tight_layout()
+        return _save(fig, path)
+
+
 def heldout(metrics: dict, path: Path, followup: dict | None = None) -> Path:
     """Held-out GSM8K test: paired accuracy differences (left) and fix and break rates by policy (right)."""
     primary, judge_gate, *complete = [

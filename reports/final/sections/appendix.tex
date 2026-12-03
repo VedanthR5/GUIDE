@@ -208,7 +208,7 @@ The follow-up uses the same 1,319 test drafts and the same final-answer scorer a
 \label{tab:learned-placement}
 \end{appendixasset}
 
-The draft gate predicts whether the whole draft is wrong. The primary GRU cutoff uses SpecRef's repair and break rates on training drafts: if $q$ is the probability that a draft is wrong, an edit breaks even when its estimated chance of a fix, $qF$, equals its estimated chance of a break, $(1-q)B$. We used that cutoff on held-out drafts without changing it. The gate keeps the original draft for unselected problems and uses the saved SpecRef edit for selected ones. The random control selected the same number of drafts. None of its 10,000 draws reached the GRU gate's 732 correct answers. We also checked the saved SpecRef baseline against the pinned LLaDA revision. All 100 checked test edits matched exactly.
+The random control selected the same number of drafts as the primary GRU gate. None of its 10,000 draws reached the GRU gate's 732 correct answers. We also checked the saved SpecRef baseline against the pinned LLaDA revision. All 100 checked test edits matched exactly.
 
 \begin{appendixasset}{table}
 \small
@@ -216,6 +216,14 @@ The draft gate predicts whether the whole draft is wrong. The primary GRU cutoff
 \input{tables/followup_gates}
 \caption{Draft gates and exploratory voting on the 1,319 test drafts. Differences are against full SpecRef at 64 diffusion steps. The break-even GRU is the primary comparison for this follow-up. Other learned gates are secondary, and $p$-values are unadjusted. The perfect gate uses ground-truth draft correctness to show the best outcome possible by selecting among the saved SpecRef edits. Selected counts policy decisions, which can include drafts with empty masks. A single masked share is undefined for a vote over several answers.}
 \label{tab:learned-gates}
+\end{appendixasset}
+
+Figure~\ref{fig:gru-gate-sweep} shows how accuracy varies when the fraction of drafts selected by the GRU changes. The marked operating point comes from the break-even cutoff set on training data.
+
+\begin{appendixasset}{figure}
+\includegraphics[width=0.66\linewidth]{figures/gru_gate_sweep}
+\caption{GRU-gated SpecRef on 1,319 GSM8K test drafts. Dots show a descriptive sweep that applies saved edits to the highest-scoring drafts at each share. The diamond marks the training-derived break-even rule, which selected 67\% of the test drafts and reached 55.5\% accuracy. The dashed line gives full SpecRef accuracy. The sweep did not determine the operating point.}
+\label{fig:gru-gate-sweep}
 \end{appendixasset}
 
 The exploratory vote takes the majority answer among the original draft and the 8- and 64-step SpecRef edits. If no two answers agree, it uses the 64-step answer when available and otherwise the original answer. On test, it reached 57.2\% versus 55.0\% for full SpecRef (Table~\ref{tab:learned-gates}). Soft hints used the same positions as SpecRef but supplied some of the original token embedding at each masked position. We tested them only on development drafts. The stronger hint cut SpecRef's breaks from 23 to 1 while giving up 54 of 73 fixes, which lowered accuracy by 8.0 points (Table~\ref{tab:learned-dev}).
@@ -227,6 +235,15 @@ The exploratory vote takes the majority answer among the original draft and the 
 \caption{Follow-up on 400 development drafts, with 199 initially wrong and 201 correct. Router differences use the corresponding entropy control. Gate, vote and Soft differences use full SpecRef. For Soft, the masked column is mean blend strength rather than the share of positions touched. The complete development and test comparisons, including the descriptive sweep over the share of drafts selected, are in the saved study summaries.}
 \label{tab:learned-dev}
 \end{appendixasset}
+
+\Needspace{11\baselineskip}
+\subsection{A repair and a break}
+\label{sec:before-after}
+These excerpts show two outcomes from the same 64-step SpecRef policy on GSM8K test drafts.
+
+\textbf{Repair.} Of 40 pupils, 20 like blue and one-quarter of the remainder like green. The question asks how many like yellow. The draft assigns 20 pupils to green and concludes \textquotedblleft{}$40-20-20=0$ pupils who like yellow.\textquotedblright{} The edit assigns 5 pupils to green and concludes \textquotedblleft{}$40-20-5=15$ pupils who like yellow.\textquotedblright{} The edit corrects the calculation and reaches the reference answer of 15.
+
+\textbf{Break.} A hiker has covered 6 of 12 miles in two hours and wants to average 4 miles per hour for the full trail. The draft says she \textquotedblleft{}needs to walk the remaining 6 miles in 1 hour\textquotedblright{} and correctly answers 6 miles per hour. The edit treats two hours as the time for the whole trail, then concludes that she \textquotedblleft{}needs to walk at a speed of 4 miles per hour\textquotedblright{}. The reference answer is 6 miles per hour.
 
 \Needspace{10\baselineskip}
 \section{Code experiments}
