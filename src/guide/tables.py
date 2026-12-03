@@ -169,7 +169,9 @@ def _compute_groups(compute_log: Path) -> dict[tuple[str, str], list[float]]:
             for r in csv.DictReader(f):
                 g = groups[(r["platform"], r["gpu"])]
                 g[0] += 1
-                g[1] += float(r["gpu_hours"] or 0)
+                # The draft-gates ledger records worker time in this field for CPU jobs too.
+                if not r["gpu"].lower().startswith("cpu"):
+                    g[1] += float(r["gpu_hours"] or 0)
                 g[2] += float(r["usd_estimate"] or 0)
     return groups
 
@@ -210,8 +212,8 @@ def compute_project(ledgers: list[tuple[str, Path]], prices: dict | None = None)
     eq_cell = f"{eq_total:.2f}" if eq_known else f"{eq_total:.2f}+"
     return header(", ".join(sources), None,
                   "One block per ledger, each with its own subtotal and its own Modal budget check. The main ledger "
-                  "covers the project Modal workspace, Colab and Delta. The T3-C and T3-D ledgers cover a separate Modal "
-                  "workspace with its own billing limit. The project total sums spending across workspaces and is not a "
+                  "covers the project Modal workspace, Colab and Delta. The other ledgers cover separate Modal "
+                  "workspaces with their own billing limits. The project total sums spending across workspaces and is not a "
                   "shared limit. Paid = estimate at the platform's own rate "
                   "(Colab and Delta allocation count as 0). At Modal rates = GPU hours times Modal's on-demand price "
                   "for that GPU (configs/compute_prices.yaml).") + "\n".join([

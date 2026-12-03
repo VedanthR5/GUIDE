@@ -26,7 +26,7 @@ tiers:
       - {label: "$S = 128$ on GSM8K test", unit: gsm8k_refine, scale: 2, runs: 2, problems: 1319}
       # judge-located suffix and same-count entropy on both code benchmarks
       - {label: "Judge suffix on code", unit: code_refine, runs: 2, problems: 664}
-  - name: "Second priority: a cheaper error finder"
+  - name: "Second priority: train a finder on more drafts"
     experiments:
       # drafts for the remaining GSM8K training problems, then judge-suffix edits as router supervision
       - {label: "Drafts for all training problems", unit: gsm8k_draft, runs: 1, problems: 6473}

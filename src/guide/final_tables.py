@@ -8,6 +8,11 @@ from guide import tables
 
 ORACLE = "rq9_oracle_07303cd70596af8f"
 TEST = "rq6_refine_test_judge_d9a835d5d7ab_delta"
+FOLLOWUP_ROUTERS = (
+    ("router_tail", "Logistic line router"),
+    ("gru_line_tail", "GRU line router"),
+    ("transformer_line_tail", "Transformer line router"),
+)
 
 ORACLE_ARMS = (
     ("first_error", "First error line"),
@@ -51,6 +56,63 @@ def tabular(source: str, columns: tuple[str, ...], rows: list[tuple[str, ...]], 
 
 def run_approved(directory: Path) -> bool:
     return read(directory / "manifest.json")["config"].get("final") is True
+
+
+def followup(results: Path) -> dict[str, str]:
+    """Report the approved T5 follow-up from its scored and replayed summaries."""
+    sources = {split: f"t5g_{split}_eval/summary.json" for split in ("test", "dev")}
+    summaries = {split: read(results / source) for split, source in sources.items()}
+    outputs = {"followup_placement.tex": "test", "followup_gates.tex": "test", "followup_dev.tex": "dev"}
+    if any(summary.get("final") is not True for summary in summaries.values()):
+        return {name: pending(f"results/{sources[split]}") for name, split in outputs.items()}
+
+    test = summaries["test"]["sets"]["test"]["arms"]
+    dev = summaries["dev"]["sets"]["dev400"]["arms"]
+    gate_names = (("logreg", "Logistic"), ("trees", "Boosted trees"), ("gru", "GRU"),
+                  ("transformer", "Transformer"))
+    gates = [
+        ("specref_s64", "Full SpecRef"),
+        ("gru_gate@break_even", "GRU, break-even (primary)"),
+        *((f"{key}_gate@break_even", f"{label}, break-even") for key, label in gate_names if key != "gru"),
+        *((f"{key}_gate@0.5", f"{label}, 0.50") for key, label in gate_names),
+        ("router_gate@0.25", "Logistic line router as gate"),
+        ("entropy_gate@same_count", "Entropy gate, same draft count"),
+        ("perfect_gate", "Perfect gate (upper bound)"),
+        ("vote_s8", "Answer vote (exploratory)"),
+        ("gru_gate_plus_vote", "GRU gate + vote (exploratory)"),
+    ]
+    placement = [entry for key, label in FOLLOWUP_ROUTERS
+                 for entry in ((key, label), (f"{key}_entropy", f"Entropy for {label}"))]
+    diagnostics = [
+        ("specref_s64", "Full SpecRef"),
+        ("gru_gate@break_even", "GRU, break-even (primary)"),
+        ("vote_s8", "Answer vote"),
+        ("gru_gate_plus_vote", "GRU gate + vote"),
+        ("soft_hint20", r"Soft hint (20\% mask embedding)"),
+        ("soft_hint50", r"Soft hint (50\% mask embedding)"),
+        *placement,
+    ]
+    return {
+        "followup_placement.tex": followup_table(f"results/{sources['test']}", test, placement),
+        "followup_gates.tex": followup_table(f"results/{sources['test']}", test, gates),
+        "followup_dev.tex": followup_table(f"results/{sources['dev']}", dev, diagnostics),
+    }
+
+
+def followup_table(source: str, arms: dict, policies: list[tuple[str, str]]) -> str:
+    rows = []
+    for key, name in policies:
+        arm = arms[key]
+        paired = arm.get("vs_reference")
+        share = arm.get("masked_share_mean")
+        rows.append((
+            name, f"{100 * arm['accuracy']:.1f}", str(arm["fixes"]), str(arm["breaks"]),
+            f"{100 * arm['share_edited']:.1f}", f"{100 * share:.1f}" if share is not None else tables.MISSING,
+            f"{pp(paired['delta_accuracy'])} {interval(*paired['paired_ci95'])}" if paired else tables.MISSING,
+            tables._p(paired["p"]) if paired else tables.MISSING,
+        ))
+    return tabular(source, (r"Policy", r"$A$ (\%)", "Fixes", "Breaks", r"Selected (\%)", r"Masked (\%)",
+                            r"$\Delta A$ [95\% CI]", "$p$"), rows)
 
 
 def oracle(results: Path, *, compact: bool = False) -> str:

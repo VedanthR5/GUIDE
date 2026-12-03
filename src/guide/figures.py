@@ -16,6 +16,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from .final_tables import FOLLOWUP_ROUTERS  # noqa: E402
 from .results_index import load_outcomes  # noqa: E402
 from .tables import MASK_RULES, MASK_SHARES, NONMATH_SHARES, pick  # noqa: E402
 
@@ -272,54 +273,95 @@ HELDOUT_POLICIES = (("judge_tail", "Judge suffix"), ("judge_gated_specref", "Jud
                     ("judge_tail_entropy", "Entropy, same count"))
 
 
-def heldout(metrics: dict, path: Path) -> Path:
-    """Held-out GSM8K test: paired accuracy differences (left) and fix and break rates by policy (right)."""
+def gru_gate_sweep(test: dict, path: Path) -> Path:
+    """Plot the saved test sweep and mark the operating point chosen on training drafts."""
+    sweep = sorted((int(share), 100 * correct / test["n"]) for share, correct in test["curves"]["gru"].items())
+    shares, accuracies = zip(*sweep, strict=True)
+    gate = test["arms"]["gru_gate@break_even"]
+    baseline = test["arms"]["specref_s64"]
+
     with plt.rc_context(STYLE):
-        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 2.45), width_ratios=(1.18, 1))
+        fig, ax = plt.subplots(figsize=(4.45, 2.15))
+        ax.plot(shares, accuracies, "o-", color=FIX_COLOR, markersize=3.7, linewidth=1,
+                label="Held-out sweep")
+        ax.axhline(100 * baseline["accuracy"], color=INK_3, linestyle="--", linewidth=1,
+                   label="Full SpecRef")
+        ax.scatter(100 * gate["share_edited"], 100 * gate["accuracy"], marker="D", color=INK,
+                   s=32, zorder=4, label="Training-derived cutoff")
+        ax.set(xlabel="Drafts selected for editing (%)", ylabel="Final-answer accuracy (%)",
+               xlim=(7, 103), xticks=(10, 25, 50, 75, 100))
+        ax.grid(axis="y", color=GRID, linewidth=0.55)
+        ax.set_axisbelow(True)
+        ax.legend(loc="lower right", frameon=False)
+        fig.tight_layout()
+        return _save(fig, path)
+
+
+def heldout(metrics: dict, path: Path, followup: dict | None = None) -> Path:
+    """Held-out GSM8K test: paired accuracy differences (left) and fix and break rates by policy (right)."""
+    primary, judge_gate, *complete = [
+        (metrics["paired"][key], f"{label}\n{held}", marker)
+        for (key, label, held), marker in zip(
+            HELDOUT_COMPARISONS, ("s", "^" if followup else "o", "o", "o"), strict=True
+        )
+    ]
+    comparisons = [primary, judge_gate, *complete]
+    arms = dict(metrics["arms"])
+    policies = list(HELDOUT_POLICIES)
+    if followup:
+        gate = "gru_gate@break_even"
+        placement = [(followup[key]["vs_reference"], f"{label} vs entropy\nsame count per draft", "D")
+                     for key, label in FOLLOWUP_ROUTERS]
+        learned_gate = (followup[gate]["vs_reference"], "GRU-gated SpecRef vs SpecRef\nsame edits, GRU selects", "^")
+        comparisons = [primary, *placement, judge_gate, learned_gate, *complete]
+        arms[gate] = followup[gate]
+        policies.insert(2, (gate, "GRU-gated SpecRef"))
+    with plt.rc_context(STYLE):
+        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 3.45 if followup else 2.45),
+                                          width_ratios=(1.18, 1))
         labels = []
-        for y, (key, label, held) in enumerate(HELDOUT_COMPARISONS):
-            entry = metrics["paired"][key]
+        for y, (entry, label, marker) in enumerate(comparisons):
             change, (low, high) = 100 * entry["delta_accuracy"], (100 * v for v in entry["paired_ci95"])
             primary = y == 0
-            left.errorbar(change, y, xerr=[[change - low], [high - change]], fmt="s" if primary else "o",
-                          color=INK if primary else "#2a78d6", markersize=6 if primary else 4.5,
+            color = {"s": INK, "D": "#336651", "^": "#713c81", "o": FIX_COLOR}[marker]
+            left.errorbar(change, y, xerr=[[change - low], [high - change]], fmt=marker,
+                          color=color, markersize=6 if primary else 4.5,
                           elinewidth=1.4 if primary else 0.9, capsize=2.5)
             left.annotate(f"{change:+.1f}", (high, y), xytext=(4, 0), textcoords="offset points", va="center",
                           fontsize=7, color=INK_2)
-            labels.append(f"{label}\n{held}")
+            labels.append(label)
         left.set_yticks(range(len(labels)), labels)
         left.set_ylim(len(labels) - 0.5, -0.5)
         left.axvline(0, color=INK_3, linewidth=0.8)
-        left.set_xlim(-1, 15)
+        left.set_xlim(-2.2 if followup else -1, 15)
         left.set_xlabel("Accuracy difference (percentage points)")
         left.set_title("Paired accuracy differences", loc="left", fontweight="bold")
         left.grid(axis="x", color=GRID, linewidth=0.55)
         left.set_axisbelow(True)
-        arms = metrics["arms"]
-        ys = range(len(HELDOUT_POLICIES))
-        fix = [100 * arms[k]["fixes"] / arms[k]["initially_wrong"] for k, _ in HELDOUT_POLICIES]
-        brk = [100 * arms[k]["breaks"] / arms[k]["initially_right"] for k, _ in HELDOUT_POLICIES]
+        ys = range(len(policies))
+        fix = [100 * arms[k]["fixes"] / arms[k]["initially_wrong"] for k, _ in policies]
+        brk = [100 * arms[k]["breaks"] / arms[k]["initially_right"] for k, _ in policies]
         bars_f = right.barh([y - 0.19 for y in ys], fix, 0.36, color=FIX_COLOR, label="Fixed")
         bars_b = right.barh([y + 0.19 for y in ys], brk, 0.36, color=BREAK_COLOR, hatch="////", edgecolor="white",
                             linewidth=0, label="Broken")
         for bars, key in ((bars_f, "fixes"), (bars_b, "breaks")):
-            for bar, (k, _) in zip(bars, HELDOUT_POLICIES):
+            for bar, (k, _) in zip(bars, policies):
                 right.annotate(str(arms[k][key]), (bar.get_width(), bar.get_y() + bar.get_height() / 2),
                                xytext=(3, 0), textcoords="offset points", va="center", fontsize=7.2, color=INK_2)
-        right.set_yticks(list(ys), [name for _, name in HELDOUT_POLICIES])
-        right.set_ylim(len(HELDOUT_POLICIES) - 0.5, -0.5)
+        right.set_yticks(list(ys), [name for _, name in policies])
+        right.set_ylim(len(policies) - 0.5, -0.5)
         right.set_xlim(0, 45)
         right.set_xticks([0, 10, 20, 30])
         right.set_xlabel("Fix and break rate (%)")
         right.set_title("Outcomes by policy", loc="left", fontweight="bold")
         right.text(44.5, 1.015, "Accuracy", transform=right.get_xaxis_transform(),
                    ha="right", va="bottom", fontsize=7)
-        for y, (key, _) in enumerate(HELDOUT_POLICIES):
+        for y, (key, _) in enumerate(policies):
             right.text(44.5, y, f"{100 * arms[key]['accuracy']:.1f}%", ha="right", va="center",
                        fontsize=8, fontweight="bold" if y == 0 else "normal")
         right.grid(axis="x", color=GRID, linewidth=0.55)
         right.set_axisbelow(True)
-        right.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.23), ncol=2,
+        right.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.15 if followup else -0.23), ncol=2,
                      handlelength=1, columnspacing=1, fontsize=7)
         fig.tight_layout()
         return _save(fig, path)

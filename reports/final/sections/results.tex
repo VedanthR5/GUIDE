@@ -12,7 +12,14 @@
 \label{tab:replication-summary}
 \end{table}
 
-We reproduced the published draft accuracy within 0.2 points and reached 55.0\% with 64 diffusion steps, within one point of the published result (Table~\ref{tab:replication-summary}). The 64-step edit repaired 30.7\% of wrong drafts and broke 18.0\% of correct ones. At eight steps the editor broke more drafts than it fixed. We tested whether selective masking could preserve repairs while reducing breaks.
+We reproduced the published draft accuracy within 0.2 points and reached 55.0\% with 64 diffusion steps, within one point of the published result (Table~\ref{tab:replication-summary}). The 64-step edit repaired 30.7\% of wrong drafts and broke 18.0\% of correct ones (Appendix~\ref{sec:before-after} gives examples). At eight steps the editor broke more drafts than it fixed. We tested whether selective masking could preserve repairs while reducing breaks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/heldout_followup}
+\caption{Results on the same 1,319 Phi-2 drafts from GSM8K. Left, paired accuracy differences with 95\% bootstrap intervals. The square marks GUIDE's primary comparison. Diamonds mark learned routers, each against its own equal-count entropy control. Triangles hold SpecRef edits fixed and change which drafts receive them. Circles compare complete policies at their own budgets. Right, accuracy and rates of fixing 696 wrong drafts and breaking 623 correct drafts for selected policies. Bars are labeled with counts.}
+\label{fig:heldout}
+\end{figure*}
 
 \subsection{Masking budgets and placement}
 \label{sec:where}
@@ -37,12 +44,6 @@ We also asked whether repair requires hiding the entire first wrong line. In 19 
 
 \subsection{Finding the first error}
 \label{sec:finders}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/heldout}
-\caption{Each of 1,319 GSM8K test problems uses the same Phi-2 draft across policies. Left, paired accuracy differences with 95\% bootstrap intervals. The square marks the primary comparison at the same count on the same drafts. The second row holds SpecRef edits fixed. The last two compare policies at their own budgets. Right, accuracy and rates of fixing 696 wrong drafts and breaking 623 correct drafts. Bars are labeled with counts.}
-\label{fig:heldout}
-\end{figure*}
 \begin{table}[!ht]
 \centering
 \small
@@ -54,15 +55,17 @@ We also asked whether repair requires hiding the entire first wrong line. In 19 
 
 The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). We used the Codex command line in development and the OpenAI API on held-out drafts. On the same labeled development sample, the command line located 33 of 34 first errors and the API located 32. Each flagged 1 of 16 clean drafts (Appendix Table~\ref{tab:transport}).
 
-At score thresholds chosen on development drafts, the best router found 9 of 34 first errors. Always flagging the top line raised the best result to 17 of 34. More drafts, judge labels and hidden states produced no detectable gain. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's threshold left only 9 of 193 correct solutions unflagged (Appendix~\ref{sec:finder-detail}). Picking a likely error line and deciding whether there is an error are different tasks.
+In the initial finder study, the best router found 9 of 34 first errors at cutoffs chosen on development drafts. Always flagging the highest-scoring line raised the best result to 17 of 34. More drafts, judge labels and hidden states did little to improve exact localization. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged. The router's cutoff left only 9 of 193 correct solutions unflagged (Appendix~\ref{sec:finder-detail}). These results measure whether the finder names the exact error and when it raises a false alarm. We next tested whether learned line scores can still guide a useful rewrite.
 
-\subsection{Held-out judge-guided refinement}
+\subsection{Held-out refinement}
 \label{sec:heldout}
 On development, the judge suffix repaired 19 of 48 wrong drafts and broke 1 of 52 (Appendix Figure~\ref{fig:judge-dev}). We froze the policy and controls before testing. The judge suffix reached the highest held-out accuracy, 62.3\% (Figure~\ref{fig:heldout}).
 
 \textbf{Where to edit.} Placing a suffix at the judge's first wrong line gained 10.7 accuracy points over entropy on the same drafts at exactly the same token counts (95\% interval 8.6 to 12.9). The suffix added substantially more repairs and also caused a small increase in breaks relative to equal-count entropy. The control tests the placement of the judge-led suffix as a whole, including whether it covers the final answer.
 
-\textbf{Whether to edit.} Applying saved SpecRef edits only to drafts where the judge found an error gained 4.8 points over applying all the edits. This prevented 87 breaks and gave up 24 fixes. The edits that went through were identical.
+All three learned routers also beat their own equal-count entropy controls, gaining 5.0 to 5.6 accuracy points on the same test set. They reached 55.3\% to 55.8\% accuracy while masking 28.4\% to 30.1\% of tokens on average across all drafts, including those left unchanged. Rewriting from a line chosen by a router more than doubled repairs relative to entropy at the same counts. The router masks also broke more correct drafts than their controls, but the extra repairs more than made up for the breaks. A line score can therefore be useful for placing a rewrite even when exact first-error detection has proved difficult. The routers can flag different drafts and choose different counts, so each has its own matched control (Appendix Table~\ref{tab:learned-placement}).
+
+\textbf{Whether to edit.} Applying saved SpecRef edits only to drafts where the judge found an error gained 4.8 points over applying all the edits. This prevented 87 breaks and gave up 24 fixes. The learned GRU gate selected 67\% of drafts for editing and reduced breaks from 112 to 68, while giving up 37 fixes. It reached 55.5\% accuracy versus 55.0\% for full SpecRef, a paired difference of 0.5 points (95\% interval $-0.8$ to 1.9). Both tests hold SpecRef's edits fixed, so the change in outcomes comes from which drafts receive them (Appendix Table~\ref{tab:learned-gates}).
 
 \textbf{Complete policies.} The judge suffix broke 26 of 623 correct drafts, compared with 112 for full SpecRef. Its fix rate was 1.6 points higher (95\% interval $-2.3$ to 5.6). The finder-free suffix also broke fewer drafts than full SpecRef (28 versus 112) and reached similar accuracy (55.2\% versus 55.0\%). The judge suffix repaired more drafts than the finder-free suffix, and the two policies masked different shares (Appendix~\ref{sec:heldout-detail}).
 
