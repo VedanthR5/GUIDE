@@ -1,22 +1,59 @@
-% GUIDE overview for a two-column figure.
-\begin{tikzpicture}[
-  stage/.style={draw=black!65, rounded corners=2pt, align=center,
-    font=\small, minimum height=8mm, inner xsep=1pt, inner ysep=2pt},
+% GUIDE overview for a two-column figure. Hand-drawn TikZ with no results in it.
+% Each draft is six lines of token blocks. White blocks stay visible and gray blocks are hidden for LLaDA to refill.
+\begin{tikzpicture}[x=1mm, y=0.8mm, font=\small,
+  stage/.style={draw=black!65, rounded corners=2pt, align=center, inner sep=2pt, minimum height=8mm},
   arrow/.style={-{Stealth[length=1.8mm]}, semithick},
-  node distance=4mm]
-\node[stage, minimum width=18mm] (question) {Question};
-\node[stage, minimum width=22mm, right=of question] (draft) {Phi-2 draft};
-\node[stage, minimum width=29mm, right=of draft, fill=blue!7] (judge)
-  {Judge\\Find first error};
-\node[stage, minimum width=21mm, right=of judge] (mask) {Suffix mask};
-\node[stage, minimum width=23mm, right=of mask] (refill) {LLaDA refill};
-\node[stage, minimum width=21mm, right=of refill] (score) {Score answer};
+  note/.style={font=\footnotesize, align=center, text=black!75}]
 
-\draw[arrow] (question) -- (draft);
-\draw[arrow] (draft) -- (judge);
-\draw[arrow] (judge) -- (mask);
-\draw[arrow] (mask) -- (refill);
+% Draw a six-line draft at (#1, #2). Mode 0 keeps every token visible, 1 is SpecRef and 2 is GUIDE.
+\newcommand{\draftgrid}[3]{%
+  \foreach \l in {1,...,6} {
+    \foreach \t in {1,...,9} {
+      \pgfmathtruncatemacro{\hid}{ifthenelse(#3==1, ifthenelse(\l>4 || mod(\l*7+\t*5,10)<6, 1, 0),
+                                   ifthenelse(#3==2, ifthenelse(\l>2, 1, 0), 0))}
+      \ifnum\hid=1
+        \filldraw[draw=black!45, fill=black!40] (#1+\t*3-3, #2-\l*2.6) rectangle ++(2.5, 1.7);
+      \else
+        \filldraw[draw=black!45, fill=white] (#1+\t*3-3, #2-\l*2.6) rectangle ++(2.5, 1.7);
+      \fi
+    }
+  }}
+
+% Inputs
+\node[stage, minimum width=15mm] (question) at (7.5, 0) {Question};
+\draftgrid{20}{8}{0}
+\node[note, above] at (33.25, 8.6) {Phi-2 draft};
+\draw[arrow] (question) -- (18.5, 0);
+
+% SpecRef row
+\draftgrid{88}{22}{1}
+\node[note, above] at (101.25, 22.6) {SpecRef: most tokens hidden};
+\draw[arrow] (47.5, 2) -- (54, 13.6) -- (86.5, 13.6);
+\node[note, above] at (70, 13.8) {every draft};
+
+% GUIDE row
+\node[stage, fill=blue!7, minimum width=27mm, minimum height=10mm] (judge) at (64, -13.6)
+  {Judge: usable\\first wrong line?};
+\draw[arrow] (47.5, -2) -- (48.5, -13.6) -- (judge.west);
+\draftgrid{88}{-6}{2}
+\draw[arrow] (judge.east) -- node[note, above] {yes} (86.5, -13.6);
+\draw[red!70!black, thick] (87.4, -14.3) rectangle (115.1, -11.9);
+\node[note, below, text=red!70!black] at (101.25, -22.6) {GUIDE: first wrong line to the end};
+
+% Refill and scoring
+\node[stage, minimum width=19mm] (refill) at (130, 0) {LLaDA refill};
+\draw[arrow] (116.5, 13.6) -| (refill.north);
+\draw[arrow] (116.5, -13.6) -| (refill.south);
+\node[stage, minimum width=19mm] (score) at (155, 0) {Score answer};
 \draw[arrow] (refill) -- (score);
-\draw[arrow, dashed] (judge.south) -- ++(0,-5mm) -|
-  node[pos=0.26, below, font=\small] {No usable line (keep draft)} (score.south);
+
+% Drafts the judge leaves alone
+\draw[arrow, dashed] (judge.south) -- (64, -29) -| node[note, pos=0.25, below] {no: keep the draft unchanged} (score.south);
+
+% Learned alternatives and legend
+\node[note, anchor=north] at (26, -12) {\textit{learned options:}\\\textit{gate decides whether,}\\\textit{router decides where}};
+\filldraw[draw=black!45, fill=white] (137, 19) rectangle ++(2.5, 1.7);
+\node[note, anchor=west] at (140, 19.85) {visible token};
+\filldraw[draw=black!45, fill=black!40] (137, 15) rectangle ++(2.5, 1.7);
+\node[note, anchor=west] at (140, 15.85) {hidden token};
 \end{tikzpicture}

@@ -129,7 +129,7 @@ def refinement(out):
     gate = read("rq6_refine_dev/judge_gate_specref.json")
     arms = measures["arms"]
     names = {"no_edit": "Unedited Phi-2", "specref": "Full SpecRef", "judge_gated_specref": "Judge-gated SpecRef",
-             "judge_tail": "Judge suffix", "judge_tail_entropy": "Entropy at judge suffix count",
+             "judge_tail": "GUIDE", "judge_tail_entropy": "Entropy at GUIDE count",
              "fixed_suffix": "Finder-free suffix"}
     gated = gate["judge_gated_specref"]
     arms["judge_gated_specref"] = {**gated, "accuracy": gated["correct"] / gate["n"],
