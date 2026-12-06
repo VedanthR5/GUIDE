@@ -16,8 +16,13 @@
 
 TopK hides the highest-scoring fraction, Thresh hides scores above a cutoff $\tau$ and Random draws a uniform subset. Graded samples each token with probability $p_i = \mathrm{clip}((s_i-\tau)/w, 0, 1)$, where $s_i$ is its score and $w=0.2$ is the ramp width. Soft feeds $(1-p_i)e_i + p_i e_{\mathrm{mask}}$, blending token embedding $e_i$ with the mask embedding $e_{\mathrm{mask}}$. LLaDA regenerates all positions with positive blend strength. We calibrate cutoffs on development drafts. The target is the mean masked share $\rho$ with all tokens eligible, or $\rho_{\mathrm{free}}$, the mean share of remaining tokens, with the fixed rules on. For Soft the target is mean blend strength.
 
-Table~\ref{tab:replication} gives the full replication. Tables~\ref{tab:masking-dev} to \ref{tab:decomp} report the pilot outcomes, paired comparisons with TopK and diagnostics. A dash marks an unrun comparison. The separately tested placement comparison changes positions at identical counts (Table~\ref{tab:confirm}).
+Figure~\ref{fig:budget} shows the pilot fix and break rates by budget. Table~\ref{tab:replication} gives the full replication. Tables~\ref{tab:masking-dev} to \ref{tab:decomp} report the pilot outcomes, paired comparisons with TopK and diagnostics. A dash marks an unrun comparison. The separately tested placement comparison changes positions at identical counts (Table~\ref{tab:confirm}).
 
+\begin{appendixasset}{figure}
+\includegraphics[width=\linewidth]{figures/fb_vs_budget_main}
+\caption{Fix and break rates on 100 development problems. Left, all tokens are eligible. Right, the math window and tail are hidden first, and the axis gives the hidden share of the remaining tokens. Points show realized shares (mean blend strength for Soft), offset by rule. Bars show 95\% intervals. Gray lines mark target shares and stars mark full SpecRef.}
+\label{fig:budget}
+\end{appendixasset}
 \begin{appendixasset}{table}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -104,7 +109,7 @@ The proposal's model used the probability of fully covering the first wrong line
 \small
 \setlength{\tabcolsep}{4pt}
 \input{tables/oracle_proxy}
-\caption{The human dependent-line mask and the judge suffix on the same 31 wrong drafts. The two masks have different budgets. Shares are averaged over the 30 drafts where both masks start at the same line.}
+\caption{The human dependent-line mask and GUIDE on the same 31 wrong drafts. The two masks have different budgets. Shares are averaged over the 30 drafts where both masks start at the same line.}
 \label{tab:proxy}
 \end{appendixasset}
 \begin{appendixasset}{table}
@@ -174,7 +179,7 @@ Table~\ref{tab:judge-test} summarizes each policy's outcomes, and Table~\ref{tab
 \small
 \setlength{\tabcolsep}{2.5pt}
 \input{tables/judge_test_detail}
-\caption{Held-out differences in accuracy ($A$), fix rate among 696 wrong drafts ($F$) and break rate among 623 correct drafts ($B$), in points with paired bootstrap 95\% intervals. The $p$-values are exact McNemar tests. Suffix denotes the judge-guided suffix, and gate denotes judge-gated SpecRef. The first row matches token counts per draft, the second holds edits fixed and the others compare complete policies or unedited drafts.}
+\caption{Held-out differences in accuracy ($A$), fix rate among 696 wrong drafts ($F$) and break rate among 623 correct drafts ($B$), in points with paired bootstrap 95\% intervals. The $p$-values are exact McNemar tests. Gate denotes judge-gated SpecRef. The first row matches token counts per draft, the second holds edits fixed and the others compare complete policies or unedited drafts.}
 \label{tab:heldout-detail}
 \end{appendixasset}
 \begin{appendixasset}{table}
@@ -186,12 +191,12 @@ Table~\ref{tab:judge-test} summarizes each policy's outcomes, and Table~\ref{tab
 \end{appendixasset}
 \begin{appendixasset}{figure}
 \includegraphics[width=0.76\linewidth]{figures/judge_dev}
-\caption{The judge-guided policies on the 100 development pilot problems, before the test was run. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses the judge suffix's mean share, which the test run reused.}
+\caption{The judge-guided policies on the 100 development pilot problems, before the test was run. Bars count wrong drafts fixed and correct drafts broken. The finder-free suffix uses GUIDE's mean share, which the test run reused.}
 \label{fig:judge-dev}
 \end{appendixasset}
 \begin{appendixasset}{figure}
 \input{figures/judge-policy}
-\caption{How the judge-guided suffix treats each draft. A usable first wrong line sets where the mask starts. Otherwise the original draft goes to scoring unchanged.}
+\caption{How GUIDE treats each draft. A usable first wrong line sets where the mask starts. Otherwise the original draft goes to scoring unchanged.}
 \label{fig:judge-policy}
 \end{appendixasset}
 
@@ -235,15 +240,6 @@ The exploratory vote takes the majority answer among the original draft and the 
 \caption{Follow-up on 400 development drafts, with 199 initially wrong and 201 correct. Router differences use the corresponding entropy control. Gate, vote and Soft differences use full SpecRef. For Soft, the masked column is mean blend strength rather than the share of positions touched. The complete development and test comparisons, including the descriptive sweep over the share of drafts selected, are in the saved study summaries.}
 \label{tab:learned-dev}
 \end{appendixasset}
-
-\Needspace{11\baselineskip}
-\subsection{A repair and a break}
-\label{sec:before-after}
-These excerpts show two outcomes from the same 64-step SpecRef policy on GSM8K test drafts.
-
-\textbf{Repair.} Of 40 pupils, 20 like blue and one-quarter of the remainder like green. The question asks how many like yellow. The draft assigns 20 pupils to green and concludes \textquotedblleft{}$40-20-20=0$ pupils who like yellow.\textquotedblright{} The edit assigns 5 pupils to green and concludes \textquotedblleft{}$40-20-5=15$ pupils who like yellow.\textquotedblright{} The edit corrects the calculation and reaches the reference answer of 15.
-
-\textbf{Break.} A hiker has covered 6 of 12 miles in two hours and wants to average 4 miles per hour for the full trail. The draft says she \textquotedblleft{}needs to walk the remaining 6 miles in 1 hour\textquotedblright{} and correctly answers 6 miles per hour. The edit treats two hours as the time for the whole trail, then concludes that she \textquotedblleft{}needs to walk at a speed of 4 miles per hour\textquotedblright{}. The reference answer is 6 miles per hour.
 
 \Needspace{10\baselineskip}
 \section{Code experiments}
@@ -343,7 +339,7 @@ Draft and score transfer & \texttt{draft.py} 114--160, \texttt{align.py} 15--34 
 Masking and calibration & \texttt{mask.py} 27--148, \texttt{budgets.py} 88--127 \\
 Refill and evaluation & \texttt{refine.py} 38--98, \texttt{evaluate.py} 29--67 \\
 Checker and router & \texttt{checker.py} 127--166, \texttt{router.py} 34--121 \\
-Judge-suffix and statement masks & \texttt{t5\_refine.py} 33--55, \texttt{code\_statement\_mask.py} 67--116 \\
+GUIDE suffix and statement masks & \texttt{t5\_refine.py} 33--55, \texttt{code\_statement\_mask.py} 67--116 \\
 Held-out judge calls and mask plan & \texttt{scripts/t5\_test\_confirmation.py} 276--343 \\
 Learned models and cutoffs & \texttt{t5\_gates/fit.py} 95--198, 224--267 \\
 Router masks and gate evaluation & \texttt{t5\_gates/refill.py} 67--110, \texttt{t5\_gates/score.py} 65--144 \\

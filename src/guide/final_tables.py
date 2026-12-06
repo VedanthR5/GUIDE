@@ -24,8 +24,8 @@ TEST_ARMS = (
     ("no_edit", "Unedited Phi-2"),
     ("specref", "Full SpecRef"),
     ("judge_gated_specref", "Judge-gated SpecRef"),
-    ("judge_tail", "Judge suffix"),
-    ("judge_tail_entropy", "Entropy, judge suffix count"),
+    ("judge_tail", "GUIDE"),
+    ("judge_tail_entropy", "Entropy, GUIDE count"),
     ("fixed_suffix", "Finder-free suffix"),
 )
 
@@ -155,10 +155,10 @@ def held_out(results: Path) -> dict[str, str]:
         ))
     paired = []
     for suffix, label in (
-        ("judge_tail__vs__judge_tail_entropy", "Judge suffix vs same-count entropy"),
+        ("judge_tail__vs__judge_tail_entropy", "GUIDE vs same-count entropy"),
         ("judge_gated_specref__vs__specref", "Judge gate vs full SpecRef"),
-        ("judge_tail__vs__specref", "Judge suffix vs full SpecRef"),
-        ("judge_tail__vs__fixed_suffix", "Judge suffix vs finder-free suffix"),
+        ("judge_tail__vs__specref", "GUIDE vs full SpecRef"),
+        ("judge_tail__vs__fixed_suffix", "GUIDE vs finder-free suffix"),
     ):
         comparison = metrics["paired"][suffix]
         lo, hi = comparison["paired_ci95"]
@@ -482,12 +482,12 @@ def heldout_paired(results: Path) -> str:
     metrics = read(results / TEST / "metrics.json")
     paired, base = metrics["paired"], metrics["arms"]["no_edit"]
     rows = []
-    for key, label in (("judge_tail__vs__judge_tail_entropy", "Suffix vs matched entropy"),
+    for key, label in (("judge_tail__vs__judge_tail_entropy", "GUIDE vs matched entropy"),
                        ("judge_gated_specref__vs__specref", "Judge gate vs full SpecRef"),
-                       ("judge_tail__vs__specref", "Suffix vs full SpecRef"),
-                       ("judge_tail__vs__fixed_suffix", "Suffix vs finder-free suffix"),
-                       ("judge_tail__vs__judge_gated_specref", "Suffix vs judge gate"),
-                       ("judge_tail__vs__no_edit", "Suffix vs unedited Phi-2")):
+                       ("judge_tail__vs__specref", "GUIDE vs full SpecRef"),
+                       ("judge_tail__vs__fixed_suffix", "GUIDE vs finder-free suffix"),
+                       ("judge_tail__vs__judge_gated_specref", "GUIDE vs judge gate"),
+                       ("judge_tail__vs__no_edit", "GUIDE vs unedited Phi-2")):
         c = paired[key]
         wrong, right = base["initially_wrong"], base["initially_right"]
         d_fix = (c["fixes_a"] - c["fixes_b"]) / wrong
@@ -570,7 +570,7 @@ def oracle_proxy(results: Path) -> str:
     same = data["on_same_start_drafts"]
     rows = [("First wrong line and dependent lines", f"{data['on_all_drafts']['human_line_plus_dependents_fixes']}/{data['t7_drafts']}",
              f"{same['masked_share_mean']['dependents']:.2f}"),
-            ("Judge suffix", f"{data['on_all_drafts']['judge_line_plus_tail_fixes']}/{data['t7_drafts']}",
+            ("GUIDE (judge suffix)", f"{data['on_all_drafts']['judge_line_plus_tail_fixes']}/{data['t7_drafts']}",
              f"{same['masked_share_mean']['tail']:.2f}"),
             ("Judge starts at the human first line", f"{data['judge_start_equals_human_start']}/{data['t7_drafts']}", ""),
             ("Exact McNemar $p$, fixes", tables._p(data["on_all_drafts"]["mcnemar"]["p"]), "")]

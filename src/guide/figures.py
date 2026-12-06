@@ -263,14 +263,15 @@ def code_breaks(masking: dict | None, statement: dict | None, path: Path, stacke
 
 
 HELDOUT_COMPARISONS = (  # (paired key, label, what the comparison holds fixed)
-    ("judge_tail__vs__judge_tail_entropy", "Judge suffix vs entropy", "same drafts, same token count"),
+    ("judge_tail__vs__judge_tail_entropy", "GUIDE vs entropy", "same drafts, same token count"),
     ("judge_gated_specref__vs__specref", "Judge-gated SpecRef vs SpecRef", "same edits, judge decides whether"),
-    ("judge_tail__vs__specref", "Judge suffix vs SpecRef", "complete policies, own budgets"),
-    ("judge_tail__vs__fixed_suffix", "Judge suffix vs finder-free suffix", "complete policies, own budgets"),
+    ("judge_tail__vs__judge_gated_specref", "GUIDE vs judge-gated SpecRef", "same edited drafts, different masks"),
+    ("judge_tail__vs__specref", "GUIDE vs SpecRef", "complete policies, own budgets"),
+    ("judge_tail__vs__fixed_suffix", "GUIDE vs finder-free suffix", "complete policies, own budgets"),
 )
-HELDOUT_POLICIES = (("judge_tail", "Judge suffix"), ("judge_gated_specref", "Judge-gated SpecRef"),
+HELDOUT_POLICIES = (("judge_tail", "GUIDE"), ("judge_gated_specref", "Judge-gated SpecRef"),
                     ("specref", "Full SpecRef"), ("fixed_suffix", "Finder-free suffix"),
-                    ("judge_tail_entropy", "Entropy, same count"))
+                    ("judge_tail_entropy", "Entropy, same count"), ("no_edit", "Unedited draft"))
 
 
 def gru_gate_sweep(test: dict, path: Path) -> Path:
@@ -302,7 +303,7 @@ def heldout(metrics: dict, path: Path, followup: dict | None = None) -> Path:
     primary, judge_gate, *complete = [
         (metrics["paired"][key], f"{label}\n{held}", marker)
         for (key, label, held), marker in zip(
-            HELDOUT_COMPARISONS, ("s", "^" if followup else "o", "o", "o"), strict=True
+            HELDOUT_COMPARISONS, ("s", "^" if followup else "o", "o", "o", "o"), strict=True
         )
     ]
     comparisons = [primary, judge_gate, *complete]
@@ -317,7 +318,7 @@ def heldout(metrics: dict, path: Path, followup: dict | None = None) -> Path:
         arms[gate] = followup[gate]
         policies.insert(2, (gate, "GRU-gated SpecRef"))
     with plt.rc_context(STYLE):
-        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 3.45 if followup else 2.45),
+        fig, (left, right) = plt.subplots(1, 2, figsize=(PAGE_IN, 3.5 if followup else 2.6),
                                           width_ratios=(1.18, 1))
         labels = []
         for y, (entry, label, marker) in enumerate(comparisons):
@@ -350,14 +351,14 @@ def heldout(metrics: dict, path: Path, followup: dict | None = None) -> Path:
                                xytext=(3, 0), textcoords="offset points", va="center", fontsize=7.2, color=INK_2)
         right.set_yticks(list(ys), [name for _, name in policies])
         right.set_ylim(len(policies) - 0.5, -0.5)
-        right.set_xlim(0, 45)
+        right.set_xlim(0, 50)
         right.set_xticks([0, 10, 20, 30])
         right.set_xlabel("Fix and break rate (%)")
         right.set_title("Outcomes by policy", loc="left", fontweight="bold")
-        right.text(44.5, 1.015, "Accuracy", transform=right.get_xaxis_transform(),
+        right.text(49.5, 1.015, "Accuracy", transform=right.get_xaxis_transform(),
                    ha="right", va="bottom", fontsize=7)
         for y, (key, _) in enumerate(policies):
-            right.text(44.5, y, f"{100 * arms[key]['accuracy']:.1f}%", ha="right", va="center",
+            right.text(49.5, y, f"{100 * arms[key]['accuracy']:.1f}%", ha="right", va="center",
                        fontsize=8, fontweight="bold" if y == 0 else "normal")
         right.grid(axis="x", color=GRID, linewidth=0.55)
         right.set_axisbelow(True)
