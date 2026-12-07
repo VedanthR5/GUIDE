@@ -26,15 +26,18 @@ tiers:
       - {label: "$S = 128$ on GSM8K test", unit: gsm8k_refine, scale: 2, runs: 2, problems: 1319}
       # judge-located suffix and same-count entropy on both code benchmarks
       - {label: "Judge suffix on code", unit: code_refine, runs: 2, problems: 664}
-  - name: "Second priority: train a finder on more drafts"
+  - name: "Second priority: train line routers on more drafts"
     experiments:
-      # drafts for the remaining GSM8K training problems, then judge-suffix edits as router supervision
-      - {label: "Drafts for all training problems", unit: gsm8k_draft, runs: 1, problems: 6473}
-      - {label: "Judge-suffix edits on training drafts", unit: gsm8k_refine, runs: 1, problems: 6973}
-      # router-located suffix and same-count entropy on GSM8K test
-      - {label: "Router suffix on GSM8K test", unit: gsm8k_refine, runs: 2, problems: 1319}
-  - name: "Third priority: the masking-rule comparison on held-out data"
+      # Reuse the 500 existing training drafts and cover the rest of the training pool.
+      - {label: "Drafts for remaining training problems", unit: gsm8k_draft, runs: 1, problems: 6473}
+      # Vary the mistakes the line routers see with two additional samples per problem.
+      - {label: "Additional sampled drafts on train", unit: gsm8k_draft, runs: 2, problems: 6973}
+      # Compare line-label supervision with outcomes from three candidate starts per draft.
+      - {label: "Candidate suffix edits on training drafts", unit: gsm8k_refine, runs: 3, problems: 20919}
+  - name: "Third priority: test learned and selective judge policies"
     experiments:
-      # 5 rules x 3 budgets x 2 settings, three seeds for Graded and Random, on GSM8K test and the other 400 dev
-      - {label: "Five rules on GSM8K test", unit: gsm8k_refine, runs: 54, problems: 1319}
-      - {label: "Five rules on the 400 confirmation problems", unit: gsm8k_refine, runs: 54, problems: 400}
+      # Compare line routers alone, with a learned gate, and with selective judge fallback.
+      # Reuse the judge-guided runs in tier one and the existing GSM8K controls.
+      - {label: "Learned policies on GSM8K development", unit: gsm8k_refine, runs: 3, problems: 400}
+      - {label: "Learned policies on GSM8K test", unit: gsm8k_refine, runs: 3, problems: 1319}
+      - {label: "Learned policies on MATH-500", unit: gsm8k_refine, runs: 3, problems: 500}

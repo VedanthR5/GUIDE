@@ -10,12 +10,13 @@ Planned experiment & Runs $\times$ problems & GPU h & Modal USD & AWS USD \\
 \quad Sampled seeds on GSM8K test & 6 $\times$ 1,319 & 5.9 & 11 & 11 \\
 \quad $S = 128$ on GSM8K test & 2 $\times$ 1,319 & 3.9 & 8 & 7 \\
 \quad Judge suffix on code & 2 $\times$ 664 & 0.6 & 1 & 1 \\
-\textit{Second priority: train a finder on more drafts} & & \textit{18.4} & \textit{36} & \textit{34} \\
-\quad Drafts for all training problems & 1 $\times$ 6,473 & 11.2 & 22 & 21 \\
-\quad Judge-suffix edits on training drafts & 1 $\times$ 6,973 & 5.2 & 10 & 10 \\
-\quad Router suffix on GSM8K test & 2 $\times$ 1,319 & 2.0 & 4 & 4 \\
-\textit{Third priority: the masking-rule comparison on held-out data} & & \textit{69.0} & \textit{135} & \textit{128} \\
-\quad Five rules on GSM8K test & 54 $\times$ 1,319 & 52.9 & 103 & 99 \\
-\quad Five rules on the 400 confirmation problems & 54 $\times$ 400 & 16.1 & 31 & 30 \\
+\textit{Second priority: train line routers on more drafts} & & \textit{82.0} & \textit{160} & \textit{153} \\
+\quad Drafts for remaining training problems & 1 $\times$ 6,473 & 11.2 & 22 & 21 \\
+\quad Additional sampled drafts on train & 2 $\times$ 6,973 & 24.1 & 47 & 45 \\
+\quad Candidate suffix edits on training drafts & 3 $\times$ 20,919 & 46.7 & 91 & 87 \\
+\textit{Third priority: test learned and selective judge policies} & & \textit{4.9} & \textit{10} & \textit{9} \\
+\quad Learned policies on GSM8K development & 3 $\times$ 400 & 0.9 & 2 & 2 \\
+\quad Learned policies on GSM8K test & 3 $\times$ 1,319 & 2.9 & 6 & 5 \\
+\quad Learned policies on MATH-500 & 3 $\times$ 500 & 1.1 & 2 & 2 \\
 \hline
 \end{tabular}
