@@ -1,6 +1,6 @@
 \section{Timeline, human work and AI use}
 \label{sec:work}
-We replicated SpecRef by November 18, confirmed placement and froze code settings on November 19, completed development finder studies by November 27 and finished held-out judge-guided and code runs on November 28. We completed the learned-router and draft-gate follow-up on December 1 (Appendix~\ref{sec:log-detail}).
+We replicated SpecRef by November 18, confirmed placement and froze code settings on November 19, completed development finder studies by November 27 and finished held-out judge-guided and code runs on November 28. We completed the learned-router and draft-gate follow-up on December 1 (\appendixref[Appendix~]{sec:log-detail}).
 
 \begin{table}[!ht]
 \centering
@@ -10,12 +10,12 @@ We replicated SpecRef by November 18, confirmed placement and froze code setting
 \hline
 Project stage & Vedanth & Shiva & Shyamak \\
 \hline
-\shortstack[l]{Reading, research design\\and discussion} & 4 & 3 & 3 \\
-Implementation and debugging & 18 & 4 & 5 \\
-\shortstack[l]{Experiments, labeling\\and verification} & 10 & 5 & 4 \\
-Writing and review & 7 & 2 & 3 \\
+\shortstack[l]{Reading, research design\\and discussion} & 4 & 3 & 4 \\
+Implementation and debugging & 18 & 14 & 15 \\
+\shortstack[l]{Experiments, labeling\\and verification} & 10 & 8 & 9 \\
+Writing and review & 9 & 6 & 7 \\
 \hline
-\textbf{Total} & \textbf{39} & \textbf{14} & \textbf{15} \\
+\textbf{Total} & \textbf{41} & \textbf{31} & \textbf{35} \\
 \hline
 \end{tabular}
 \caption{Estimated person-hours by project stage, confirmed by the team.}
@@ -26,4 +26,4 @@ Writing and review & 7 & 2 & 3 \\
 \textbf{Human work.} Vedanth Ramanathan led the research design and development of the main pipeline and ran the replication, placement and judge-guided refinement experiments. Shiva Soundappan set up cloud runs, designed and ran both code comparisons, labeled the agreement sample and checked the human-identified error results. Shyamak Singh helped set up cloud runs, labeled first errors and led the follow-up study on which drafts to edit and where to start the rewrite. Table~\ref{tab:hours} gives each team member's estimated effort by stage.
 
 \Needspace{6\baselineskip}
-\textbf{AI use.} Claude and ChatGPT were used for literature review synthesis and initial code scaffolding. We used Claude Code and OpenAI Codex to help with coding and with formatting and revising the manuscripts. For the draft-selection and error-location follow-up, Claude Code also ran the approved jobs and generated the tables. We checked the code with tests and recomputed the reported results from saved outputs. A team member checked edited reasoning without knowing which mask produced it (Appendix Table~\ref{tab:review}).
+\textbf{AI use.} Claude and ChatGPT were used for literature review synthesis and initial code scaffolding. We used Claude Code and OpenAI Codex to help with coding and with formatting and revising the manuscripts. For the draft-selection and error-location follow-up, Claude Code also ran the approved jobs and generated the tables. We checked the code with tests and recomputed the reported results from saved outputs. A team member checked edited reasoning without knowing which mask produced it (\appendixref[Appendix Table~]{tab:review}).

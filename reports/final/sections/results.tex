@@ -8,7 +8,7 @@
 \small
 \setlength{\tabcolsep}{4pt}
 \input{tables/replication_summary}
-\caption{SpecRef on all 1,319 GSM8K test problems. Parentheses give diffusion steps. Accuracy, fix rate and break rate are percentages. Appendix Table~\ref{tab:replication} gives intervals and timing.}
+\caption{SpecRef on all 1,319 GSM8K test problems. Parentheses give diffusion steps. Accuracy, fix rate and break rate are percentages. \appendixref[Appendix Table~]{tab:replication} gives intervals and timing.}
 \label{tab:replication-summary}
 \end{table}
 
@@ -39,11 +39,11 @@ We reproduced the published draft accuracy within 0.2 points and reached 55.0\% 
 \label{fig:heldout}
 \end{figure*}
 
-\subsection{Masking budgets and placement}
+\subsection{Entropy rules and placement}
 \label{sec:where}
-With all tokens eligible, no rule repaired more than 6.2\% of wrong drafts, even at the largest budget. Adding the fixed rules brought repairs to about one third, but no alternative rule produced a detectable reduction in breaks relative to TopK at any tested budget (Appendix Figure~\ref{fig:budget}). Which positions a mask could reach mattered more than how it turned uncertainty into a mask.
+We first ask whether a smarter way of turning entropy into a mask can avoid SpecRef's breaks. On the 100-problem development pilot, no alternative rule detectably reduced breaks relative to TopK at any tested budget (\appendixref[Appendix Figure~]{fig:budget}). This gave evidence that entropy itself would not be enough of a signal. Adding back the fixed rules for these masks raised repairs sharply, from at most 6.2\% of wrong drafts, but it also hid far more of each draft.
 
-To test placement directly, we held the number of masked tokens fixed on each of the other 400 development drafts and changed only which tokens were hidden. The fixed rules repaired 52 of 199 wrong drafts, twice as many as exact-count entropy (26), and broke 15 of 201 correct ones against 5 for entropy (Appendix Table~\ref{tab:confirm}). At identical counts, placement changed both what the editor repaired and what it broke. We next asked which positions matter once the error is known.
+To test placement directly, we held the number of masked tokens fixed on each of the other 400 development drafts and changed only which tokens were hidden. The fixed rules repaired 52 of 199 wrong drafts, twice as many as exact-count entropy (26), and broke 15 of 201 correct ones against 5 for entropy (\appendixref[Appendix Table~]{tab:confirm}). At identical counts, placement changed both what the editor repaired and what it broke, showing that fixed rules were the dominating force of SpecRef, not entropy. We next asked which positions matter once the error is known.
 
 \subsection{Editing human-identified errors}
 \label{sec:oracle}
@@ -69,24 +69,26 @@ Masking the first wrong line fixed 0 of 31 drafts, as did its equal-count entrop
 \label{tab:finders}
 \end{table}
 
-The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). Called through the API we used on the test set, it located 32 of the same 34 errors and again flagged 1 of 16 clean drafts (Appendix Table~\ref{tab:transport}).
+The judge located nearly every labeled first error, ahead of the checker and entropy, with one false alarm (Table~\ref{tab:finders}). Called through the API we used on the test set, it located 32 of the same 34 errors and again flagged 1 of 16 clean drafts (\appendixref[Appendix Table~]{tab:transport}).
 
-Learned routers found exact first errors far less often. In the initial finder study, the best router found 9 of 34 at cutoffs chosen on development drafts, and always flagging the highest-scoring line raised the best result to 17 of 34. More drafts, judge labels and hidden states did little to improve exact localization. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged, while the router's cutoff flagged 184 of the 193 correct solutions (Appendix~\ref{sec:finder-detail}). We next tested whether a router's line scores can still place a useful rewrite.
+Learned routers found exact first errors far less often. In the initial finder study, the best router found 9 of 34 at cutoffs chosen on development drafts, and always flagging the highest-scoring line raised the best result to 14 of 34. More drafts, judge labels and hidden states did little to improve exact localization. On ProcessBench, the judge found 172 of 207 first wrong steps and left 187 of 193 correct solutions unflagged, while the router's cutoff flagged 184 of the 193 correct solutions (\appendixref[Appendix~]{sec:finder-detail}). Thus, only the judge could reliably name the first wrong line. Next, we test on the held-out set whether that precision pays off, comparing GUIDE, which uses the judge, with learned routers and gates that use only Phi-2's signals.
 
 \subsection{Held-out refinement}
 \label{sec:heldout}
-We froze GUIDE and its controls after development, where GUIDE repaired 19 of 48 wrong drafts and broke 1 of 52 (Appendix Figure~\ref{fig:judge-dev}). On the 1,319 test drafts, GUIDE raised accuracy from 47.2\% for the unedited drafts to 62.3\%, the highest of any policy (Figure~\ref{fig:heldout}).
+We froze GUIDE and its controls after development, where GUIDE repaired 19 of 48 wrong drafts and broke 1 of 52 (\appendixref[Appendix Figure~]{fig:judge-dev}). On the 1,319 test drafts, GUIDE raised accuracy from 47.2\% for the unedited drafts to 62.3\%, the highest of any policy (Figure~\ref{fig:heldout}).
 
 \textbf{Where to edit.} The judge-guided suffix gained 10.7 accuracy points over entropy at the same token count on each draft (95\% interval 8.6 to 12.9). Unlike entropy, the suffix always reaches the final answer. GUIDE repaired 225 wrong drafts against 73 for entropy and broke 26 correct drafts against 15.
 
-All three learned routers also beat their own equal-count entropy controls, gaining 5.0 to 5.6 accuracy points on the same test set. Rewriting from a line chosen by a router more than doubled repairs relative to entropy at the same counts, and the extra repairs outweighed the extra breaks. The routers reached 55.3\% to 55.8\% accuracy, the level of full SpecRef (55.0\%), while masking 28.4\% to 30.1\% of tokens on average instead of 86\% and calling no judge. A line score can place a rewrite well even when it rarely names the exact first error (Appendix Table~\ref{tab:learned-placement}).
+All three learned routers also beat their own equal-count entropy controls, gaining 5.0 to 5.6 accuracy points on the same test set. Rewriting from a line chosen by a router more than doubled repairs relative to entropy at the same counts, and the extra repairs outweighed the extra breaks. The routers reached 55.3\% to 55.8\% accuracy, the level of full SpecRef (55.0\%), while masking 28.4\% to 30.1\% of tokens on average instead of 86\% and calling no judge. A line score can place a rewrite well even when it rarely names the exact first error (\appendixref[Appendix Table~]{tab:learned-placement}).
 
-\textbf{Whether to edit.} Applying saved SpecRef edits only to drafts where the judge found an error gained 4.8 points over applying all the edits. This prevented 87 breaks and gave up 24 fixes. The learned GRU gate kept SpecRef's accuracy (55.5\% against 55.0\%) while editing 67\% of drafts. It prevented 44 breaks and gave up 37 fixes. Both gates used the same saved SpecRef edits (Appendix Table~\ref{tab:learned-gates}).
+\textbf{Whether to edit.} Applying saved SpecRef edits only to drafts where the judge found an error gained 4.8 points over applying all the edits. This prevented 87 breaks and gave up 24 fixes. The learned GRU gate kept SpecRef's accuracy (55.5\% against 55.0\%) while editing 67\% of drafts. It prevented 44 breaks and gave up 37 fixes. The GRU gate learned a real signal, with a test AUROC of 0.84 for telling wrong drafts from right ones after only training on 500 examples. Against a random gate that edits as many drafts, it kept more fixes (177 against about 143) and let through fewer breaks (68 against about 75).
 
-\textbf{Both together.} Gating SpecRef's saved edits added 4.8 points. Rewriting the same flagged drafts with GUIDE's suffix instead of SpecRef's mask added 2.6 points (95\% interval 0.6 to 4.5) while hiding fewer tokens, 31\% of all draft tokens against 44\%. The two steps gained 7.4 points over full SpecRef, with 225 repairs versus 214 and 26 breaks versus 112. The ungated finder-free suffix repaired 133 wrong drafts and broke 28 correct ones at a 27\% mean masked share, so a suffix in a fixed place did not reproduce GUIDE's repairs (Appendix~\ref{sec:heldout-detail}).
+\textbf{Both together.} Gating SpecRef's saved edits added 4.8 points. Rewriting the same flagged drafts with GUIDE's suffix instead of SpecRef's mask added 2.6 points (95\% interval 0.6 to 4.5) while hiding fewer tokens, 31\% of all draft tokens against 44\%. The two steps gained 7.4 points over full SpecRef, with 225 repairs versus 214 and 26 breaks versus 112. The ungated finder-free suffix repaired 133 wrong drafts and broke 28 correct ones at a 27\% mean masked share, so a suffix in a fixed place did not reproduce GUIDE's repairs (\appendixref[Appendix~]{sec:heldout-detail}).
+
+\textbf{Cost.} The learned models also reduced cost. A draft left unchanged runs no diffusion steps, so the line routers cut SpecRef's diffusion steps by more than half, and the GRU gate cut them by a third, at almost no added cost. Thus, the judge buys accuracy, and the learned models buy compute.
 
 \subsection{Transfer to code}
 \label{sec:code}
-On code, SpecRef did more harm than good. On MBPP it lowered the pass rate from 34.8\% to 28.4\% by breaking 38 of 174 passing programs and fixing 6 of 326 failing ones. At a target share of 0.30, TopK, Thresh, Graded and Random broke fewer programs than full SpecRef on every suite, but on MBPP they still broke at least as many programs as they fixed. Soft broke more on HumanEval while matching the target in mean blend strength and touching every token (Appendix Figure~\ref{fig:code-breaks}).
+On code, SpecRef did more harm than good. On MBPP it lowered the pass rate from 34.8\% to 28.4\% by breaking 38 of 174 passing programs and fixing 6 of 326 failing ones. At a target share of 0.30, TopK, Thresh, Graded and Random broke fewer programs than full SpecRef on every suite, but on MBPP they still broke at least as many programs as they fixed. Soft broke more on HumanEval while matching the target in mean blend strength and touching every token (\appendixref[Appendix Figure~]{fig:code-breaks}).
 
-At identical per-draft counts, masking whole statements from the syntax tree broke 28 of 174 passing MBPP programs at the higher budget, versus 9 for entropy (paired difference 10.9 points, 95\% interval 5.7 to 16.7), and 26 of those 28 still compiled. No tested code policy repaired more than 8 of 326 failing MBPP programs. On code an edit mostly risks breaking a working program, so deciding which programs to edit matters most (Appendix~\ref{sec:code-detail} describes code extraction and budget calibration).
+At identical per-draft counts, masking whole statements from the syntax tree broke 28 of 174 passing MBPP programs at the higher budget, versus 9 for entropy (paired difference 10.9 points, 95\% interval 5.7 to 16.7), and 26 of those 28 still compiled. No tested code policy repaired more than 8 of 326 failing MBPP programs. On code an edit mostly risks breaking a working program, so deciding which programs to edit matters most (\appendixref[Appendix~]{sec:code-detail} describes code extraction and budget calibration).

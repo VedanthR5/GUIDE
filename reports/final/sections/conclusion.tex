@@ -1,3 +1,3 @@
 \section{Conclusion}
 \label{sec:conclusion}
-GUIDE answers two questions that SpecRef leaves open, which tokens to rewrite and which drafts to edit. Rewriting from the first wrong line to the end changed what diffusion refinement could repair, and leaving unflagged drafts alone protected correct answers. On held-out GSM8K, GUIDE reached 62.3\% accuracy and broke about a quarter as many correct drafts as SpecRef. Learned routers and a learned gate each answered one of the questions without calling the judge at inference. Measuring fixes and breaks by error type and initial uncertainty could help decide which drafts are worth a rewrite.
+GUIDE improved held-out GSM8K accuracy to 62.3\% and broke about a quarter as many correct drafts as SpecRef. The learned routers and gate show that Phi-2's own signals can help choose where to rewrite and which drafts to leave alone.

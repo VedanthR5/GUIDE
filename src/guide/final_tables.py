@@ -177,19 +177,40 @@ def count(data: dict) -> str:
 
 def finders(results: Path) -> str:
     source = "results/rq6_finders_dev/summary.json"
+    router_source = "results/rq6_router_dev/summary_judge.json"
     summary = read(results / "rq6_finders_dev" / "summary.json")
-    if summary.get("final") is not True:
-        return pending(source)
+    router = read(results / "rq6_router_dev" / "summary_judge.json")
+    sources = f"{source} and {router_source}"
+    if any(report.get("final") is not True for report in (summary, router)):
+        return pending(sources)
     methods = summary["strata"]["pilot"]["methods"]
-    rows = [
-        (label, count(methods[key]["exact_first"]), count(methods[key]["clean_draft_fire"]))
-        for key, label in (
-            ("checker", "Arithmetic checker"),
-            ("entropy_top1", "Highest-entropy line"),
-            ("judge", "Language model judge"),
-        )
-    ]
-    return tabular(source, ("Finder", "Exact error", "False alarms"), rows)
+    router_methods = router["strata"]["pilot"]["methods"]
+    abstaining = (
+        ("Arithmetic checker", methods["checker"]),
+        ("Entropy, at cutoff", methods["entropy@0.10"]),
+        ("Phi-2 router, at cutoff", router_methods["judge500_hidden_checker@0.10"]),
+        ("Language model judge", methods["judge"]),
+    )
+    forced = (
+        ("Highest-entropy line", methods["entropy_top1"]),
+        ("Phi-2 router, top line", router_methods["judge500_hidden_checker_top1"]),
+    )
+    return tables.header(sources, None) + "\n".join([
+        r"\begin{tabular}{lrr}",
+        r"\hline",
+        r"Finder & Exact error & False alarms \\",
+        r"\hline",
+        r"\multicolumn{3}{l}{\textit{May report no error}} \\",
+        *(f"{label} & {count(method['exact_first'])} & {count(method['clean_draft_fire'])}" + r" \\"
+          for label, method in abstaining),
+        r"\hline",
+        r"\multicolumn{3}{l}{\textit{Always flags its top line}} \\",
+        *(f"{label} & {count(method['exact_first'])} & {tables.MISSING}" + r" \\"
+          for label, method in forced),
+        r"\hline",
+        r"\end{tabular}",
+        "",
+    ])
 
 
 def router_dev(results: Path, *, by_feature: bool = False) -> str:

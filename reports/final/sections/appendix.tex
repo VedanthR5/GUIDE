@@ -1,11 +1,13 @@
 \raggedbottom
 \section{Reproducibility and judge specification}
 \label{sec:repro}
+\textbf{Answer scoring and metric identity.} The math scorer reads an explicitly stated answer or else the first quantity in the final sentence. We split drafts into lines at line breaks and sentence ends. With draft accuracy $A_0$, fix rate $F$ and break rate $B$, edited accuracy is $A=A_0+(1-A_0)F-A_0B$.
+
 \textbf{Model and data versions.} Phi-2 is \texttt{microsoft/phi-2} at revision \texttt{810d367}, loaded in 4-bit precision and decoded greedily for up to 384 tokens. LLaDA is \texttt{GSAI-ML/LLaDA-8B-Instruct} at revision \texttt{08b83a6}. We decode greedily for 64 steps with low-confidence remasking except in the 8-step replication arm. We use the \texttt{main} configuration of \texttt{openai/gsm8k}, full \texttt{google-research-datasets/mbpp}, \texttt{openai/openai\_humaneval} and EvalPlus v0.1.10 for HumanEval and v0.2.0 for MBPP. Phi-2's GSM8K draft prompt starts with \texttt{Question:} followed by the question and \texttt{Answer: Let's think step by step.}
 
-\textbf{Scoring and comparability.} GSM8K's numeric scorer reads an explicitly stated answer, then falls back to the first quantity in the final sentence. It can misread quantities expressed in words, mixed units or sentences that restate the inputs. Because LLaDA keeps visible tokens fixed, answer coverage can favor suffix masks or SpecRef's tail and math window over scattered masks and the first-line mask. The held-out math results measure final answers on one benchmark with one drafter and one refiner. They do not measure reasoning repair. The saved SpecRef edits ran on an L40S before LLaDA's revision was pinned. We inferred the revision from the cached model snapshot. The new held-out policies shared an A100. Appendix~\ref{sec:code-detail} describes the separate code scoring and extraction checks.
+\textbf{Scoring and comparability.} GSM8K's numeric scorer reads an explicitly stated answer, then falls back to the first quantity in the final sentence. It can misread quantities expressed in words, mixed units or sentences that restate the inputs. Because LLaDA keeps visible tokens fixed, answer coverage can favor suffix masks or SpecRef's tail and math window over scattered masks and the first-line mask. The held-out math results measure final answers on one benchmark with one drafter and one refiner. They do not measure reasoning repair. The saved SpecRef edits ran on an L40S before LLaDA's revision was pinned. We inferred the revision from the cached model snapshot. The new held-out policies shared an A100. \appendixref[Appendix~]{sec:code-detail} describes the separate code scoring and extraction checks.
 
-\textbf{Judge input, output and interface.} The judge is \texttt{gpt-6.1-terra} at medium reasoning effort. Its structured response contains a status, the identifier of the first wrong line when available, an error type and a brief rationale. Its instructions ask it to solve the problem independently, so it acts as both a solver and a verifier. We used the Codex command line in development and the OpenAI API for the held-out comparison (Table~\ref{tab:transport}). An external judge adds latency and cost, and its training exposure to GSM8K is unknown. The complete instructions follow.
+\textbf{Judge input, output and interface.} The judge is \texttt{gpt-6.1-terra} at medium reasoning effort. Its structured response contains a status, the identifier of the first wrong line when available, an error type and a brief rationale. Its instructions ask it to solve the problem independently, so it acts as both a solver and a verifier. We used the Codex command line in development and the OpenAI API for the held-out comparison (\appendixref[Table~]{tab:transport}). An external judge adds latency and cost, and its training exposure to GSM8K is unknown. The complete instructions follow.
 
 \input{tables/judge_prompt}
 
@@ -16,7 +18,7 @@
 
 TopK hides the highest-scoring fraction, Thresh hides scores above a cutoff $\tau$ and Random draws a uniform subset. Graded samples each token with probability $p_i = \mathrm{clip}((s_i-\tau)/w, 0, 1)$, where $s_i$ is its score and $w=0.2$ is the ramp width. Soft feeds $(1-p_i)e_i + p_i e_{\mathrm{mask}}$, blending token embedding $e_i$ with the mask embedding $e_{\mathrm{mask}}$. LLaDA regenerates all positions with positive blend strength. We calibrate cutoffs on development drafts. The target is the mean masked share $\rho$ with all tokens eligible, or $\rho_{\mathrm{free}}$, the mean share of remaining tokens, with the fixed rules on. For Soft the target is mean blend strength.
 
-Figure~\ref{fig:budget} shows the pilot fix and break rates by budget. Table~\ref{tab:replication} gives the full replication. Tables~\ref{tab:masking-dev} to \ref{tab:decomp} report the pilot outcomes, paired comparisons with TopK and diagnostics. A dash marks an unrun comparison. The separately tested placement comparison changes positions at identical counts (Table~\ref{tab:confirm}).
+\appendixref[Figure~]{fig:budget} shows the pilot fix and break rates by budget. \appendixref[Table~]{tab:replication} gives the full replication. \appendixref[Tables~]{tab:masking-dev} to \appendixref{tab:decomp} report the pilot outcomes, paired comparisons with TopK and diagnostics. A dash marks an unrun comparison. The separately tested placement comparison changes positions at identical counts (\appendixref[Table~]{tab:confirm}).
 
 \begin{appendixasset}{figure}
 \includegraphics[width=\linewidth]{figures/fb_vs_budget_main}
@@ -80,9 +82,9 @@ Figure~\ref{fig:budget} shows the pilot fix and break rates by budget. Table~\re
 \Needspace{9\baselineskip}
 \section{Human-identified errors and reasoning repair}
 \label{sec:oracle-detail}
-Of the 48 wrong drafts among the 100 pilot problems, readers found no reasoning error in 5 and could not place the first error on one line in 12, leaving 31. Table~\ref{tab:oracle} summarizes final answers and reviewed reasoning. The paired comparison in Table~\ref{tab:oracle-paired} uses equal token counts on every draft. One reviewer, blind to the mask, examined the same eight sampled drafts under each condition (Table~\ref{tab:review}).
+Of the 48 wrong drafts among the 100 pilot problems, readers found no reasoning error in 5 and could not place the first error on one line in 12, leaving 31. \appendixref[Table~]{tab:oracle} summarizes final answers and reviewed reasoning. The paired comparison in \appendixref[Table~]{tab:oracle-paired} uses equal token counts on every draft. One reviewer, blind to the mask, examined the same eight sampled drafts under each condition (\appendixref[Table~]{tab:review}).
 
-The proposal's model used the probability of fully covering the first wrong line times the probability of repair given coverage. Table~\ref{tab:coverage} shows why this product accounts for only part of the fixes. A per-token break probability was also proposed, but aggregate outcomes cannot identify it here. The exploratory human-versus-judge comparison in Table~\ref{tab:proxy} uses different mask patterns and shares, even when both masks start at the same line.
+The proposal's model used the probability of fully covering the first wrong line times the probability of repair given coverage. \appendixref[Table~]{tab:coverage} shows why this product accounts for only part of the fixes. A per-token break probability was also proposed, but aggregate outcomes cannot identify it here. The exploratory human-versus-judge comparison in \appendixref[Table~]{tab:proxy} uses different mask patterns and shares, even when both masks start at the same line.
 
 \begin{appendixasset}{table}
 \small
@@ -123,9 +125,9 @@ The proposal's model used the probability of fully covering the first wrong line
 \Needspace{9\baselineskip}
 \section{Error localization and routers}
 \label{sec:finder-detail}
-\textbf{Training supervision.} We fitted L2-regularized logistic models to line features from 200 or 500 drafts sampled from the 6,973-problem training pool. Features included entropy and log-probability summaries, position, token and number counts and the arithmetic flag. One feature set added pooled Phi-2 hidden states reduced by principal components. Supervision came from verified arithmetic errors or judge predictions. Checker-passing lines in wrong-answer drafts were not treated as correct merely because they passed the checker. Judge training labels retain the judge's own errors (Table~\ref{tab:router-labels}).
+\textbf{Training supervision.} We fitted L2-regularized logistic models to line features from 200 or 500 drafts sampled from the 6,973-problem training pool. Features included entropy and log-probability summaries, position, token and number counts and the arithmetic flag. One feature set added pooled Phi-2 hidden states reduced by principal components. Supervision came from verified arithmetic errors or judge predictions. Checker-passing lines in wrong-answer drafts were not treated as correct merely because they passed the checker. Judge training labels retain the judge's own errors (\appendixref[Table~]{tab:router-labels}).
 
-\textbf{Evaluation.} We evaluated routers at cutoffs set on development drafts and by always proposing the top-ranked line (Tables~\ref{tab:router} and \ref{tab:router-features}). On ProcessBench a finder succeeds on a flawed solution by naming the exact first wrong step and on a correct solution by abstaining. The reported F1 is the harmonic mean of these two rates. The judge-trained router ranked the first wrong step highest on 89 of 207 flawed solutions (Table~\ref{tab:processbench}). Table~\ref{tab:transport} shows the interface check on the same human-labeled development drafts. It does not measure error localization on held-out test drafts.
+\textbf{Evaluation.} We evaluated routers at cutoffs set on development drafts and by always proposing the top-ranked line (\appendixref[Tables~]{tab:router} and \appendixref{tab:router-features}). On ProcessBench a finder succeeds on a flawed solution by naming the exact first wrong step and on a correct solution by abstaining. The reported F1 is the harmonic mean of these two rates. The judge-trained router ranked the first wrong step highest on 89 of 207 flawed solutions (\appendixref[Table~]{tab:processbench}). \appendixref[Table~]{tab:transport} shows the interface check on the same human-labeled development drafts. It does not measure error localization on held-out test drafts.
 
 \begin{appendixasset}{table}
 \small
@@ -166,7 +168,7 @@ The proposal's model used the probability of fully covering the first wrong line
 \Needspace{9\baselineskip}
 \section{Held-out refinement}
 \label{sec:heldout-detail}
-Table~\ref{tab:judge-test} summarizes each policy's outcomes, and Table~\ref{tab:heldout-detail} gives paired effects and tests. Table~\ref{tab:judge-dispositions} reports draft dispositions and the cost and timing of requests. Figure~\ref{fig:judge-dev} gives the development comparison used to freeze the test plan, and Figure~\ref{fig:judge-policy} shows the edit and abstention branches.
+\appendixref[Table~]{tab:judge-test} summarizes each policy's outcomes, and \appendixref[Table~]{tab:heldout-detail} gives paired effects and tests. \appendixref[Table~]{tab:judge-dispositions} reports draft dispositions and the cost and timing of requests. \appendixref[Figure~]{fig:judge-dev} gives the development comparison used to freeze the test plan, and \appendixref[Figure~]{fig:judge-policy} shows the edit and abstention branches.
 
 \begin{appendixasset}{table}
 \small
@@ -203,7 +205,7 @@ Table~\ref{tab:judge-test} summarizes each policy's outcomes, and Table~\ref{tab
 \Needspace{9\baselineskip}
 \subsection{Learned placement and draft selection}
 \label{sec:learned-detail}
-The follow-up uses the same 1,319 test drafts and the same final-answer scorer as the judge-guided evaluation. We fit the models on 500 training drafts and selected model settings by five-fold cross-validation within those drafts. The line models use Phi-2 features and learn from judge labels and verified arithmetic errors. The recurrent and transformer models also use Phi-2's internal line representations. To set the cutoffs, we used predictions on correct training drafts left out of each fit and allowed at most one quarter of them to have a line flagged. At test time the first line above the cutoff that maps to editable tokens determines the suffix. The comparison uses an entropy mask of the same size on that exact draft, including an empty mask when the router abstains. Table~\ref{tab:learned-placement} gives the three pairs.
+The follow-up uses the same 1,319 test drafts and the same final-answer scorer as the judge-guided evaluation. We fit the models on 500 training drafts and selected model settings by five-fold cross-validation within those drafts. The line models use Phi-2 features and learn from judge labels and verified arithmetic errors. The recurrent and transformer models also use Phi-2's internal line representations. To set the cutoffs, we used predictions on correct training drafts left out of each fit and allowed at most one quarter of them to have a line flagged. At test time the first line above the cutoff that maps to editable tokens determines the suffix. The comparison uses an entropy mask of the same size on that exact draft, including an empty mask when the router abstains. \appendixref[Table~]{tab:learned-placement} gives the three pairs.
 
 \begin{appendixasset}{table}
 \small
@@ -223,7 +225,7 @@ The random control selected the same number of drafts as the primary GRU gate. N
 \label{tab:learned-gates}
 \end{appendixasset}
 
-Figure~\ref{fig:gru-gate-sweep} shows how accuracy varies when the fraction of drafts selected by the GRU changes. The marked operating point comes from the break-even cutoff set on training data.
+\appendixref[Figure~]{fig:gru-gate-sweep} shows how accuracy varies when the fraction of drafts selected by the GRU changes. The marked operating point comes from the break-even cutoff set on training data.
 
 \begin{appendixasset}{figure}
 \includegraphics[width=0.66\linewidth]{figures/gru_gate_sweep}
@@ -231,7 +233,7 @@ Figure~\ref{fig:gru-gate-sweep} shows how accuracy varies when the fraction of d
 \label{fig:gru-gate-sweep}
 \end{appendixasset}
 
-The exploratory vote takes the majority answer among the original draft and the 8- and 64-step SpecRef edits. If no two answers agree, it uses the 64-step answer when available and otherwise the original answer. On test, it reached 57.2\% versus 55.0\% for full SpecRef (Table~\ref{tab:learned-gates}). Soft hints used the same positions as SpecRef but supplied some of the original token embedding at each masked position. We tested them only on development drafts. The stronger hint cut SpecRef's breaks from 23 to 1 while giving up 54 of 73 fixes, which lowered accuracy by 8.0 points (Table~\ref{tab:learned-dev}).
+The exploratory vote takes the majority answer among the original draft and the 8- and 64-step SpecRef edits. If no two answers agree, it uses the 64-step answer when available and otherwise the original answer. On test, it reached 57.2\% versus 55.0\% for full SpecRef (\appendixref[Table~]{tab:learned-gates}). Soft hints used the same positions as SpecRef but supplied some of the original token embedding at each masked position. We tested them only on development drafts. The stronger hint cut SpecRef's breaks from 23 to 1 while giving up 54 of 73 fixes, which lowered accuracy by 8.0 points (\appendixref[Table~]{tab:learned-dev}).
 
 \begin{appendixasset}{table}
 \small
@@ -248,7 +250,7 @@ The base benchmark tests and EvalPlus tests overlap, with the latter covering al
 
 \textbf{Complete policies and exact counts.} The selective policies change both the number and placement of masked tokens. The statement-mask comparisons instead select editable syntax-tree statements for maximum token coverage up to the target count, breaking ties by entropy and keeping headers and indentation visible. If a draft does not parse, the selector uses complete logical lines. The entropy controls match the \emph{achieved} count on every draft, including zero-mask drafts. Statements often cannot fill the requested count because edits are indivisible and some positions are protected.
 
-Figure~\ref{fig:code-breaks} shows both comparisons. Tables~\ref{tab:code-control} and \ref{tab:code-masking} report outcomes, Tables~\ref{tab:code-masking-paired} and \ref{tab:code-masking-paired-plus} give complete-policy contrasts and Table~\ref{tab:code-statement} gives the exact-count pairs.
+\appendixref[Figure~]{fig:code-breaks} shows both comparisons. \appendixref[Tables~]{tab:code-control} and \appendixref{tab:code-masking} report outcomes, \appendixref[Tables~]{tab:code-masking-paired} and \appendixref{tab:code-masking-paired-plus} give complete-policy contrasts and \appendixref[Table~]{tab:code-statement} gives the exact-count pairs.
 
 \begin{appendixasset}{figure}
 \includegraphics[width=\linewidth]{figures/code_breaks_appendix}
@@ -294,7 +296,7 @@ Figure~\ref{fig:code-breaks} shows both comparisons. Tables~\ref{tab:code-contro
 \Needspace{9\baselineskip}
 \section{Compute, contributions and research record}
 \label{sec:compute-detail}
-Table~\ref{tab:compute} breaks down logged GPU and CPU-sandbox activity. Table~\ref{tab:projection} projects additional GPU costs for the \$450 credit plan. Section~\ref{sec:work} records the team's contributions and estimated hours by project stage, and Table~\ref{tab:implementation} maps the implementation to the research stages.
+\appendixref[Table~]{tab:compute} breaks down logged GPU and CPU-sandbox activity. \appendixref[Table~]{tab:projection} projects additional GPU costs for the \$450 credit plan. Section~\ref{sec:work} records the team's contributions and estimated hours by project stage, and \appendixref[Table~]{tab:implementation} maps the implementation to the research stages.
 
 \begin{appendixasset}{table}
 \small
@@ -329,22 +331,27 @@ Table~\ref{tab:compute} breaks down logged GPU and CPU-sandbox activity. Table~\
 \subsection{Implementation and verification}
 Configuration files run through \texttt{scripts/run.py} or \texttt{modal\_app.py}, which record GPU time. The separately implemented score replays recompute counts and paired tests from stored outcomes. The held-out check also confirmed that the two Delta jobs' checkpointed outputs matched the final local copy. Code verification replays compare saved grades and recompute the paired statistics. The grader applies benchmark unit tests to the extracted completion and records syntax, runtime and assertion failures separately.
 
+\newcommand{\guidelines}[3]{%
+  \href{https://github.com/VedanthR5/GUIDE/blob/99db297c5011f7ae53ed8a2c36d2f557cb0594ba/#1\##2}{\textcolor{appendixblue}{#3}}%
+}
 \begin{appendixasset}{table}
 \small
 \begin{tabular}{@{}ll@{}}
 \hline
 Stage & Implementation and line ranges \\
 \hline
-Draft and score transfer & \texttt{draft.py} 114--160, \texttt{align.py} 15--34 \\
-Masking and calibration & \texttt{mask.py} 27--148, \texttt{budgets.py} 88--127 \\
-Refill and evaluation & \texttt{refine.py} 38--98, \texttt{evaluate.py} 29--67 \\
-Checker and router & \texttt{checker.py} 127--166, \texttt{router.py} 34--121 \\
-GUIDE suffix and statement masks & \texttt{t5\_refine.py} 33--55, \texttt{code\_statement\_mask.py} 67--116 \\
-Held-out judge calls and mask plan & \texttt{scripts/t5\_test\_confirmation.py} 276--343 \\
-Learned models and cutoffs & \texttt{t5\_gates/fit.py} 95--198, 224--267 \\
-Router masks and gate evaluation & \texttt{t5\_gates/refill.py} 67--110, \texttt{t5\_gates/score.py} 65--144 \\
+Draft and score transfer & \guidelines{src/guide/draft.py}{L114-L160}{\texttt{draft.py} 114--160}, \guidelines{src/guide/align.py}{L15-L34}{\texttt{align.py} 15--34} \\
+Masking and calibration & \guidelines{src/guide/mask.py}{L27-L148}{\texttt{mask.py} 27--148}, \guidelines{src/guide/budgets.py}{L88-L127}{\texttt{budgets.py} 88--127} \\
+Refill and evaluation & \guidelines{src/guide/refine.py}{L38-L98}{\texttt{refine.py} 38--98}, \guidelines{src/guide/evaluate.py}{L29-L67}{\texttt{evaluate.py} 29--67} \\
+Checker and router & \guidelines{src/guide/checker.py}{L127-L166}{\texttt{checker.py} 127--166}, \guidelines{src/guide/router.py}{L34-L121}{\texttt{router.py} 34--121} \\
+GUIDE suffix and statement masks & \guidelines{src/guide/t5_refine.py}{L33-L55}{\texttt{t5\_refine.py} 33--55}, \guidelines{src/guide/code_statement_mask.py}{L67-L116}{\texttt{code\_statement\_mask.py} 67--116} \\
+Held-out judge calls and mask plan & \guidelines{scripts/t5_test_confirmation.py}{L276-L343}{\texttt{scripts/t5\_test\_confirmation.py} 276--343} \\
+Learned models and cutoffs & \guidelines{t5_gates/fit.py}{L95-L198}{\texttt{t5\_gates/fit.py} 95--198}, \guidelines{t5_gates/fit.py}{L224-L267}{224--267} \\
+Router masks and gate evaluation & \guidelines{t5_gates/refill.py}{L67-L110}{\texttt{t5\_gates/refill.py} 67--110}, \guidelines{t5_gates/score.py}{L65-L144}{\texttt{t5\_gates/score.py} 65--144} \\
+EvalPlus input matching & \guidelines{src/guide/code_evalplus.py}{L37-L68}{\texttt{code\_evalplus.py} 37--68} \\
+EvalPlus evaluator call & \guidelines{scripts/t3_grade_control_plus.py}{L107-L114}{\texttt{scripts/t3\_grade\_control\_plus.py} 107--114} \\
 \hline
 \end{tabular}
-\caption{Project code by stage. Paths are relative to \texttt{src/guide/} unless prefixed with \texttt{scripts/} or \texttt{t5\_gates/}.}
+\caption{Project code by stage. Links point to the public code snapshot. Paths are relative to \texttt{src/guide/} unless prefixed with \texttt{scripts/} or \texttt{t5\_gates/}.}
 \label{tab:implementation}
 \end{appendixasset}

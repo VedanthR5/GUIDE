@@ -5,6 +5,10 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \hypersetup{hidelinks}
+\definecolor{appendixblue}{HTML}{164A8B}
+\DeclareRobustCommand{\appendixref}[2][]{%
+  \hyperref[#2]{\textcolor{appendixblue}{\textbf{\mbox{#1\ref*{#2}}}}}%
+}
 
 \makeatletter
 \newenvironment{appendixasset}[1]{%
@@ -23,7 +27,6 @@
 \linenumbers
 \raggedbottom
 
-\input{sections/abstract}
 \input{sections/introduction}
 \input{sections/related-work}
 \input{sections/data}
